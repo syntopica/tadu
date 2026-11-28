@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3188a707-6d2a-4a37-84ea-dae8490ca063",
   "title": "Roll out rule block v6 to the repositories under ~/p",
-  "state": "pending",
+  "state": "done",
   "category": "release",
   "type": "feature",
   "priority": "normal",
@@ -10,5 +10,10 @@
   "created": "2026-11-28",
   "notes": [
     "tadu 5c92cd1 bumped the block to v6 (formatters off the backlog, backlog-only commits gate on doctor alone). Every synced repository now gets R004 until 'tadu sync . --write' runs there; ~/p/CLAUDE.md still holds v5. Smallest step: run tadu sync over the ~/p repositories once tadu is reinstalled from main."
+  ],
+  "closed": "2026-11-28",
+  "result": "Roll out rule block v6 to the repositories under ~/p",
+  "evidence": [
+    "Rule block v6 synced and pushed in 86 repositories under ~/p, ~/p itself included (commit 'chore(todo): update the tadu rule to v6'); euromillones committed locally (no remote); verticagtm and clawd-pet ignore their instruction file; the three detached intelifactu worktrees and the third-party mcp/browser-tools-mcp were left on v5. Wiki pins tadu skills at 393514e (54d93402a)."
   ]
 }
