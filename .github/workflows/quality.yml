@@ -9,7 +9,49 @@ permissions:
   contents: read
 
 jobs:
+  # A change that touches only the tadu backlog skips the gate and runs tadu
+  # doctor instead (docs/doctor.md, "The same in CI"). A job skipped by `if`
+  # reports success; a workflow skipped by `paths-ignore` reports nothing.
+  changes:
+    name: Classify the change
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+      backlog: ${{ steps.classify.outputs.backlog }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Classify the changed paths
+        id: classify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: bash docs/snippets/classify_backlog_change.sh
+
+  backlog:
+    name: tadu doctor
+    needs: changes
+    if: needs.changes.outputs.backlog == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+
+      # The checked-out tadu checks its own backlog.
+      - name: Check the backlog
+        run: uv run --locked --no-dev tadu doctor .
+
   gate:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false

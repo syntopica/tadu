@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Docs
+
+[Checking a backlog](docs/doctor.md#enforce-it) has a pre-commit snippet that runs only
+`tadu doctor .` on a commit that changes nothing but the backlog, and a GitHub Actions
+pattern that does the same for a push or pull request, with a job-level `if` so required
+checks still report. tadu's own CI uses it.
+
 ## 0.2.0
 
 ### Compatibility

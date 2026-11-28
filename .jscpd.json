@@ -19,6 +19,7 @@
     "tadu/rule_block_v5_tasks.md",
     "skills/*/references/**",
     "docs/superpowers/**",
+    "docs/snippets/**",
     "bench/format-study/textdb.py"
   ]
 }

@@ -91,6 +91,78 @@ pipx run --spec tadu==<version> tadu doctor .
 
 **After every agent edit**, in Claude Code: see the [hook](agents.md#claude-code-hook).
 
+**Skip the rest of a hook on backlog-only commits.** A commit that changes only the backlog
+(`todo/`, `TODO.md`, `TODO_LOG.md`, `TODO_HISTORY_INDEX.jsonl`) gains nothing from a repository's
+type-check, lint and tests, and an unrelated failing test can stop it from landing. Put these lines
+at the top of an existing pre-commit hook (`.husky/pre-commit`, `.git/hooks/pre-commit`, or any
+hook script). On a backlog-only commit they run `tadu doctor .` and nothing else; any other commit
+falls through to the rest of the hook. Deletions count, and a rename out of the backlog counts as
+a change outside it. doctor reads the working tree, so a partly staged task file is checked as it
+is on disk.
+
+```sh
+# tadu: a commit that changes only the backlog runs tadu doctor instead of the rest of this hook.
+if ! git diff --cached --quiet --no-renames -- todo TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl &&
+  git diff --cached --quiet --no-renames -- . ':(exclude)todo' ':(exclude)TODO.md' \
+    ':(exclude)TODO_LOG.md' ':(exclude)TODO_HISTORY_INDEX.jsonl'; then
+  exec tadu doctor .
+fi
+```
+
+**The same in CI.** In GitHub Actions, let a first job classify the change and condition the gate
+jobs on it, and run doctor only when the backlog changed. Use a job-level `if`, not
+`paths-ignore`: a job skipped by `if` reports success, while a workflow that `paths-ignore` skips
+reports nothing, so a required check from it waits forever on a backlog-only pull request. A
+matrix job skipped by `if` never expands its matrix
+([actions/runner#491](https://github.com/actions/runner/issues/491)), so a required check named
+after one matrix entry, such as `gate (3.12)`, also waits; require a non-matrix job instead.
+
+```yaml
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.classify.outputs.code }}
+      backlog: ${{ steps.classify.outputs.backlog }}
+    steps:
+      - uses: actions/checkout@<sha> # pin it
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: classify
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # tadu: classify a push or pull request as code=true|false and backlog=true|false.
+          backlog=(todo TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl)
+          outside=(.)
+          for path in "${backlog[@]}"; do outside+=(":(exclude)$path"); done
+          code=true
+          touched=true
+          # No usable base (a new branch, or history GitHub did not send): run everything.
+          if [ -n "${BASE//0/}" ] && git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            git diff --quiet --no-renames "$BASE" HEAD -- "${outside[@]}" && code=false
+            git diff --quiet --no-renames "$BASE" HEAD -- "${backlog[@]}" && touched=false
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "backlog=$touched" >> "$GITHUB_OUTPUT"
+
+  backlog:
+    needs: changes
+    if: needs.changes.outputs.backlog == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@<sha> # pin it
+        with:
+          persist-credentials: false
+      - run: pipx run --spec tadu==<version> tadu doctor .
+
+  gate:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    # ... the repository's existing gate job
+```
+
 Each fails only on errors. Warnings, including an outdated rule block, do not block a commit.
 
 **Merging logs.** Branches that close work in the same month both append to the same section of

@@ -4,6 +4,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from write_files import write_files
 
 # Tests commit with fixed names and dates, and never read the user's git configuration.
 QUIET = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
@@ -37,13 +38,7 @@ def commit(root: Path, files: dict[str, str], message: str, author: str = "Ana")
 
     The nth commit of the repository is dated 2026-11-n, so dates rise in commit order.
     """
-    for name, text in files.items():
-        path = root / name
-        if text:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
-        else:
-            path.unlink()
+    write_files(root, files)
     day = len(git(root, "rev-list", "--all").split()) + 1
     git(root, "add", "-A")
     git(root, "commit", "-q", "--allow-empty", "-m", message, author=author, day=day)

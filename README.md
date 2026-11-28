@@ -382,7 +382,9 @@ repos:
 ```
 
 Or in CI: `uvx tadu@<version> doctor .`. Only errors fail; warnings such as an outdated rule block
-do not. For Claude Code, the [hook](https://github.com/syntopica/tadu/blob/main/docs/agents.md#claude-code-hook) hands `doctor` errors back to
+do not. A commit or pull request that changes only the backlog does not need the rest of a
+repository's hook or CI: [Checking a backlog](https://github.com/syntopica/tadu/blob/main/docs/doctor.md#enforce-it)
+has a pre-commit snippet and a GitHub Actions pattern that run only `tadu doctor .` then. For Claude Code, the [hook](https://github.com/syntopica/tadu/blob/main/docs/agents.md#claude-code-hook) hands `doctor` errors back to
 the agent right after its edit. See [Checking a backlog](https://github.com/syntopica/tadu/blob/main/docs/doctor.md).
 
 ## Documentation
