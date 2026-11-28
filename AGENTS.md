@@ -10,7 +10,7 @@
 uv sync && uv run pytest -v && uv run ruff check . && uv run ruff format --check . && uv run mypy tadu tests && uv run codeality-py gate
 ```
 
-<!-- tadu:rule v5 -->
+<!-- tadu:rule v6 -->
 
 ## Continuous TODO, Work Log, and History Coverage
 
@@ -58,6 +58,11 @@ conversations more than once.
   implement unrelated TODO items unless requested. Immediately report critical
   security, destructive, or data-loss findings. Never put secrets in the
   backlog.
+- Keep formatters and linters off the backlog (`todo/`,
+  `TODO_HISTORY_INDEX.jsonl`): tadu writes its layout itself, so list it in
+  `.prettierignore` and in the excludes of hooks and lint jobs. A commit that
+  changes only the backlog needs `tadu doctor .` and no other check; let hooks
+  and CI skip the rest of the gate for it.
 
 Run `tadu doctor .` after changing the backlog and before committing. If `tadu`
 is not on PATH, install it as https://github.com/syntopica/tadu#install

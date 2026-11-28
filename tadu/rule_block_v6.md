@@ -1,4 +1,4 @@
-<!-- tadu:rule v5 -->
+<!-- tadu:rule v6 -->
 
 ## Continuous TODO, Work Log, and History Coverage
 
@@ -55,6 +55,11 @@ conversations more than once.
   implement unrelated TODO items unless requested. Immediately report critical
   security, destructive, or data-loss findings. Never put secrets in the
   backlog.
+- Keep formatters and linters off the backlog files (`TODO.md`, `TODO_LOG.md`,
+  `todo/`, `TODO_HISTORY_INDEX.jsonl`): tadu writes their layout itself, so list
+  them in `.prettierignore` and in the excludes of hooks and lint jobs. A commit
+  that changes only the backlog needs `tadu doctor .` and no other check; let
+  hooks and CI skip the rest of the gate for it.
 
 ```md
 - [x] YYYY-MM-DD — **Category:** What was done.

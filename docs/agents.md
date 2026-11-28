@@ -54,7 +54,7 @@ tadu sync .
 @@ -1 +1,59 @@
  # Demo
 +
-+<!-- tadu:rule v5 -->
++<!-- tadu:rule v6 -->
 +
 +## Continuous TODO, Work Log, and History Coverage
 ...
@@ -73,7 +73,7 @@ AGENTS.md: up to date
 Contributors need nothing else: the block tells any agent, or any person, how to add an item and
 how to log closed work in a shape `doctor` accepts. [`sync`](commands.md#sync) has every option.
 
-The current block is v5. A repository synced with an older one gets an `R004` warning until
+The current block is v6. A repository synced with an older one gets an `R004` warning until
 `tadu sync . --write` updates it. What earlier versions added:
 
 | Version | Adds |
@@ -81,6 +81,7 @@ The current block is v5. A repository synced with an older one gets an `R004` wa
 | v2 | the closed-entry template, and names the `Evidence:` and `Resolution:` lines the log check requires |
 | v3 | `tadu close`, running `tadu doctor .` before committing, and how to install tadu |
 | v4 | item kinds; `next`, `inbox`, `urgent`, `add` and `mark`, so an agent working alone records a decision for a person instead of waiting for one; querying the backlog instead of reading it whole; `tadu similar` before adding an item; working a task backlog through its commands |
+| v5 | naming a task by its title, never its ID, in anything a person reads; a bounded pending-work review through `tadu prime .`; a block for a repository that keeps only a task backlog |
 
 ### Other agents
 

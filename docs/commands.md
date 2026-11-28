@@ -126,7 +126,7 @@ tadu sync . --write   # apply it
 
 - A repository with `todo/tadu.json` gets a block that names only the task backlog (format 2);
   any other gets the block for both formats. Both carry the v5 marker.
-- The block sits between `<!-- tadu:rule v5 -->` and `<!-- /tadu:rule -->` marker lines; only the
+- The block sits between `<!-- tadu:rule v6 -->` and `<!-- /tadu:rule -->` marker lines; only the
   text between them changes. Markers count only as a whole line outside a fenced code block, so
   quoting them in prose or in an example is safe.
 - With no instruction file present, `sync` (and `init`) creates `AGENTS.md`. Otherwise it prefers `AGENTS.override.md`, `AGENTS.md`, then `CLAUDE.md`, matching Codex's precedence. A pre-existing block in `CLAUDE.md` does not hide a later `AGENTS.md`. Sync separate files explicitly with `--file`; no existing content in the other file is removed. Claude Code can instead import `AGENTS.md` from `CLAUDE.md` or use its built-in AGENTS.md support.

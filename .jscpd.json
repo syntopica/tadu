@@ -16,7 +16,7 @@
     "bench/format-study/proposal/**",
     "tests/fixtures/**",
     "AGENTS.md",
-    "tadu/rule_block_v5_tasks.md",
+    "tadu/rule_block_v6_tasks.md",
     "skills/*/references/**",
     "docs/superpowers/**",
     "docs/snippets/**",

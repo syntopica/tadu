@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Compatibility
+
+- The rule block is v6. Repositories synced with an older one get an `R004`
+  warning until `tadu sync . --write` updates them.
+
+### Changed
+
+- The rule block tells agents to keep formatters and linters off the backlog
+  files, listing them in `.prettierignore` and in hook and lint excludes, and
+  that a commit changing only the backlog needs `tadu doctor .` and no other
+  check.
+
 ### Docs
 
 [Checking a backlog](docs/doctor.md#enforce-it) has a pre-commit snippet that runs only

@@ -10,7 +10,7 @@ from tadu.run_sync import run_sync
 def test_cursor_rule_is_created_with_front_matter_that_always_applies(tmp_path: Path) -> None:
     assert main(["sync", str(tmp_path), "--agent", "cursor", "--write"]) == 0
     text = (tmp_path / ".cursor/rules/tadu.mdc").read_text()
-    assert text.startswith("---\nalwaysApply: true\n---\n\n<!-- tadu:rule v5 -->\n")
+    assert text.startswith("---\nalwaysApply: true\n---\n\n<!-- tadu:rule v6 -->\n")
     assert not (tmp_path / "AGENTS.md").exists()
     assert main(["sync", str(tmp_path), "--agent", "cursor"]) == 0
 
@@ -18,7 +18,7 @@ def test_cursor_rule_is_created_with_front_matter_that_always_applies(tmp_path: 
 def test_an_agent_file_keeps_what_it_holds(tmp_path: Path) -> None:
     (tmp_path / "GEMINI.md").write_text("# Gemini\n")
     assert run_sync(str(tmp_path), "GEMINI.md", write=True, adopt_legacy=False) == 0
-    assert (tmp_path / "GEMINI.md").read_text().startswith("# Gemini\n\n<!-- tadu:rule v5 -->\n")
+    assert (tmp_path / "GEMINI.md").read_text().startswith("# Gemini\n\n<!-- tadu:rule v6 -->\n")
 
 
 def test_a_dry_run_creates_no_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

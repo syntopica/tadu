@@ -34,7 +34,7 @@ def test_a_markdown_close_stopped_after_the_log_is_t005_and_finished_by_a_retry(
         f"# TODO\n\n`[ ]` `[~]` `[!]` `[x]` `[-]`\n\n- [ ] Fix the header.\n\n  ID: {UID}\n"
     )
     (tmp_path / "TODO_LOG.md").write_text("# TODO Log\n\n<!-- tadu:log v1 since 2026-01-01 -->\n")
-    (tmp_path / "AGENTS.md").write_text("<!-- tadu:rule v5 -->\n<!-- /tadu:rule -->\n")
+    (tmp_path / "AGENTS.md").write_text("<!-- tadu:rule v6 -->\n<!-- /tadu:rule -->\n")
     close = ["close", str(tmp_path), "--match", "Fix the header", "--evidence", "tests pass"]
     stop_at_second_write(monkeypatch)
     with pytest.raises(KeyboardInterrupt):

@@ -165,6 +165,21 @@ jobs:
 
 Each fails only on errors. Warnings, including an outdated rule block, do not block a commit.
 
+**Keep formatters off the backlog.** tadu writes the backlog in its own layout, which a formatter
+rewrites: task files keep short arrays one element per line, and `prettier --check` rejects them.
+List the backlog in `.prettierignore`, and in the excludes of any hook or lint job that formats or
+checks files:
+
+```text
+/todo/
+/TODO.md
+/TODO_LOG.md
+/TODO_HISTORY_INDEX.jsonl
+```
+
+[codeality](https://github.com/syntopica/codeality)'s `create-baseline` generates the hook
+excludes and the CI jobs above for a repository that keeps a tadu backlog.
+
 **Merging logs.** Branches that close work in the same month both append to the same section of
 `TODO_LOG.md` and conflict when merged. Resolve the conflict by keeping both entries whole, then
 run `tadu doctor .`. Do not set `merge=union` for these files: it can interleave the lines of two

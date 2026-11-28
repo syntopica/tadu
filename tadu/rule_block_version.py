@@ -2,4 +2,4 @@
 
 from __future__ import annotations
 
-RULE_BLOCK_VERSION = 5
+RULE_BLOCK_VERSION = 6
