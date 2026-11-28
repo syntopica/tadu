@@ -4,7 +4,7 @@
   "title": "Roll out rule block v6 to the repositories under ~/p",
   "state": "pending",
   "category": "release",
-  "type": "task",
+  "type": "feature",
   "priority": "normal",
   "kind": "task",
   "created": "2026-11-28",
