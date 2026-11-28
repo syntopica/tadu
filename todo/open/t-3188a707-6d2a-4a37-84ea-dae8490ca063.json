@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-3188a707-6d2a-4a37-84ea-dae8490ca063",
+  "title": "Roll out rule block v6 to the repositories under ~/p",
+  "state": "pending",
+  "category": "release",
+  "type": "task",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-11-28",
+  "notes": [
+    "tadu 5c92cd1 bumped the block to v6 (formatters off the backlog, backlog-only commits gate on doctor alone). Every synced repository now gets R004 until 'tadu sync . --write' runs there; ~/p/CLAUDE.md still holds v5. Smallest step: run tadu sync over the ~/p repositories once tadu is reinstalled from main."
+  ]
+}
