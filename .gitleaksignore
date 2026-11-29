@@ -1,0 +1,7 @@
+16b087ade415d7c12b51d8d40ff9599ad23e55f2:docs/superpowers/plans/2026-11-04-tadu-board.md:generic-api-key:144
+3458e7d24063a9aaa1dfd5f5a846edc791746f06:tests/test_mcp_show_item.py:generic-api-key:10
+3da18a759e43844d7689a5c39cfb30653db696b4:tests/test_scan_items.py:generic-api-key:30
+4955c38058dba223480cdcc895905188744a1331:tests/test_secret_lines.py:generic-api-key:20
+4955c38058dba223480cdcc895905188744a1331:tests/test_session_sealing.py:github-app-token:13
+4955c38058dba223480cdcc895905188744a1331:tests/test_session_sealing.py:github-refresh-token:14
+91f6d43baccab275ec514e9eae24311c43de1a4e:docs/superpowers/plans/2026-11-04-tadu-board.md:generic-api-key:185
