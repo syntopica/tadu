@@ -10,6 +10,7 @@
   "exitCode": 1,
   "ignore": [
     "**/node_modules/**",
+    "**/.git/**",
     "**/uv.lock",
     "**/package-lock.json",
     "bench/format-study/results/**",
