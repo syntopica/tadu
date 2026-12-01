@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-8b9d01f6-9e5b-4d38-960a-c05129c856dd",
+  "title": "Doctor checks for the direction and auto-ready label conventions",
+  "state": "pending",
+  "category": "doctor",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "labels": [
+    "bot-directions"
+  ],
+  "created": "2026-12-01",
+  "notes": [
+    "Spec and doctor convention from bot's directed work discovery design: a direction is an owner-created task labelled direction with a done_when; bot auto-promotes its own proposals and labels them auto-ready."
+  ],
+  "done_when": [
+    "tadu doctor reports an error for a direction whose created_by starts with agent:, a warning for a direction without done_when, and a warning for an open auto-ready task whose parent is not an open direction or whose done_when has no backticked command; the spec documents both labels; tests cover each case"
+  ]
+}
