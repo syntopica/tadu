@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-15612b78-6b9b-4482-b3d6-bfe6a4b86d4c",
+  "title": "Let a decision be closed as decided, and let a wrongly closed item be reopened",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-07",
+  "notes": [
+    "2026-12-07 mintedassets: 'tadu close --id <decision> --resolution \"Owner decided: ...\"' stored state=cancelled, so a made decision reads as dropped. Re-closing with --evidence fails: 'is already cancelled'; 'tadu set state=done' refuses ('use tadu close'). No reopen command exists, and editing task files by hand is forbidden. Smallest next step: add 'tadu reopen ID' (back to pending), and for kind=decision document --evidence as the decided outcome or add --decided."
+  ]
+}
