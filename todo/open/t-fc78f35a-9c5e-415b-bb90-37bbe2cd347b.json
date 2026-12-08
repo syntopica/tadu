@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-fc78f35a-9c5e-415b-bb90-37bbe2cd347b",
+  "title": "Stop treating a task key as a glob pattern when locating a task",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "locate_task passes the key unescaped into rglob, so ? * and [..] act as wildcards; in a one-task backlog close --id 't-????????' resolves to that task. Smallest next step: require the key to match t-[0-9a-f-]+ or compare file stems with startswith.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding A-07."
+  ],
+  "done_when": [
+    "a key with glob characters is refused, covered by a test"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-4d83b3ca-c393-429b-b953-552b1b3f5a46",
+  "title": "Make claim --force check a reason code instead of message text",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "claimed_task tests '\"in progress by\" in refusal', and claim_refusal puts the free-text blocker into that text, so --force takes over a blocked task whose blocker mentions 'in progress by'. Smallest next step: have claim_refusal return a reason code.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding B-03."
+  ],
+  "done_when": [
+    "claim --force on a blocked task is refused whatever its blocker says, covered by a test"
+  ]
+}

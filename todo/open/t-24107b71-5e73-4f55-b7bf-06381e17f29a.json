@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-24107b71-5e73-4f55-b7bf-06381e17f29a",
+  "title": "Refuse an invalid archive policy in tadu archive and share the count with C006",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "run_archive only checks the policy is an object: with keep_closed -1 doctor reports C002 and archive still plans to move every closed task; with keep_closed 2 archive plans 3 moves while C006 says 2. Smallest next step: run the C002 checks before archiving and count moves with one function.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding B-10."
+  ],
+  "done_when": [
+    "archive refuses a policy doctor rejects, and its move count equals C006, covered by tests"
+  ]
+}

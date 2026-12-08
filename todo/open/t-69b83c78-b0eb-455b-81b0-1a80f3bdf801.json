@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-69b83c78-b0eb-455b-81b0-1a80f3bdf801",
+  "title": "Resolve the remaining low divergences of the 2026-12-08 conformance audit",
+  "state": "pending",
+  "category": "format",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "queue ready is not limited to pending (A-05); is_one_line is stricter than the schemas (A-10); the spec leaves state combinations open (A-11); a newer tadu.json is refused only for an integer version (A-12); a bad tadu.json floods J008 and J019 (A-13); --result is dropped when close cancels (B-15); exit codes and streams differ between commands (B-17); per-file doctor findings stay cached across a rule change unless ITEM_CACHE_VERSION is bumped (A-17).",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, findings A-05, A-10 to A-13, A-17, B-15, B-17."
+  ],
+  "done_when": [
+    "each listed finding is fixed, or the spec states the behaviour"
+  ]
+}

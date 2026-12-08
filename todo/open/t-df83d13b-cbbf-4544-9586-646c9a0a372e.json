@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-df83d13b-cbbf-4544-9586-646c9a0a372e",
+  "title": "Reword the confusing CLI and doctor messages listed in the 2026-12-08 audit",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "Twenty messages name the wrong remedy, leak the validator, or use mixed terms: 'is already cancelled' with no next step, 'state: use tadu close' for a typo, 'N to check', 'not before a later date', empty --resolution falling into the done branch, J006 'run tadu archive --write' without a policy, J006 'archived under  but', J015 on a missing id, plural forms, mark --state open meaning pending. The table B-18 proposes wording for each.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, table B-18 and findings A-14, A-15."
+  ],
+  "done_when": [
+    "each message in table B-18 and A-14, A-15 is reworded or kept with a reason, covered by tests"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-9136ef35-8958-4f4f-859d-90ba4c39cf6f",
+  "title": "Align the MCP instructions with the blocked_by workflow for decisions",
+  "state": "pending",
+  "category": "agent-ergonomics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "Rule block v6 and prime say to add the decision to blocked_by; mcp_instructions and docs/agents.md say to mark the task blocked with a note, which only sets blocker, so closing the decision reports no waiting task. mcp_instructions also says to close a decision 'with their answer as its result', but close needs evidence. Smallest next step: rewrite those MCP and docs lines to the blocked_by form and name --evidence and --result.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding B-09; see docs/specs/close-decision-and-reopen.md."
+  ],
+  "done_when": [
+    "the MCP instructions, docs/agents.md and the rule block describe one workflow"
+  ]
+}

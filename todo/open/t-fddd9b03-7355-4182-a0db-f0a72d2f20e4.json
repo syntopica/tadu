@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-fddd9b03-7355-4182-a0db-f0a72d2f20e4",
+  "title": "Refuse blank evidence, resolution and result, and validate Markdown lines after trimming",
+  "state": "pending",
+  "category": "close",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "tadu close --evidence \"\" writes a done task with no evidence (doctor J003); [\"\"] passes check_task_lines and the writer trims it away; whitespace-only evidence is stored and doctor-clean. Smallest next step: refuse blank --evidence/--resolution/--result in closed_task, and treat a line list that trims to nothing as empty in task validation.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, findings A-01 and B-02."
+  ],
+  "done_when": [
+    "close refuses blank proof options, a done task with evidence [\"\"] is J003, and tests cover both"
+  ]
+}

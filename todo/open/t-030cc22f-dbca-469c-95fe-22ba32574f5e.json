@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-030cc22f-dbca-469c-95fe-22ba32574f5e",
+  "title": "Refuse self relations and blocked_by cycles in tadu set and tadu close",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "save_task validates one task alone, so set A blocked_by+=A, a two-task blocked_by cycle, and close --duplicate-of <itself> all write files doctor rejects (J020, J013, J021), against spec line 184. Smallest next step: refuse a relation to the task itself in apply_task_change and closed_task, and check for a blocked_by cycle before writing.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding B-01."
+  ],
+  "done_when": [
+    "set and close refuse a self relation and a new blocked_by cycle, covered by tests"
+  ]
+}

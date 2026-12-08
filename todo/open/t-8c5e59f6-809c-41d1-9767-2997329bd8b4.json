@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-8c5e59f6-809c-41d1-9767-2997329bd8b4",
+  "title": "Let tadu set remove a dangling relation with -=",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "apply_task_change resolves the ids of a -= value too, so removing a relation to a missing task (J012) answers 'no such task'; only key= (remove all) works. Smallest next step: skip resolution on -=.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding B-11."
+  ],
+  "done_when": [
+    "set X blocked_by-=<missing id> removes it, covered by a test"
+  ]
+}

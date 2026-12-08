@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-30eafd51-44ed-4e40-9bb4-c8fdc9672473",
+  "title": "Align the deferral rules of tadu next with tadu ready, and honour Not before in format 1 ready",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "next_cards has no deferred_family and no open blocked_by test, so next lists children of a later or deferred parent that ready hides; ready lists decision, waiting and later tasks next leaves out; format 1 ready ignores Not before because it reads extras.defer_until. Related: 'Report deferred tasks separately from due checks in tadu next'. Smallest next step: decide the intended rules, state them in the spec, then share one predicate.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, findings B-04 and B-05."
+  ],
+  "done_when": [
+    "the spec states what next and ready leave out, and tests cover the same cases for both commands and both formats"
+  ]
+}

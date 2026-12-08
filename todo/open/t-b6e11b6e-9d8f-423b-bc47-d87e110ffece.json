@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-b6e11b6e-9d8f-423b-bc47-d87e110ffece",
+  "title": "Keep empty x- and unknown values and sort unknown keys in the canonical writer",
+  "state": "pending",
+  "category": "format",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "canonical_task_text drops x- and unknown keys whose value is empty (spec: x- keys kept untouched) and keeps unknown keys in file order, so the same task can give different bytes. Smallest next step: apply EMPTY_VALUES to known keys only and sort unknown keys, or amend the spec.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, findings A-03 and A-04."
+  ],
+  "done_when": [
+    "an empty x- value survives fmt, and unknown key order no longer changes the bytes"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-ff1b1b02-fa9a-4b1c-9efe-3ecda6b42edd",
+  "title": "Warn when add, claim or set writes a task doctor will warn about",
+  "state": "pending",
+  "category": "cli",
+  "type": "feature",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "add with undeclared category, type or milestone, queue ready with kind later, blocked_by on a closed task, and claim of a kind later task all write files doctor then warns about (J008, J009, J019, J023, J014). Smallest next step: run the single-task warning checks after a write and print them, or say in the spec that validation covers errors only.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding B-07."
+  ],
+  "done_when": [
+    "the command prints the warning it causes, covered by a test"
+  ]
+}

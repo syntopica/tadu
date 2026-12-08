@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-250dbf6c-2a77-4606-aa25-d73883dc87fc",
+  "title": "Fix the spec and docs gaps found by the 2026-12-08 conformance audit",
+  "state": "pending",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "Spec says every write is validated, but migrate writes invalid tasks; MCP and board write unless preview; set may edit closed tasks; created_by is absent when no actor is known; the command table lacks mark, next, inbox, urgent, prime, changes, sync, doctor, mcp, hook; ready lists pending and in progress, not open tasks; docs/commands.md contradicts itself on mark --kind and says the v5 marker; docs/agents.md has no v6 row; doctor.md says E001 for an unreadable task file (it is J001).",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, findings A-09, A-16, B-12 to B-14, B-16."
+  ],
+  "done_when": [
+    "spec/todo-format-v2.md and docs/ state each behaviour the audit lists, and the skills reference copies match"
+  ]
+}

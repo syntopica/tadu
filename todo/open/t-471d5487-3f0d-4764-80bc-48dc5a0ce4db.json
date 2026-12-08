@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-471d5487-3f0d-4764-80bc-48dc5a0ce4db",
+  "title": "Let tadu show find a task closed before the done-days window",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "tadu show <id of a task closed long ago> prints 'no item' while close, set and claim find it; reverse relations and short keys also cover only the loaded window. Smallest next step: fall back to locate_task in shown_card, or say 'add --history' in the message.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, findings A-08 and B-08."
+  ],
+  "done_when": [
+    "show of a task closed 60 days ago prints it or names --history, covered by a test"
+  ]
+}

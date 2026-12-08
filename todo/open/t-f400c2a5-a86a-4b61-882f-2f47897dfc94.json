@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-f400c2a5-a86a-4b61-882f-2f47897dfc94",
+  "title": "Print the short task id in next, inbox, urgent, prime and command messages",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-08",
+  "created_by": "agent:claude",
+  "notes": [
+    "Spec line 177 says commands show the shortest unique prefix; next, inbox, urgent, prime card lines and the close, claim, set and add messages print the full 36-character id. Smallest next step: pass short keys to format_card_line in run_next and shorten ids in messages, or narrow the spec sentence.",
+    "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding B-06."
+  ],
+  "done_when": [
+    "those outputs print the short id, covered by tests"
+  ]
+}
