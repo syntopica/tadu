@@ -96,6 +96,16 @@ def test_show_by_prefix_with_reverse_relations(
     assert shown["key"] == sample_id(1)
 
 
+def test_show_accepts_the_repository_qualified_key_list_prints(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = str(shop(tmp_path))
+    shown = json.loads(out(capsys, "show", f"shop:{sample_id(1)}", root, "--json")[0])
+    assert shown["key"] == sample_id(1)
+    assert main(["show", f"elsewhere:{sample_id(1)}", root]) == 1
+    assert f"no item elsewhere:{sample_id(1)}" in capsys.readouterr().err
+
+
 def test_show_refuses_an_ambiguous_or_unknown_prefix(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
