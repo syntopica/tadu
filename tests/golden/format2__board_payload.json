@@ -1,0 +1,969 @@
+{
+  "allow": "write",
+  "cards": [
+    {
+      "assignees": [],
+      "category": "core",
+      "check_on": null,
+      "column": "backlog",
+      "day": null,
+      "defer_until": null,
+      "due": null,
+      "editor_url": null,
+      "end_line": 13,
+      "estimate": null,
+      "key": "t-00000000-0000-4000-8000-000000000201",
+      "kind": null,
+      "labels": [
+        "docs"
+      ],
+      "line": 1,
+      "linked_from": [
+        {
+          "key": "t-00000000-0000-4000-8000-000000000202",
+          "kind": "blocks"
+        }
+      ],
+      "milestone": null,
+      "not_before": null,
+      "organizations": [],
+      "path": "todo/open/t-00000000-0000-4000-8000-000000000201.json",
+      "priority": "high",
+      "problems": [],
+      "project": null,
+      "queue": "backlog",
+      "relations": [],
+      "remote_url": null,
+      "repository": "repo",
+      "stable": true,
+      "started": null,
+      "state": " ",
+      "text": "{\n  \"tadu\": 2,\n  \"id\": \"t-00000000-0000-4000-8000-000000000201\",\n  \"title\": \"Draft the onboarding guide\",\n  \"state\": \"pending\",\n  \"category\": \"core\",\n  \"type\": \"feature\",\n  \"priority\": \"high\",\n  \"labels\": [\n    \"docs\"\n  ],\n  \"created\": \"2026-11-01\"\n}",
+      "title": "Draft the onboarding guide",
+      "type": "feature",
+      "waiting_on_me": false
+    },
+    {
+      "assignees": [],
+      "category": "core",
+      "check_on": null,
+      "column": "backlog",
+      "day": null,
+      "defer_until": null,
+      "due": null,
+      "editor_url": null,
+      "end_line": 18,
+      "estimate": null,
+      "key": "t-00000000-0000-4000-8000-000000000203",
+      "kind": null,
+      "labels": [],
+      "line": 1,
+      "linked_from": [],
+      "milestone": null,
+      "not_before": null,
+      "organizations": [],
+      "path": "todo/open/t-00000000-0000-4000-8000-000000000203.json",
+      "priority": "normal",
+      "problems": [],
+      "project": null,
+      "queue": "backlog",
+      "relations": [],
+      "remote_url": null,
+      "repository": "repo",
+      "stable": true,
+      "started": null,
+      "state": " ",
+      "text": "{\n  \"tadu\": 2,\n  \"id\": \"t-00000000-0000-4000-8000-000000000203\",\n  \"title\": \"Keep a vendor note\",\n  \"state\": \"pending\",\n  \"category\": \"core\",\n  \"type\": \"feature\",\n  \"priority\": \"normal\",\n  \"created\": \"2026-11-01\",\n  \"unknown_key\": \"kept\",\n  \"x-vendor\": {\n    \"x-ticket\": \"V-1\",\n    \"plain\": [\n      1,\n      2\n    ]\n  }\n}",
+      "title": "Keep a vendor note",
+      "type": "feature",
+      "waiting_on_me": false
+    },
+    {
+      "assignees": [],
+      "category": "core",
+      "check_on": null,
+      "column": "in_progress",
+      "day": null,
+      "defer_until": null,
+      "due": null,
+      "editor_url": null,
+      "end_line": 13,
+      "estimate": null,
+      "key": "t-00000000-0000-4000-8000-000000000202",
+      "kind": null,
+      "labels": [],
+      "line": 1,
+      "linked_from": [],
+      "milestone": null,
+      "not_before": null,
+      "organizations": [],
+      "path": "todo/open/t-00000000-0000-4000-8000-000000000202.json",
+      "priority": "normal",
+      "problems": [],
+      "project": null,
+      "queue": "backlog",
+      "relations": [
+        {
+          "key": "t-00000000-0000-4000-8000-000000000201",
+          "kind": "blocked_by"
+        }
+      ],
+      "remote_url": null,
+      "repository": "repo",
+      "stable": true,
+      "started": null,
+      "state": "~",
+      "text": "{\n  \"tadu\": 2,\n  \"id\": \"t-00000000-0000-4000-8000-000000000202\",\n  \"title\": \"Review the export format\",\n  \"state\": \"in_progress\",\n  \"category\": \"core\",\n  \"type\": \"feature\",\n  \"priority\": \"normal\",\n  \"created\": \"2026-11-01\",\n  \"blocked_by\": [\n    \"t-00000000-0000-4000-8000-000000000201\"\n  ]\n}",
+      "title": "Review the export format",
+      "type": "feature",
+      "waiting_on_me": false
+    },
+    {
+      "assignees": [],
+      "category": "core",
+      "check_on": null,
+      "column": "backlog",
+      "day": null,
+      "defer_until": null,
+      "due": null,
+      "editor_url": null,
+      "end_line": 10,
+      "estimate": null,
+      "key": "t-00000000-0000-4000-8000-000000000207",
+      "kind": null,
+      "labels": [],
+      "line": 1,
+      "linked_from": [],
+      "milestone": null,
+      "not_before": null,
+      "organizations": [],
+      "path": "todo/open/t-00000000-0000-4000-8000-000000000207.json",
+      "priority": "normal",
+      "problems": [
+        {
+          "line": 1,
+          "message": "tadu must be one of 2"
+        }
+      ],
+      "project": null,
+      "queue": "backlog",
+      "relations": [],
+      "remote_url": null,
+      "repository": "repo",
+      "stable": true,
+      "started": null,
+      "state": " ",
+      "text": "{\n  \"tadu\": 3,\n  \"id\": \"t-00000000-0000-4000-8000-000000000207\",\n  \"title\": \"Written by a newer tadu\",\n  \"state\": \"pending\",\n  \"category\": \"core\",\n  \"type\": \"feature\",\n  \"priority\": \"normal\",\n  \"created\": \"2026-11-01\"\n}",
+      "title": "Written by a newer tadu",
+      "type": "feature",
+      "waiting_on_me": false
+    }
+  ],
+  "columns": [
+    "backlog",
+    "ready",
+    "in_progress",
+    "blocked",
+    "done",
+    "cancelled"
+  ],
+  "done_days": 14,
+  "formats": {
+    "repo": 2
+  },
+  "generated_at": "2026-11-15T12:00:00+00:00",
+  "me": null,
+  "problems": [],
+  "sections": {
+    "blocked": "Blocked: tasks that cannot go on",
+    "chase": "Chase: waiting on others, follow-up due",
+    "check": "Check: items whose check date has come",
+    "decide": "Decide: choices a person must make",
+    "do": "Do: tasks that can be done now"
+  },
+  "today": "2026-11-15",
+  "tools": {
+    "add": {
+      "additionalProperties": false,
+      "properties": {
+        "assignees": {
+          "description": "person id or agent:<name>; repeat or comma-separate",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "blocked_by": {
+          "description": "task id or unique prefix that must close first; repeat for more",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "category": {
+          "description": "format 1: the ## section, as **Category:**; format 2: category slug (default: general)",
+          "type": "string"
+        },
+        "check_on": {
+          "description": "YYYY-MM-DD, when to look at it again",
+          "type": "string"
+        },
+        "created_by": {
+          "description": "format 2: person id or agent:<name> (default: $TADU_ACTOR)",
+          "type": "string"
+        },
+        "defer_until": {
+          "description": "not before this day, YYYY-MM-DD (format 1: Not before)",
+          "type": "string"
+        },
+        "discovered_from": {
+          "description": "format 2: task id or unique prefix whose work revealed this one",
+          "type": "string"
+        },
+        "done_when": {
+          "description": "one acceptance criterion; repeat for more",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "due": {
+          "description": "deadline, YYYY-MM-DD",
+          "type": "string"
+        },
+        "estimate": {
+          "description": "minutes",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "kind": {
+          "description": "task, decision, waiting or later (default: none)",
+          "enum": [
+            "task",
+            "decision",
+            "waiting",
+            "later"
+          ],
+          "type": "string"
+        },
+        "labels": {
+          "description": "label; repeat or comma-separate",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "link": {
+          "description": "format 2: URL of a PR, issue or document; repeat for more",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "milestone": {
+          "description": "format 2: milestone slug declared in todo/tadu.json",
+          "type": "string"
+        },
+        "no_id": {
+          "description": "format 1: do not give the item an ID",
+          "type": "boolean"
+        },
+        "not_before": {
+          "description": "YYYY-MM-DD, it cannot start before this day (the same as --defer-until)",
+          "type": "string"
+        },
+        "note": {
+          "description": "one Markdown line of the notes (\"\" is a blank line); repeat",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "parent": {
+          "description": "format 2: task id or unique prefix of the epic or parent task",
+          "type": "string"
+        },
+        "preview": {
+          "description": "only say what would change; write nothing",
+          "type": "boolean"
+        },
+        "priority": {
+          "description": "item priority; untriaged is for tasks (format 2: default untriaged)",
+          "enum": [
+            "urgent",
+            "high",
+            "untriaged",
+            "normal",
+            "low"
+          ],
+          "type": "string"
+        },
+        "queue": {
+          "description": "ready = can start now",
+          "enum": [
+            "backlog",
+            "ready"
+          ],
+          "type": "string"
+        },
+        "related": {
+          "description": "format 2: task id or unique prefix on the same subject; repeat",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "title": {
+          "description": "one line, imperative",
+          "type": "string"
+        },
+        "type": {
+          "description": "format 2: type slug (default: untriaged)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ],
+      "type": "object"
+    },
+    "changes": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "description": "commits whose author name contains it",
+          "type": "string"
+        },
+        "event": {
+          "description": "only these changes: closed, cancelled, reopened, started, blocked, created, migrated, changed, removed; repeat or comma-separate",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "field": {
+          "description": "only changes of this field, such as state or assignee; repeat or comma-separate",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "json": {
+          "description": "one JSON object per change",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "since": {
+          "description": "YYYY-MM-DD; first day (default: 14 days ago)",
+          "type": "string"
+        },
+        "until": {
+          "description": "YYYY-MM-DD; last day (default: today)",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "claim": {
+      "additionalProperties": false,
+      "properties": {
+        "force": {
+          "description": "take over an item someone else has in progress",
+          "type": "boolean"
+        },
+        "id": {
+          "description": "the item's ID, a unique prefix of a task id (10 characters or more), or the k- key `list --json` gives",
+          "type": "string"
+        },
+        "preview": {
+          "description": "only say what would change; write nothing",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "who": {
+          "description": "person id or agent:<name>",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "who"
+      ],
+      "type": "object"
+    },
+    "close": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "format 1: category (default: its ## section)",
+          "type": "string"
+        },
+        "date": {
+          "description": "YYYY-MM-DD; the closing day (default: today)",
+          "type": "string"
+        },
+        "duplicate_of": {
+          "description": "format 2: cancel it as a duplicate of this task",
+          "type": "string"
+        },
+        "evidence": {
+          "description": "log it as [x] with this Evidence: line",
+          "type": "string"
+        },
+        "id": {
+          "description": "the item's ID, a unique prefix of a task id (10 characters or more), or the k- key `list --json` gives",
+          "type": "string"
+        },
+        "match": {
+          "description": "text found in the item's first line (a task's title)",
+          "type": "string"
+        },
+        "preview": {
+          "description": "only say what would change; write nothing",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "resolution": {
+          "description": "log it as [-] with this Resolution: line",
+          "type": "string"
+        },
+        "result": {
+          "description": "Result: line of the entry",
+          "type": "string"
+        },
+        "superseded_by": {
+          "description": "format 2: cancel it as replaced by this task",
+          "type": "string"
+        },
+        "title": {
+          "description": "format 1: entry text (default: the item's)",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "doctor": {
+      "additionalProperties": false,
+      "properties": {
+        "json": {
+          "description": "one JSON object per finding",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "feed": {
+      "additionalProperties": false,
+      "properties": {
+        "done_days": {
+          "description": "show done and cancelled items this many days back (default: 14)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "inbox": {
+      "additionalProperties": false,
+      "properties": {
+        "json": {
+          "description": "one JSON object per item",
+          "type": "boolean"
+        },
+        "person": {
+          "description": "person id to act for (default: `me` of the workspace, else anyone)",
+          "type": "string"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "list": {
+      "additionalProperties": false,
+      "properties": {
+        "assignee": {
+          "description": "person id",
+          "type": "string"
+        },
+        "category": {
+          "description": "categories, comma-separated (any of)",
+          "type": "string"
+        },
+        "check_before": {
+          "description": "YYYY-MM-DD; Check on: date before this day",
+          "type": "string"
+        },
+        "column": {
+          "description": "board column",
+          "enum": [
+            "backlog",
+            "ready",
+            "in_progress",
+            "blocked",
+            "done",
+            "cancelled"
+          ],
+          "type": "string"
+        },
+        "compact": {
+          "description": "with --json, omit raw task text; use show for details",
+          "type": "boolean"
+        },
+        "done_days": {
+          "description": "show done and cancelled items this many days back (default: 14)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "due_before": {
+          "description": "YYYY-MM-DD; items due before this day",
+          "type": "string"
+        },
+        "due_within": {
+          "description": "due within N days, overdue included",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "history": {
+          "description": "closed items of all time, not --done-days",
+          "type": "boolean"
+        },
+        "include_cancelled": {
+          "description": "keep cancelled items",
+          "type": "boolean"
+        },
+        "json": {
+          "description": "one JSON object per item",
+          "type": "boolean"
+        },
+        "kind": {
+          "description": "item kind; unclassified for items without one",
+          "enum": [
+            "task",
+            "decision",
+            "waiting",
+            "later",
+            "unclassified"
+          ],
+          "type": "string"
+        },
+        "label": {
+          "description": "item label",
+          "type": "string"
+        },
+        "limit": {
+          "description": "items to print (default 100; 0 = all)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "milestone": {
+          "description": "milestone slug",
+          "type": "string"
+        },
+        "min_priority": {
+          "description": "this priority or more urgent",
+          "enum": [
+            "urgent",
+            "high",
+            "normal",
+            "low"
+          ],
+          "type": "string"
+        },
+        "offset": {
+          "description": "items to skip",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "open": {
+          "description": "open items only, not --done-days; faster, closed tasks are not read",
+          "type": "boolean"
+        },
+        "org": {
+          "description": "organization id",
+          "type": "string"
+        },
+        "overdue": {
+          "description": "due before today",
+          "type": "boolean"
+        },
+        "priority": {
+          "description": "item priority",
+          "enum": [
+            "urgent",
+            "high",
+            "normal",
+            "low"
+          ],
+          "type": "string"
+        },
+        "project": {
+          "description": "project id",
+          "type": "string"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "role": {
+          "description": "organization role",
+          "type": "string"
+        },
+        "sort": {
+          "description": "order (default: file)",
+          "enum": [
+            "file",
+            "priority",
+            "due",
+            "closed"
+          ],
+          "type": "string"
+        },
+        "text": {
+          "description": "case-insensitive regular expression over title and text",
+          "type": "string"
+        },
+        "type": {
+          "description": "task types, comma-separated (any of)",
+          "type": "string"
+        },
+        "view": {
+          "description": "saved view of the workspace; flags given beside it win",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "mark": {
+      "additionalProperties": false,
+      "properties": {
+        "assignees": {
+          "description": "set the assignees: person ids; repeat or comma-separate",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "check_on": {
+          "description": "format 1: set Check on:, YYYY-MM-DD",
+          "type": "string"
+        },
+        "due": {
+          "description": "set the deadline, YYYY-MM-DD",
+          "type": "string"
+        },
+        "estimate": {
+          "description": "set the estimate, in minutes",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "id": {
+          "description": "the item's ID, a unique prefix of a task id (10 characters or more), or the k- key `list --json` gives",
+          "type": "string"
+        },
+        "kind": {
+          "description": "format 1: set the item's Kind:",
+          "enum": [
+            "task",
+            "decision",
+            "waiting",
+            "later"
+          ],
+          "type": "string"
+        },
+        "labels": {
+          "description": "set the labels; repeat or comma-separate",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "match": {
+          "description": "text found in the item's first line (a task's title)",
+          "type": "string"
+        },
+        "not_before": {
+          "description": "set Not before: (format 2: defer_until), YYYY-MM-DD",
+          "type": "string"
+        },
+        "note": {
+          "description": "a paragraph added to the item; required for blocked",
+          "type": "string"
+        },
+        "preview": {
+          "description": "only say what would change; write nothing",
+          "type": "boolean"
+        },
+        "priority": {
+          "description": "set the priority",
+          "enum": [
+            "urgent",
+            "high",
+            "normal",
+            "low"
+          ],
+          "type": "string"
+        },
+        "queue": {
+          "description": "set the queue: backlog or ready",
+          "enum": [
+            "backlog",
+            "ready"
+          ],
+          "type": "string"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "state": {
+          "description": "new state",
+          "enum": [
+            "open",
+            "in_progress",
+            "blocked"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "next": {
+      "additionalProperties": false,
+      "properties": {
+        "json": {
+          "description": "one JSON object per item",
+          "type": "boolean"
+        },
+        "person": {
+          "description": "person id to act for (default: `me` of the workspace, else anyone)",
+          "type": "string"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "prime": {
+      "additionalProperties": false,
+      "properties": {
+        "person": {
+          "description": "person id to act for (default: `me` of the workspace, else anyone)",
+          "type": "string"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "ready": {
+      "additionalProperties": false,
+      "properties": {
+        "json": {
+          "description": "one JSON object per item",
+          "type": "boolean"
+        },
+        "limit": {
+          "description": "items to print (default 100; 0 = all)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "offset": {
+          "description": "items to skip",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "with_deferred_children": {
+          "description": "also list the children of a deferred parent",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "set": {
+      "additionalProperties": false,
+      "properties": {
+        "changes": {
+          "description": "key=value, key+=value or key-=value for lists, key= to remove",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "description": "the task's id, or a unique prefix of it (10 characters or more)",
+          "type": "string"
+        },
+        "preview": {
+          "description": "only say what would change; write nothing",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "changes"
+      ],
+      "type": "object"
+    },
+    "show": {
+      "additionalProperties": false,
+      "properties": {
+        "author": {
+          "description": "commits whose author name contains it",
+          "type": "string"
+        },
+        "done_days": {
+          "description": "show done and cancelled items this many days back (default: 14)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "field": {
+          "description": "only changes of this field, such as state or assignee; repeat or comma-separate",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "history": {
+          "description": "also print each change git recorded to the item, newest first (any age)",
+          "type": "boolean"
+        },
+        "json": {
+          "description": "print the item as JSON",
+          "type": "boolean"
+        },
+        "key": {
+          "description": "item key",
+          "type": "string"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "since": {
+          "description": "YYYY-MM-DD; commits from this day on",
+          "type": "string"
+        },
+        "until": {
+          "description": "YYYY-MM-DD; commits up to this day",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key"
+      ],
+      "type": "object"
+    },
+    "similar": {
+      "additionalProperties": false,
+      "properties": {
+        "json": {
+          "description": "one JSON object per item, with its `overlap` (0 to 1)",
+          "type": "boolean"
+        },
+        "limit": {
+          "description": "items to print (default 5)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "open": {
+          "description": "only open items",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "text": {
+          "description": "the title of the item you are about to add",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "type": "object"
+    },
+    "urgent": {
+      "additionalProperties": false,
+      "properties": {
+        "days": {
+          "description": "a date within this many days counts as due soon (default: 1, by tomorrow)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "json": {
+          "description": "one JSON object per item",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    }
+  },
+  "user": null,
+  "views": [],
+  "workspace": {
+    "organizations": [],
+    "projects": [],
+    "repositories": [
+      {
+        "access": "admin",
+        "key": "repo"
+      }
+    ]
+  },
+  "workspace_id": "<id>",
+  "writable": [
+    "repo"
+  ]
+}

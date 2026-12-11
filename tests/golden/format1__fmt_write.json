@@ -1,0 +1,9 @@
+{
+  "exit": 2,
+  "stderr": "tadu fmt: .: no todo/tadu.json; run tadu migrate, or tadu init --format 2\n",
+  "stdout": "",
+  "tree": {
+    "TODO.md": "# TODO\n\n## General\n\n- [ ] Draft the onboarding guide.\n\n  ID: t-00000000-0000-4000-8000-000000000101\n\n  Priority: high\n\n  Labels: docs\n\n- [~] Review the export format.\n\n  ID: t-00000000-0000-4000-8000-000000000102\n\n  Depends on: t-00000000-0000-4000-8000-000000000101\n\n## Billing\n\n- [!] Wait for the carrier key.\n\n  ID: t-00000000-0000-4000-8000-000000000103\n\n  Kind: waiting\n",
+    "TODO_LOG.md": "# TODO Log\n\n<!-- tadu:log v1 since 2026-01-01 -->\n\n## 2026\n\n### 2026-10\n\n- [x] 2026-10-21 — **General:** Export the lock file.\n\n  ID: t-00000000-0000-4000-8000-000000000104\n  - Result: Exported with hashes.\n  - Evidence: CI passes\n\n- [-] 2026-10-12 — Recommend a merge driver.\n\n  ID: t-00000000-0000-4000-8000-000000000105\n  - Resolution: Rejected, entries interleave.\n"
+  }
+}

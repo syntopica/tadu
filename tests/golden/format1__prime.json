@@ -1,0 +1,9 @@
+{
+  "exit": 0,
+  "stderr": "",
+  "stdout": "Open: 3 items.\nNext for an agent (2, `tadu next`):\n  repo:TODO.md:5 [backlog] high Draft the onboarding guide.\n  repo:TODO.md:13 [in_progress] - Review the export format.\nWaiting on a person: 0 (`tadu inbox`).\nUrgent or due by tomorrow: 1 (`tadu urgent`).\nWorkflow (every command is a dry run until --write):\n- Before adding work: `tadu similar \"<title>\"`, then `tadu add` into TODO.md.\n- When it is done and verified: `tadu close --match \"<text>\" --evidence \"<proof>\" --write`.\n- A question only a person can answer: `tadu add --kind decision`, then `tadu mark` the task it holds up blocked.\n- Run `tadu doctor .` before committing.\n",
+  "tree": {
+    "TODO.md": "# TODO\n\n## General\n\n- [ ] Draft the onboarding guide.\n\n  ID: t-00000000-0000-4000-8000-000000000101\n\n  Priority: high\n\n  Labels: docs\n\n- [~] Review the export format.\n\n  ID: t-00000000-0000-4000-8000-000000000102\n\n  Depends on: t-00000000-0000-4000-8000-000000000101\n\n## Billing\n\n- [!] Wait for the carrier key.\n\n  ID: t-00000000-0000-4000-8000-000000000103\n\n  Kind: waiting\n",
+    "TODO_LOG.md": "# TODO Log\n\n<!-- tadu:log v1 since 2026-01-01 -->\n\n## 2026\n\n### 2026-10\n\n- [x] 2026-10-21 — **General:** Export the lock file.\n\n  ID: t-00000000-0000-4000-8000-000000000104\n  - Result: Exported with hashes.\n  - Evidence: CI passes\n\n- [-] 2026-10-12 — Recommend a merge driver.\n\n  ID: t-00000000-0000-4000-8000-000000000105\n  - Resolution: Rejected, entries interleave.\n"
+  }
+}

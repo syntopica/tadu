@@ -16,6 +16,7 @@
     "bench/format-study/results/**",
     "bench/format-study/proposal/**",
     "tests/fixtures/**",
+    "tests/golden/**",
     "AGENTS.md",
     "tadu/rule_block_v6_tasks.md",
     "skills/*/references/**",
