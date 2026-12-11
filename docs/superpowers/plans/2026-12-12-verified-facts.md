@@ -13,6 +13,7 @@
 ## Global Constraints
 
 - One top-level unit per source file, one responsibility; each module has its own test file under `tests/` (`AGENTS.md`). Board JS rules do not apply here.
+- The pytest run enforces 100 % line coverage (`--cov-fail-under=100`) and a suite time budget from `codeality-py.toml`: every new branch needs a test, and git-heavy tests (Tasks 11, 14) must stay small; mark `pdftotext` tests `skipif` and cover the no-`pdftotext` path with a monkeypatched `shutil.which`.
 - No new runtime dependency. JSON Schema files are documentation and parity tests only; the validator is hand-written.
 - Gate before every commit: `uv sync && uv run pytest -v && uv run ruff check . && uv run ruff format --check . && uv run mypy tadu tests && uv run codeality-py gate`.
 - Every fact write command is a dry run until `--write`.
