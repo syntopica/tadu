@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import contextlib
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.backlog_lock import backlog_lock
+from tadu.fact_checkout import fact_checkout
 from tadu.fact_collection_error import FactCollectionError
 from tadu.fact_commands import FACT_COMMANDS
 from tadu.fact_error_status import fact_error_status
@@ -30,6 +32,8 @@ def run_fact(args: argparse.Namespace, today: date) -> int:
     try:
         if name == "init":
             return run_command(FACT_COMMANDS[name], args)
+        if name in ("list", "show", "cite"):
+            return run_command(FACT_COMMANDS[name], args, fact_checkout(Path(args.dir)))
         collection = fact_scope(args.dir)
         with (
             backlog_lock(collection.directory)

@@ -11,4 +11,7 @@ FACT_COMMANDS: dict[str, str] = {
     "verify": "run_fact_verify",
     "refute": "run_fact_close",
     "drop": "run_fact_close",
+    "list": "run_fact_list",
+    "show": "run_fact_show",
+    "cite": "run_fact_cite",
 }

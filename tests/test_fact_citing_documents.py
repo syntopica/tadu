@@ -1,0 +1,47 @@
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+from git_repo import commit, git_repo
+from sample_fact_tree import A, B, fact, tree
+
+from tadu.build_fact_index import build_fact_index
+from tadu.fact_citing_documents import fact_citing_documents
+
+
+@pytest.fixture(scope="module")
+def repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    root = git_repo(tmp_path_factory.mktemp("cite"))
+    commit(
+        root,
+        {
+            "reports/one.md": f"x\n[[fact:{A}]] and [[fact:{B}]]\n",
+            "reports/old/two.md": f"[[fact:{A}]]\n",
+            "reports/three.md": f"[[fact:{A}]] <!-- tadu:allow {A} -->\n[[fact:f-9]]\n",
+            "reports/big.md": f"[[fact:{A}]]\n" + "x" * (2 * 1024 * 1024),
+            "reports/bad.md": "x",
+            "elsewhere/four.md": f"[[fact:{A}]]\n",
+            "reports/gone.md": f"[[fact:{A}]]\n",
+        },
+        "first",
+    )
+    (root / "reports/gone.md").unlink()
+    (root / "reports/bad.md").write_bytes(b"[[fact:" + A.encode() + b"]]\n\xff")
+    return root
+
+
+def test_scan_globs_exclusions_and_skips(repo: Path, tmp_path: Path) -> None:
+    base = tree(tmp_path, [fact(A), fact(B)])
+    one = replace(base, scan=("reports/**/*.md",), scan_exclude=("reports/old/**",))
+    two = replace(base, scan=("reports/**/*.md",), scan_exclude=())
+    found = fact_citing_documents(build_fact_index((one,)), repo, A)
+    assert found == ((Path("reports/one.md"), 2), (Path("reports/three.md"), 1))
+    both = fact_citing_documents(build_fact_index((one, two)), repo, A)
+    assert (Path("reports/old/two.md"), 1) in both
+    assert fact_citing_documents(build_fact_index((one,)), repo, B) == (
+        (Path("reports/one.md"), 2),
+    )
+
+
+def test_a_collection_without_scan_scans_nothing(repo: Path, tmp_path: Path) -> None:
+    assert fact_citing_documents(build_fact_index((tree(tmp_path, [fact(A)]),)), repo, A) == ()

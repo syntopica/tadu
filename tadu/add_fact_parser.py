@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> None:
-    """Add `fact` with `init`, `add`, `source`, `set`, `check`, `verify`, `refute` and `drop`.
+    """Add `fact` with `init`, `add`, `source`, `set`, `check`, `verify`, `refute`, `drop`, `list`, `show` and `cite`.
 
     `fact` itself parses plainly (`mixing`), since intermixed parsing refuses subparsers;
     each subcommand parses intermixed. Every one takes `--dir`; those that change files `--write`.
@@ -32,16 +32,26 @@ def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> N
     )
     refute = sub.add_parser("refute", help="close a claimed fact shown false")
     drop = sub.add_parser("drop", help="close a claimed fact that no longer matters")
+    show = sub.add_parser("show", help="show a fact, its chain and the documents that cite it")
+    cite = sub.add_parser("cite", help="print a fact's citation marker")
+    listing = sub.add_parser("list", help="list the facts of the checkout")
+    for parser in (listing, show, cite):
+        parser.add_argument("--dir", default=".", help="any directory of the checkout (default: .)")
     for parser in (init, add, source, change, check, verify, refute, drop):
         parser.add_argument("--dir", default="facts", help="the collection (default: facts)")
     for parser in (init, add, source, change, verify, refute, drop):
         parser.add_argument("--write", action="store_true", help="write; without it a dry run")
     add_fact_add_arguments(add)
-    for parser in (source, change, check, verify, refute, drop):
+    for parser in (source, change, check, verify, refute, drop, show, cite):
         parser.add_argument("fact_id", metavar="ID", help="a fact id or a unique prefix")
     source.add_argument("source_kind", metavar="KIND", choices=tuple(FACT_SOURCE_OPTIONS))
     add_fact_source_arguments(source)
     verify.add_argument("--by", "--as", required=True, dest="by", help="the person who decides")
     for parser in (refute, drop):
         parser.add_argument("--resolution", required=True, help="why, in one line")
+    for flag in ("current", "stale", "claimed"):
+        listing.add_argument(f"--{flag}", action="store_true", help=f"only {flag} facts")
+    listing.add_argument("--topic", help="only this topic")
+    listing.add_argument("--subject", help="only this subject")
+    listing.add_argument("--json", action="store_true", help="print the facts as JSON")
     change.add_argument("changes", nargs="+", metavar="KEY=VALUE", help="the keys to change")

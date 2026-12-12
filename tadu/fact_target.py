@@ -6,9 +6,8 @@ from typing import TYPE_CHECKING
 
 from tadu.build_fact_index import build_fact_index
 from tadu.fact_layout import FACT_CLOSED, FACT_OPEN
-from tadu.fact_usage_error import FactUsageError
+from tadu.named_fact_id import named_fact_id
 from tadu.read_text_exact import read_text_exact
-from tadu.resolve_fact_id import resolve_fact_id
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -22,15 +21,7 @@ def fact_target(collection: FactCollection, text: str) -> tuple[dict[str, object
     UnreadableFileError when the file cannot be read again.
     """
     index = build_fact_index((collection,))
-    found = resolve_fact_id(index, text)
-    if not isinstance(found, str):
-        if found:
-            msg = f"ambiguous fact id {text}: {', '.join(found)}"
-        elif text.startswith("f-") and len(text) < 10:  # noqa: PLR2004 - f- and 8 hex digits
-            msg = "fact id prefix too short (need f- and 8 hex digits)"
-        else:
-            msg = f"no fact {text}"
-        raise FactUsageError(msg)
+    found = named_fact_id(index, text)
     fact = index.facts[found][1]
     files = (collection.directory / folder / f"{found}.json" for folder in (FACT_OPEN, FACT_CLOSED))
     path = next(p for p in files if p.exists())

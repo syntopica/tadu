@@ -829,6 +829,19 @@ unknown or ambiguous id, a newer format).
   `unchecked` with its reason. `verified` is today and `seal` covers the final content.
 - `fact refute ID --resolution TEXT` closes a claimed fact shown false (it needs at least one
   source); `fact drop ID --resolution TEXT` closes one that no longer matters. Neither seals.
+- `fact list [--current] [--stale] [--claimed] [--topic T] [--subject S] [--json]` reads every
+  collection of the checkout (`--dir` is any directory of it, default `.`; a manifest that does not
+  load is skipped with one warning on stderr). Without a status option it shows current facts,
+  retractions (labelled `retracted`) and claimed facts; `--current` shows current facts and
+  retractions, `--stale` and `--claimed` the stale and claimed ones, and options combine. A line
+  gives id, status, topic/subject/predicate, value, date, `verified_by`, and `[attested]` for a fact
+  that rests on an attestation. Sorted by topic, subject, predicate and date. `--json` prints the
+  stored objects plus `status`, sorted by id.
+- `fact show ID` prints one fact, its statement, its successors and predecessor, and the
+  `path:line` of each `[[fact:ID]]` citation in the files the collections' `scan` globs select
+  (relative to the checkout root, minus `scan_exclude`; files over 2 MB or not UTF-8 are skipped).
+- `fact cite ID` prints `[[fact:<full id>]]`. An unknown or ambiguous id (candidates listed) is
+  exit 2. These three read only and take no lock.
 - Rerunning `verify`, `refute` or `drop` finishes a move that stopped half-way (the fact in both
   `open/` and `closed/`) and changes nothing else; when the open copy was edited since, it refuses
   (exit 1) and leaves both files.

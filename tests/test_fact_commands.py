@@ -13,6 +13,9 @@ def test_every_runner_module_holds_its_function() -> None:
         "verify",
         "refute",
         "drop",
+        "list",
+        "show",
+        "cite",
     ]
     for module in FACT_COMMANDS.values():
         assert callable(getattr(import_module(f"tadu.{module}"), module))
