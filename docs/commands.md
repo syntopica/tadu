@@ -860,6 +860,17 @@ unknown or ambiguous id, a newer format).
 
 `--by` (also `--as`) is declared attribution: tadu cannot authenticate who ran the command.
 
+`doctor` reads the documents a collection's `scan` selects for `[[fact:ID]]` citations (D001 to D004)
+and for the `tripwires` of current facts (D005); a line may carry `<!-- tadu:allow ID -->` for a fact,
+and a file whose first line is `<!-- tadu:frozen -->` is skipped. A tripwire is a Python regular
+expression matched per line, case-insensitive; give both word orders, for example
+`(awaiting|pending).{0,80}(letter|report)|(letter|report).{0,80}(pending|awaited)`.
+
+What this cannot catch: prose that contradicts a fact in words no tripwire anticipates, prose that
+cites a fact and still misstates it, and an assertion with no citation at all. Citations make the
+drift visible; they do not prove the surrounding sentence. The format is in
+[facts-format.md](../spec/facts-format.md).
+
 ## hook claude
 
 A Claude Code `PostToolUse` hook that runs the doctor checks after an agent changes the backlog.

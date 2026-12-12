@@ -308,6 +308,10 @@ tadu close --id t-8c41d2e7 --evidence "pnpm test -- webhook-idempotency passes" 
 Work through the commands, never by editing the JSON by hand. See [migrate](https://github.com/syntopica/tadu/blob/main/docs/commands.md#migrate)
 and the [format 2 spec](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v2.md).
 
+### Keep verified facts
+
+`tadu fact` records claims that were checked against evidence, one JSON file per fact in a collection (a directory with `tadu-facts.json`, inside a git checkout). An agent adds a claimed fact and attaches its sources, with a file hash and a quote tadu can re-check; a person verifies it, which seals it. After the first commit that records it, a sealed fact can never change without `tadu doctor` reporting an error: a correction is a new fact that supersedes the old one. `doctor` also flags documents that cite a fact which is no longer current, or contain a sentence a current fact rules out. It cannot catch prose that no pattern anticipates, and a repository without a collection behaves exactly as before. See [fact](https://github.com/syntopica/tadu/blob/main/docs/commands.md#fact) and the [facts format](https://github.com/syntopica/tadu/blob/main/spec/facts-format.md).
+
 ### Keep a personal backlog in a shared repository
 
 tadu reads files, not commits, so a backlog git ignores works like any other. To keep your own
@@ -398,6 +402,7 @@ the agent right after its edit. See [Checking a backlog](https://github.com/synt
 | [A board for a team](https://github.com/syntopica/tadu/blob/main/docs/team-board.md) | signing in with GitHub: the GitHub App, https, ids and sessions, security, troubleshooting |
 | [Format 1 spec](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v1.md) | `TODO.md`, `TODO_LOG.md`, item fields and kinds, workspaces, the history index |
 | [Format 2 spec](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v2.md) | task files, `tadu.json`, relations, ids ([task](https://github.com/syntopica/tadu/blob/main/spec/task.v2.schema.json) and [config](https://github.com/syntopica/tadu/blob/main/spec/config.v2.schema.json) JSON schemas) |
+| [Facts format](https://github.com/syntopica/tadu/blob/main/spec/facts-format.md) | fact collections, sources, sealing, citations and tripwires ([fact](https://github.com/syntopica/tadu/blob/main/spec/fact.v1.schema.json) and [collection](https://github.com/syntopica/tadu/blob/main/spec/fact-collection.v1.schema.json) JSON schemas) |
 | [Format study](https://github.com/syntopica/tadu/blob/main/bench/format-study/REPORT.md) | the measurements behind format 2 |
 | [Changelog](https://github.com/syntopica/tadu/blob/main/CHANGELOG.md) | what changed in each release |
 

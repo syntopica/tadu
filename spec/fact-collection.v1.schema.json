@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/syntopica/tadu/blob/main/spec/fact-collection.v1.schema.json",
+  "title": "tadu fact collection manifest, envelope version 2",
+  "description": "tadu-facts.json, in the collection's directory. Whether the globs are valid and whether a predicate's type changed while verified facts use it are checked by tadu doctor.",
+  "type": "object",
+  "required": [
+    "tadu",
+    "record",
+    "topics",
+    "predicates"
+  ],
+  "properties": {
+    "tadu": {
+      "const": 2,
+      "description": "A larger number stops every fact command on the collection."
+    },
+    "record": {
+      "const": "fact"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name; defaults to the directory name."
+    },
+    "topics": {
+      "description": "Slug to display name.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "predicates": {
+      "description": "Name to its value type and optional staleness limit.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "enum": [
+              "bool",
+              "date",
+              "money",
+              "number",
+              "text",
+              "enum"
+            ]
+          },
+          "values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "stale_after_days": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "patternProperties": {
+          "^x-": {}
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "value": {
+                  "const": "enum"
+                }
+              },
+              "required": [
+                "value"
+              ]
+            },
+            "then": {
+              "required": [
+                "values"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "claimed_stale_after_days": {
+      "type": "integer",
+      "minimum": 1,
+      "default": 14
+    },
+    "evidence_roots": {
+      "description": "Name to directory; ~ expands.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "scan": {
+      "description": "Globs, relative to the checkout root, of documents read for citations and tripwires: not starting with / or ~, no .. segment.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?![/~])(?!(.*/)?\\.\\.(/|$)).+$"
+      }
+    },
+    "scan_exclude": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^(?![/~])(?!(.*/)?\\.\\.(/|$)).+$"
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,636 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/syntopica/tadu/blob/main/spec/fact.v1.schema.json",
+  "title": "tadu fact, envelope version 2",
+  "description": "One fact per file: <collection>/open/<id>.json (claimed) or <collection>/closed/<id>.json (verified, refuted, dropped). Structure only: declared topics and predicates, value typing by predicate, seals, history and evidence are checked by tadu doctor.",
+  "type": "object",
+  "required": [
+    "tadu",
+    "id",
+    "record",
+    "title",
+    "state",
+    "topic",
+    "subject",
+    "predicate",
+    "value",
+    "as_of",
+    "statement",
+    "created",
+    "created_by"
+  ],
+  "properties": {
+    "tadu": {
+      "description": "Envelope version. A tool must not rewrite a file with a higher version than it knows.",
+      "const": 2
+    },
+    "id": {
+      "description": "f- plus a lowercase UUID4; equals the file name.",
+      "type": "string",
+      "pattern": "^f-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "record": {
+      "const": "fact"
+    },
+    "title": {
+      "description": "One line.",
+      "$ref": "#/$defs/text"
+    },
+    "state": {
+      "description": "claimed lives in open/; verified, refuted and dropped in closed/.",
+      "enum": [
+        "claimed",
+        "verified",
+        "refuted",
+        "dropped"
+      ]
+    },
+    "topic": {
+      "description": "A key of topics in the collection manifest.",
+      "$ref": "#/$defs/slug"
+    },
+    "subject": {
+      "description": "What the fact is about.",
+      "$ref": "#/$defs/slug"
+    },
+    "predicate": {
+      "description": "A key of predicates in the collection manifest, which also types the value.",
+      "$ref": "#/$defs/slug"
+    },
+    "value": {
+      "description": "Typed by the predicate: bool, date, number (a decimal string), text, enum, or money. null is a retraction and needs supersedes and sources. Never a JSON float.",
+      "oneOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/money"
+        }
+      ]
+    },
+    "as_of": {
+      "description": "The day the sources state the value for.",
+      "$ref": "#/$defs/date"
+    },
+    "review_after": {
+      "description": "Overrides as_of plus the predicate's stale_after_days.",
+      "$ref": "#/$defs/date"
+    },
+    "statement": {
+      "description": "The claim in words, one array element per line.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "supersedes": {
+      "description": "The current verified fact this one replaces.",
+      "$ref": "#/$defs/id"
+    },
+    "related": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "tripwires": {
+      "description": "Python re patterns, matched per line with IGNORECASE: sentences this fact rules out.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "created": {
+      "$ref": "#/$defs/date"
+    },
+    "created_by": {
+      "description": "A person id or agent:<name>. Set by fact add.",
+      "$ref": "#/$defs/text"
+    },
+    "verified": {
+      "$ref": "#/$defs/date"
+    },
+    "verified_by": {
+      "description": "A person, never agent:<name>. Attribution is declared, not authenticated.",
+      "type": "string",
+      "pattern": "^(?![Aa][Gg][Ee][Nn][Tt]:).*\\S"
+    },
+    "seal": {
+      "description": "sha256: and the hex digest of the normal form: the object without seal, sorted keys, compact separators, UTF-8. See spec/facts-format.md.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "closed": {
+      "$ref": "#/$defs/date"
+    },
+    "resolution": {
+      "description": "Why a fact was refuted or dropped. One line.",
+      "$ref": "#/$defs/text"
+    }
+  },
+  "patternProperties": {
+    "^x-": {}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "claimed"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "verified"
+              ]
+            },
+            {
+              "required": [
+                "verified_by"
+              ]
+            },
+            {
+              "required": [
+                "seal"
+              ]
+            },
+            {
+              "required": [
+                "closed"
+              ]
+            },
+            {
+              "required": [
+                "resolution"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "verified"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "sources",
+          "verified",
+          "verified_by",
+          "seal"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1,
+            "items": {
+              "if": {
+                "properties": {
+                  "kind": {
+                    "const": "document"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              "then": {
+                "required": [
+                  "checks"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "refuted"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "sources",
+          "closed",
+          "resolution"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "state": {
+            "const": "dropped"
+          }
+        },
+        "required": [
+          "state"
+        ]
+      },
+      "then": {
+        "required": [
+          "closed",
+          "resolution"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "value": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "value"
+        ]
+      },
+      "then": {
+        "required": [
+          "supersedes",
+          "sources"
+        ],
+        "properties": {
+          "sources": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^f-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "format": "date",
+      "description": "A real calendar date, YYYY-MM-DD. The pattern checks the shape; tadu also rejects impossible days such as 2026-02-30."
+    },
+    "text": {
+      "type": "string",
+      "pattern": "^[^\\n\\r]*\\S[^\\n\\r]*$",
+      "minLength": 1
+    },
+    "money": {
+      "type": "object",
+      "required": [
+        "amount",
+        "currency"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "type": "string",
+          "pattern": "^-?\\d+(\\.\\d{1,2})?$"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        }
+      }
+    },
+    "checks": {
+      "description": "Written by tadu at verification, never by hand.",
+      "type": "object",
+      "required": [
+        "hash",
+        "quote"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "const": "ok"
+        },
+        "quote": {
+          "enum": [
+            "found",
+            "found-on-page",
+            "unchecked"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "description": "One piece of evidence. The fields each kind needs are listed in spec/facts-format.md. `checks` is written by tadu on a document, or on a ruling that has path and sha256.",
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "root": {
+          "$ref": "#/$defs/text"
+        },
+        "path": {
+          "$ref": "#/$defs/text"
+        },
+        "reference": {
+          "$ref": "#/$defs/text"
+        },
+        "issuer": {
+          "$ref": "#/$defs/text"
+        },
+        "citation": {
+          "$ref": "#/$defs/text"
+        },
+        "article": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/text"
+        },
+        "court": {
+          "$ref": "#/$defs/text"
+        },
+        "ecli": {
+          "$ref": "#/$defs/text"
+        },
+        "number": {
+          "$ref": "#/$defs/text"
+        },
+        "paragraph": {
+          "$ref": "#/$defs/text"
+        },
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "from": {
+          "$ref": "#/$defs/text"
+        },
+        "by": {
+          "$ref": "#/$defs/text"
+        },
+        "quote": {
+          "$ref": "#/$defs/text"
+        },
+        "kind": {
+          "enum": [
+            "document",
+            "statute",
+            "ruling",
+            "url",
+            "message",
+            "attestation"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "version_date": {
+          "$ref": "#/$defs/date"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "retrieved": {
+          "$ref": "#/$defs/date"
+        },
+        "channel": {
+          "enum": [
+            "mail",
+            "chat"
+          ]
+        },
+        "checks": {
+          "$ref": "#/$defs/checks"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "document"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "path",
+              "sha256",
+              "quote"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "statute"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "citation",
+              "article",
+              "version_date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ruling"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "court",
+              "date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "url"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "url",
+              "retrieved",
+              "quote"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "message"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "channel",
+              "id",
+              "date",
+              "from",
+              "quote"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "attestation"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "by",
+              "date",
+              "quote"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "ruling"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "ecli"
+                ]
+              },
+              {
+                "required": [
+                  "number"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "checks"
+            ]
+          },
+          "then": {
+            "oneOf": [
+              {
+                "properties": {
+                  "kind": {
+                    "const": "document"
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "kind": {
+                    "const": "ruling"
+                  }
+                },
+                "required": [
+                  "path",
+                  "sha256"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

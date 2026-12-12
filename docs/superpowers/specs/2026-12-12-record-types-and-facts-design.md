@@ -1,6 +1,6 @@
 # Record types beyond tasks, starting with verified facts
 
-Status: design, awaiting owner approval. Date: 2026-12-12.
+Status: approved 2026-12-12.
 
 ## Intent
 
@@ -125,7 +125,7 @@ Folder by state: `open/` holds `claimed`; `closed/` holds `verified`, `refuted` 
     }
   ],
   "tripwires": [
-    "(awaiting|pending|waiting for|still expect).{0,80}(letter|report)"
+    "(awaiting|pending|waiting for|still expect).{0,80}(letter|report)|(letter|report).{0,80}(pending|awaited)"
   ],
   "created": "2026-12-12",
   "created_by": "agent:claude",

@@ -13,9 +13,12 @@ from tadu.fact_document_findings import fact_document_findings
 E = "f-eeeeeeee-0000-4000-8000-000000000005"
 F = "f-ffffffff-0000-4000-8000-000000000006"
 TODAY = date(2026, 12, 12)
-SPEC = "(awaiting|pending|waiting for|still expect).{0,80}(letter|report)"
+SPEC = (
+    "(awaiting|pending|waiting for|still expect).{0,80}(letter|report)"
+    "|(letter|report).{0,80}(pending|awaited)"
+)
 WAITING = "We are still waiting for the authority's letter"
-PENDING = "the letter is pending"
+PENDING = "the notice is pending"
 SAME_FILE = "docs/same.md"
 
 
@@ -25,7 +28,7 @@ def collections(tmp_path: Path) -> tuple[FactCollection, FactCollection]:
     two.mkdir(parents=True)
     facts = [
         fact(A, tripwires=["never fires: superseded"]),
-        fact(B, supersedes=A, tripwires=[SPEC, "letter is pending", "("]),
+        fact(B, supersedes=A, tripwires=[SPEC, "notice is pending", "("]),
         fact(C, value=None, subject="y", tripwires=["retracted trip"]),
         fact(D, state="claimed", tripwires=["claimed trip"]),
         fact(E, subject="other", review_after="2026-01-01", tripwires=["stale trip"]),
@@ -98,7 +101,7 @@ def test_citations_and_tripwires(repo: tuple[Path, tuple[FactCollection, ...]]) 
     trip = [f.message for f in found if f.path.endswith("trip.md") and f.code == "D005"]
     assert all(B in m for m in trip)
     assert SPEC in trip[0]
-    assert "letter is pending" in trip[1]
+    assert "notice is pending" in trip[1]
     assert "stale trip" in messages[("cites.md", 8)]
 
 
