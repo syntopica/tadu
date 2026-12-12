@@ -18,8 +18,8 @@ def settle_target(args: argparse.Namespace) -> int | None:
 
     A command that changes nothing keeps the roots it was given.
     """
-    operation = OPERATIONS[args.command]
-    if not operation.writes:
+    operation = OPERATIONS.get(args.command)  # `fact` is no operation: it settles its own scope
+    if operation is None or not operation.writes:
         return None
     try:
         args.path = target_path(args, operation.access)

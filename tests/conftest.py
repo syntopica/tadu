@@ -13,6 +13,7 @@ from board_server import BoardServer
 from browser import chromium
 from fake_github import FakeGithub, fake_github
 from fake_github_web import fake_github_web
+from git_repo import git_repo
 from hypothesis import settings
 from live_board import LiveBoard
 from team_board import serve_team_board
@@ -185,3 +186,9 @@ def isolated_git(monkeypatch: pytest.MonkeyPatch) -> None:
     """Git run by tadu in a test never reads the user's or the system's configuration."""
     monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
     monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+
+
+@pytest.fixture(scope="module")
+def fact_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """One git repository per test module; each test makes its own collection directory in it."""
+    return git_repo(tmp_path_factory.mktemp("fact_repo"))

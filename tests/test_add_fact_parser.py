@@ -1,0 +1,24 @@
+import pytest
+
+from tadu.build_parser import build_parser
+
+
+def test_every_subcommand_parses() -> None:
+    parser, commands = build_parser(None)
+    assert "fact" in commands
+    assert list(commands)[-1] == "fact"
+    args = parser.parse_args(["fact", "set", "f-1", "a=b", "c=d", "--write", "--dir", "x"])
+    assert (args.fact_command, args.fact_id, args.changes) == ("set", "f-1", ["a=b", "c=d"])
+    assert (args.write, args.dir) == (True, "x")
+    args = parser.parse_args(["fact", "check", "--dir", "x", "f-1"])
+    assert (args.fact_command, args.dir) == ("check", "x")
+    assert parser.parse_args(["fact", "init"]).dir == "facts"
+    args = parser.parse_args(["fact", "source", "f-1", "url", "--url", "u", "--quote", "q"])
+    assert (args.source_kind, args.source_url, args.write) == ("url", "u", False)
+
+
+def test_a_subcommand_is_required() -> None:
+    parser, _ = build_parser(None)
+    with pytest.raises(SystemExit) as stopped:
+        parser.parse_args(["fact"])
+    assert stopped.value.code == 2

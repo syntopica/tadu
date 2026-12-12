@@ -1,0 +1,32 @@
+"""The fact source command."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from tadu.fact_source_from_args import fact_source_from_args
+from tadu.fact_target import fact_target
+from tadu.fact_write_error import FactWriteError
+from tadu.print_fact_saved import print_fact_saved
+from tadu.save_fact import save_fact
+
+if TYPE_CHECKING:
+    import argparse
+
+    from tadu.fact_collection import FactCollection
+
+
+def run_fact_source(args: argparse.Namespace, collection: FactCollection) -> int:
+    """Add one source to a claimed fact, computing the hash of its file."""
+    fact, previous = fact_target(collection, args.fact_id)
+    if fact.get("state") != "claimed":
+        msg = (
+            f"state: a source can only be added to a claimed fact, this one is {fact.get('state')}"
+        )
+        raise FactWriteError((msg,))
+    source = fact_source_from_args(args, args.source_kind, collection)
+    current = fact.get("sources")
+    sources = [*current, source] if isinstance(current, list) else [source]
+    path = save_fact(collection, {**fact, "sources": sources}, previous=previous, write=args.write)
+    print_fact_saved("source", path, write=args.write)
+    return 0

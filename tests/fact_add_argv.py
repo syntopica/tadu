@@ -1,0 +1,25 @@
+def fact_add_argv(directory: object, *more: str) -> list[str]:
+    """A valid `fact add` command line; later options after `more` win only when new."""
+    return [
+        "fact",
+        "add",
+        "--dir",
+        str(directory),
+        "--topic",
+        "housing",
+        "--subject",
+        "home",
+        "--predicate",
+        "letter-received",
+        "--value",
+        "2026-03-14",
+        "--as-of",
+        "2026-03-14",
+        "--title",
+        "Letter received",
+        "--statement",
+        "The letter arrived.",
+        "--by",
+        "agent:claude",
+        *more,
+    ]

@@ -802,6 +802,27 @@ standard input and output: the reading ones by default, and the writing ones wit
 files (they run with `--no-config`). See
 [agents.md](agents.md#mcp-server).
 
+## fact
+
+Verified facts in a collection (a directory with `tadu-facts.json` inside a git checkout; `--dir`,
+default `facts`). Every subcommand that changes files is a dry run until `--write`; exit 1 means
+the format refused the change, exit 2 a usage or scope error (no git checkout, no manifest, an
+unknown or ambiguous id, a newer format).
+
+- `fact init` creates an empty manifest.
+- `fact add --topic T --subject S --predicate P --value V --as-of DATE --title T --statement LINE
+  --by WHO [--supersedes ID] [--source-kind KIND source options]` writes a `claimed` fact. It prints
+  the facts with the same subject and predicate first. `--value` is read by the predicate's type.
+- `fact source ID KIND source options` adds a source to a claimed fact; a file's `sha256` is
+  computed. Source options: `--root --path --page --reference --issuer --citation --article
+  --version-date --url --court --date --ecli --number --paragraph --retrieved --channel --id --from
+  --attested-by --quote`; each kind takes only its own fields.
+- `fact set ID key=value ...` changes keys of a claimed fact (list keys take a JSON array).
+- `fact check ID` prints one line per source (index, kind, hash, quote, reason, problem code) and
+  writes nothing.
+
+`--by` (also `--as`) is declared attribution: tadu cannot authenticate who ran the command.
+
 ## hook claude
 
 A Claude Code `PostToolUse` hook that runs the doctor checks after an agent changes the backlog.

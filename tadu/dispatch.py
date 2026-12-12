@@ -33,6 +33,8 @@ def dispatch(args: argparse.Namespace, main: Callable[[list[str]], int]) -> int:
         runner = PLAIN_COMMANDS[name]
     elif name in SERVER_COMMANDS:
         runner, arguments = SERVER_COMMANDS[name], (args, main)
+    elif name == "fact":
+        runner, arguments = "run_fact", (args, today)
     elif name == "hook":
         runner, arguments = "hook_command", (args.agent,)
     else:
