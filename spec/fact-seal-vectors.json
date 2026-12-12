@@ -1,0 +1,73 @@
+[
+  {
+    "input": {
+      "tadu": 2,
+      "id": "f-00000000-0000-4000-8000-000000000001",
+      "record": "fact",
+      "title": "Widget 1 reading",
+      "state": "verified",
+      "topic": "demo",
+      "subject": "widget-1",
+      "predicate": "signal-1",
+      "as_of": "2026-01-01",
+      "created": "2026-01-01",
+      "created_by": "agent:demo",
+      "verified": "2026-02-01",
+      "verified_by": "owner",
+      "value": "ok",
+      "statement": [
+        "The signal arrived."
+      ],
+      "seal": "sha256:0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "normal_form": "{\"as_of\":\"2026-01-01\",\"created\":\"2026-01-01\",\"created_by\":\"agent:demo\",\"id\":\"f-00000000-0000-4000-8000-000000000001\",\"predicate\":\"signal-1\",\"record\":\"fact\",\"state\":\"verified\",\"statement\":[\"The signal arrived.\"],\"subject\":\"widget-1\",\"tadu\":2,\"title\":\"Widget 1 reading\",\"topic\":\"demo\",\"value\":\"ok\",\"verified\":\"2026-02-01\",\"verified_by\":\"owner\"}",
+    "seal": "sha256:d276021dbaa6f4004ac4ec820d944739c2aa04f1bc34ab9b6d4107143071002d"
+  },
+  {
+    "input": {
+      "tadu": 2,
+      "id": "f-00000000-0000-4000-8000-000000000002",
+      "record": "fact",
+      "title": "Señal recibida",
+      "state": "verified",
+      "topic": "demo",
+      "subject": "widget-2",
+      "predicate": "signal-2",
+      "as_of": "2026-01-02",
+      "created": "2026-01-02",
+      "created_by": "agent:demo",
+      "verified": "2026-02-02",
+      "verified_by": "owner",
+      "value": "señal recibida",
+      "statement": [
+        "La señal fue recibida."
+      ]
+    },
+    "normal_form": "{\"as_of\":\"2026-01-02\",\"created\":\"2026-01-02\",\"created_by\":\"agent:demo\",\"id\":\"f-00000000-0000-4000-8000-000000000002\",\"predicate\":\"signal-2\",\"record\":\"fact\",\"state\":\"verified\",\"statement\":[\"La señal fue recibida.\"],\"subject\":\"widget-2\",\"tadu\":2,\"title\":\"Señal recibida\",\"topic\":\"demo\",\"value\":\"señal recibida\",\"verified\":\"2026-02-02\",\"verified_by\":\"owner\"}",
+    "seal": "sha256:0462d326c4c886f479c837ab480770253a3de78aadf35fa01ed2b1f862f852eb"
+  },
+  {
+    "input": {
+      "tadu": 2,
+      "id": "f-00000000-0000-4000-8000-000000000003",
+      "record": "fact",
+      "title": "Widget 3 reading",
+      "state": "verified",
+      "topic": "demo",
+      "subject": "widget-3",
+      "predicate": "signal-3",
+      "as_of": "2026-01-03",
+      "created": "2026-01-03",
+      "created_by": "agent:demo",
+      "verified": "2026-02-03",
+      "verified_by": "owner",
+      "value": null,
+      "statement": [
+        "The value was retracted."
+      ],
+      "x-note": "kept"
+    },
+    "normal_form": "{\"as_of\":\"2026-01-03\",\"created\":\"2026-01-03\",\"created_by\":\"agent:demo\",\"id\":\"f-00000000-0000-4000-8000-000000000003\",\"predicate\":\"signal-3\",\"record\":\"fact\",\"state\":\"verified\",\"statement\":[\"The value was retracted.\"],\"subject\":\"widget-3\",\"tadu\":2,\"title\":\"Widget 3 reading\",\"topic\":\"demo\",\"value\":null,\"verified\":\"2026-02-03\",\"verified_by\":\"owner\",\"x-note\":\"kept\"}",
+    "seal": "sha256:a3466ddc063223ac0e71385cb91533a681e937deb91801d8b1b321827c18d467"
+  }
+]
