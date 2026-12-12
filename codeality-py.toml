@@ -23,6 +23,8 @@ data = [
   "tadu/fact_id_pattern.py",
   "tadu/fact_key_order.py",
   "tadu/fact_layout.py",
+  "tadu/fact_manifest_keys.py",
+  "tadu/fact_value_types.py",
   "tadu/add_field_params.py",
   "tadu/add_operation.py",
   "tadu/admin_operations.py",
