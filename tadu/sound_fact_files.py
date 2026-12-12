@@ -14,17 +14,12 @@ _STOPPING = ("V001", "V002")
 
 
 def sound_fact_files(
-    files: tuple[FactFile, ...],
-    collection: FactCollection,
-    stopping: tuple[str, ...] = _STOPPING,
+    files: tuple[FactFile, ...], collection: FactCollection
 ) -> tuple[tuple[FactFile, dict[str, object]], ...]:
-    """Each file with its record, leaving out one whose findings include a `stopping` code.
-
-    By default that is an unreadable or invalid file and one from a newer tadu.
-    """
+    """Each file with its record, leaving out one that is unreadable, invalid or from a newer tadu."""
     return tuple(
         (file, file.data)
         for file in files
         if file.data is not None
-        and not any(f.code in stopping for f in fact_record_findings(file, collection))
+        and not any(f.code in _STOPPING for f in fact_record_findings(file, collection))
     )

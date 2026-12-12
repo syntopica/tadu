@@ -70,7 +70,7 @@ def test_shallow_history_gives_nothing(tmp_path: Path) -> None:
     assert deleted_collection_findings(clone, frozenset()) == ()
 
 
-def test_a_git_failure_gives_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_git_failure_is_one_v016(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     root = collection_repo(tmp_path)
     drop(root, "facts")
 
@@ -79,4 +79,18 @@ def test_a_git_failure_gives_nothing(tmp_path: Path, monkeypatch: pytest.MonkeyP
         raise HistoryError(message)
 
     monkeypatch.setattr("tadu.deleted_collection_findings.verified_history", broken)
-    assert deleted_collection_findings(root, frozenset()) == ()
+    found = deleted_collection_findings(root, frozenset())
+    assert [(f.code, f.severity, f.path) for f in found] == [("V016", "warning", str(root))]
+    assert "could not be read (stopped)" in found[0].message
+
+
+def test_a_deleted_manifest_paired_with_a_similar_new_one_is_still_deleted(tmp_path: Path) -> None:
+    root = collection_repo(tmp_path)
+    files = dict.fromkeys((f"facts/closed/{A}.json", f"facts/closed/{B}.json"), "")
+    commit(
+        root,
+        {"facts/tadu-facts.json": "", "other/tadu-facts.json": json.dumps(MANIFEST), **files},
+        "move manifest",
+    )
+    found = deleted_collection_findings(root, frozenset())
+    assert {f.message.split()[2] for f in found} == {A, B}

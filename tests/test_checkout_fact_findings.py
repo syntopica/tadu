@@ -71,12 +71,15 @@ def test_a_moved_collection_is_not_v007_through_doctor(tmp_path: Path) -> None:
     assert "V007" not in {f.code for f in checkout_fact_findings(root, TODAY)}
 
 
-def test_a_newer_version_file_is_v002_and_not_v007(tmp_path: Path) -> None:
+def test_a_newer_version_file_is_v002_alone_unless_its_content_changed(tmp_path: Path) -> None:
     root = git_repo(tmp_path)
     commit(root, {"facts/tadu-facts.json": json.dumps(MANIFEST), **fact_file(A)}, "verify")
     newer = json.loads(canonical_fact_text(sealed_fact(A, subject=A[-3:])))
     newer["tadu"] = 3
     write_files(root, {f"facts/closed/{A}.json": json.dumps(newer)})
-    codes = {f.code for f in checkout_fact_findings(root, TODAY)}
-    assert "V002" in codes
-    assert "V007" not in codes
+    codes = [f.code for f in checkout_fact_findings(root, TODAY)]
+    assert codes == ["V002"]
+    newer["title"] = "Edited"
+    write_files(root, {f"facts/closed/{A}.json": json.dumps(newer)})
+    codes = [f.code for f in checkout_fact_findings(root, TODAY)]
+    assert codes == ["V002", "V007"]

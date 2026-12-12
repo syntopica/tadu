@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 def history_unavailable(top: Path) -> bool:
-    """True when the clone is shallow or `HEAD` has no commit; HistoryError when git fails."""
+    """True when the clone is shallow or `HEAD` has no commit; HistoryError when git cannot place the checkout."""
     if git_checkout(top)[1]:
         return True
     try:

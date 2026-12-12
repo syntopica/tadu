@@ -22,14 +22,16 @@ def deleted_collection_findings(top: Path, live: frozenset[str]) -> tuple[Findin
 
     A collection is deleted when a commit removed its manifest and none stands there now. Ids in
     `live` (every readable fact of the checkout) are skipped, so a moved collection is not a
-    deletion. Shallow, unborn or unreadable history gives nothing; each live collection reports
-    V016 for itself.
+    deletion. Shallow or unborn history gives nothing (each live collection reports V016 for
+    itself); history git cannot read gives one V016 for the checkout.
     """
-    spec = ("log", "-z", "--full-history", "--diff-filter=D", "--name-only", "--relative")
+    spec = ("log", "-z", "--full-history", "--diff-filter=D", "--no-renames", "--name-only")
     try:
         if history_unavailable(top):
             return ()
-        names = run_git(top, (*spec, "--format=", "HEAD", "--", f":(glob)**/{FACT_MANIFEST}"))
+        names = run_git(
+            top, (*spec, "--relative", "--format=", "HEAD", "--", f":(glob)**/{FACT_MANIFEST}")
+        )
         found: list[Finding] = []
         for name in sorted({n for n in names.split("\0") if n.strip()}):
             directory = PurePosixPath(name.strip()).parent.as_posix()
@@ -48,6 +50,7 @@ def deleted_collection_findings(top: Path, live: frozenset[str]) -> tuple[Findin
                 for fact_id, where in offenders.items()
                 if fact_id not in live
             ]
-    except HistoryError:
-        return ()
+    except HistoryError as error:
+        message = f"git history could not be read ({error}): the history check was skipped"
+        return (Finding("V016", "warning", str(top), 0, message),)
     return tuple(found)

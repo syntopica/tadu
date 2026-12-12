@@ -21,12 +21,10 @@ def fact_history_findings(
     top: Path,
     collection: FactCollection,
     working: dict[str, dict[str, object]],
-    unchecked: frozenset[str] = frozenset(),
 ) -> tuple[Finding, ...]:
     """V007 per committed verified fact that changed, K003 per retyped predicate, or one V016.
 
-    `working` maps each checkable fact's id to its record; `unchecked` holds ids of working files
-    this tadu cannot compare (a newer version, V002), which are never read as changed or missing.
+    `working` maps each readable fact's id to its record, a newer-version one (V002) included.
     V016 when the clone is shallow or `HEAD` is unborn, or when git cannot be read.
     """
     path = str(collection.manifest)
@@ -41,6 +39,6 @@ def fact_history_findings(
         return (Finding("V016", "warning", path, 0, message),)
     found = [
         Finding("V007", "error", path, 0, f"verified fact {fact_id} changed at {where}")
-        for fact_id, where in history_offenders(first, later, working, unchecked).items()
+        for fact_id, where in history_offenders(first, later, working).items()
     ]
     return (*found, *predicate_type_findings(top, collection, first))

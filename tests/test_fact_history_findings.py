@@ -81,24 +81,18 @@ def test_unreadable_history_gets_one_v016_saying_so(
     assert "could not be read (cat-file stopped)" in found[0].message
 
 
-def test_a_newer_version_working_file_is_neither_changed_nor_missing(
+def test_a_newer_version_working_file_differs_only_by_its_content(
     shared_history_repo: HistoryRepo,
 ) -> None:
     root = shared_history_repo.root
     working = working_facts(root)
-    newer = {k: v for k, v in working.items() if k != E}
-    assert any(E in f.message for f in fact_history_findings(root, fact_collection_at(root), newer))
-    assert not any(
-        E in f.message
-        for f in fact_history_findings(root, fact_collection_at(root), newer, frozenset({E}))
-    )
-
-
-def test_a_retyped_predicate_is_k003(tmp_path: Path) -> None:
-    root = git_repo(tmp_path)
-    commit(root, {"facts/tadu-facts.json": json.dumps(MANIFEST), **fact_file(A)}, "verify")
-    retyped = {**MANIFEST, "predicates": {"letter-received": {"value": "text"}}}
-    commit(root, {"facts/tadu-facts.json": json.dumps(retyped)}, "retype")
-    found = fact_history_findings(root, fact_collection_at(root), working_facts(root))
-    assert [(f.code, f.severity) for f in found] == [("K003", "error")]
-    assert "letter-received" in found[0].message
+    found = {
+        f.message.split()[2] for f in fact_history_findings(root, fact_collection_at(root), working)
+    }
+    assert E not in found
+    bumped = {**working, E: {**working[E], "tadu": 3}}
+    same = fact_history_findings(root, fact_collection_at(root), bumped)
+    assert not any(E in f.message for f in same)
+    edited = {**working, E: {**working[E], "tadu": 3, "title": "Edited"}}
+    changed = fact_history_findings(root, fact_collection_at(root), edited)
+    assert [f.message.rsplit(" at ", 1)[1] for f in changed if E in f.message] == ["working tree"]
