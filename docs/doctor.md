@@ -230,7 +230,7 @@ entries and attach one entry's `Evidence:` to the other.
 | R004 | warning | the marked rule block is older than the current version |
 | R005 | error | the rule markers are not exactly one open followed by one close |
 
-### Fact collections (K) and fact files (V)
+### Fact collections (K), fact files (V) and documents (D)
 
 `doctor` reads each git checkout's fact collections once, apart from the task checks. A checkout
 that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets no task findings
@@ -265,6 +265,12 @@ facts; `tadu fact check` covers claimed ones.
 | V019 | error | a checkable quote is not found in its document, or not on its page |
 | V020 | error | an evidence path escapes its root |
 | V021 | error | a tripwire is not a valid pattern |
+| D001 | error | a citation or allow marker names an unknown or ambiguous fact id; the message lists the candidates |
+| D002 | warning | a document cites a claimed, refuted or dropped fact |
+| D003 | error | a document cites a superseded fact; the message names its successor |
+| D004 | warning | a document cites a stale fact |
+| D005 | error | a line matches a tripwire of a current fact of a collection that scans the file, and carries no `<!-- tadu:allow <id> -->` for it |
+| D006 | warning | a scanned file is over 2 MB or not UTF-8 text, and was skipped |
 
 ### Item fields (F)
 

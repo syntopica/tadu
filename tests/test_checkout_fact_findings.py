@@ -83,3 +83,12 @@ def test_a_newer_version_file_is_v002_alone_unless_its_content_changed(tmp_path:
     write_files(root, {f"facts/closed/{A}.json": json.dumps(newer)})
     codes = [f.code for f in checkout_fact_findings(root, TODAY)]
     assert codes == ["V002", "V007"]
+
+
+def test_document_findings_join_the_checkout_findings(tmp_path: Path) -> None:
+    root = git_repo(tmp_path)
+    manifest = {**MANIFEST, "scan": ["docs/*.md"]}
+    docs = {"docs/a.md": f"[[fact:{A}]]\n[[fact:f-dddddddd]]\n"}
+    commit(root, {"facts/tadu-facts.json": json.dumps(manifest), **fact_file(A), **docs}, "docs")
+    found = [f for f in checkout_fact_findings(root, TODAY) if f.code.startswith("D")]
+    assert [(Path(f.path).name, f.line, f.code) for f in found] == [("a.md", 2, "D001")]

@@ -2,15 +2,16 @@
 
 from __future__ import annotations
 
-from pathlib import Path
 from typing import TYPE_CHECKING
 
+from tadu.checkout_document_path import checkout_document_path
 from tadu.find_citations import find_citations
-from tadu.glob_matches import glob_matches
-from tadu.list_checkout_files import list_checkout_files
 from tadu.resolve_fact_id import resolve_fact_id
+from tadu.scanned_documents import scanned_documents
 
 if TYPE_CHECKING:
+    from pathlib import Path
+
     from tadu.fact_index import FactIndex
 
 _MAX_BYTES = 2 * 1024 * 1024
@@ -25,27 +26,18 @@ def fact_citing_documents(
     that collection does (globs read from `top`). Files over 2 MB, unreadable or not UTF-8 are
     skipped here, and so is a path that leaves `top` through a symlink; doctor reports them. Allow markers are not citations.
     """
-    names = list_checkout_files(top)
-    scanned = {
-        n
-        for c in index.collections
-        for n in names
-        if any(glob_matches(n, g) for g in c.scan)
-        and not any(glob_matches(n, g) for g in c.scan_exclude)
-    }
+    scanned = {name for c in index.collections for name in scanned_documents(top, c)}
     found: set[tuple[Path, int]] = set()
     for name in scanned:
-        path = top / name
+        path = checkout_document_path(top, name)
         try:
-            if not path.resolve().is_relative_to(top.resolve()):
-                continue
-            if not path.is_file() or path.stat().st_size > _MAX_BYTES:
+            if path is None or path.stat().st_size > _MAX_BYTES:
                 continue
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
         found.update(
-            (Path(name), line)
+            (name, line)
             for line, id_text, allow in find_citations(text)
             if not allow and resolve_fact_id(index, id_text) == fact_id
         )

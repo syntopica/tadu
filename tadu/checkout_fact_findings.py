@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.build_fact_index import build_fact_index
 from tadu.deleted_collection_findings import deleted_collection_findings
+from tadu.fact_document_findings import fact_document_findings
 from tadu.fact_evidence_findings import fact_evidence_findings
 from tadu.fact_file_findings import fact_file_findings
 from tadu.fact_file_soundness import fact_file_soundness
@@ -24,7 +25,7 @@ if TYPE_CHECKING:
 
 
 def checkout_fact_findings(top: Path, today: date) -> tuple[Finding, ...]:
-    """Manifest, file, stale, evidence and history findings, sorted by path, line, then code."""
+    """Manifest, file, stale, evidence, history and document findings, sorted by path, line, then code."""
     found = list(fact_manifest_findings(top, find_fact_manifests(top)))
     collections, _ = repository_collections(top)
     index = build_fact_index(collections)
@@ -39,5 +40,6 @@ def checkout_fact_findings(top: Path, today: date) -> tuple[Finding, ...]:
         working = {str(data["id"]): data for _, data in readable if "id" in data}
         live |= working.keys()
         found += fact_history_findings(top, collection, working)
+    found += fact_document_findings(top, index, today)
     found += deleted_collection_findings(top, frozenset(live))
     return tuple(sorted(found, key=lambda f: (f.path, f.line, f.code)))
