@@ -138,7 +138,7 @@ def test_without_scan_globs_nothing_is_read(tmp_path: Path) -> None:
     assert fact_document_findings(root, index, TODAY) == ()
 
 
-def test_a_symlink_loop_and_an_unreadable_file_are_skipped(tmp_path: Path) -> None:
+def test_a_symlink_loop_and_an_unreadable_file_are_d006(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "r")
     commit(root, {"docs/ok.md": "x", "docs/closed.md": "x"}, "one")
     (root / "docs/loop.md").symlink_to("loop.md")
@@ -146,6 +146,41 @@ def test_a_symlink_loop_and_an_unreadable_file_are_skipped(tmp_path: Path) -> No
     (tmp_path / "f").mkdir()
     index = build_fact_index((replace(tree(tmp_path / "f", [fact(A)]), scan=("docs/*.md",)),))
     try:
-        assert fact_document_findings(root, index, TODAY) == ()
+        found = fact_document_findings(root, index, TODAY)
     finally:
         (root / "docs/closed.md").chmod(0o600)
+    assert [(Path(f.path).name, f.code, f.severity) for f in found] == [
+        ("closed.md", "D006", "warning"),
+        ("loop.md", "D006", "warning"),
+    ]
+    assert all("unreadable" in f.message for f in found)
+
+
+def test_a_symlink_loop_between_two_documents_is_d006(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "r")
+    commit(root, {"docs/ok.md": "x"}, "one")
+    (root / "docs/a.md").symlink_to("b.md")
+    (root / "docs/b.md").symlink_to("a.md")
+    (tmp_path / "f").mkdir()
+    index = build_fact_index((replace(tree(tmp_path / "f", [fact(A)]), scan=("docs/*.md",)),))
+    found = fact_document_findings(root, index, TODAY)
+    assert [(Path(f.path).name, f.code) for f in found] == [("a.md", "D006"), ("b.md", "D006")]
+
+
+def test_a_hang_prone_tripwire_is_skipped_and_a_long_line_is_cut(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "r")
+    near = "a" * 40 + "!\n"
+    commit(
+        root,
+        {
+            "docs/near.md": near,
+            "docs/far.md": "x" * 2000 + " needle\n",
+            "docs/close.md": "x" * 1900 + " needle\n",
+        },
+        "docs",
+    )
+    (tmp_path / "f").mkdir()
+    facts = [fact(A, tripwires=["(a+)+$", "needle"])]
+    index = build_fact_index((replace(tree(tmp_path / "f", facts), scan=("docs/*.md",)),))
+    found = fact_document_findings(root, index, TODAY)
+    assert [(Path(f.path).name, f.code) for f in found] == [("close.md", "D005")]

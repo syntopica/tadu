@@ -55,3 +55,30 @@ def test_missing_root_and_file(tmp_path: Path) -> None:
 
 def test_nul_byte_in_the_path_is_v020(tmp_path: Path) -> None:
     assert _code(_collection(tmp_path), {"path": "a\0b"}) == "V020"
+
+
+def _failing_resolve(bad: Path) -> object:
+    real = Path.resolve
+
+    def resolve(self: Path, *args: object, **kwargs: object) -> Path:
+        if self == bad:
+            message = "Symlink loop"
+            raise RuntimeError(message)
+        return real(self, *args, **kwargs)  # type: ignore[arg-type]
+
+    return resolve
+
+
+def test_a_root_that_cannot_be_resolved_is_v009(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "resolve", _failing_resolve(tmp_path / "loop"))
+    collection = _collection(tmp_path, {"r": Path("loop")})
+    assert _code(collection, {"root": "r", "path": "a"}) == "V009"
+
+
+def test_a_path_that_cannot_be_resolved_is_v020(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(Path, "resolve", _failing_resolve(tmp_path.resolve() / "loop"))
+    assert _code(_collection(tmp_path), {"path": "loop"}) == "V020"

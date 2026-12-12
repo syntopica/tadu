@@ -9,6 +9,17 @@ if TYPE_CHECKING:
 
 
 def checkout_document_path(top: Path, name: Path) -> Path | None:
-    """`top / name` when it is a file that stays inside `top` (symlinks followed), else None."""
+    """`top / name` when it is a file that stays inside `top` (symlinks followed), else None.
+
+    None too when the file is gone. OSError when the path cannot be resolved, as in a symlink
+    loop, so every Python version reports it alike.
+    """
     path = top / name
-    return path if path.resolve().is_relative_to(top.resolve()) and path.is_file() else None
+    try:
+        inside = path.resolve(strict=True).is_relative_to(top.resolve())
+    except FileNotFoundError:
+        return None
+    except (RuntimeError, ValueError) as error:  # RuntimeError: a symlink loop before 3.13
+        message = f"{path} cannot be resolved ({error})"
+        raise OSError(message) from error
+    return path if inside and path.is_file() else None

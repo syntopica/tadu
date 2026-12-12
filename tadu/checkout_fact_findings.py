@@ -29,7 +29,7 @@ def checkout_fact_findings(top: Path, today: date) -> tuple[Finding, ...]:
     found = list(fact_manifest_findings(top, find_fact_manifests(top)))
     collections, _ = repository_collections(top)
     index = build_fact_index(collections)
-    live: set[str] = set()
+    live: dict[str, tuple[str, dict[str, object]]] = {}
     for collection in collections:
         files = read_fact_files(collection)
         readable, sound = fact_file_soundness(files, collection)
@@ -37,9 +37,9 @@ def checkout_fact_findings(top: Path, today: date) -> tuple[Finding, ...]:
         found += fact_stale_findings(sound, index, today)
         found += fact_evidence_findings(collection, sound)
         # keys: readable files hold unique ids (V004 names each file by its id)
-        working = {str(data["id"]): data for _, data in readable if "id" in data}
-        live |= working.keys()
-        found += fact_history_findings(top, collection, working)
+        here = {str(data["id"]): (str(f.path), data) for f, data in readable if "id" in data}
+        live |= here
+        found += fact_history_findings(top, collection, {i: d for i, (_, d) in here.items()})
     found += fact_document_findings(top, index, today)
-    found += deleted_collection_findings(top, frozenset(live))
+    found += deleted_collection_findings(top, live)
     return tuple(sorted(found, key=lambda f: (f.path, f.line, f.code)))

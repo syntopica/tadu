@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.checkout_document_path import checkout_document_path
+from tadu.fact_document_size_cap import MAX_DOCUMENT_BYTES
 from tadu.find_citations import find_citations
 from tadu.resolve_fact_id import resolve_fact_id
 from tadu.scanned_documents import scanned_documents
@@ -13,8 +14,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from tadu.fact_index import FactIndex
-
-_MAX_BYTES = 2 * 1024 * 1024
 
 
 def fact_citing_documents(
@@ -29,9 +28,9 @@ def fact_citing_documents(
     scanned = {name for c in index.collections for name in scanned_documents(top, c)}
     found: set[tuple[Path, int]] = set()
     for name in scanned:
-        path = checkout_document_path(top, name)
         try:
-            if path is None or path.stat().st_size > _MAX_BYTES:
+            path = checkout_document_path(top, name)
+            if path is None or path.stat().st_size > MAX_DOCUMENT_BYTES:
                 continue
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):

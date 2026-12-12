@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.evidence_error import EvidenceError
+from tadu.resolved_path import resolved_path
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -22,14 +23,14 @@ def resolve_evidence_path(collection: FactCollection, source: dict[str, object])
             msg = f"evidence root {name} is not defined"
             raise EvidenceError("V009", msg)  # noqa: EM101 - a code, not a message
         base = collection.directory / root
-    base = base.resolve()
+    base = resolved_path(base, "V009", "evidence root")
     if not base.is_dir():
         msg = f"evidence root {base} is missing on this machine"
         raise EvidenceError("V009", msg)  # noqa: EM101 - a code, not a message
     if "\0" in str(source.get("path")):
         msg = "evidence path holds a NUL byte"
         raise EvidenceError("V020", msg)  # noqa: EM101 - a code, not a message
-    target = (base / str(source.get("path"))).resolve()
+    target = resolved_path(base / str(source.get("path")), "V020", "evidence path")
     if not target.is_relative_to(base):
         msg = f"evidence path {source.get('path')} escapes its root"
         raise EvidenceError("V020", msg)  # noqa: EM101 - a code, not a message

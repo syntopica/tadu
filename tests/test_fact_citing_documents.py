@@ -60,3 +60,14 @@ def test_a_symlink_that_leaves_the_checkout_is_skipped(tmp_path: Path) -> None:
     index = build_fact_index((replace(tree(tmp_path / "t", [fact(A)]), scan=("reports/*.md",)),))
     found = fact_citing_documents(index, root, A)
     assert [p.name for p, _ in found] == ["alias.md", "inside.md"]
+
+
+def test_a_symlink_loop_is_skipped(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "repo")
+    (root / "reports").mkdir()
+    (root / "reports" / "a.md").symlink_to("b.md")
+    (root / "reports" / "b.md").symlink_to("a.md")
+    commit(root, {}, "loop")
+    (tmp_path / "t").mkdir()
+    index = build_fact_index((replace(tree(tmp_path / "t", [fact(A)]), scan=("reports/*.md",)),))
+    assert fact_citing_documents(index, root, A) == ()

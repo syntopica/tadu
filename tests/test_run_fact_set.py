@@ -99,3 +99,15 @@ def test_a_file_edited_between_read_and_write_is_left_alone(
     assert main(["fact", "set", path.stem, "title=N", "--dir", str(directory), "--write"]) == 1
     assert "changed since tadu read it" in capsys.readouterr().err
     assert path.read_text() == "edited by someone else"
+
+
+def test_a_hang_prone_tripwire_is_exit_one(
+    fact_repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    directory = fact_dir(fact_repo)
+    path = claimed_fact_file(directory)
+    before = path.read_text()
+    argv = ["fact", "set", path.stem, 'tripwires=["(a+)+$"]', "--dir", str(directory), "--write"]
+    assert main(argv) == 1
+    assert "tripwires[0]: a repeated group holds a repeat" in capsys.readouterr().err
+    assert path.read_text() == before

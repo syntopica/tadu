@@ -17,12 +17,15 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def deleted_collection_findings(top: Path, live: frozenset[str]) -> tuple[Finding, ...]:
-    """One V007 per verified fact of a deleted collection that no live collection holds.
+def deleted_collection_findings(
+    top: Path, live: dict[str, tuple[str, dict[str, object]]]
+) -> tuple[Finding, ...]:
+    """One V007 per verified fact of a deleted collection that is gone or changed since.
 
-    A collection is deleted when a commit removed its manifest and none stands there now. Ids in
-    `live` (every readable fact of the checkout) are skipped, so a moved collection is not a
-    deletion. Shallow or unborn history gives nothing (each live collection reports V016 for
+    A collection is deleted when a commit removed its manifest and none stands there now. `live`
+    maps every readable fact of the checkout to its file path and record: a moved collection is
+    compared with the form it was verified in, so a move is no deletion but a move plus an edit
+    is V007 on the live file. Shallow or unborn history gives nothing (each live collection reports V016 for
     itself); history git cannot read gives one V016 for the checkout.
     """
     spec = ("log", "-z", "--full-history", "--diff-filter=D", "--no-renames", "--name-only")
@@ -37,18 +40,19 @@ def deleted_collection_findings(top: Path, live: frozenset[str]) -> tuple[Findin
             directory = PurePosixPath(name.strip()).parent.as_posix()
             if (top / directory / FACT_MANIFEST).exists():
                 continue
-            first, later = verified_history(top, directory)
-            offenders = history_offenders(first, later, {})
+            first, history = verified_history(top, directory)
+            # a live id leaving this directory is a move: only an edit there or now counts
+            later = tuple(e for e in history if e[2] is not None or e[1] not in live)
+            offenders = history_offenders(first, later, {i: r for i, (_, r) in live.items()})
             found += [
                 Finding(
                     "V007",
                     "error",
-                    str(top / directory),
+                    live[fact_id][0] if fact_id in live else str(top / directory),
                     0,
                     f"verified fact {fact_id} changed at {where}",
                 )
                 for fact_id, where in offenders.items()
-                if fact_id not in live
             ]
     except HistoryError as error:
         message = f"git history could not be read ({error}): the history check was skipped"

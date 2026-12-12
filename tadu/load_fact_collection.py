@@ -2,17 +2,21 @@
 
 from __future__ import annotations
 
-from pathlib import Path
+from typing import TYPE_CHECKING
 
 from tadu.fact_collection import FactCollection
 from tadu.fact_collection_error import FactCollectionError
 from tadu.fact_manifest_keys import FACT_MANIFEST_KEYS
 from tadu.newer_format_error import NewerFormatError
+from tadu.read_evidence_roots import read_evidence_roots
 from tadu.read_fact_manifest import read_fact_manifest
 from tadu.read_fact_predicate import read_fact_predicate
 from tadu.read_glob_list import read_glob_list
 from tadu.read_positive_int import read_positive_int
 from tadu.read_string_map import read_string_map
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 _VERSION = 2
 _STALE_DAYS = 14
@@ -52,7 +56,8 @@ def load_fact_collection(manifest: Path) -> FactCollection:
     stale = read_positive_int(
         raw.get("claimed_stale_after_days", _STALE_DAYS), "claimed_stale_after_days", problems
     )
-    roots = read_string_map(raw.get("evidence_roots", {}), "evidence_roots", problems)
+    strings = read_string_map(raw.get("evidence_roots", {}), "evidence_roots", problems)
+    roots = read_evidence_roots(strings, problems)
     scan = read_glob_list(raw.get("scan", []), "scan", problems)
     exclude = read_glob_list(raw.get("scan_exclude", []), "scan_exclude", problems)
     if problems:
@@ -65,7 +70,7 @@ def load_fact_collection(manifest: Path) -> FactCollection:
         topics,
         {n: p for n, p in predicates.items() if p is not None},
         stale or _STALE_DAYS,
-        {k: Path(v).expanduser() for k, v in roots.items()},
+        roots,
         scan,
         exclude,
     )

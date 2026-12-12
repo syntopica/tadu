@@ -1,0 +1,18 @@
+"""Whether a regular expression repeats a group that itself repeats."""
+
+from __future__ import annotations
+
+from re import _parser as parser  # type: ignore[attr-defined]
+
+from tadu.nested_quantifier_scan import NestedQuantifierScan
+
+
+def has_nested_quantifier(pattern: str) -> bool:
+    """True when a repeat that can run more than once holds another repeat, as in `(a+)+$`.
+
+    Python's `re` backtracks without a time limit and such a pattern takes exponential time on a
+    line that almost matches. A possessive repeat (`a++`) or an atomic group (`(?>a+)`) cannot be
+    backtracked into, so a repeat inside one is not nested in the repeat around it. Alternations
+    that overlap, as in `(a|aa)+`, are not found. `re.error` when the pattern does not compile.
+    """
+    return NestedQuantifierScan().found_in(parser.parse(pattern))
