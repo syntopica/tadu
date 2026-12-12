@@ -23,3 +23,8 @@ def test_a_nested_quantifier_is_refused_with_a_way_out(pattern: str) -> None:
 @pytest.mark.parametrize("pattern", ["(a++)+", "(?>a+)+", "(a+)?"])
 def test_a_possessive_quantifier_or_atomic_group_is_accepted(pattern: str) -> None:
     assert fact_tripwire_problem(0, pattern) is None
+
+
+@pytest.mark.parametrize("pattern", ["a{99999999999}", "(a{1,1000000000000})"])
+def test_a_huge_repeat_count_is_a_problem_not_a_crash(pattern: str) -> None:
+    assert (fact_tripwire_problem(0, pattern) or "").startswith("tripwires[0]: ")

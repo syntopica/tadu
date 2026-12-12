@@ -85,3 +85,17 @@ def test_a_symlink_loop_among_the_scanned_documents_is_d006(
     lines = [x for x in capsys.readouterr().out.splitlines() if "D006" in x]
     assert len(lines) == 2
     assert all("unreadable, skipped" in x for x in lines)
+
+
+def test_a_huge_repeat_count_in_a_committed_tripwire_is_v021(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = git_repo(tmp_path / "repo")
+    (root / "facts/open").mkdir(parents=True)
+    (root / "facts/tadu-facts.json").write_text(json.dumps({**MANIFEST, "scan": ["docs/*.md"]}))
+    text = canonical_fact_text(sealed_fact(A, tripwires=["a{99999999999}"]))
+    (root / f"facts/open/{A}.json").write_text(text)
+    (root / "docs").mkdir()
+    (root / "docs/x.md").write_text("aaa\n")
+    assert main(["doctor", str(root)]) == 1
+    assert "error V021 tripwires[0]" in capsys.readouterr().out

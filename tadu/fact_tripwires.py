@@ -33,6 +33,6 @@ def fact_tripwires(
             try:
                 if not has_nested_quantifier(str(text)):
                     found.append((fact_id, str(text), re.compile(str(text), re.IGNORECASE)))
-            except re.error:
+            except (re.error, OverflowError):
                 continue
     return tuple(found)

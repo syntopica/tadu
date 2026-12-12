@@ -180,7 +180,7 @@ def test_a_hang_prone_tripwire_is_skipped_and_a_long_line_is_cut(tmp_path: Path)
         "docs",
     )
     (tmp_path / "f").mkdir()
-    facts = [fact(A, tripwires=["(a+)+$", "needle"])]
+    facts = [fact(A, tripwires=["(a+)+$", "a{99999999999}", "needle"])]
     index = build_fact_index((replace(tree(tmp_path / "f", facts), scan=("docs/*.md",)),))
     found = fact_document_findings(root, index, TODAY)
     assert [(Path(f.path).name, f.code) for f in found] == [("close.md", "D005")]

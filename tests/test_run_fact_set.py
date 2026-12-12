@@ -111,3 +111,13 @@ def test_a_hang_prone_tripwire_is_exit_one(
     assert main(argv) == 1
     assert "tripwires[0]: a repeated group holds a repeat" in capsys.readouterr().err
     assert path.read_text() == before
+
+
+def test_a_huge_repeat_count_in_a_tripwire_is_exit_one(
+    fact_repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    directory = fact_dir(fact_repo)
+    path = claimed_fact_file(directory)
+    argv = ["fact", "set", path.stem, 'tripwires=["a{99999999999}"]', "--dir", str(directory)]
+    assert main(argv) == 1
+    assert "tripwires[0]: " in capsys.readouterr().err

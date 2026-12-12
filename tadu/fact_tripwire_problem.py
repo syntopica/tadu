@@ -17,7 +17,7 @@ def fact_tripwire_problem(index: int, pattern: object) -> str | None:
         return f"tripwires[{index}]: must be a string"
     try:
         re.compile(pattern, re.IGNORECASE)
-    except re.error as error:
+    except (re.error, OverflowError) as error:
         return f"tripwires[{index}]: {error}"
     if has_nested_quantifier(pattern):
         return (
