@@ -234,6 +234,11 @@ entries and attach one entry's `Evidence:` to the other.
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
+| V008 | error | a document source's hash differs from the file |
+| V009 | warning | a document source's file, or its evidence root, is missing on this machine |
+| V010 | warning | a quote could not be checked: format not readable, no text layer, or no `pdftotext` |
+| V019 | error | a checkable quote is not found in its document, or not on its page |
+| V020 | error | an evidence path escapes its root |
 | F001 | warning | an item field is malformed |
 | F002 | warning | an `ID:` is used by more than one open item |
 | F003 | warning | a field line of an open item is not read: no blank line before it, or no value |

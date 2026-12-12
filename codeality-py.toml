@@ -29,6 +29,7 @@ data = [
   "tadu/fact_number_pattern.py",
   "tadu/fact_currency_pattern.py",
   "tadu/fact_source_fields.py",
+  "tadu/text_suffixes.py",
   "tadu/fact_source_date_fields.py",
   "tadu/fact_settable_keys.py",
   "tadu/fact_required_keys.py",

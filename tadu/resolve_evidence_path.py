@@ -1,0 +1,36 @@
+"""Find the file a source names, inside its evidence root."""
+
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from tadu.evidence_error import EvidenceError
+
+if TYPE_CHECKING:
+    from pathlib import Path
+
+    from tadu.fact_collection import FactCollection
+
+
+def resolve_evidence_path(collection: FactCollection, source: dict[str, object]) -> Path:
+    """The real file of a source; raises `EvidenceError` when it escapes or is missing."""
+    name = source.get("root")
+    base = collection.directory
+    if name is not None:
+        root = collection.evidence_roots.get(str(name))
+        if root is None:
+            msg = f"evidence root {name} is not defined"
+            raise EvidenceError("V009", msg)  # noqa: EM101 - a code, not a message
+        base = collection.directory / root
+    base = base.resolve()
+    if not base.is_dir():
+        msg = f"evidence root {base} is missing on this machine"
+        raise EvidenceError("V009", msg)  # noqa: EM101 - a code, not a message
+    target = (base / str(source.get("path"))).resolve()
+    if not target.is_relative_to(base):
+        msg = f"evidence path {source.get('path')} escapes its root"
+        raise EvidenceError("V020", msg)  # noqa: EM101 - a code, not a message
+    if not target.is_file():
+        msg = f"evidence file {target} is missing on this machine"
+        raise EvidenceError("V009", msg)  # noqa: EM101 - a code, not a message
+    return target
