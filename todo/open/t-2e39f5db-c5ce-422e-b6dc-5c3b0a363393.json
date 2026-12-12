@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-2e39f5db-c5ce-422e-b6dc-5c3b0a363393",
+  "title": "Verified facts: let scan read documents under an evidence root outside the checkout",
+  "state": "pending",
+  "category": "general",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-12",
+  "notes": [
+    "Observed: a collection whose reports live in a directory git ignores (an archive beside the repository) cannot have them scanned. scan[0] '../archive/**/*.md' gives 'K001 scan[0]: must be a relative glob without ..', so tripwires, citations and tadu:frozen markers in those reports are never read by doctor or fact show.",
+    "Smallest next step: accept scan entries of the form '<root>:<glob>' that resolve under a declared evidence_root, with the same symlink and escape checks as evidence paths (V020), and document it in spec/facts-format.md."
+  ]
+}
