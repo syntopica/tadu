@@ -2,6 +2,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from git_repo import git_repo
 from golden_fact_collection import FACT_ID
 from golden_fact_only_repo import fact_only_repo
 
@@ -65,6 +66,18 @@ def test_a_list_joins_checkouts_and_a_show_needs_exactly_one(
     assert str(empty.resolve()) in text(none)
 
 
+def test_a_checkout_without_a_collection_is_left_out(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    plain = git_repo(tmp_path / "plain")
+    monkeypatch.chdir(tmp_path)
+    scope = host(plain, repo)
+    listed = fact_tool_call("fact_list", {}, scope)
+    assert (listed["isError"], FACT_ID in text(listed)) == (False, True)
+    shown = fact_tool_call("fact_show", {"id": FACT_ID}, scope)
+    assert (shown["isError"], FACT_ID in text(shown)) == (False, True)
+
+
 def test_bad_arguments_and_a_scope_without_a_checkout_are_errors(
     repo: Path, tmp_path: Path
 ) -> None:
@@ -74,4 +87,4 @@ def test_bad_arguments_and_a_scope_without_a_checkout_are_errors(
         "isError": True,
     }
     nothing = fact_tool_call("fact_list", {}, host(tmp_path))
-    assert (nothing["isError"], text(nothing)) == (True, "no git checkout in scope")
+    assert (nothing["isError"], text(nothing)) == (True, "no fact collection in scope")
