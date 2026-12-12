@@ -8,9 +8,14 @@ from pathlib import Path
 
 import pytest
 from board_states import board_state
-from golden_check import golden_check, golden_json
+from golden_check import golden_check
 from golden_clock import golden_clock
-from golden_repos import FORMAT1_FIRST_ID, FORMAT2_FIRST_ID, format1_repo, format2_repo
+from golden_format1_first_id import FORMAT1_FIRST_ID
+from golden_format1_repo import format1_repo
+from golden_format2_first_id import FORMAT2_FIRST_ID
+from golden_format2_repo import format2_repo
+from golden_json import golden_json
+from golden_masked import masked
 from golden_run import run_golden
 
 from tadu.board_payload import board_payload
@@ -52,10 +57,6 @@ def repo_copy(tmp_path: Path, templates: dict[str, Path]) -> Callable[[str], Pat
         return Path(shutil.copytree(templates[kind], tmp_path / "repo"))
 
     return copy
-
-
-def masked(text: str, repo: Path) -> str:
-    return text.replace(str(repo.resolve()), "<repo>").replace(str(repo), "<repo>")
 
 
 @pytest.mark.parametrize("kind", KINDS)
