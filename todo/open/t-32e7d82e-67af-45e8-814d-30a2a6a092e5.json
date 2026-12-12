@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-32e7d82e-67af-45e8-814d-30a2a6a092e5",
+  "title": "Delete the local backup branch left by the history rewrite",
+  "state": "pending",
+  "category": "general",
+  "type": "chore",
+  "priority": "low",
+  "kind": "decision",
+  "created": "2026-12-12",
+  "notes": [
+    "Local branch backup/pre-history-rewrite-2026-12-12 holds the pre-rewrite history; it is not on the remote and has no unique work. Owner to confirm deletion: git branch -D backup/pre-history-rewrite-2026-12-12."
+  ]
+}
