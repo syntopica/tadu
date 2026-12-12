@@ -10,6 +10,7 @@ import pytest
 from board_states import board_state
 from golden_check import golden_check
 from golden_clock import golden_clock
+from golden_commands import COMMANDS
 from golden_format1_first_id import FORMAT1_FIRST_ID
 from golden_format1_repo import format1_repo
 from golden_format2_first_id import FORMAT2_FIRST_ID
@@ -26,20 +27,6 @@ from tadu.workspace_id import workspace_id
 KINDS: dict[str, tuple[Callable[[Path], Path], str]] = {
     "format1": (format1_repo, FORMAT1_FIRST_ID),
     "format2": (format2_repo, FORMAT2_FIRST_ID),
-}
-COMMANDS: dict[str, list[str]] = {
-    "doctor": ["doctor", "."],
-    "doctor_json": ["doctor", ".", "--json"],
-    "prime": ["prime", "."],
-    "list_json": ["list", "--json"],
-    "show": ["show", "{id}"],
-    "ready": ["ready"],
-    "fmt": ["fmt"],
-    "fmt_write": ["fmt", "--write"],
-    "add": ["add", "--title", "X", "--category", "general", "--type", "untriaged", "--write"],
-    "add_markdown": ["add", "--title", "X", "--category", "General", "--write"],
-    "close": ["close", "--id", "{id}", "--evidence", "E", "--write"],
-    "set": ["set", "{id}", "priority=urgent", "--write"],
 }
 
 

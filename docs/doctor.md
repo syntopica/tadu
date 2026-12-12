@@ -230,15 +230,43 @@ entries and attach one entry's `Evidence:` to the other.
 | R004 | warning | the marked rule block is older than the current version |
 | R005 | error | the rule markers are not exactly one open followed by one close |
 
+### Fact collections (K) and fact files (V)
+
+`doctor` reads each git checkout's fact collections once, apart from the task checks. A checkout
+that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets no task findings
+such as `T001`. Warnings alone exit `0`, so V009 (evidence missing on this machine), V010 and the
+stale warnings do not fail a run. A fact file that is unreadable or invalid (V001) or from a newer
+version (V002) is checked no further. Evidence findings (V008 to V010, V019, V020) cover verified
+facts; `tadu fact check` covers claimed ones.
+
+| Code | Severity | Meaning |
+| ---- | -------- | ------- |
+| K001 | error | `tadu-facts.json` is unreadable or invalid, or written by a newer tadu |
+| K002 | error | a collection sits inside `todo/` or another collection, or holds a task backlog |
+| V001 | error | a fact file is not JSON, has the wrong envelope, or breaks the state rules |
+| V002 | warning | a fact file from a newer version: read, never rewritten |
+| V003 | warning | a fact file is not in canonical form; `tadu fmt` rewrites it when its seal stays the same |
+| V004 | error | a fact file's name differs from its id, or it is in the wrong folder for its state |
+| V005 | error | a topic or predicate is not declared, or the value has the wrong type |
+| V006 | error | a verified fact's seal does not match its content |
+| V008 | error | a document source's hash differs from the file |
+| V009 | warning | a document source's file, or its evidence root, is missing on this machine |
+| V010 | warning | a quote could not be checked (format not readable, no text layer, no `pdftotext`), or a seal algorithm is unknown |
+| V011 | error | `supersedes` points to a fact that is missing, in another collection, unverified or of another subject or predicate; or two verified facts supersede one (a fork); or the chain is a cycle |
+| V012 | error | two current facts share a collection, subject and predicate |
+| V013 | warning | a current fact is past its review date |
+| V014 | warning | a fact has been claimed longer than `claimed_stale_after_days` |
+| V015 | warning | a line of a fact file looks like a secret; the value is never printed |
+| V017 | error | a `null` value without `supersedes` and sources |
+| V018 | error | the same fact is in `open/` and `closed/`: a close stopped halfway; run it again |
+| V019 | error | a checkable quote is not found in its document, or not on its page |
+| V020 | error | an evidence path escapes its root |
+| V021 | error | a tripwire is not a valid pattern |
+
 ### Item fields (F)
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
-| V008 | error | a document source's hash differs from the file |
-| V009 | warning | a document source's file, or its evidence root, is missing on this machine |
-| V010 | warning | a quote could not be checked: format not readable, no text layer, or no `pdftotext` |
-| V019 | error | a checkable quote is not found in its document, or not on its page |
-| V020 | error | an evidence path escapes its root |
 | F001 | warning | an item field is malformed |
 | F002 | warning | an `ID:` is used by more than one open item |
 | F003 | warning | a field line of an open item is not read: no blank line before it, or no value |

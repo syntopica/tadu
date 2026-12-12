@@ -199,7 +199,7 @@ Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queu
 | | `tadu close` | close an item with its evidence or resolution |
 | | `tadu set`, `tadu claim` | change a task's own keys (format 2); take an item |
 | **Maintain** | `tadu doctor` | check repositories against their format; never writes |
-| | `tadu archive`, `tadu fmt` | archive old closed tasks; rewrite task files canonically (format 2) |
+| | `tadu archive`, `tadu fmt` | archive old closed tasks; rewrite task and fact files canonically |
 | **Integrate** | `tadu mcp` | serve the commands as MCP tools: reading ones, or all with `--allow write` |
 | | `tadu hook claude` | run `doctor` after a Claude Code agent edits the backlog |
 | | `tadu board` | a kanban page for a workspace: read-only, or `--allow write` to change items; `--auth github` serves a team |
