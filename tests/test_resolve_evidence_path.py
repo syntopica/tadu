@@ -51,3 +51,7 @@ def test_missing_root_and_file(tmp_path: Path) -> None:
     assert _code(collection, {"root": "nope", "path": "a"}) == "V009"
     assert _code(collection, {"root": "gone", "path": "a"}) == "V009"
     assert _code(_collection(tmp_path), {"path": "a.txt"}) == "V009"
+
+
+def test_nul_byte_in_the_path_is_v020(tmp_path: Path) -> None:
+    assert _code(_collection(tmp_path), {"path": "a\0b"}) == "V020"

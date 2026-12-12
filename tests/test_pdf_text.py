@@ -6,6 +6,7 @@ import pytest
 
 from tadu.pdf_text import pdf_text
 
+_SEEN: dict[str, object] = {}
 PDF = b"""%PDF-1.1
 1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj
 2 0 obj<</Type/Pages/Kids[3 0 R 5 0 R]/Count 2>>endobj
@@ -49,9 +50,11 @@ def test_no_pdftotext(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def _fake(monkeypatch: pytest.MonkeyPatch, **result: object) -> list[list[str]]:
     calls: list[list[str]] = []
+    seen = _SEEN
 
-    def run(args: list[str], **_kw: object) -> subprocess.CompletedProcess[str]:
+    def run(args: list[str], **kw: object) -> subprocess.CompletedProcess[str]:
         calls.append(args)
+        seen.update(kw)
         if "raises" in result:
             raise result["raises"]  # type: ignore[misc]
         return subprocess.CompletedProcess(
@@ -79,3 +82,9 @@ def test_failure_and_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
     assert pdf_text(Path("x.pdf"), None) == (None, "pdftotext failed")
     _fake(monkeypatch, raises=subprocess.TimeoutExpired("pdftotext", 60))
     assert pdf_text(Path("x.pdf"), None) == (None, "pdftotext failed")
+
+
+def test_output_is_decoded_leniently(monkeypatch: pytest.MonkeyPatch) -> None:
+    _fake(monkeypatch, out="x")
+    pdf_text(Path("x.pdf"), None)
+    assert (_SEEN["encoding"], _SEEN["errors"]) == ("utf-8", "replace")

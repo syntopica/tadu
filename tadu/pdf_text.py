@@ -22,7 +22,8 @@ def pdf_text(path: Path, page: int | None) -> tuple[str | None, str]:
         run = subprocess.run(  # noqa: S603
             argv,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=60,
             check=False,
         )

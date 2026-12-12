@@ -2,6 +2,7 @@ import hashlib
 from dataclasses import replace
 from pathlib import Path
 
+import pytest
 from sample_fact_collection import sample_fact_collection
 
 from tadu.check_source import check_source
@@ -65,3 +66,22 @@ def test_unreadable_format_is_v010(tmp_path: Path) -> None:
         "format not readable",
         "V010",
     )
+
+
+def test_hash_mismatch_keeps_the_quote_outcome_in_the_message(tmp_path: Path) -> None:
+    source = {**_document(tmp_path), "sha256": "0" * 64, "quote": "absent"}
+    check = check_source(_collection(tmp_path), source)
+    assert check.problem_code == "V008"
+    assert "quote missing (quote not found on the document)" in check.message
+
+
+def test_unreadable_file_keeps_v009_over_a_hash_mismatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def refuse(_path: Path) -> str:
+        msg = "denied"
+        raise PermissionError(msg)
+
+    monkeypatch.setattr("tadu.hash_and_quote.file_sha256", refuse)
+    check = check_source(_collection(tmp_path), _document(tmp_path))
+    assert (check.reason, check.problem_code) == ("evidence unreadable", "V009")

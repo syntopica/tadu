@@ -26,6 +26,9 @@ def resolve_evidence_path(collection: FactCollection, source: dict[str, object])
     if not base.is_dir():
         msg = f"evidence root {base} is missing on this machine"
         raise EvidenceError("V009", msg)  # noqa: EM101 - a code, not a message
+    if "\0" in str(source.get("path")):
+        msg = "evidence path holds a NUL byte"
+        raise EvidenceError("V020", msg)  # noqa: EM101 - a code, not a message
     target = (base / str(source.get("path"))).resolve()
     if not target.is_relative_to(base):
         msg = f"evidence path {source.get('path')} escapes its root"
