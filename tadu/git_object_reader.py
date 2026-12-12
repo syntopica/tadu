@@ -2,14 +2,18 @@
 
 from __future__ import annotations
 
+import contextlib
 import subprocess
 from typing import IO, TYPE_CHECKING, Self, cast
 
 from tadu.git_process import git_process
+from tadu.history_error import HistoryError
 
 if TYPE_CHECKING:
     from pathlib import Path
     from types import TracebackType
+
+_HEADER_FIELDS = 3
 
 
 class GitObjectReader:
@@ -32,19 +36,35 @@ class GitObjectReader:
         error: BaseException | None,
         trace: TracebackType | None,
     ) -> None:
-        """Close git's input and wait for it."""
-        self._stdin.close()
-        self._process.wait()
-        self._stdout.close()
+        """Close both pipes, stop git when it has not exited, and reap it."""
+        try:
+            with contextlib.suppress(OSError):
+                self._stdin.close()
+        finally:
+            with contextlib.suppress(OSError):
+                self._stdout.close()
+            if self._process.poll() is None:
+                self._process.kill()
+            self._process.wait()
 
     def read(self, spec: str) -> tuple[str, bytes] | None:
         """The object's id and bytes for a revision spec such as `<commit>:<path>`; None when absent."""
-        self._stdin.write(spec.encode() + b"\n")
-        self._stdin.flush()
-        header = self._stdout.readline()
-        if header.endswith(b" missing\n"):
-            return None
-        name, _, size = header.split()
-        data = self._stdout.read(int(size))
-        self._stdout.read(1)
-        return name.decode(), data
+        try:
+            self._stdin.write(spec.encode() + b"\n")
+            self._stdin.flush()
+            header = self._stdout.readline()
+            if header.endswith(b" missing\n"):
+                return None
+            parts = header.split()
+            if len(parts) != _HEADER_FIELDS or not parts[2].isdigit():
+                msg = "git cat-file gave an unreadable answer"
+                raise HistoryError(msg)
+            data = self._stdout.read(int(parts[2]))
+            self._stdout.read(1)
+        except OSError as error:
+            msg = f"git cat-file stopped: {error}"
+            raise HistoryError(msg) from error
+        if len(data) != int(parts[2]):
+            msg = "git cat-file ended early"
+            raise HistoryError(msg)
+        return parts[0].decode(), data

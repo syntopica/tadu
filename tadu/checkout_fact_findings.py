@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.build_fact_index import build_fact_index
+from tadu.deleted_collection_findings import deleted_collection_findings
 from tadu.fact_evidence_findings import fact_evidence_findings
 from tadu.fact_file_findings import fact_file_findings
 from tadu.fact_history_findings import fact_history_findings
@@ -27,13 +28,19 @@ def checkout_fact_findings(top: Path, today: date) -> tuple[Finding, ...]:
     found = list(fact_manifest_findings(top, find_fact_manifests(top)))
     collections, _ = repository_collections(top)
     index = build_fact_index(collections)
+    live: set[str] = set()
     for collection in collections:
         files = read_fact_files(collection)
         sound = sound_fact_files(files, collection)
         found += fact_file_findings(collection, files, index, today)
         found += fact_stale_findings(sound, index, today)
         found += fact_evidence_findings(collection, sound)
+        readable = sound_fact_files(files, collection, ("V001",))
         # keys: sound files hold unique ids (V004 names each file by its id)
         working = {str(data["id"]): data for _, data in sound if "id" in data}
-        found += fact_history_findings(top, collection, working)
+        ids = {str(data["id"]) for _, data in readable if "id" in data}
+        live |= ids
+        newer = frozenset(ids - working.keys())
+        found += fact_history_findings(top, collection, working, newer)
+    found += deleted_collection_findings(top, frozenset(live))
     return tuple(sorted(found, key=lambda f: (f.path, f.line, f.code)))

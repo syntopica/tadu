@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.git_object_reader import GitObjectReader
-from tadu.history_error import HistoryError
 from tadu.history_facts import HistoryFacts
 from tadu.run_git import run_git
 from tadu.verified_version import VerifiedVersion
@@ -23,14 +22,14 @@ def verified_history(
 
     Walks the commits from `HEAD` that touch `collection_dir` (from `top`, POSIX), parents first.
     An id is looked for at a commit only when that commit descends from the one that first
-    verified it, so an id living on another branch is not read as deleted. HistoryError when no
-    commit touches the directory or git fails.
+    verified it, so an id living on another branch is not read as deleted. `--full-history` keeps
+    the merges that took a branch's change away. HistoryError when git fails.
     """
-    spec = ("log", "--reverse", "--topo-order", "--parents", "--format=%H %P", "HEAD", "--")
-    rows = [row.split() for row in run_git(top, (*spec, collection_dir)).splitlines()]
+    spec = ("log", "--reverse", "--topo-order", "--full-history", "--parents", "--format=%H %P")
+    log = run_git(top, (*spec, "HEAD", "--", collection_dir))
+    rows = [row.split() for row in log.splitlines()]
     if not rows:
-        msg = f"no commit touches {collection_dir}"
-        raise HistoryError(msg)
+        return {}, ()
     first: dict[str, VerifiedVersion] = {}
     later: list[tuple[str, str, bytes | None]] = []
     known: dict[str, frozenset[str]] = {}
@@ -45,6 +44,7 @@ def verified_history(
                     first[fact_id] = VerifiedVersion(fact_id, commit, form)
                 elif fact_id in first and (fact_id in held or state == _VERIFIED):
                     later.append((commit, fact_id, form))
+            # held keeps ids deleted here: a later commit that lacks them is another observation
             later += [(commit, fact_id, None) for fact_id in sorted(held - here.keys())]
             # keys: each commit is listed once
             known[commit] = held | (here.keys() & first.keys())
