@@ -806,7 +806,9 @@ standard input and output: the reading ones by default, and the writing ones wit
 (or `admin`, as for `board`). Takes repository paths or `--workspace`. Tool calls ignore config
 files (they run with `--no-config`). When a checkout of the scope holds a fact collection it also
 offers the read-only tools `fact_list` (`current`, `stale`, `claimed`, `topic`, `subject`) and
-`fact_show` (`id`), which run in the server's working directory. See
+`fact_show` (`id`). They read the checkouts of the scope, whatever the working directory, and ignore
+config files: `fact_list` joins the output of every checkout, `fact_show` answers from the one
+checkout that holds the id. See
 [agents.md](agents.md#mcp-server).
 
 ## fact

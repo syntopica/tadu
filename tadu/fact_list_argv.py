@@ -6,12 +6,12 @@ _FLAGS = ("current", "stale", "claimed")
 _TEXTS = ("topic", "subject")
 
 
-def fact_list_argv(arguments: dict[object, object]) -> list[str] | str:
-    """`fact list` with the flags and values asked for, or a sentence saying what is wrong."""
+def fact_list_argv(arguments: dict[object, object], top: str) -> list[str] | str:
+    """`fact list` in the checkout `top`, ignoring config files, with the flags and values asked for, or a sentence saying what is wrong."""
     unknown = sorted(str(key) for key in set(arguments) - {*_FLAGS, *_TEXTS})
     if unknown:
         return f"unknown arguments: {', '.join(unknown)}"
-    argv = ["fact", "list"]
+    argv = ["fact", "--no-config", "list", f"--dir={top}"]
     for key, value in arguments.items():
         if key in _FLAGS and not isinstance(value, bool):
             return f"{key} must be a boolean"

@@ -41,4 +41,5 @@ def test_the_fact_tools_appear_only_with_a_collection(
     plain_names = [t["name"] for t in plain[0]["result"]["tools"]]  # type: ignore[index]
     names = [t["name"] for t in listing["result"]["tools"]]  # type: ignore[index]
     assert names == [*plain_names, "fact_list", "fact_show"]
-    assert FACT_ID in shown["result"]["content"][0]["text"]  # type: ignore[index]
+    assert main(["fact", "show", FACT_ID]) == 0
+    assert shown["result"]["content"][0]["text"] == capsys.readouterr().out.strip()  # type: ignore[index]

@@ -1,3 +1,4 @@
+import shutil
 from pathlib import Path
 
 import pytest
@@ -16,34 +17,61 @@ def text(result: dict[str, object]) -> str:
     return str(content[0]["text"])
 
 
+def host(*roots: Path) -> OperationHost:
+    return OperationHost(Scope(tuple(str(r) for r in roots)), "read", main)
+
+
 @pytest.fixture(scope="module")
 def repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
     return fact_only_repo(tmp_path_factory.mktemp("call") / "repo")
 
 
-def test_show_returns_what_the_command_prints(
-    repo: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+def test_the_tools_read_the_scope_whatever_the_working_directory(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    monkeypatch.chdir(repo)
-    host = OperationHost(Scope(), "read", main)
-    result = fact_tool_call("fact_show", {"id": FACT_ID}, host)
-    assert main(["fact", "show", FACT_ID]) == 0
-    assert result["isError"] is False
-    assert text(result) == capsys.readouterr().out.strip()
-    listed = fact_tool_call("fact_list", {"current": True, "topic": "housing"}, host)
+    ledger = Path(shutil.copytree(repo, tmp_path / "repo2"))
+    (ledger / "facts").rename(ledger / "ledger")
+    outside = tmp_path / "outside"
+    outside.mkdir()
+    monkeypatch.chdir(outside)
+    scope = host(ledger)
+    shown = fact_tool_call("fact_show", {"id": FACT_ID}, scope)
+    assert main(["fact", "show", FACT_ID, f"--dir={ledger.resolve()}"]) == 0
+    assert shown["isError"] is False
+    assert text(shown) == capsys.readouterr().out.strip()
+    listed = fact_tool_call("fact_list", {"current": True, "topic": "housing"}, scope)
     assert FACT_ID in text(listed)
-    assert text(fact_tool_call("fact_list", {"topic": "nothing"}, host)) == "Nothing found."
+    assert text(fact_tool_call("fact_list", {"topic": "nothing"}, scope)) == "Nothing found."
 
 
-def test_a_failing_command_or_bad_arguments_is_an_error(
-    repo: Path, monkeypatch: pytest.MonkeyPatch
+def test_a_list_joins_checkouts_and_a_show_needs_exactly_one(
+    repo: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.chdir(repo)
-    host = OperationHost(Scope(), "read", main)
-    missing = fact_tool_call("fact_show", {"id": "f-ffffffff"}, host)
-    assert missing["isError"] is True
-    bad = fact_tool_call("fact_list", {"write": True}, host)
+    other = Path(shutil.copytree(repo, tmp_path / "other"))
+    empty = tmp_path / "empty"
+    shutil.copytree(repo, empty)
+    shutil.rmtree(empty / "facts" / "closed")
+    (empty / "facts" / "closed").mkdir()
+    monkeypatch.chdir(tmp_path)
+    both = fact_tool_call("fact_list", {}, host(repo, other))
+    assert text(both).count(FACT_ID) == 2
+    one = fact_tool_call("fact_show", {"id": FACT_ID}, host(repo, empty))
+    assert (one["isError"], FACT_ID in text(one)) == (False, True)
+    clash = fact_tool_call("fact_show", {"id": FACT_ID}, host(repo, other))
+    assert clash["isError"] is True
+    assert text(clash).startswith("ambiguous: several checkouts hold it\n")
+    none = fact_tool_call("fact_show", {"id": "f-ffffffff"}, host(repo, empty))
+    assert none["isError"] is True
+    assert str(empty.resolve()) in text(none)
+
+
+def test_bad_arguments_and_a_scope_without_a_checkout_are_errors(
+    repo: Path, tmp_path: Path
+) -> None:
+    bad = fact_tool_call("fact_list", {"write": True}, host(repo))
     assert bad == {
         "content": [{"type": "text", "text": "unknown arguments: write"}],
         "isError": True,
     }
+    nothing = fact_tool_call("fact_list", {}, host(tmp_path))
+    assert (nothing["isError"], text(nothing)) == (True, "no git checkout in scope")

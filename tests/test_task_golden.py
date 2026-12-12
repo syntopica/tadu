@@ -3,13 +3,11 @@
 import shutil
 from collections.abc import Callable
 from dataclasses import asdict
-from datetime import date
 from pathlib import Path
 
 import pytest
-from board_states import board_state
+from golden_board_text import golden_board_text
 from golden_check import golden_check
-from golden_clock import golden_clock
 from golden_commands import COMMANDS
 from golden_format1_first_id import FORMAT1_FIRST_ID
 from golden_format1_repo import format1_repo
@@ -19,10 +17,8 @@ from golden_json import golden_json
 from golden_masked import masked
 from golden_run import run_golden
 
-from tadu.board_payload import board_payload
 from tadu.mcp_handle import mcp_handle
 from tadu.operation_tools import operation_tools
-from tadu.workspace_id import workspace_id
 
 KINDS: dict[str, tuple[Callable[[Path], Path], str]] = {
     "format1": (format1_repo, FORMAT1_FIRST_ID),
@@ -72,7 +68,4 @@ def test_board_payload_is_frozen(
     workspace = repo.parent
     (workspace / "tadu-workspace.toml").write_text('version = 1\n[[repository]]\nkey = "repo"\n')
     (workspace / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nrepo = "{repo}"\n')
-    with golden_clock():
-        payload = board_payload(board_state(workspace, "write"), 14, date(2026, 11, 15))
-    text = masked(golden_json(payload), workspace).replace(workspace_id(workspace), "<id>")
-    golden_check(f"{kind}__board_payload.json", text, update=update_golden)
+    golden_check(f"{kind}__board_payload.json", golden_board_text(workspace), update=update_golden)

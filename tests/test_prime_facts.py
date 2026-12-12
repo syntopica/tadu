@@ -2,7 +2,6 @@ import shutil
 from pathlib import Path
 
 import pytest
-from golden_fact_collection import FACT_ID  # noqa: F401
 from golden_fact_only_repo import fact_only_repo
 
 from tadu.cli import main
