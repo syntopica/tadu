@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-d9cc9151-c443-4aa8-ac58-1bae2ec5b9ca",
+  "title": "Verified facts: deferred minors from the stage 1 build",
+  "state": "pending",
+  "category": "general",
+  "type": "chore",
+  "priority": "low",
+  "kind": "later",
+  "created": "2026-12-12",
+  "notes": [
+    "Perf: fact_record_findings and read_fact_files run several times per collection in doctor; the facts acceptance test is ~3 s (12 s under load) of a 60 s suite budget.",
+    "Detection gaps: (a|aa)+ style ambiguous alternation is not refused as a tripwire; a collection untracked and git-ignored is outside the history check; a HistoryError mid deleted-manifest walk drops earlier V007s; GitObjectReader blocks if git stays alive and silent.",
+    "Hygiene: fact_problem_code maps codes by message prefix; _VERSION = 2 duplicated; K001 newer-format message embeds an absolute path; claimed_fact_form does not normalise empty values on the open side; schemas cannot reject impossible days."
+  ]
+}
