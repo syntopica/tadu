@@ -132,6 +132,31 @@ def test_a_rerun_after_an_interrupted_move_finishes(fact_repo: Path, left: str) 
     assert done.read_text() == closed_text
 
 
+def test_empty_values_do_not_break_the_seal(fact_repo: Path) -> None:
+    directory = fact_dir(fact_repo)
+    path = claim(directory)
+    data = json.loads(path.read_text())
+    path.write_text(json.dumps({**data, "notes": [], "x-tag": ""}))
+    assert verify(directory, path, "--write") == 0
+    fact = json.loads((directory / "closed" / path.name).read_text())
+    assert fact["seal"] == fact_seal(fact)
+
+
+def test_an_edited_open_copy_is_not_discarded(
+    fact_repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    directory = fact_dir(fact_repo)
+    path = claim(directory)
+    claimed = json.loads(path.read_text())
+    assert verify(directory, path, "--write") == 0
+    done = directory / "closed" / path.name
+    path.write_text(json.dumps({**claimed, "statement": ["Edited."]}))
+    kept = (path.read_bytes(), done.read_bytes())
+    assert verify(directory, path, "--write") == 1
+    assert "was edited" in capsys.readouterr().err
+    assert (path.read_bytes(), done.read_bytes()) == kept
+
+
 def test_a_rerun_with_a_different_file_in_the_way_is_refused(fact_repo: Path) -> None:
     directory = fact_dir(fact_repo)
     path = claim(directory)

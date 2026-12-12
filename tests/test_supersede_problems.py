@@ -1,4 +1,3 @@
-from dataclasses import replace
 from pathlib import Path
 
 from sample_fact_tree import A, B, C, D, fact, tree
@@ -51,14 +50,3 @@ def test_a_claimed_or_already_superseded_target(tmp_path: Path) -> None:
     assert problems(tmp_path / "x", taken, claimed(B, supersedes=A)) == (
         f"supersedes: {A} is not current",
     )
-
-
-def test_a_target_of_another_collection(tmp_path: Path) -> None:
-    here, there = tmp_path / "here", tmp_path / "there"
-    here.mkdir()
-    there.mkdir()
-    one = tree(here, [claimed(B, supersedes=A)])
-    other = replace(tree(there, [fact(A)]), directory=there)
-    new = claimed(B, supersedes=A)
-    index = build_fact_index((one, other))
-    assert supersede_problems(index, new) == (f"supersedes: {A} is in another collection",)

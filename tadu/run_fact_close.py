@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from tadu.fact_person_by import fact_person_by
 from tadu.fact_target import fact_target
 from tadu.fact_write_error import FactWriteError
 from tadu.finished_fact_close import finished_fact_close
@@ -20,13 +19,9 @@ _STATES = {"refute": "refuted", "drop": "dropped"}
 
 
 def run_fact_close(args: argparse.Namespace, collection: FactCollection) -> int:
-    """Close a claimed fact as refuted (it needs sources) or dropped, without a seal.
-
-    `--by` is checked as a person; the format keeps no key for who closed a fact.
-    """
+    """Close a claimed fact as refuted (it needs sources) or dropped, without a seal."""
     name = args.fact_command
     state = _STATES[name]
-    fact_person_by(args.by)
     fact, previous, before = fact_target(collection, args.fact_id)
     done = finished_fact_close(collection, str(fact["id"]), state)
     if done is not None:

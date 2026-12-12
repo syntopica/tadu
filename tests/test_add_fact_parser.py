@@ -33,15 +33,10 @@ def test_verify_refute_and_drop_parse() -> None:
         "owner",
         True,
     )
-    args = parser.parse_args(["fact", "refute", "f-1", "--as", "o", "--resolution", "wrong"])
-    assert (args.fact_command, args.by, args.resolution, args.dir) == (
-        "refute",
-        "o",
-        "wrong",
-        "facts",
-    )
-    assert (
-        parser.parse_args(["fact", "drop", "f-1", "--by", "o", "--resolution", "r"]).write is False
-    )
+    args = parser.parse_args(["fact", "refute", "f-1", "--resolution", "wrong"])
+    assert (args.fact_command, args.resolution, args.dir) == ("refute", "wrong", "facts")
+    assert parser.parse_args(["fact", "drop", "f-1", "--resolution", "r"]).write is False
+    with pytest.raises(SystemExit):
+        parser.parse_args(["fact", "drop", "f-1", "--by", "o", "--resolution", "r"])
     with pytest.raises(SystemExit):
         parser.parse_args(["fact", "verify", "f-1"])

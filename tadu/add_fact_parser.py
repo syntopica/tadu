@@ -41,8 +41,7 @@ def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> N
         parser.add_argument("fact_id", metavar="ID", help="a fact id or a unique prefix")
     source.add_argument("source_kind", metavar="KIND", choices=tuple(FACT_SOURCE_OPTIONS))
     add_fact_source_arguments(source)
-    for parser in (verify, refute, drop):
-        parser.add_argument("--by", "--as", required=True, dest="by", help="the person who decides")
+    verify.add_argument("--by", "--as", required=True, dest="by", help="the person who decides")
     for parser in (refute, drop):
         parser.add_argument("--resolution", required=True, help="why, in one line")
     change.add_argument("changes", nargs="+", metavar="KEY=VALUE", help="the keys to change")

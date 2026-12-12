@@ -827,11 +827,11 @@ unknown or ambiguous id, a newer format).
   verified fact of the same subject and predicate. It records `checks` on every document and every
   ruling with a path and hash; a quote that cannot be checked (no `pdftotext`, V010) is recorded as
   `unchecked` with its reason. `verified` is today and `seal` covers the final content.
-- `fact refute ID --by PERSON --resolution TEXT` closes a claimed fact shown false (it needs at
-  least one source); `fact drop ID --by PERSON --resolution TEXT` closes one that no longer matters.
-  Neither seals. Both check PERSON as `verify` does; the format keeps no key for who closed a fact.
+- `fact refute ID --resolution TEXT` closes a claimed fact shown false (it needs at least one
+  source); `fact drop ID --resolution TEXT` closes one that no longer matters. Neither seals.
 - Rerunning `verify`, `refute` or `drop` finishes a move that stopped half-way (the fact in both
-  `open/` and `closed/`) and changes nothing else.
+  `open/` and `closed/`) and changes nothing else; when the open copy was edited since, it refuses
+  (exit 1) and leaves both files.
 
 `--by` (also `--as`) is declared attribution: tadu cannot authenticate who ran the command.
 

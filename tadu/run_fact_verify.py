@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+import json
 from typing import TYPE_CHECKING
 
 from tadu.build_fact_index import build_fact_index
+from tadu.canonical_fact_text import canonical_fact_text
 from tadu.fact_person_by import fact_person_by
 from tadu.fact_seal import fact_seal
 from tadu.fact_target import fact_target
@@ -44,7 +46,8 @@ def run_fact_verify(args: argparse.Namespace, collection: FactCollection) -> int
         "verified": args.today.isoformat(),
         "verified_by": by,
     }
-    verified["seal"] = fact_seal(verified)
+    # the seal covers what is written: the canonical text drops empty values
+    verified["seal"] = fact_seal(json.loads(canonical_fact_text(verified)))
     path = save_fact(collection, verified, previous=previous, write=args.write, before=before)
     print_fact_saved("verify", path, write=args.write)
     return 0

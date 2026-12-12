@@ -9,7 +9,7 @@ from tadu.cli import main
 
 
 def close(directory: Path, name: str, path: Path, *more: str) -> int:
-    argv = ["fact", name, path.stem, "--by", "owner", "--dir", str(directory), *more]
+    argv = ["fact", name, path.stem, "--dir", str(directory), *more]
     return main(argv)
 
 
@@ -51,16 +51,11 @@ def test_a_dry_run_writes_nothing(fact_repo: Path, capsys: pytest.CaptureFixture
     assert not (directory / "closed").exists()
 
 
-def test_a_blank_resolution_or_an_agent_is_refused(
-    fact_repo: Path, capsys: pytest.CaptureFixture[str]
-) -> None:
+def test_a_blank_resolution_is_refused(fact_repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
     directory = fact_dir(fact_repo)
     path = claim(directory)
     assert close(directory, "drop", path, "--resolution", " ", "--write") == 1
     assert "resolution" in capsys.readouterr().err
-    argv = ["fact", "drop", path.stem, "--by", "agent:x", "--resolution", "r", "--dir"]
-    assert main([*argv, str(directory), "--write"]) == 1
-    assert "never agent:<name>" in capsys.readouterr().err
     assert path.exists()
 
 
@@ -85,3 +80,18 @@ def test_a_rerun_after_an_interrupted_move_finishes(fact_repo: Path) -> None:
     assert close(directory, "refute", path, "--resolution", "r", "--write") == 0
     assert not path.exists()
     assert done.read_text() == closed_text
+
+
+def test_an_edited_open_copy_is_not_discarded(
+    fact_repo: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    directory = fact_dir(fact_repo)
+    path = claim(directory)
+    assert close(directory, "refute", path, "--resolution", "r", "--write") == 0
+    done = directory / "closed" / path.name
+    edited = {**json.loads(done.read_text()), "state": "claimed", "statement": ["Edited."]}
+    path.write_text(json.dumps(edited))
+    kept = (path.read_bytes(), done.read_bytes())
+    assert close(directory, "refute", path, "--resolution", "r", "--write") == 1
+    assert "was edited" in capsys.readouterr().err
+    assert (path.read_bytes(), done.read_bytes()) == kept
