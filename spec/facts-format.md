@@ -114,7 +114,7 @@ Any other key is K001, except `x-` keys.
 | `tripwires` | regexes | | sentences this fact rules out, for the document scan |
 | `notes`, `links` | lists of strings | | context; tasks, threads, documents |
 | `created`, `created_by` | date, person or `agent:<name>` | yes | set by `add` |
-| `verified`, `verified_by` | date, person | verified | `verified_by` is never `agent:<name>` |
+| `verified`, `verified_by` | date, person | verified | `verified_by` is never `agent:<name>`; it is declared attribution, and a tool cannot tell a person from an agent that types a person's name |
 | `seal` | `sha256:` and 64 hex digits | verified | over the normal form (Sealing) |
 | `closed` | date | refuted, dropped | |
 | `resolution` | one line | refuted, dropped | why |
@@ -260,7 +260,12 @@ collection's `scan` and not in its `scan_exclude`, `doctor` reports:
 Tripwires are Python `re` patterns, matched per line with `IGNORECASE`. Alternation covers both
 word orders; for example `(awaiting|pending|waiting for|still expect).{0,80}(letter|report)|(letter|report).{0,80}(pending|awaited)`
 matches "still awaiting the letter" and "the letter is pending". An invalid pattern refuses `add`
-and `set` and is V021 in doctor. A file over 2 MB, or not UTF-8 text, is skipped with D006. A file
+and `set` and is V021 in doctor. So is a pattern with nested quantifiers, a repeat that can run more
+than once around a group that itself holds a repeat (`(a+)+$`, `(a*)*`, `(\w+\s?)+$`): Python's `re`
+has no time limit and such a pattern takes exponential time on a line that almost matches. A
+possessive quantifier (`(a++)+`) or an atomic group (`(?>a+)+`) is allowed. Overlapping
+alternations such as `(a|aa)+` are not detected. Only the first 2000 characters of each line are
+matched. A file over 2 MB, or not UTF-8 text, is skipped with D006. A file
 whose first line is `<!-- tadu:frozen -->` is skipped: it is a historical snapshot.
 
 **What this cannot catch.** Prose that contradicts a fact in words no tripwire anticipates, prose
@@ -297,7 +302,7 @@ exit 0, so V009, V010, V013, V014, V015, V016, D002, D004 and D006 do not fail a
 | V018 | error | the same fact in `open/` and `closed/`: an interrupted close |
 | V019 | error | a checkable quote not found in its document, or not on its page |
 | V020 | error | an evidence path escapes its root |
-| V021 | error | invalid tripwire pattern |
+| V021 | error | invalid tripwire pattern, or one with nested quantifiers |
 | D001 | error | citation or allow marker of an unknown or ambiguous id |
 | D002 | warning | citation of a claimed, refuted or dropped fact |
 | D003 | error | citation of a superseded fact |

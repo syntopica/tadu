@@ -858,13 +858,18 @@ unknown or ambiguous id, a newer format).
   `open/` and `closed/`) and changes nothing else; when the open copy was edited since, it refuses
   (exit 1) and leaves both files.
 
-`--by` (also `--as`) is declared attribution: tadu cannot authenticate who ran the command.
+`--by` (also `--as`) is declared attribution: tadu cannot authenticate who ran the command. The
+same holds for `verified_by`: tadu cannot tell a person from an agent that types a person's name; it
+only refuses the `agent:` prefix.
 
 `doctor` reads the documents a collection's `scan` selects for `[[fact:ID]]` citations (D001 to D004)
 and for the `tripwires` of current facts (D005); a line may carry `<!-- tadu:allow ID -->` for a fact,
 and a file whose first line is `<!-- tadu:frozen -->` is skipped. A tripwire is a Python regular
 expression matched per line, case-insensitive; give both word orders, for example
-`(awaiting|pending).{0,80}(letter|report)|(letter|report).{0,80}(pending|awaited)`.
+`(awaiting|pending).{0,80}(letter|report)|(letter|report).{0,80}(pending|awaited)`. A pattern that
+repeats a group holding a repeat, such as `(a+)+$`, can hang the scan, so it is refused (V021, and
+`fact set` exits 1): write `(a++)+` (possessive) or `(?>a+)+` (atomic group) instead. Only the first
+2000 characters of a line are matched.
 
 What this cannot catch: prose that contradicts a fact in words no tripwire anticipates, prose that
 cites a fact and still misstates it, and an assertion with no citation at all. Citations make the

@@ -237,7 +237,9 @@ that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets
 such as `T001`. Warnings alone exit `0`, so V009 (evidence missing on this machine), V010, V016 (shallow history) and the
 stale warnings do not fail a run. A fact file that is unreadable or invalid (V001) or from a newer
 version (V002) is checked no further. Evidence findings (V008 to V010, V019, V020) cover verified
-facts; `tadu fact check` covers claimed ones.
+facts; `tadu fact check` covers claimed ones. A scanned document that is skipped (over 2 MB, not
+UTF-8 text, or unreadable, D006) is a warning, so `doctor` exits `0` for it. A collection whose
+files are untracked and git-ignored is outside the history check: git has no record of it.
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
@@ -264,13 +266,13 @@ facts; `tadu fact check` covers claimed ones.
 | V018 | error | the same fact is in `open/` and `closed/`: a close stopped halfway; run it again |
 | V019 | error | a checkable quote is not found in its document, or not on its page |
 | V020 | error | an evidence path escapes its root |
-| V021 | error | a tripwire is not a valid pattern |
+| V021 | error | a tripwire is not a valid pattern, or repeats a group that holds a repeat (`(a+)+$`) and could hang the scan |
 | D001 | error | a citation or allow marker names an unknown or ambiguous fact id; the message lists the candidates |
 | D002 | warning | a document cites a claimed, refuted or dropped fact |
 | D003 | error | a document cites a superseded fact; the message names its successor |
 | D004 | warning | a document cites a stale fact |
 | D005 | error | a line matches a tripwire of a current fact of a collection that scans the file, and carries no `<!-- tadu:allow <id> -->` for it |
-| D006 | warning | a scanned file is over 2 MB or not UTF-8 text, and was skipped |
+| D006 | warning | a scanned file is over 2 MB, not UTF-8 text or unreadable (a symlink loop included), and was skipped |
 
 ### Item fields (F)
 

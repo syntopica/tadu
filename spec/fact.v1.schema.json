@@ -141,7 +141,7 @@
       "pattern": "^(?![Aa][Gg][Ee][Nn][Tt]:).*\\S"
     },
     "seal": {
-      "description": "sha256: and the hex digest of the normal form: the object without seal, sorted keys, compact separators, UTF-8. See spec/facts-format.md.",
+      "description": "sha256: and the hex digest of the normal form: the object without seal, sorted keys, compact separators, UTF-8. See spec/facts-format.md. A seal with an unknown algorithm prefix fails this schema, but doctor reports it as V010 (unchecked), not wrong.",
       "type": "string",
       "pattern": "^sha256:[0-9a-f]{64}$"
     },
