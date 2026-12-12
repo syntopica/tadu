@@ -74,3 +74,16 @@ def test_a_different_file_in_the_way_is_refused(tmp_path: Path) -> None:
     with pytest.raises(FactWriteError, match="already exists with different content"):
         save_fact(collection, closing(), previous=old, write=True)
     assert old.exists()
+
+
+def test_a_float_anywhere_is_refused(tmp_path: Path) -> None:
+    with pytest.raises(FactWriteError, match=r"x-extra\[1\]: must not be a float"):
+        save_fact(tree(tmp_path, []), claimed(**{"x-extra": [1, 2.5]}), previous=None, write=True)
+
+
+def test_the_guard_compares_with_the_text_that_was_read(tmp_path: Path) -> None:
+    collection = tree(tmp_path, [claimed()])
+    path = tmp_path / "open" / f"{A}.json"
+    with pytest.raises(FactWriteError, match="changed while tadu worked"):
+        save_fact(collection, claimed(title="New"), previous=path, write=True, before="stale")
+    assert json.loads(path.read_text())["title"] != "New"

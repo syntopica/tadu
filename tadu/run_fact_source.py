@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 
 def run_fact_source(args: argparse.Namespace, collection: FactCollection) -> int:
     """Add one source to a claimed fact, computing the hash of its file."""
-    fact, previous = fact_target(collection, args.fact_id)
+    fact, previous, before = fact_target(collection, args.fact_id)
     if fact.get("state") != "claimed":
         msg = (
             f"state: a source can only be added to a claimed fact, this one is {fact.get('state')}"
@@ -27,6 +27,8 @@ def run_fact_source(args: argparse.Namespace, collection: FactCollection) -> int
     source = fact_source_from_args(args, args.source_kind, collection)
     current = fact.get("sources")
     sources = [*current, source] if isinstance(current, list) else [source]
-    path = save_fact(collection, {**fact, "sources": sources}, previous=previous, write=args.write)
+    path = save_fact(
+        collection, {**fact, "sources": sources}, previous=previous, write=args.write, before=before
+    )
     print_fact_saved("source", path, write=args.write)
     return 0

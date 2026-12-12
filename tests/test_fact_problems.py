@@ -42,3 +42,11 @@ def test_each_family_of_problem_is_reported() -> None:
         "sources[0].kind: must be one of document, statute, ruling, url, message, attestation"
         in got
     )
+
+
+def test_notes_and_links_must_be_lists_of_strings() -> None:
+    problems = fact_problems(
+        sample_verified_fact() | {"notes": [1], "links": "u"}, sample_fact_collection()
+    )
+    assert "notes[0]: must be a string" in problems
+    assert "links: must be a list of strings" in problems

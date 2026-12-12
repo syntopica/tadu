@@ -33,3 +33,22 @@ def test_a_fact_without_sources(fact_repo: Path, capsys: pytest.CaptureFixture[s
     capsys.readouterr()
     assert main(["fact", "check", path.stem, "--dir", str(directory)]) == 0
     assert capsys.readouterr().out == "tadu fact check: no sources\n"
+
+
+def test_an_unreadable_fact_file_is_exit_one(
+    fact_repo: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    directory = fact_dir(fact_repo)
+    main([*fact_add_argv(directory), "--write"])
+    path = next((directory / "open").glob("f-*.json"))
+    capsys.readouterr()
+    real = Path.open
+
+    def unreadable(self: Path, *args: object, **kwargs: object) -> object:
+        if self == path and kwargs.get("newline") == "":
+            raise PermissionError(13, "Permission denied")
+        return real(self, *args, **kwargs)  # type: ignore[call-overload]
+
+    monkeypatch.setattr(Path, "open", unreadable)
+    assert main(["fact", "check", path.stem, "--dir", str(directory)]) == 1
+    assert "could not be read" in capsys.readouterr().err

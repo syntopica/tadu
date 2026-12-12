@@ -41,3 +41,16 @@ def test_outside_git_is_exit_two(tmp_path: Path, capsys: pytest.CaptureFixture[s
     assert err.count("\n") == 1
     assert "git checkout" in err
     assert not (tmp_path / "facts").exists()
+
+
+def test_losing_the_race_to_create_the_manifest_is_exit_two(
+    fact_repo: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def lost(target: Path, _text: str) -> None:
+        raise FileExistsError(17, "File exists", str(target))
+
+    monkeypatch.setattr("tadu.run_fact_init.create_file_exclusively", lost)
+    assert main(["fact", "init", "--dir", str(fact_repo / "raced"), "--write"]) == 2
+    err = capsys.readouterr().err
+    assert err.count("\n") == 1
+    assert "tadu-facts.json already exists" in err
