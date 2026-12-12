@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 from typing import TYPE_CHECKING
 
 from tadu.fact_collection_error import FactCollectionError
@@ -16,15 +15,15 @@ if TYPE_CHECKING:
     from tadu.fact_collection import FactCollection
 
 
-def repository_collections(top: Path) -> tuple[FactCollection, ...]:
-    """The collections under `top`, by manifest path; a manifest that does not load is skipped.
+def repository_collections(top: Path) -> tuple[tuple[FactCollection, ...], tuple[str, ...]]:
+    """The collections under `top`, by manifest path, and one warning per manifest skipped.
 
-    Each skipped manifest costs one warning line on stderr, so one bad manifest hides no other.
+    A manifest that does not load is skipped, so one bad manifest hides no other.
     """
-    found = []
+    found, warnings = [], []
     for manifest in find_fact_manifests(top):
         try:
             found.append(load_fact_collection(manifest))
         except (FactCollectionError, NewerFormatError) as error:
-            print(f"tadu fact: warning: skipped {manifest}: {error}", file=sys.stderr)
-    return tuple(found)
+            warnings.append(f"tadu fact: warning: skipped {manifest}: {error}")
+    return tuple(found), tuple(warnings)

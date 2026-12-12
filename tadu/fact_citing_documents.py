@@ -23,7 +23,7 @@ def fact_citing_documents(
 
     A file is scanned when a `scan` glob of a collection matches it and no `scan_exclude` of
     that collection does (globs read from `top`). Files over 2 MB, unreadable or not UTF-8 are
-    skipped here; doctor reports them. Allow markers are not citations.
+    skipped here, and so is a path that leaves `top` through a symlink; doctor reports them. Allow markers are not citations.
     """
     names = list_checkout_files(top)
     scanned = {
@@ -37,6 +37,8 @@ def fact_citing_documents(
     for name in scanned:
         path = top / name
         try:
+            if not path.resolve().is_relative_to(top.resolve()):
+                continue
             if not path.is_file() or path.stat().st_size > _MAX_BYTES:
                 continue
             text = path.read_text(encoding="utf-8")

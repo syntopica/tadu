@@ -26,17 +26,18 @@ def test_default_shows_current_retracted_and_claimed(
     assert main(["fact", "list", "--dir", str(repo / "facts")]) == 0
     captured = capsys.readouterr()
     lines = captured.out.splitlines()
-    assert [line.split()[0] for line in lines] == [B, CLAIMED, C]
+    assert [line.split()[0] for line in lines] == [B, D, CLAIMED, C]
     assert " current housing/a/" in lines[0]
-    assert " retracted tax/c/" in lines[2]
-    assert lines[1].endswith("[attested]")
+    assert " retracted tax/c/" in lines[3]
+    assert " stale housing/d/" in lines[1]
+    assert lines[2].endswith("[attested]")
     assert "skipped" in captured.err
     assert "other/tadu-facts.json" in captured.err
     assert captured.err.count("\n") == 1
 
 
 def test_status_options_topic_and_subject(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    assert listed(repo, "--current", capsys=capsys) == [B, C]
+    assert listed(repo, "--current", capsys=capsys) == [B, D, C]
     assert listed(repo, "--stale", capsys=capsys) == [D]
     assert listed(repo, "--claimed", capsys=capsys) == [CLAIMED]
     assert listed(repo, "--stale", "--claimed", capsys=capsys) == [D, CLAIMED]
@@ -51,8 +52,8 @@ def test_json_is_the_stored_objects_with_status_sorted_by_id(
     capsys.readouterr()
     assert main(["fact", "list", "--dir", str(repo), "--json"]) == 0
     objects = json.loads(capsys.readouterr().out)
-    assert [o["id"] for o in objects] == [B, C, CLAIMED]
-    assert [o["status"] for o in objects] == ["current", "retracted", "claimed"]
+    assert [o["id"] for o in objects] == [B, C, D, CLAIMED]
+    assert [o["status"] for o in objects] == ["current", "retracted", "stale", "claimed"]
     assert objects[0]["title"] == "The housing authority's letter was received"
 
 

@@ -5,26 +5,29 @@ from __future__ import annotations
 import json
 from typing import TYPE_CHECKING
 
-from tadu.build_fact_index import build_fact_index
 from tadu.fact_line import fact_line
 from tadu.fact_status import fact_status
-from tadu.repository_collections import repository_collections
+from tadu.repository_fact_index import repository_fact_index
 
 if TYPE_CHECKING:
     import argparse
     from pathlib import Path
 
-_DEFAULT = ("current", "retracted", "claimed")
-_BY_FLAG = {"current": ("current", "retracted"), "stale": ("stale",), "claimed": ("claimed",)}
+_DEFAULT = ("current", "stale", "retracted", "claimed")
+_BY_FLAG = {
+    "current": ("current", "stale", "retracted"),
+    "stale": ("stale",),
+    "claimed": ("claimed",),
+}
 
 
 def run_fact_list(args: argparse.Namespace, top: Path) -> int:
     """Print the facts of every collection of the checkout, by topic, subject, predicate, date.
 
-    Without a status option: current (a retraction labelled `retracted`) and claimed.
-    `--current` also shows retractions. `--json` prints the stored objects plus `status`, by id.
+    Without a status option: current (a stale or retracted one labelled so) and claimed.
+    `--current` is the same without claimed facts. `--json` prints the stored objects plus `status`, by id.
     """
-    index = build_fact_index(repository_collections(top))
+    index = repository_fact_index(top)
     chosen = tuple(s for flag, found in _BY_FLAG.items() if getattr(args, flag) for s in found)
     wanted = chosen or _DEFAULT
     rows = [

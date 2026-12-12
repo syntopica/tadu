@@ -831,15 +831,18 @@ unknown or ambiguous id, a newer format).
   source); `fact drop ID --resolution TEXT` closes one that no longer matters. Neither seals.
 - `fact list [--current] [--stale] [--claimed] [--topic T] [--subject S] [--json]` reads every
   collection of the checkout (`--dir` is any directory of it, default `.`; a manifest that does not
-  load is skipped with one warning on stderr). Without a status option it shows current facts,
-  retractions (labelled `retracted`) and claimed facts; `--current` shows current facts and
-  retractions, `--stale` and `--claimed` the stale and claimed ones, and options combine. A line
+  load is skipped with one warning on stderr). A stale fact is a current one past its review date, so
+  without a status option it shows current facts (stale ones labelled `stale`, retractions
+  `retracted`) and claimed facts; `--current` shows the same without claimed facts, `--stale` only
+  stale facts, `--claimed` only claimed ones, and options combine. A line
   gives id, status, topic/subject/predicate, value, date, `verified_by`, and `[attested]` for a fact
   that rests on an attestation. Sorted by topic, subject, predicate and date. `--json` prints the
   stored objects plus `status`, sorted by id.
 - `fact show ID` prints one fact, its statement, its successors and predecessor, and the
   `path:line` of each `[[fact:ID]]` citation in the files the collections' `scan` globs select
-  (relative to the checkout root, minus `scan_exclude`; files over 2 MB or not UTF-8 are skipped).
+  (relative to the checkout root, minus `scan_exclude`; files over 2 MB, not UTF-8 or reached
+  through a symlink that leaves the checkout are skipped). A hit in a file whose first line is
+  `<!-- tadu:frozen -->` is listed and marked `(frozen)`.
 - `fact cite ID` prints `[[fact:<full id>]]`. An unknown or ambiguous id (candidates listed) is
   exit 2. These three read only and take no lock.
 - Rerunning `verify`, `refute` or `drop` finishes a move that stopped half-way (the fact in both

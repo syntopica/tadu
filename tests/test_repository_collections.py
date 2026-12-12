@@ -10,7 +10,7 @@ from tadu.repository_collections import repository_collections
 GOOD = json.dumps({"tadu": 2, "record": "fact", "topics": {}, "predicates": {}})
 
 
-def test_a_bad_manifest_is_skipped_with_one_warning(
+def test_a_bad_manifest_is_skipped_with_one_warning_returned(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = git_repo(tmp_path)
@@ -23,9 +23,9 @@ def test_a_bad_manifest_is_skipped_with_one_warning(
             "d/tadu-facts.json": GOOD,
         },
     )
-    found = repository_collections(root)
+    found, err = repository_collections(root)
     assert [c.directory.name for c in found] == ["a", "d"]
-    err = capsys.readouterr().err.splitlines()
+    assert capsys.readouterr().err == ""
     assert len(err) == 2
     assert "b/tadu-facts.json" in err[0]
     assert "upgrade tadu" in err[1]

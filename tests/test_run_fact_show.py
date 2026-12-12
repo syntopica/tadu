@@ -46,6 +46,12 @@ def test_a_citation_by_prefix_and_an_uncited_fact(
     assert not any(line.startswith("cited by") for line in lines)
 
 
+def test_a_hit_in_a_frozen_file_is_marked(repo: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    (repo / "reports" / "old.md").write_text(f"<!-- tadu:frozen -->\n[[fact:{B}]]\n")
+    (repo / "reports" / "bin.md").write_bytes(b"\xff")
+    assert "cited by: reports/old.md:2 (frozen)" in show(repo, B, capsys)
+
+
 def test_unknown_and_ambiguous_ids_are_scope_errors(
     repo: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

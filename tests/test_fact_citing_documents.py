@@ -45,3 +45,18 @@ def test_scan_globs_exclusions_and_skips(repo: Path, tmp_path: Path) -> None:
 
 def test_a_collection_without_scan_scans_nothing(repo: Path, tmp_path: Path) -> None:
     assert fact_citing_documents(build_fact_index((tree(tmp_path, [fact(A)]),)), repo, A) == ()
+
+
+def test_a_symlink_that_leaves_the_checkout_is_skipped(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "repo")
+    outside = tmp_path / "outside.md"
+    outside.write_text(f"[[fact:{A}]]\n")
+    (root / "reports").mkdir()
+    (root / "reports" / "link.md").symlink_to(outside)
+    (root / "reports" / "inside.md").write_text(f"[[fact:{A}]]\n")
+    (root / "reports" / "alias.md").symlink_to("inside.md")
+    commit(root, {}, "links")
+    (tmp_path / "t").mkdir()
+    index = build_fact_index((replace(tree(tmp_path / "t", [fact(A)]), scan=("reports/*.md",)),))
+    found = fact_citing_documents(index, root, A)
+    assert [p.name for p, _ in found] == ["alias.md", "inside.md"]
