@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from fact_history_repo import HistoryRepo
 from git_repo import commit, git_repo
 from sample_fact_repo import MANIFEST
 from sample_fact_tree import A, fact
@@ -44,3 +45,8 @@ def test_manifest_stale_evidence_and_file_findings_sorted(repo: Path) -> None:
 
 def test_a_checkout_without_collections_has_none(tmp_path: Path) -> None:
     assert checkout_fact_findings(git_repo(tmp_path), TODAY) == ()
+
+
+def test_history_findings_join_the_checkout_findings(shared_history_repo: HistoryRepo) -> None:
+    found = checkout_fact_findings(shared_history_repo.root, TODAY)
+    assert sum(f.code == "V007" for f in found) == 4

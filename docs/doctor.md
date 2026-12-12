@@ -234,7 +234,7 @@ entries and attach one entry's `Evidence:` to the other.
 
 `doctor` reads each git checkout's fact collections once, apart from the task checks. A checkout
 that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets no task findings
-such as `T001`. Warnings alone exit `0`, so V009 (evidence missing on this machine), V010 and the
+such as `T001`. Warnings alone exit `0`, so V009 (evidence missing on this machine), V010, V016 (shallow history) and the
 stale warnings do not fail a run. A fact file that is unreadable or invalid (V001) or from a newer
 version (V002) is checked no further. Evidence findings (V008 to V010, V019, V020) cover verified
 facts; `tadu fact check` covers claimed ones.
@@ -243,12 +243,14 @@ facts; `tadu fact check` covers claimed ones.
 | ---- | -------- | ------- |
 | K001 | error | `tadu-facts.json` is unreadable or invalid, or written by a newer tadu |
 | K002 | error | a collection sits inside `todo/` or another collection, or holds a task backlog |
+| K003 | error | a predicate's type changed while verified facts use it |
 | V001 | error | a fact file is not JSON, has the wrong envelope, or breaks the state rules |
 | V002 | warning | a fact file from a newer version: read, never rewritten |
 | V003 | warning | a fact file is not in canonical form; `tadu fmt` rewrites it when its seal stays the same |
 | V004 | error | a fact file's name differs from its id, or it is in the wrong folder for its state |
 | V005 | error | a topic or predicate is not declared, or the value has the wrong type |
 | V006 | error | a verified fact's seal does not match its content |
+| V007 | error | a committed verified fact was changed, deleted or reopened, in a later commit or in the working tree; the message names the first commit |
 | V008 | error | a document source's hash differs from the file |
 | V009 | warning | a document source's file, or its evidence root, is missing on this machine |
 | V010 | warning | a quote could not be checked (format not readable, no text layer, no `pdftotext`), or a seal algorithm is unknown |
@@ -257,6 +259,7 @@ facts; `tadu fact check` covers claimed ones.
 | V013 | warning | a current fact is past its review date |
 | V014 | warning | a fact has been claimed longer than `claimed_stale_after_days` |
 | V015 | warning | a line of a fact file looks like a secret; the value is never printed |
+| V016 | warning | git history is shallow or absent: the history check is skipped for the collection |
 | V017 | error | a `null` value without `supersedes` and sources |
 | V018 | error | the same fact is in `open/` and `closed/`: a close stopped halfway; run it again |
 | V019 | error | a checkable quote is not found in its document, or not on its page |

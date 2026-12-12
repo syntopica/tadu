@@ -17,4 +17,4 @@ def test_doctor_docs_list_every_code_the_cli_can_emit() -> None:
     docs = (REPO_ROOT / "docs" / "doctor.md").read_text(encoding="utf-8")
     documented = set(re.findall(r"^\| ([A-Z]\d{3}) \|", docs, re.MULTILINE))
     assert emitted_codes() == documented
-    assert len(documented) == 83
+    assert len(documented) == 86

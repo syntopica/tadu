@@ -53,8 +53,8 @@ def test_fact_only_repo_doctor_has_no_task_findings(
 ) -> None:
     repo = Path(shutil.copytree(templates["fact_only"], tmp_path / "repo"))
     result = run_golden(repo, ["doctor", "."])
-    assert (result.exit, result.stdout, result.stderr) == (0, "", "")
-    assert "T001" not in result.stdout
+    assert (result.exit, result.stderr) == (0, "")
+    assert [line.split()[2] for line in result.stdout.splitlines()] == ["V016"]
 
 
 def test_a_repository_with_neither_keeps_its_t001_golden(tmp_path: Path) -> None:
