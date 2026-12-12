@@ -32,7 +32,9 @@ def fact_state_problems(fact: dict[str, object]) -> tuple[str, ...]:
         if k in fact and not is_fact_date(fact[k])
     ]
     by = fact.get("verified_by")
-    if "verified_by" in fact and not (isinstance(by, str) and by and not by.startswith("agent:")):
+    if "verified_by" in fact and not (
+        isinstance(by, str) and by.strip() and not by.lower().startswith("agent:")
+    ):
         out.append("verified_by: must be a person, never agent:<name>")
     seal = fact.get("seal")
     if "seal" in fact and not (isinstance(seal, str) and _SEAL.fullmatch(seal)):

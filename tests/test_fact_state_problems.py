@@ -79,3 +79,10 @@ def test_dates_and_resolution_shape() -> None:
         "closed: must be a real day YYYY-MM-DD",
         "resolution: must be one non-empty line",
     )
+
+
+@pytest.mark.parametrize("by", ["Agent:x", "AGENT:y", " "])
+def test_verifier_variants_refused(by: str) -> None:
+    assert fact_state_problems({**sample_verified_fact(), "verified_by": by}) == (
+        "verified_by: must be a person, never agent:<name>",
+    )

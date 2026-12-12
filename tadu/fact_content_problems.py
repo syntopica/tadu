@@ -22,12 +22,14 @@ def fact_content_problems(fact: dict[str, object], collection: FactCollection) -
         out.append(f"state: must be one of {', '.join(_STATES)}")
     if "record" in fact and fact["record"] != "fact":
         out.append("record: must be fact")
-    if "topic" in fact and fact["topic"] not in collection.topics:
+    topic = fact.get("topic")
+    if "topic" in fact and not (isinstance(topic, str) and topic in collection.topics):
         out.append("topic: not declared in the collection")
     subject = fact.get("subject")
     if "subject" in fact and not (isinstance(subject, str) and LABEL_PATTERN.fullmatch(subject)):
         out.append("subject: must be a slug: lowercase letters, digits and hyphens")
-    predicate = collection.predicates.get(str(fact.get("predicate")))
+    name = fact.get("predicate")
+    predicate = collection.predicates.get(name) if isinstance(name, str) else None
     if "predicate" in fact and predicate is None:
         out.append("predicate: not declared in the collection")
     value = fact.get("value")

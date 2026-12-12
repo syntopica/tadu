@@ -16,7 +16,7 @@ _SHA = re.compile(r"[0-9a-f]{64}")
 def source_problems(source: dict[str, object]) -> tuple[str, ...]:
     """Problems named by the key path inside the source, such as `quote: required`."""
     kind = source.get("kind")
-    if kind not in FACT_SOURCE_FIELDS:
+    if not (isinstance(kind, str) and kind in FACT_SOURCE_FIELDS):
         return (f"kind: must be one of {', '.join(FACT_SOURCE_FIELDS)}",)
     out = [
         f"{k}: required" for k in FACT_SOURCE_FIELDS[str(kind)] if not is_filled_text(source.get(k))
@@ -34,10 +34,11 @@ def source_problems(source: dict[str, object]) -> tuple[str, ...]:
         out.append("channel: must be mail or chat")
     if is_filled_text(source.get("sha256")) and not _SHA.fullmatch(str(source["sha256"])):
         out.append("sha256: must be 64 lowercase hex digits")
+    is_hashed = is_filled_text(source.get("path")) and is_filled_text(source.get("sha256"))
     if "checks" in source:
         out += (
             document_checks_problems(source["checks"])
-            if kind == "document"
+            if kind == "document" or (kind == "ruling" and is_hashed)
             else ["checks: only on a document source"]
         )
     return tuple(out)

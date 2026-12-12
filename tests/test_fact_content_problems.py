@@ -46,3 +46,10 @@ def test_null_needs_supersedes_and_sources() -> None:
     assert _problems(value=None, supersedes=FACT_ID, sources=[]) == (
         "value: null needs supersedes and sources",
     )
+
+
+@pytest.mark.parametrize("bad", [["housing"], {"a": 1}, 3, None])
+def test_unhashable_or_odd_topic_and_predicate_give_problems(bad: object) -> None:
+    got = _problems(topic=bad, predicate=bad)
+    assert "topic: not declared in the collection" in got
+    assert "predicate: not declared in the collection" in got

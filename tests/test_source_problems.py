@@ -69,3 +69,23 @@ def test_checks_shapes() -> None:
     assert source_problems(
         {"kind": "attestation", "by": "a", "date": "2026-01-01", "quote": "q", "checks": {}}
     ) == ("checks: only on a document source",)
+
+
+def test_unhashable_kind_is_a_problem() -> None:
+    assert source_problems({"kind": ["document"]})[0].startswith("kind: must be one of")
+
+
+def test_checks_on_a_hashed_ruling_only() -> None:
+    checks = {"hash": "ok", "quote": "found"}
+    ruling: dict[str, object] = {
+        "kind": "ruling",
+        "court": "c",
+        "date": "2026-01-01",
+        "number": "7",
+    }
+    hashed = {**ruling, "path": "r.pdf", "sha256": "c" * 64, "checks": checks}
+    assert source_problems(hashed) == ()
+    assert source_problems({**hashed, "checks": {"hash": "no", "quote": "found"}}) == (
+        "checks.hash: must be ok",
+    )
+    assert source_problems({**ruling, "checks": checks}) == ("checks: only on a document source",)
