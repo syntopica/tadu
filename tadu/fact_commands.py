@@ -8,4 +8,7 @@ FACT_COMMANDS: dict[str, str] = {
     "source": "run_fact_source",
     "set": "run_fact_set",
     "check": "run_fact_check",
+    "verify": "run_fact_verify",
+    "refute": "run_fact_close",
+    "drop": "run_fact_close",
 }

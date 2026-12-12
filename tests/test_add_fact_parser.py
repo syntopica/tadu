@@ -22,3 +22,26 @@ def test_a_subcommand_is_required() -> None:
     with pytest.raises(SystemExit) as stopped:
         parser.parse_args(["fact"])
     assert stopped.value.code == 2
+
+
+def test_verify_refute_and_drop_parse() -> None:
+    parser, _ = build_parser(None)
+    args = parser.parse_args(["fact", "verify", "f-1", "--by", "owner", "--write"])
+    assert (args.fact_command, args.fact_id, args.by, args.write) == (
+        "verify",
+        "f-1",
+        "owner",
+        True,
+    )
+    args = parser.parse_args(["fact", "refute", "f-1", "--as", "o", "--resolution", "wrong"])
+    assert (args.fact_command, args.by, args.resolution, args.dir) == (
+        "refute",
+        "o",
+        "wrong",
+        "facts",
+    )
+    assert (
+        parser.parse_args(["fact", "drop", "f-1", "--by", "o", "--resolution", "r"]).write is False
+    )
+    with pytest.raises(SystemExit):
+        parser.parse_args(["fact", "verify", "f-1"])

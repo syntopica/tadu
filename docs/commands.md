@@ -820,6 +820,18 @@ unknown or ambiguous id, a newer format).
 - `fact set ID key=value ...` changes keys of a claimed fact (list keys take a JSON array).
 - `fact check ID` prints one line per source (index, kind, hash, quote, reason, problem code) and
   writes nothing.
+- `fact verify ID --by PERSON` seals a claimed fact and moves it to `closed/`. It re-runs the checks
+  and refuses (exit 1) when a document's hash differs (V008), its file is missing or outside its
+  root (V009, V020) or its quote is not found (V019), when the fact has no source, when PERSON is
+  blank or `agent:<name>` (a person must verify), or when `supersedes` does not name a current
+  verified fact of the same subject and predicate. It records `checks` on every document and every
+  ruling with a path and hash; a quote that cannot be checked (no `pdftotext`, V010) is recorded as
+  `unchecked` with its reason. `verified` is today and `seal` covers the final content.
+- `fact refute ID --by PERSON --resolution TEXT` closes a claimed fact shown false (it needs at
+  least one source); `fact drop ID --by PERSON --resolution TEXT` closes one that no longer matters.
+  Neither seals. Both check PERSON as `verify` does; the format keeps no key for who closed a fact.
+- Rerunning `verify`, `refute` or `drop` finishes a move that stopped half-way (the fact in both
+  `open/` and `closed/`) and changes nothing else.
 
 `--by` (also `--as`) is declared attribution: tadu cannot authenticate who ran the command.
 
