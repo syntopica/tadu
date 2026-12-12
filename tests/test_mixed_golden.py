@@ -32,7 +32,12 @@ def mixed_copy(tmp_path: Path, templates: dict[str, Path]) -> Callable[[], Path]
 
 
 def without_facts(text: str) -> str:
-    return "".join(line for line in text.splitlines(keepends=True) if "facts/" not in line)
+    kept = (
+        line
+        for line in text.splitlines(keepends=True)
+        if "facts/" not in line and not line.startswith("Facts ")
+    )
+    return "".join(kept)
 
 
 @pytest.mark.parametrize("case", COMMANDS)
@@ -43,6 +48,8 @@ def test_mixed_repo_matches_the_format2_golden(case: str, mixed_copy: Callable[[
     golden = json.loads((GOLDEN / f"format2__{case}.json").read_text(encoding="utf-8"))
     assert result["exit"] == golden["exit"]
     assert without_facts(masked(result["stdout"], repo)) == golden["stdout"]
+    if case == "prime":
+        assert result["stdout"].count("\nFacts ") == 1
     assert masked(result["stderr"], repo) == golden["stderr"]
     tree = {k: v for k, v in result["tree"].items() if not k.startswith("facts/")}
     assert tree == golden["tree"]

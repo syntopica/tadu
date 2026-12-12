@@ -6,11 +6,14 @@ import io
 import sys
 from typing import TYPE_CHECKING
 
+from tadu.fact_tool_call import fact_tool_call
+from tadu.fact_tools import FACT_TOOLS
 from tadu.mcp_call import mcp_call
 from tadu.mcp_serve import mcp_serve
 from tadu.operation_host import OperationHost
 from tadu.operation_tools import operation_tools
 from tadu.scope import Scope
+from tadu.scope_has_facts import scope_has_facts
 
 if TYPE_CHECKING:
     import argparse
@@ -31,5 +34,13 @@ def run_mcp(args: argparse.Namespace, main: Callable[[list[str]], int]) -> int:
         out.flush()
 
     tools = operation_tools(args.allow)
-    mcp_serve(source, write, tools, lambda name, arguments: mcp_call(name, arguments, host))
+    if scope_has_facts(host.scope):
+        tools = {**tools, **FACT_TOOLS}
+
+    def call(name: str, arguments: object) -> dict[str, object]:
+        if name in FACT_TOOLS:
+            return fact_tool_call(name, arguments, host)
+        return mcp_call(name, arguments, host)
+
+    mcp_serve(source, write, tools, call)
     return 0

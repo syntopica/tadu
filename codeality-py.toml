@@ -20,6 +20,7 @@ data = [
   "tadu/agent_rule_files.py",
   "tadu/actor_pattern.py",
   "tadu/fact_folder.py",
+  "tadu/fact_tools.py",
   "tadu/fact_evidence_severity.py",
   "tadu/fact_commands.py",
   "tadu/fact_list_keys.py",

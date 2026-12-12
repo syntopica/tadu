@@ -521,6 +521,11 @@ or due by tomorrow (`urgent`), then the commands of the workflow for the backlog
 rule block `sync` writes, it is computed from the backlog each time. Takes repository paths or
 `--workspace`, and `--person`.
 
+On a checkout that holds [fact](#fact) collections it then prints one line per collection, sorted by
+directory: `Facts <name> (<dir>): N current, N retracted, N stale, N claimed.` and the command
+`tadu fact list --current --dir <dir>` to read them. A checkout without a collection prints nothing
+more.
+
 ## similar
 
 ```bash
@@ -799,7 +804,9 @@ Each option can also be set in a [config file](workspace-and-board.md#config-fil
 Serve the commands as [Model Context Protocol](https://modelcontextprotocol.io) tools over
 standard input and output: the reading ones by default, and the writing ones with `--allow write`
 (or `admin`, as for `board`). Takes repository paths or `--workspace`. Tool calls ignore config
-files (they run with `--no-config`). See
+files (they run with `--no-config`). When a checkout of the scope holds a fact collection it also
+offers the read-only tools `fact_list` (`current`, `stale`, `claimed`, `topic`, `subject`) and
+`fact_show` (`id`), which run in the server's working directory. See
 [agents.md](agents.md#mcp-server).
 
 ## fact
