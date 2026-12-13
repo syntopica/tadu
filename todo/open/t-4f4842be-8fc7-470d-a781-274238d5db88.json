@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-4f4842be-8fc7-470d-a781-274238d5db88",
+  "title": "Keep the gate's pytest run clear of its 60 s budget",
+  "state": "pending",
+  "category": "general",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-13",
+  "notes": [
+    "2026-12-13: the pre-push gate ran pytest in 59.89 s against the 60 s budget in codeality-py.toml (push of b7a38f6 and 9f0085b); a standalone run took 49.74 s, so a slightly busier machine fails the push. Smallest next step: read the --durations=10 output and speed up or batch the slowest tests."
+  ]
+}
