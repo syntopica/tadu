@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-75a63061-41a3-4a41-9e8e-98eb3535f97b",
+  "title": "Reject a nonexistent repository root in tadu add instead of treating it as a TODO.md backlog",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-13",
+  "created_by": "agent:claude",
+  "notes": [
+    "2026-12-13, seen in ~/p/gestoria (format 2): an unsplit zsh variable passed \"--category x --write\" as one positional path; tadu add answered \"a TODO.md backlog takes no --type\", which points at the wrong cause and does not name the path. Repro in an empty dir: tadu add --title t --type data \"--category x --write\". Smallest fix: error \"repository root not found: <path>\" when a positional path does not exist."
+  ],
+  "done_when": [
+    "tadu add with a missing root path exits non-zero naming the path"
+  ]
+}
