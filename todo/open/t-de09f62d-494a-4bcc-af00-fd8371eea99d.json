@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-de09f62d-494a-4bcc-af00-fd8371eea99d",
+  "title": "Let tadu fact list filter by collection",
+  "state": "pending",
+  "category": "cli",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-13",
+  "notes": [
+    "Observed 2026-12-13 in ~/p/gestoria: `tadu fact list --current --dir facts/vibra-lab` prints all 113 facts of the checkout, Segunda Oportunidad included, because --dir only locates the checkout. The gestoria CLAUDE.md tells agents that command lists the Vibra Lab facts, so a reader states facts from the wrong collection.",
+    "Smallest next step: make --dir pointing at a collection (a directory holding tadu-facts.json) restrict the listing to it, or add --collection; print the collection in --json output."
+  ]
+}
