@@ -19,24 +19,26 @@ if TYPE_CHECKING:
 def fact_citing_documents(
     index: FactIndex, top: Path, fact_id: str
 ) -> tuple[tuple[Path, int], ...]:
-    """`(path under top, line)` of each citation of `fact_id` in a file some collection scans.
+    """`(path, line)` of each citation of `fact_id` in a file some collection scans.
 
     A file is scanned when a `scan` glob of a collection matches it and no `scan_exclude` of
-    that collection does (globs read from `top`). Files over 2 MB, unreadable or not UTF-8 are
-    skipped here, and so is a path that leaves `top` through a symlink; doctor reports them. Allow markers are not citations.
+    that collection does. The path is relative to `top`, or absolute for a file under an evidence
+    root. Files over 2 MB, unreadable or not UTF-8 are
+    skipped here, and so is a path that leaves its base through a symlink; doctor reports them. Allow markers are not citations.
     """
-    scanned = {name for c in index.collections for name in scanned_documents(top, c)}
+    scanned = {d for c in index.collections for d in scanned_documents(top, c)}
     found: set[tuple[Path, int]] = set()
-    for name in scanned:
+    for base, name in scanned:
+        shown = name if base == top else base / name
         try:
-            path = checkout_document_path(top, name)
+            path = checkout_document_path(base, name)
             if path is None or path.stat().st_size > MAX_DOCUMENT_BYTES:
                 continue
             text = path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
             continue
         found.update(
-            (name, line)
+            (shown, line)
             for line, id_text, allow in find_citations(text)
             if not allow and resolve_fact_id(index, id_text) == fact_id
         )

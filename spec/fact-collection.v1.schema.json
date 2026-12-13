@@ -98,7 +98,7 @@
       }
     },
     "scan": {
-      "description": "Globs, relative to the checkout root, of documents read for citations and tripwires: not starting with / or ~, no .. segment.",
+      "description": "Globs of documents read for citations and tripwires: relative to the checkout root, or `<root>:<glob>` relative to a declared evidence root; not starting with / or ~, no .. segment.",
       "type": "array",
       "items": {
         "type": "string",

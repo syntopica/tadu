@@ -71,3 +71,19 @@ def test_a_symlink_loop_is_skipped(tmp_path: Path) -> None:
     (tmp_path / "t").mkdir()
     index = build_fact_index((replace(tree(tmp_path / "t", [fact(A)]), scan=("reports/*.md",)),))
     assert fact_citing_documents(index, root, A) == ()
+
+
+def test_a_file_under_an_evidence_root_is_shown_by_its_full_path(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "repo")
+    archive = tmp_path / "archive"
+    (archive / "dossier").mkdir(parents=True)
+    (archive / "dossier" / "r.md").write_text(f"x\n[[fact:{A}]]\n")
+    (archive / "dossier" / "leak.md").symlink_to(tmp_path / "repo")
+    (tmp_path / "t").mkdir()
+    collection = replace(
+        tree(tmp_path / "t", [fact(A)]),
+        evidence_roots={"archive": archive},
+        scan=("archive:dossier/*.md",),
+    )
+    found = fact_citing_documents(build_fact_index((collection,)), root, A)
+    assert found == ((archive / "dossier" / "r.md", 2),)

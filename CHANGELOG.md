@@ -17,6 +17,9 @@
   current, tripwire sentences); `prime` and the MCP server (`fact_list`, `fact_show`) read
   collections. A repository without a collection behaves exactly as before. See
   [facts-format.md](spec/facts-format.md) and its JSON schemas.
+- A fact collection's `scan` and `scan_exclude` accept `<root>:<glob>`, which reads documents under
+  a declared evidence root, so `doctor` and `fact show` check reports kept outside the checkout
+  or ignored by git.
 
 ### Changed
 

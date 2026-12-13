@@ -41,7 +41,7 @@ The file name is the fact id. Facts are never archived and never read through a 
   },
   "claimed_stale_after_days": 14,
   "evidence_roots": { "archive": "~/archive" },
-  "scan": ["reports/**/*.md"],
+  "scan": ["reports/**/*.md", "archive:dossier/**/*.md"],
   "scan_exclude": ["reports/old/**"]
 }
 ```
@@ -55,7 +55,7 @@ The file name is the fact id. Facts are never archived and never read through a 
 | `predicates` | required; name to `{value, values?, stale_after_days?}`. `value` is `bool`, `date`, `money`, `number`, `text` or `enum` (which needs `values`, a list of strings). A fact must use a declared predicate. A predicate's type may not change once a verified fact uses it (K003). |
 | `claimed_stale_after_days` | default 14; the V014 threshold |
 | `evidence_roots` | name to directory; `~` expands. An evidence path resolves inside its root, symlinks included; one that escapes it is V020. |
-| `scan`, `scan_exclude` | globs, relative to the checkout root, of the documents read for citations and tripwires |
+| `scan`, `scan_exclude` | globs of the documents read for citations and tripwires. A plain glob is relative to the checkout root and matches what git lists there. `<root>:<glob>` is relative to that evidence root and matches any file under it, ignored by git or outside the checkout; the root must be declared (K001), the walk does not enter symlinked folders, and a file whose target leaves the root is skipped. A `scan_exclude` entry applies to the entries of the same root. A root missing on this machine matches nothing. |
 
 Any other key is K001, except `x-` keys.
 

@@ -23,21 +23,21 @@ if TYPE_CHECKING:
 
 
 def fact_document_findings(top: Path, index: FactIndex, today: date) -> tuple[Finding, ...]:
-    """D001 to D006 for every file some collection scans, each file read once.
+    """D001 to D006 for every file some collection scans, in the checkout or an evidence root.
 
     A frozen file is skipped whole. Citations resolve against every collection; a tripwire fires
     only for a fact of a collection that scans the file.
     """
-    owners: dict[Path, list[int]] = {}
+    owners: dict[tuple[Path, Path], list[int]] = {}
     for number, collection in enumerate(index.collections):
-        for name in scanned_documents(top, collection):
-            owners.setdefault(name, []).append(number)
+        for document in scanned_documents(top, collection):
+            owners.setdefault(document, []).append(number)
     wires = [fact_tripwires(index, c, today) for c in index.collections]
     found: list[Finding] = []
-    for name, numbers in owners.items():
-        shown = str(top / name)
+    for (base, name), numbers in owners.items():
+        shown = str(base / name)
         try:
-            path = checkout_document_path(top, name)
+            path = checkout_document_path(base, name)
             if path is None or is_frozen_document(path):
                 continue
             if path.stat().st_size > MAX_DOCUMENT_BYTES:

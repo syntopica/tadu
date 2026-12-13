@@ -76,6 +76,8 @@ def test_x_keys_and_stale_days_override(tmp_path: Path) -> None:
         ({"claimed_stale_after_days": 0}, "claimed_stale_after_days"),
         ({"evidence_roots": {"a": 1}}, "evidence_roots.a"),
         ({"scan": ["/abs"]}, "scan[0]"),
+        ({"scan": ["nowhere:a/*.md"]}, "scan[0]: evidence root nowhere"),
+        ({"scan_exclude": ["nowhere:a/*.md"]}, "scan_exclude[0]: evidence root nowhere"),
         ({"mystery": 1}, "mystery"),
     ],
 )

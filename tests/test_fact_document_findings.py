@@ -184,3 +184,20 @@ def test_a_hang_prone_tripwire_is_skipped_and_a_long_line_is_cut(tmp_path: Path)
     index = build_fact_index((replace(tree(tmp_path / "f", facts), scan=("docs/*.md",)),))
     found = fact_document_findings(root, index, TODAY)
     assert [(Path(f.path).name, f.code) for f in found] == [("close.md", "D005")]
+
+
+def test_a_report_under_an_evidence_root_is_read(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "r")
+    archive = tmp_path / "archive"
+    (archive / "dossier").mkdir(parents=True)
+    (archive / "dossier" / "report.md").write_text(f"{WAITING}\n[[fact:{D}]]\n")
+    (archive / "dossier" / "frozen.md").write_text(f"<!-- tadu:frozen -->\n{WAITING}\n")
+    (tmp_path / "f").mkdir()
+    collection = replace(
+        tree(tmp_path / "f", [fact(B, tripwires=[SPEC]), fact(D, state="claimed")]),
+        evidence_roots={"archive": archive},
+        scan=("archive:dossier/*.md",),
+    )
+    found = fact_document_findings(root, build_fact_index((collection,)), TODAY)
+    report = str(archive / "dossier" / "report.md")
+    assert [(f.path, f.line, f.code) for f in found] == [(report, 1, "D005"), (report, 2, "D002")]

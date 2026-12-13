@@ -13,6 +13,7 @@ from tadu.read_fact_manifest import read_fact_manifest
 from tadu.read_fact_predicate import read_fact_predicate
 from tadu.read_glob_list import read_glob_list
 from tadu.read_positive_int import read_positive_int
+from tadu.read_scan_roots import read_scan_roots
 from tadu.read_string_map import read_string_map
 
 if TYPE_CHECKING:
@@ -60,6 +61,8 @@ def load_fact_collection(manifest: Path) -> FactCollection:
     roots = read_evidence_roots(strings, problems)
     scan = read_glob_list(raw.get("scan", []), "scan", problems)
     exclude = read_glob_list(raw.get("scan_exclude", []), "scan_exclude", problems)
+    read_scan_roots(scan, "scan", roots, problems)
+    read_scan_roots(exclude, "scan_exclude", roots, problems)
     if problems:
         raise FactCollectionError(manifest, tuple(problems))
     return FactCollection(

@@ -7,16 +7,36 @@ from typing import TYPE_CHECKING
 
 from tadu.glob_matches import glob_matches
 from tadu.list_checkout_files import list_checkout_files
+from tadu.list_root_files import list_root_files
+from tadu.split_scan_entry import split_scan_entry
 
 if TYPE_CHECKING:
     from tadu.fact_collection import FactCollection
 
 
-def scanned_documents(top: Path, collection: FactCollection) -> tuple[Path, ...]:
-    """Paths under `top` that git lists and a `scan` glob matches, less the `scan_exclude` ones."""
-    return tuple(
-        Path(name)
-        for name in list_checkout_files(top)
-        if any(glob_matches(name, g) for g in collection.scan)
-        and not any(glob_matches(name, g) for g in collection.scan_exclude)
-    )
+def scanned_documents(top: Path, collection: FactCollection) -> tuple[tuple[Path, Path], ...]:
+    """`(base, name)` per file a `scan` entry matches and no `scan_exclude` entry of its base does.
+
+    A plain glob lists what git lists under `top`, and `base` is `top`; a `<root>:<glob>` entry
+    walks that evidence root, which is `base`. `name` is relative to `base`; an undeclared root
+    matches nothing.
+    """
+    excludes = [split_scan_entry(g) for g in collection.scan_exclude]
+    checkout: tuple[str, ...] | None = None
+    found: dict[tuple[Path, Path], None] = {}
+    for root, glob in (split_scan_entry(g) for g in collection.scan):
+        if root is None:
+            checkout = list_checkout_files(top) if checkout is None else checkout
+            base, names = top, checkout
+        elif root in collection.evidence_roots:
+            base = collection.directory / collection.evidence_roots[root]
+            names = list_root_files(base, glob)
+        else:
+            continue
+        for name in names:
+            if glob_matches(name, glob) and not any(
+                r == root and glob_matches(name, g) for r, g in excludes
+            ):
+                # keys: two entries matching one file must read it once
+                found[base, Path(name)] = None
+    return tuple(found)
