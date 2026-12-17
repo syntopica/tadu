@@ -242,9 +242,9 @@ New codes. `N` is unused today.
 
 | code | severity | message |
 |---|---|---|
-| N001 | error (proposed) | a finding rests on a fact that was superseded, retracted, refuted or dropped |
+| N001 | error | a finding rests on a fact that was superseded, retracted, refuted or dropped |
 | N002 | warning | a finding rests on a fact past its review date |
-| N003 | error (proposed) | a claimed fact or a check changed since the finding was last reviewed |
+| N003 | error | a claimed fact or a check changed since the finding was last reviewed |
 | N004 | error | a finding names an unknown fact, check or finding, or its `corrects` is a fork or a cycle |
 | K004 | warning | no person rule matches a live fact |
 
@@ -335,7 +335,7 @@ Module layout, text output, option help, and the wording of messages, within the
 
 ## Decisions for the owner
 
-1. Severity of N001 and N003. Proposed: errors.
+1. Severity of N001 and N003. **Decided 2026-12-17: errors.** N002 stays a warning.
 2. Who may record a review. Proposed: a person or an agent, with the name kept in `reviewed_by`. The alternative is to refuse `agent:` names, as `fact verify` does.
 3. Where the migrated records live and which manifests get persons. This depends on private data and is described in the private comparison.
 
