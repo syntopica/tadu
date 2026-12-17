@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-c3f1bef7-da12-4a45-a763-641c42ab88e6",
+  "title": "Add finding and check records, and person rules, to fact collections",
+  "state": "blocked",
+  "category": "format",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-17",
+  "created_by": "agent:claude",
+  "related": [
+    "t-de09f62d-494a-4bcc-af00-fd8371eea99d"
+  ],
+  "blocker": "The owner has to approve the design document before anything is implemented.",
+  "notes": [
+    "Design: docs/superpowers/specs/2026-12-17-findings-checks-and-persons-design.md. Findings are conclusions that rest on facts; doctor asks for a review when a fact under one is superseded, retracted, refuted, dropped, stale or, while claimed, edited. Checks record a question, how to repeat it and the result, \"not found\" included; tadu never runs the stored commands. Persons come from rules in the collection manifest.",
+    "Phases: 0 scope fact list by collection (the related task), 1 finding, 2 check, 3 person rules, 4 migration in the private repository."
+  ],
+  "done_when": [
+    "The acceptance scenarios of the design pass for phases 1 to 3, and a collection that uses none of the new keys or folders gives the same output as before."
+  ]
+}
