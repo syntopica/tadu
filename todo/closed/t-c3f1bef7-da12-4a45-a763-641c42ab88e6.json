@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c3f1bef7-da12-4a45-a763-641c42ab88e6",
   "title": "Add finding and check records, and person rules, to fact collections",
-  "state": "in_progress",
+  "state": "done",
   "category": "format",
   "type": "feature",
   "priority": "normal",
@@ -22,5 +22,10 @@
   ],
   "done_when": [
     "The acceptance scenarios of the design pass for phases 1 to 3, and a collection that uses none of the new keys or folders gives the same output as before."
+  ],
+  "closed": "2026-12-17",
+  "result": "Add finding and check records, and person rules, to fact collections",
+  "evidence": [
+    "codeality-py gate passed with 100% coverage; tests/test_finding_review_flow.py, test_check_flow.py and test_fact_person_flow.py follow the acceptance list of the design; output on two existing collections is byte-identical"
   ]
 }

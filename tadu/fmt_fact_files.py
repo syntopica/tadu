@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.fact_fmt_text import fact_fmt_text
+from tadu.fmt_record_files import fmt_record_files
 from tadu.read_fact_files import read_fact_files
 from tadu.repository_collections import repository_collections
 from tadu.rewrite_fact_file import rewrite_fact_file
@@ -14,7 +15,7 @@ if TYPE_CHECKING:
 
 
 def fmt_fact_files(top: Path, *, write: bool) -> tuple[Path, ...]:
-    """The fact files rewritten (or, without `write`, that would be).
+    """The fact, finding and check files rewritten (or, without `write`, that would be).
 
     FactWriteError when a file changed while tadu worked. Only a file whose normal form, so its seal, stays the same is rewritten; any other is left alone.
     """
@@ -30,4 +31,5 @@ def fmt_fact_files(top: Path, *, write: bool) -> tuple[Path, ...]:
             done.append(file.path)
             if write:
                 rewrite_fact_file(file.path, rewritten, text)
+        done += fmt_record_files(collection, write=write)
     return tuple(done)

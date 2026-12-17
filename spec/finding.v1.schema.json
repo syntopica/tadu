@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/syntopica/tadu/blob/main/spec/finding.v1.schema.json",
+  "title": "tadu finding, envelope version 2",
+  "description": "One conclusion per file: <collection>/findings/<id>.json. Structure only: declared topics and persons, the listed records and the digests are checked by tadu doctor.",
+  "type": "object",
+  "required": [
+    "tadu",
+    "id",
+    "record",
+    "subject",
+    "topic",
+    "statement",
+    "strength",
+    "created",
+    "created_by",
+    "reviewed",
+    "reviewed_by",
+    "seen"
+  ],
+  "properties": {
+    "tadu": {
+      "description": "Envelope version. A tool must not rewrite a file with a higher version than it knows.",
+      "const": 2
+    },
+    "id": {
+      "description": "n- plus a lowercase UUID4; equals the file name.",
+      "type": "string",
+      "pattern": "^n-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "record": {
+      "const": "finding"
+    },
+    "subject": {
+      "description": "Short readable name; need not be unique.",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "topic": {
+      "description": "A topic declared in the manifest.",
+      "type": "string"
+    },
+    "persons": {
+      "description": "Persons declared in the manifest.",
+      "$ref": "#/$defs/texts"
+    },
+    "statement": {
+      "description": "The conclusion in words.",
+      "minItems": 1,
+      "$ref": "#/$defs/texts"
+    },
+    "strength": {
+      "description": "firm, medium and arguable grade a conclusion; risk may go against a person; context decides nothing alone.",
+      "enum": [
+        "firm",
+        "medium",
+        "arguable",
+        "risk",
+        "context"
+      ]
+    },
+    "favours": {
+      "description": "A declared person, or neutral; absent means not stated.",
+      "type": "string"
+    },
+    "facts": {
+      "description": "The facts it rests on; at least one fact or check.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^f-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      }
+    },
+    "checks": {
+      "description": "The checks it rests on.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^c-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      }
+    },
+    "missing": {
+      "description": "What would settle or strengthen it.",
+      "$ref": "#/$defs/texts"
+    },
+    "corrects": {
+      "description": "The recorded finding of the same collection this one replaces.",
+      "type": "string",
+      "pattern": "^n-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "correction": {
+      "description": "What the earlier conclusion said and why it was wrong.",
+      "$ref": "#/$defs/text"
+    },
+    "notes": {
+      "$ref": "#/$defs/texts"
+    },
+    "links": {
+      "$ref": "#/$defs/texts"
+    },
+    "created": {
+      "$ref": "#/$defs/date"
+    },
+    "created_by": {
+      "description": "Person id or agent:<name>.",
+      "$ref": "#/$defs/text"
+    },
+    "reviewed": {
+      "description": "The last day it was compared with everything it rests on.",
+      "$ref": "#/$defs/date"
+    },
+    "reviewed_by": {
+      "description": "Person id or agent:<name>.",
+      "$ref": "#/$defs/text"
+    },
+    "seen": {
+      "description": "Written by tadu: one digest per listed fact and check of what it said at the last review.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[fc]-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$"
+      }
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "facts"
+      ],
+      "properties": {
+        "facts": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "checks"
+      ],
+      "properties": {
+        "checks": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$",
+      "format": "date",
+      "description": "A real calendar date, YYYY-MM-DD. The pattern checks the shape; tadu also rejects impossible days such as 2026-02-30."
+    },
+    "texts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "text": {
+      "type": "string",
+      "pattern": "^[^\\n\\r]*\\S[^\\n\\r]*$",
+      "minLength": 1
+    }
+  }
+}

@@ -20,6 +20,15 @@
 - A fact collection's `scan` and `scan_exclude` accept `<root>:<glob>`, which reads documents under
   a declared evidence root, so `doctor` and `fact show` check reports kept outside the checkout
   or ignored by git.
+- `tadu finding` and `tadu check`: two more records in a fact collection. A finding is a conclusion
+  and the facts and checks it rests on; `doctor` asks for its review when one of them is superseded,
+  retracted, refuted, dropped, edited or goes stale (N001 to N004), and `finding review` shows what
+  changed. A check is a question, how to repeat it and what came out, "not there" included; tadu
+  never runs what it says.
+- `persons` and `person_rules` in `tadu-facts.json` say whom facts are about without touching a fact
+  file. `fact list`, `finding list` and `check list` take `--person`; K004 names the facts no rule
+  matches. An older tadu rejects a manifest with these keys (K001) and skips the collection, so
+  upgrade every machine first.
 
 ### Changed
 

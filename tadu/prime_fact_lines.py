@@ -6,7 +6,9 @@ from collections import Counter
 from typing import TYPE_CHECKING
 
 from tadu.build_fact_index import build_fact_index
+from tadu.build_record_index import build_record_index
 from tadu.fact_status import fact_status
+from tadu.prime_record_line import prime_record_line
 from tadu.repository_collections import repository_collections
 
 if TYPE_CHECKING:
@@ -15,11 +17,12 @@ if TYPE_CHECKING:
 
 
 def prime_fact_lines(tops: tuple[Path, ...], today: date) -> tuple[str, ...]:
-    """One line per collection of the checkouts `tops`, by directory: its counts and the read command."""
+    """Per collection of the checkouts `tops`, by directory: its counts and the read commands."""
     lines = []
     for top in tops:
         collections, _ = repository_collections(top)
         index = build_fact_index(collections)
+        records = build_record_index(index)
         for collection in sorted(collections, key=lambda c: c.directory):
             counts = Counter(
                 fact_status(index, fact_id, today)
@@ -36,4 +39,6 @@ def prime_fact_lines(tops: tuple[Path, ...], today: date) -> tuple[str, ...]:
                 f"`tadu fact list --current --dir {where}`; "
                 "state a fact only from that list, with its citation."
             )
+            if about := prime_record_line(collection, where, records, today):
+                lines.append(about)
     return tuple(lines)

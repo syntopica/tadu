@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 
+from tadu.add_check_parser import add_check_parser
 from tadu.add_config_arguments import add_config_arguments
 from tadu.add_fact_parser import add_fact_parser
+from tadu.add_finding_parser import add_finding_parser
 from tadu.add_operation_parser import add_operation_parser
 from tadu.intermixed_parser import IntermixedParser
 from tadu.operations import OPERATIONS
@@ -26,6 +28,8 @@ def build_parser(
     for operation in OPERATIONS.values():
         add_operation_parser(commands, operation)
     add_fact_parser(commands)
+    add_finding_parser(commands)
+    add_check_parser(commands)
     for command in commands.choices.values():
         add_config_arguments(command)
     return parser, dict(commands.choices)

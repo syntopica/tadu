@@ -8,6 +8,7 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - Set up: [`init`](#init) · [`sync`](#sync) · [`migrate`](#migrate)
 - Read: [`list`](#list) · [`show`](#show) · [`changes`](#changes) · [`next`, `inbox`, `urgent`](#next-inbox-urgent) · [`ready`](#ready) · [`prime`](#prime) · [`similar`](#similar) · [`feed`](#feed)
 - Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`set`](#set) · [`claim`](#claim)
+- Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
 - Integrate: [`board`](#board) · [`mcp`](#mcp) · [`hook claude`](#hook-claude)
 
@@ -523,7 +524,8 @@ rule block `sync` writes, it is computed from the backlog each time. Takes repos
 
 On a checkout that holds [fact](#fact) collections it then prints one line per collection, sorted by
 directory: `Facts <name> (<dir>): N current, N retracted, N stale, N claimed.` and the command
-`tadu fact list --current --dir <dir>` to read them. A checkout without a collection prints nothing
+`tadu fact list --current --dir <dir>` to read them. A collection with findings or checks gets a second
+line with their counts and commands. A checkout without a collection prints nothing
 more.
 
 ## similar
@@ -838,7 +840,7 @@ unknown or ambiguous id, a newer format).
   `unchecked` with its reason. `verified` is today and `seal` covers the final content.
 - `fact refute ID --resolution TEXT` closes a claimed fact shown false (it needs at least one
   source); `fact drop ID --resolution TEXT` closes one that no longer matters. Neither seals.
-- `fact list [--current] [--stale] [--claimed] [--topic T] [--subject S] [--json]` lists one
+- `fact list [--current] [--stale] [--claimed] [--topic T] [--subject S] [--person P] [--json]` lists one
   collection when `--dir` is its directory, and every collection of the checkout when `--dir` is any
   other directory of it (default `.`; a manifest that does not load is skipped with one warning on
   stderr). A stale fact is a current one past its review date, so
@@ -847,8 +849,10 @@ unknown or ambiguous id, a newer format).
   stale facts, `--claimed` only claimed ones, and options combine. A line
   gives id, status, topic/subject/predicate, value, date, `verified_by`, and `[attested]` for a fact
   that rests on an attestation. Sorted by topic, subject, predicate and date. `--json` prints the
-  stored objects plus `status`, sorted by id.
-- `fact show ID` prints one fact, its statement, its successors and predecessor, and the
+  stored objects plus `status`, sorted by id. `--person` keeps the facts that the `person_rules` of
+  their collection give that person.
+- `fact show ID` prints one fact, its statement, its successors and predecessor, its persons, the
+  [findings](#finding) that rest on it, and the
   `path:line` of each `[[fact:ID]]` citation in the files the collections' `scan` globs select
   (relative to the checkout root, minus `scan_exclude`; files over 2 MB, not UTF-8 or reached
   through a symlink that leaves the checkout are skipped). A hit in a file whose first line is
@@ -876,6 +880,63 @@ What this cannot catch: prose that contradicts a fact in words no tripwire antic
 cites a fact and still misstates it, and an assertion with no citation at all. Citations make the
 drift visible; they do not prove the surrounding sentence. The format is in
 [facts-format.md](../spec/facts-format.md).
+
+## finding
+
+Conclusions in a fact collection, and the facts and checks each one rests on. When a fact under a
+finding is superseded, retracted, refuted, dropped, edited or goes stale, `doctor` says so (N001 to
+N003). `--dir` follows the [fact](#fact) commands, changes are dry runs until `--write`, and ids may
+be unique prefixes.
+
+- `finding add --topic T --subject S --statement LINE... --strength
+  firm|medium|arguable|risk|context --by WHO [--fact ID]... [--check ID]... [--person P]...
+  [--favours P] [--missing LINE]... [--corrects ID] [--correction LINE] [--note LINE]...
+  [--link TEXT]...` writes a finding. It needs at least one fact or check. `--by` also counts as the
+  first review.
+- `finding set ID key=value ...` changes keys; `key=` removes an optional one. A list takes one text
+  or a JSON array, `key+=value` adds to it and `key-=value` removes an item given whole or by a
+  unique beginning. `id`, `created*`, `reviewed*` and `seen` cannot be set.
+- `finding review ID --by WHO` prints one line per fact and check: unchanged, edited, past its date,
+  or superseded with the old and the new value. With `--write` it puts each successor in place of the
+  fact it supersedes and records the review. It refuses (exit 1) when a fact was retracted, refuted
+  or dropped, or two facts supersede it: change the finding, or add another with `--corrects`. A
+  review does not silence N002; only a newer fact does.
+- `finding list [--topic T] [--subject S] [--person P] [--review] [--all] [--json]` lists the findings
+  that hold and those to review; `--review` only the latter, `--all` the corrected ones too.
+- `finding show ID` prints the finding, the state of everything under it, and what it corrects or is
+  corrected by.
+
+If the conclusion survives a change, run `review`. If its wording changes, run `set` and then
+`review`. If it was wrong, run `add --corrects`.
+
+```bash
+tadu finding add --topic housing --subject deposit-return --strength firm --favours tenant \
+  --statement "The tenant can claim the whole deposit back." \
+  --fact f-3b1e6a52 --check c-81f2d6b0 --by agent:claude --write
+tadu finding list --review
+```
+
+## check
+
+What was looked for, how, and what came out, so nobody repeats a search that found nothing.
+
+- `check add --topic T --subject S --question LINE --how LINE... --status
+  answered|not-found|unanswered|pending --by WHO [--result LINE]... [--checked DATE]
+  [--evidence ROOT:PATH]... [--person P]... [--note LINE]... [--link TEXT]...` writes a check. Any
+  status but `pending` needs a result; `--checked` defaults to today. Evidence must exist.
+- `check set ID key=value ...` changes keys as `finding set` does. After repeating a check, set
+  `status`, `result` and `checked`; a different outcome asks for a review of the findings on it.
+- `check list [--topic T] [--subject S] [--person P] [--status STATUS] [--json]` lists checks.
+- `check show ID` prints a check and the findings that rest on it.
+
+`how` is text for a person or an agent: no command runs it.
+
+```bash
+tadu check add --topic housing --subject landlord-objection --status not-found \
+  --question "Did the landlord object to returning the deposit?" \
+  --how 'Search the mailbox for "deposit", 2026-03-01 to 2026-04-30' \
+  --result "No objection in the mailbox." --by agent:claude --write
+```
 
 ## hook claude
 

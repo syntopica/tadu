@@ -12,4 +12,6 @@ FACT_MANIFEST_KEYS = (
     "evidence_roots",
     "scan",
     "scan_exclude",
+    "persons",
+    "person_rules",
 )

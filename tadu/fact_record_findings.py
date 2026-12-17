@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING
 from tadu.fact_problem_code import fact_problem_code
 from tadu.fact_problems import fact_problems
 from tadu.finding import Finding
+from tadu.unreadable_file_findings import unreadable_file_findings
 
 if TYPE_CHECKING:
     from tadu.fact_collection import FactCollection
     from tadu.fact_file import FactFile
 
-_VERSION = 2
 _UNCHECKED_SEAL = "sha256:" + "0" * 64
 
 
@@ -22,16 +22,10 @@ def fact_record_findings(file: FactFile, collection: FactCollection) -> tuple[Fi
     V002 for a newer envelope, which stops the checks there. A sound structure then gets one
     finding per declaration, null or tripwire problem. An unknown seal algorithm is V010's.
     """
-    path = str(file.path)
-    data = file.data
-    if data is None:
-        return (Finding("V001", "error", path, 0, str(file.problem)),)
-    version = data.get("tadu")
-    if type(version) is int and version > _VERSION:
-        message = (
-            f"written by tadu format {version}; this tool knows {_VERSION} and will not rewrite it"
-        )
-        return (Finding("V002", "warning", path, 0, message),)
+    path, data = str(file.path), file.data
+    stopped = unreadable_file_findings(file)
+    if stopped or data is None:
+        return stopped
     seal = data.get("seal")
     judged = (
         {**data, "seal": _UNCHECKED_SEAL}

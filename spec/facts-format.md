@@ -5,7 +5,9 @@ A verified fact is sealed: any later change to it is an error, and a correction 
 supersedes it. The envelope version is `2`, the same as [format v2](todo-format-v2.md) tasks, whose
 rules for one file per record, canonical bytes, dry runs and unknown keys carry over. The
 machine-readable schemas are [`fact.v1.schema.json`](fact.v1.schema.json) and
-[`fact-collection.v1.schema.json`](fact-collection.v1.schema.json); they cover structure only.
+[`fact-collection.v1.schema.json`](fact-collection.v1.schema.json), and for the records in
+[findings and checks](#findings-and-checks) [`finding.v1.schema.json`](finding.v1.schema.json) and
+[`check.v1.schema.json`](check.v1.schema.json); they cover structure only.
 History, evidence and manifest-dependent typing are checked by `tadu doctor`. Seal test vectors are
 in [`fact-seal-vectors.json`](fact-seal-vectors.json).
 
@@ -25,6 +27,8 @@ facts/
   tadu-facts.json         the manifest
   open/<id>.json          claimed facts
   closed/<id>.json        verified, refuted and dropped facts
+  findings/<id>.json      conclusions drawn from facts and checks (optional)
+  checks/<id>.json        what was looked for and what came out (optional)
 ```
 
 The file name is the fact id. Facts are never archived and never read through a date cutoff.
@@ -56,8 +60,12 @@ The file name is the fact id. Facts are never archived and never read through a 
 | `claimed_stale_after_days` | default 14; the V014 threshold |
 | `evidence_roots` | name to directory; `~` expands. An evidence path resolves inside its root, symlinks included; one that escapes it is V020. |
 | `scan`, `scan_exclude` | globs of the documents read for citations and tripwires. A plain glob is relative to the checkout root and matches what git lists there. `<root>:<glob>` is relative to that evidence root and matches any file under it, ignored by git or outside the checkout; the root must be declared (K001), the walk does not enter symlinked folders, and a file whose target leaves the root is skipped. A `scan_exclude` entry applies to the entries of the same root. A root missing on this machine matches nothing. |
+| `persons` | optional; slug to display name of whom the records concern. A group, a company or a label is allowed. `neutral` is reserved. |
+| `person_rules` | optional; a list of `{match, persons}`. Every rule whose `match`, a Python `re` pattern, is found in `<topic>/<subject>` of a fact of this collection adds its persons to that fact. Order does not matter, the persons must be declared, and a pattern with nested quantifiers is refused as in a tripwire. |
 
-Any other key is K001, except `x-` keys.
+Any other key is K001, except `x-` keys. A fact's persons are computed on every read and never
+written, so naming them changes no fact file, sealed or not. An older tadu reports a manifest with
+`persons` as K001 and skips the collection: upgrade every machine that reads it first.
 
 ## A fact file
 
@@ -220,6 +228,115 @@ guessing. Rewritten history defeats the check; that is documented, not prevented
 change a verified fact: no `set`, no added notes. A correction is
 `tadu fact add --supersedes OLD` followed by `verify`.
 
+## Findings and checks
+
+Beside its facts, a collection can hold two more kinds of record. Both are optional, share the
+collection's topics, persons, evidence roots and lock, and follow the rules of a fact file: one file
+per record named by its id, canonical bytes, unknown keys kept, dry run until `--write`. They are
+not sealed: they can be edited, and git keeps the earlier text.
+
+### A finding
+
+A conclusion, with the facts and checks it rests on.
+
+```json
+{
+  "tadu": 2,
+  "id": "n-5d0c7a1e-3b42-4c19-9f60-2a7be81d4c33",
+  "record": "finding",
+  "subject": "deposit-return",
+  "topic": "housing",
+  "persons": ["tenant", "landlord"],
+  "statement": ["The tenant can claim the whole deposit back: the month to object has passed."],
+  "strength": "firm",
+  "favours": "tenant",
+  "facts": ["f-3b1e6a52-9c0d-4e7f-8a11-6d2c4b7e9f01"],
+  "checks": ["c-81f2d6b0-7e55-4a0b-8c3d-19e4f0a6b752"],
+  "missing": ["The signed inventory of the flat"],
+  "correction": "It was first thought that the month had not passed. The letter's date was misread.",
+  "created": "2026-12-17",
+  "created_by": "agent:claude",
+  "reviewed": "2026-12-17",
+  "reviewed_by": "agent:claude",
+  "seen": {
+    "f-3b1e6a52-9c0d-4e7f-8a11-6d2c4b7e9f01": "sha256:...",
+    "c-81f2d6b0-7e55-4a0b-8c3d-19e4f0a6b752": "sha256:..."
+  }
+}
+```
+
+| key | required | meaning |
+|---|---|---|
+| `id` | yes | `n-` and a lowercase UUID4 |
+| `subject`, `topic` | yes | a slug, which need not be unique, and a declared topic |
+| `persons` | | declared persons it concerns |
+| `statement` | yes | the conclusion, a list of lines |
+| `strength` | yes | `firm`, `medium` and `arguable` grade a conclusion; `risk` may go against one of the persons; `context` decides nothing alone |
+| `favours` | | a declared person or `neutral`; absent means not stated |
+| `facts`, `checks` | one id at least | what it rests on, in any collection of the checkout |
+| `missing` | | what would settle or strengthen it |
+| `corrects` | | the finding of the same collection this one replaces |
+| `correction` | | one line: what the earlier conclusion, recorded or not, said and why it was wrong |
+| `notes`, `links` | | lists of lines |
+| `created`, `created_by` | yes | set by `finding add`; a person or `agent:<name>` |
+| `reviewed`, `reviewed_by` | yes | the last time it was compared with everything it rests on |
+| `seen` | yes | written by tadu: what each listed fact and check said at that review |
+
+A digest in `seen` is `sha256:` over the normal form that [seals](#sealing) use, of `subject`,
+`predicate`, `value` and `statement` of a fact, or `question`, `status` and `result` of a check; a
+missing key counts as `null`. A new source, a verification or a repeated check with the same outcome
+therefore asks for no review.
+
+The status is computed, never stored: `corrected` when another finding corrects it, `review` when
+something it rests on is not as it was at the last review or is past its review date, else `held`.
+What `doctor` says about each fact or check:
+
+| what happened | code |
+|---|---|
+| superseded, with the current successor named; retracted; refuted; dropped | N001 |
+| past its review date, a claimed fact included | N002 |
+| a claimed fact or a check was edited | N003 |
+| no collection of the checkout holds it | N004 |
+
+A corrected finding gets none of the first three. A finding may list a retraction on purpose; that
+alone gives no message.
+
+### A check
+
+A question, how to repeat the check, and what came out. "Looked for it, not there" is a result.
+
+```json
+{
+  "tadu": 2,
+  "id": "c-81f2d6b0-7e55-4a0b-8c3d-19e4f0a6b752",
+  "record": "check",
+  "subject": "landlord-objection",
+  "topic": "housing",
+  "persons": ["landlord"],
+  "question": "Did the landlord object to returning the deposit?",
+  "how": ["Search the mailbox for \"deposit\", 2026-03-01 to 2026-04-30"],
+  "status": "not-found",
+  "result": ["No objection in the mailbox."],
+  "checked": "2026-12-17",
+  "evidence": ["archive:home/mailbox-search-2026-12-17.txt"],
+  "created": "2026-12-17",
+  "created_by": "agent:claude"
+}
+```
+
+| key | required | meaning |
+|---|---|---|
+| `id` | yes | `c-` and a lowercase UUID4 |
+| `subject`, `topic`, `persons`, `notes`, `links` | as in a finding | |
+| `question` | yes | one line |
+| `how` | yes | a list of lines: commands, queries, places, people to ask. tadu prints them and never runs them. |
+| `status` | yes | `answered`: there is an answer, and "no" is one. `not-found`: the search in `how` was done and what it looked for is not there. `unanswered`: it was asked and stays open. `pending`: not done yet, or only in part. |
+| `result`, `checked` | unless `pending` | what came out, a list of lines, and the day it was last done |
+| `evidence` | | `<root>:<path>` of files or folders; without a root, relative to the collection's directory. The path stays inside its root (V020). |
+
+`not-found` proves nothing beyond the places `how` names. No hash or quote is kept: what must be
+provable to the letter belongs in a fact.
+
 ## Commands
 
 All write commands are dry runs until `--write` and go through one validator that receives the old
@@ -237,12 +354,17 @@ record, the proposed record and the collection, under the collection's lock. Fac
 | `fact refute`, `fact drop` | closes without verifying; neither takes `--by` |
 | `fact set` | changes keys of a claimed fact |
 | `fact list` | the facts of the collection `--dir` names, or of every collection when it names another directory; default: current, stale (labelled), retracted (labelled) and claimed; `--current` is the same without claimed facts |
-| `fact show` | the fact, its successors and predecessor, and the documents that cite it; a citation in a frozen file is marked `(frozen)` |
+| `fact show` | the fact, its successors and predecessor, its persons, the findings that rest on it and the documents that cite it; a citation in a frozen file is marked `(frozen)` |
 | `fact cite` | prints the citation marker with the full id |
+| `finding add`, `check add` | writes a record; a finding is stamped with what its facts and checks say today |
+| `finding set`, `check set` | changes keys; ids added to a finding are stamped, the others keep their stamp |
+| `finding review` | shows what changed under a finding; writing it puts each superseded fact's current successor in its place, stamps everything and records who reviewed it. Refused when a fact was retracted, refuted or dropped, or its chain forks. |
+| `finding list`, `check list` | the records of the collections in scope, as for `fact list` |
+| `finding show`, `check show` | a finding with the state of all it rests on; a check with the findings that rest on it |
 
 `tadu doctor` runs the fact checks once per checkout root, apart from the task checks. A checkout
 with a collection and no task backlog gets no task findings such as `T001`. `tadu prime` adds one
-line per collection. The MCP server offers the read-only tools `fact_list` and `fact_show`, run
+line per collection, and a second one when it holds findings or checks. The MCP server offers the read-only tools `fact_list` and `fact_show`, run
 once per scope checkout that holds a collection, without reading config files (`--no-config`).
 
 ## Documents: citations and tripwires
@@ -274,19 +396,21 @@ the drift visible; they do not prove the surrounding sentence.
 
 ## Doctor findings
 
-`K` is for manifests, `V` for fact records and `D` for documents. Errors exit 1; warnings alone
-exit 0, so V009, V010, V013, V014, V015, V016, D002, D004 and D006 do not fail a run by themselves.
+`K` is for manifests, `V` for record files, `N` for what a finding rests on and `D` for documents.
+V001 to V005, V009, V015 and V020 also cover findings and checks. Errors exit 1; warnings alone
+exit 0, so V009, V010, V013, V014, V015, V016, K004, N002, D002, D004 and D006 do not fail a run by themselves.
 
 | code | severity | finding |
 |---|---|---|
 | K001 | error | `tadu-facts.json` unreadable or invalid, or written by a newer tadu |
 | K002 | error | collection inside `todo/` or another collection, or containing a task backlog |
 | K003 | error | a predicate's type changed while verified facts use it |
+| K004 | warning | no person rule matches a live fact; only in a collection with `person_rules` |
 | V001 | error | fact file not JSON, wrong envelope, or invalid against the state rules |
 | V002 | warning | fact file from a newer version: read, never rewritten |
 | V003 | warning | not in canonical form |
 | V004 | error | file name differs from id, or wrong folder for its state |
-| V005 | error | undeclared topic or predicate, or value of the wrong type |
+| V005 | error | undeclared topic, predicate or person, or value of the wrong type |
 | V006 | error | seal mismatch |
 | V007 | error | a committed verified fact was changed, deleted or reopened |
 | V008 | error | document source hash differs from the file |
@@ -303,6 +427,10 @@ exit 0, so V009, V010, V013, V014, V015, V016, D002, D004 and D006 do not fail a
 | V019 | error | a checkable quote not found in its document, or not on its page |
 | V020 | error | an evidence path escapes its root |
 | V021 | error | invalid tripwire pattern, or one with nested quantifiers |
+| N001 | error | a finding rests on a superseded, retracted, refuted or dropped fact |
+| N002 | warning | a finding rests on a fact past its review date |
+| N003 | error | a claimed fact or a check changed since the finding was last reviewed |
+| N004 | error | a finding names an unknown fact, check or finding, or its `corrects` is a fork or a cycle |
 | D001 | error | citation or allow marker of an unknown or ambiguous id |
 | D002 | warning | citation of a claimed, refuted or dropped fact |
 | D003 | error | citation of a superseded fact |

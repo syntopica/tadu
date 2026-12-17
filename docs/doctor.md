@@ -230,7 +230,7 @@ entries and attach one entry's `Evidence:` to the other.
 | R004 | warning | the marked rule block is older than the current version |
 | R005 | error | the rule markers are not exactly one open followed by one close |
 
-### Fact collections (K), fact files (V) and documents (D)
+### Fact collections (K), record files (V), findings (N) and documents (D)
 
 `doctor` reads each git checkout's fact collections once, apart from the task checks. A checkout
 that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets no task findings
@@ -239,18 +239,20 @@ stale warnings do not fail a run. A fact file that is unreadable or invalid (V00
 version (V002) is checked no further. Evidence findings (V008 to V010, V019, V020) cover verified
 facts; `tadu fact check` covers claimed ones. A scanned document that is skipped (over 2 MB, not
 UTF-8 text, or unreadable, D006) is a warning, so `doctor` exits `0` for it. A collection whose
-files are untracked and git-ignored is outside the history check: git has no record of it.
+files are untracked and git-ignored is outside the history check: git has no record of it. V001 to
+V005, V009, V015 and V020 also cover the files in `findings/` and `checks/`.
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
 | K001 | error | `tadu-facts.json` is unreadable or invalid, or written by a newer tadu |
 | K002 | error | a collection sits inside `todo/` or another collection, or holds a task backlog |
 | K003 | error | a predicate's type changed while verified facts use it |
+| K004 | warning | no person rule matches a live fact, so it is missing from every person's list; only in a collection with `person_rules` |
 | V001 | error | a fact file is not JSON, has the wrong envelope, or breaks the state rules |
 | V002 | warning | a fact file from a newer version: read, never rewritten |
 | V003 | warning | a fact file is not in canonical form; `tadu fmt` rewrites it when its seal stays the same |
 | V004 | error | a fact file's name differs from its id, or it is in the wrong folder for its state |
-| V005 | error | a topic or predicate is not declared, or the value has the wrong type |
+| V005 | error | a topic, predicate or person is not declared, or the value has the wrong type |
 | V006 | error | a verified fact's seal does not match its content |
 | V007 | error | a committed verified fact was changed, deleted or reopened, in a later commit or in the working tree; the message names the first commit |
 | V008 | error | a document source's hash differs from the file |
@@ -267,6 +269,10 @@ files are untracked and git-ignored is outside the history check: git has no rec
 | V019 | error | a checkable quote is not found in its document, or not on its page |
 | V020 | error | an evidence path escapes its root |
 | V021 | error | a tripwire is not a valid pattern, or repeats a group that holds a repeat (`(a+)+$`) and could hang the scan |
+| N001 | error | a finding rests on a fact that was superseded (the message names its current successor), retracted, refuted or dropped; run `tadu finding review`, change the finding or correct it |
+| N002 | warning | a finding rests on a fact past its review date |
+| N003 | error | a claimed fact or a check changed since the finding was last reviewed |
+| N004 | error | a finding names a fact, check or finding that does not exist or cannot be read, or its `corrects` is a fork or a cycle |
 | D001 | error | a citation or allow marker names an unknown or ambiguous fact id; the message lists the candidates |
 | D002 | warning | a document cites a claimed, refuted or dropped fact |
 | D003 | error | a document cites a superseded fact; the message names its successor |

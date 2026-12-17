@@ -54,7 +54,7 @@ def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> N
         parser.add_argument("--resolution", required=True, help="why, in one line")
     for flag in ("current", "stale", "claimed"):
         listing.add_argument(f"--{flag}", action="store_true", help=f"only {flag} facts")
-    listing.add_argument("--topic", help="only this topic")
-    listing.add_argument("--subject", help="only this subject")
+    for key in ("topic", "subject", "person"):
+        listing.add_argument(f"--{key}", help=f"only this {key}")
     listing.add_argument("--json", action="store_true", help="print the facts as JSON")
     change.add_argument("changes", nargs="+", metavar="KEY=VALUE", help="the keys to change")

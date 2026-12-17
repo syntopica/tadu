@@ -175,6 +175,8 @@ def test_the_manifest_agrees_with_the_loader(tmp_path: Path) -> None:
         "evidence_roots": {"archive": "~/archive"},
         "scan": ["reports/**/*.md"],
         "scan_exclude": ["reports/old/**"],
+        "persons": {"tenant": "Ana Example"},
+        "person_rules": [],
         "x-team": {"kept": True},
     }
     assert manifest_agrees(base, tmp_path)
@@ -202,3 +204,12 @@ def test_the_manifest_agrees_with_the_loader(tmp_path: Path) -> None:
     for glob in (["../x"], ["a/../x"], ["a/.."], ["..x"], ["/abs"], ["~/x"], ["ok"], [""], [5]):
         assert manifest_agrees(base | {"scan": glob}, tmp_path), glob
     assert manifest_agrees(base | {"claimed_stale_after_days": 0}, tmp_path)
+
+
+def test_the_person_keys_agree_with_the_loader(tmp_path: Path) -> None:
+    base: dict[str, object] = {"tadu": 2, "record": "fact", "topics": {}, "predicates": {}}
+    base |= {"persons": {"tenant": "Ana Example"}}
+    for rule in ({"match": "a", "persons": ["tenant"]}, {"match": "a", "persons": []}, {}, 5):
+        assert manifest_agrees(base | {"person_rules": [rule]}, tmp_path), rule
+    for persons in ({"neutral": "x"}, {"No Slug": "x"}, {"a": 5}, {}):
+        assert manifest_agrees(base | {"persons": persons}, tmp_path), persons

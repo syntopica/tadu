@@ -1,0 +1,63 @@
+"""The finding: a conclusion and the facts and checks it rests on."""
+
+from __future__ import annotations
+
+from tadu.record_kind import RecordKind
+
+FINDING_KIND = RecordKind(
+    name="finding",
+    folder="findings",
+    prefix="n-",
+    keys=(
+        "tadu",
+        "id",
+        "record",
+        "subject",
+        "topic",
+        "persons",
+        "statement",
+        "strength",
+        "favours",
+        "facts",
+        "checks",
+        "missing",
+        "corrects",
+        "correction",
+        "notes",
+        "links",
+        "created",
+        "created_by",
+        "reviewed",
+        "reviewed_by",
+        "seen",
+    ),
+    required=(
+        "tadu",
+        "id",
+        "record",
+        "subject",
+        "topic",
+        "statement",
+        "strength",
+        "created",
+        "created_by",
+        "reviewed",
+        "reviewed_by",
+        "seen",
+    ),
+    lists=("persons", "statement", "facts", "checks", "missing", "notes", "links"),
+    filled=("statement",),
+    lines=("correction", "created_by", "reviewed_by"),
+    dates=("created", "reviewed"),
+    choices={"strength": ("firm", "medium", "arguable", "risk", "context")},
+    managed=(
+        "tadu",
+        "id",
+        "record",
+        "created",
+        "created_by",
+        "reviewed",
+        "reviewed_by",
+        "seen",
+    ),
+)

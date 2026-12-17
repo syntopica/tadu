@@ -8,7 +8,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
-def print_fact_saved(command: str, path: Path, *, write: bool) -> None:
+def print_fact_saved(command: str, path: Path, *, write: bool, group: str = "fact") -> None:
     """One line naming the file; a dry run says how to write."""
     verb = "wrote" if write else "would write"
-    print(f"tadu fact {command}: {verb} {path}" + ("" if write else " (dry run: add --write)"))
+    print(f"tadu {group} {command}: {verb} {path}" + ("" if write else " (dry run: add --write)"))

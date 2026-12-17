@@ -25,6 +25,9 @@ DATED_COMMANDS = {
     "similar": "run_similar",
     "feed": "run_feed",
     "doctor": "doctor_command",
+    "fact": "run_fact",
+    "finding": "run_record",
+    "check": "run_record",
 }
 # Commands run as function(args).
 PLAIN_COMMANDS = {

@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 
 from tadu.collection_in_scope import collection_in_scope
 from tadu.fact_line import fact_line
+from tadu.fact_persons import fact_persons
 from tadu.fact_status import fact_status
 from tadu.repository_fact_index import repository_fact_index
 
@@ -35,6 +36,7 @@ def run_fact_list(args: argparse.Namespace, top: Path) -> int:
         (fact_id, fact_status(index, fact_id, args.today), fact)
         for fact_id, (owner, fact) in sorted(index.facts.items())
         if collection_in_scope(owner, Path(args.dir))
+        and (args.person is None or args.person in fact_persons(owner, fact))
         and args.topic in (None, fact.get("topic"))
         and args.subject in (None, fact.get("subject"))
     ]

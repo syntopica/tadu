@@ -111,6 +111,40 @@
         "type": "string",
         "pattern": "^(?![/~])(?!(.*/)?\\.\\.(/|$)).+$"
       }
+    },
+    "persons": {
+      "description": "Slug to display name; whom facts, findings and checks concern. A group or a label is allowed. `neutral` is reserved.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^(?!neutral$)[a-z0-9][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "person_rules": {
+      "description": "Every rule whose pattern is found in `<topic>/<subject>` of a fact adds its persons. tadu doctor checks that the persons are declared and the pattern is valid and has no nested quantifier.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "match",
+          "persons"
+        ],
+        "properties": {
+          "match": {
+            "type": "string"
+          },
+          "persons": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
     }
   },
   "patternProperties": {

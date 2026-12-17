@@ -1,4 +1,4 @@
-"""A fact file's text: known keys in table order, unknown keys, then x- keys."""
+"""A collection record's text: known keys in table order, unknown keys, then x- keys."""
 
 from __future__ import annotations
 
@@ -7,10 +7,10 @@ import json
 from tadu.fact_key_order import FACT_KEY_ORDER
 
 
-def canonical_fact_text(fact: dict[str, object]) -> str:
-    """Return the fact as its canonical file text."""
-    known = [key for key in FACT_KEY_ORDER if key in fact]
-    rest = sorted(key for key in fact if key not in FACT_KEY_ORDER)
+def canonical_fact_text(fact: dict[str, object], order: tuple[str, ...] = FACT_KEY_ORDER) -> str:
+    """Return the fact, or a record of another kind with its key order, as its canonical file text."""
+    known = [key for key in order if key in fact]
+    rest = sorted(key for key in fact if key not in order)
     ordered = (
         known
         + [key for key in rest if not key.startswith("x-")]
