@@ -336,8 +336,8 @@ Module layout, text output, option help, and the wording of messages, within the
 ## Decisions for the owner
 
 1. Severity of N001 and N003. **Decided 2026-12-17: errors.** N002 stays a warning.
-2. Who may record a review. Proposed: a person or an agent, with the name kept in `reviewed_by`. The alternative is to refuse `agent:` names, as `fact verify` does.
-3. Where the migrated records live and which manifests get persons. This depends on private data and is described in the private comparison.
+2. Who may record a review. **Decided 2026-12-17: a person or an agent**, with the name kept in `reviewed_by`. Verifying a fact stays with a person.
+3. Where the migrated records live and which manifests get persons. **Settled 2026-12-17** as the private comparison proposes; it does not affect the format.
 
 ## Calls made here, for the owner to check
 
