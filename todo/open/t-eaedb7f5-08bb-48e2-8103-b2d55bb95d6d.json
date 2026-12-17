@@ -4,7 +4,7 @@
   "title": "Say in an assessment brief which other records are about the same matter",
   "state": "pending",
   "category": "agent-ergonomics",
-  "type": "untriaged",
+  "type": "feature",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-17",
