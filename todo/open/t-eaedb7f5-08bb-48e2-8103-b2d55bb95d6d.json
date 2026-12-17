@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-eaedb7f5-08bb-48e2-8103-b2d55bb95d6d",
+  "title": "Say in an assessment brief which other records are about the same matter",
+  "state": "pending",
+  "category": "agent-ergonomics",
+  "type": "untriaged",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-17",
+  "notes": [
+    "Seen while settling a batch of objections: most came from two records of one topic that contradicted each other, and the brief of either shows only what that record rests on. Several objections had one cause.",
+    "Smallest next step: decide whether the brief lists id and title of the records with the same topic or subject, without their content, so the judge can ask for them. It must not mention any opinion."
+  ]
+}

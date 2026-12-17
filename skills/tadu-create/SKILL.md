@@ -43,6 +43,12 @@ argument-hint: [repository-or-scope]
   When the target repository is not accessible, record the item in the current
   backlog under a `Cross-project` category, marked with the target repository
   and the smallest transfer action.
+- The backlog holds work, not knowledge. When the repository has a fact
+  collection (`tadu-facts.json`), something the history established from a
+  source goes there as a claimed fact (`tadu fact add`), a search already made
+  as a check (`tadu check add`) and a conclusion as a finding
+  (`tadu finding add`). Never verify a fact: a person does. Without a
+  collection, do not create one; say in the report that one would help.
 - Pick the format first. A repository with `todo/tadu.json` is format 2: never
   edit its task files by hand, use the commands in step 5. A new backlog is
   created in format 2 (`tadu init --format 2 --write`). An existing format 1

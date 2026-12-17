@@ -68,6 +68,16 @@ argument-hint: [scope-or-category]
   credentials, bypass security controls, rewrite shared history, or send
   external messages without the required authority. Prepare the safe patch or
   exact next action when possible, then continue with unrelated safe work.
+- When the repository has a fact collection (`tadu prime .` names it), state a
+  fact only from `tadu fact list --current`, and read `tadu check list` and
+  `tadu finding list` before searching or asking again. Record what the work
+  establishes: a claimed fact with its source, a check even when nothing was
+  found, a finding for a conclusion. A person verifies facts.
+- A task to answer a model's objection goes: read it with
+  `tadu assessment show`, open the evidence again, correct the record and what
+  depends on it, then `tadu assessment settle --as fixed`, or `--as stands`
+  with the reason when the objection was wrong. Leave it open when a document
+  or a person's decision is missing, and say which.
 - `[x]` requires a command result or equivalent external evidence, never a
   reading of the diff.
 

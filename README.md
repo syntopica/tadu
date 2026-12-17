@@ -310,7 +310,17 @@ and the [format 2 spec](https://github.com/syntopica/tadu/blob/main/spec/todo-fo
 
 ### Keep verified facts
 
-`tadu fact` records claims that were checked against evidence, one JSON file per fact in a collection (a directory with `tadu-facts.json`, inside a git checkout). An agent adds a claimed fact and attaches its sources, with a file hash and a quote tadu can re-check; a person verifies it, which seals it. After the first commit that records it, a sealed fact can never change without `tadu doctor` reporting an error: a correction is a new fact that supersedes the old one. `doctor` also flags documents that cite a fact which is no longer current, or contain a sentence a current fact rules out. It cannot catch prose that no pattern anticipates. `tadu finding` keeps the conclusions drawn from those facts, and `doctor` asks for a review when a fact under one changes; `tadu check` keeps what was looked for and how, also when it was not there. `tadu assessment` keeps what each model thinks of those records, and lists the ones that are not clear. A repository without a collection behaves exactly as before. See [fact](https://github.com/syntopica/tadu/blob/main/docs/commands.md#fact), [finding](https://github.com/syntopica/tadu/blob/main/docs/commands.md#finding), [check](https://github.com/syntopica/tadu/blob/main/docs/commands.md#check), [assessment](https://github.com/syntopica/tadu/blob/main/docs/commands.md#assessment) and the [facts format](https://github.com/syntopica/tadu/blob/main/spec/facts-format.md).
+When work depends on what is true, four more records sit beside the tasks, in a collection (a directory with `tadu-facts.json`, inside a git checkout):
+
+| You have | Record |
+| -------- | ------ |
+| something to do, decide or wait for | a task: `tadu add` |
+| something a source says, with its file hash and a quote | a fact: `tadu fact`; a person verifies it, which seals it |
+| a question you looked into, "not there" included | a check: `tadu check` |
+| a conclusion drawn from facts and checks | a finding: `tadu finding`; `doctor` asks for a review when one of them changes |
+| what a model thinks of a fact, check or finding | an assessment: `tadu assessment`; it never verifies a fact, and an objection stays until someone settles it |
+
+A sealed fact cannot change without `tadu doctor` reporting it: a correction is a new fact that supersedes the old one. `doctor` also flags documents that cite a fact that is no longer current, or contain a sentence a current fact rules out; it cannot catch prose that no pattern anticipates. tadu calls no model and runs nothing a record says. [Facts, checks, findings and assessments](https://github.com/syntopica/tadu/blob/main/docs/records.md) has one example with all five and the life of an assessment; the files are in the [facts format](https://github.com/syntopica/tadu/blob/main/spec/facts-format.md).
 
 ### Keep a personal backlog in a shared repository
 
@@ -398,6 +408,7 @@ the agent right after its edit. See [Checking a backlog](https://github.com/synt
 | [Command reference](https://github.com/syntopica/tadu/blob/main/docs/commands.md) | every command and option, exit statuses, environment variables |
 | [Checking a backlog](https://github.com/syntopica/tadu/blob/main/docs/doctor.md) | `tadu doctor`, the log check, pre-commit and CI, every finding code |
 | [Working with agents](https://github.com/syntopica/tadu/blob/main/docs/agents.md) | the rule block, the MCP server, the Claude Code hook, the skills |
+| [Facts, checks, findings and assessments](https://github.com/syntopica/tadu/blob/main/docs/records.md) | which record to use when, one example with all of them, the life of an assessment |
 | [Workspaces and the board](https://github.com/syntopica/tadu/blob/main/docs/workspace-and-board.md) | several repositories as one backlog, the kanban page, config files |
 | [A board for a team](https://github.com/syntopica/tadu/blob/main/docs/team-board.md) | signing in with GitHub: the GitHub App, https, ids and sessions, security, troubleshooting |
 | [Format 1 spec](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v1.md) | `TODO.md`, `TODO_LOG.md`, item fields and kinds, workspaces, the history index |

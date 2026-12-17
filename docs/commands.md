@@ -818,6 +818,8 @@ checkout that holds the id. See
 
 ## fact
 
+When to use a fact, a check, a finding or an assessment: [records.md](records.md#which-record-to-use).
+
 Verified facts in a collection (a directory with `tadu-facts.json` inside a git checkout; `--dir`,
 default `facts`). Every subcommand that changes files is a dry run until `--write`; exit 1 means
 the format refused the change, exit 2 a usage or scope error (no git checkout, no manifest, an
@@ -831,7 +833,8 @@ unknown or ambiguous id, a newer format).
   computed. Source options: `--root --path --page --reference --issuer --citation --article
   --version-date --url --court --date --ecli --number --paragraph --retrieved --channel --id --from
   --attested-by --quote`; each kind takes only its own fields.
-- `fact set ID key=value ...` changes keys of a claimed fact (list keys take a JSON array).
+- `fact set ID key=value ...` changes keys of a claimed fact. A list takes one text or a JSON
+  array, and money is written `12.50 EUR`.
 - `fact check ID` prints one line per source (index, kind, hash, quote, reason, problem code) and
   writes nothing.
 - `fact verify ID --by PERSON` seals a claimed fact and moves it to `closed/`. It re-runs the checks
@@ -943,6 +946,8 @@ tadu check add --topic housing --subject landlord-objection --status not-found \
 
 ## assessment
 
+The whole cycle, with an example, is in [records.md](records.md#the-life-of-an-assessment).
+
 What each model thinks of a fact, finding or check, so that records that are not clear can be worked
 on later and a better model can look again. tadu calls no model, and an assessment never verifies a
 fact. `--dir` follows the [fact](#fact) commands, changes are dry runs until `--write`, and ids may
@@ -962,13 +967,14 @@ be unique prefixes.
 - `assessment settle ID --as fixed|stands|invalid|reopened --reason LINE --by WHO` closes a doubt or
   disagreement, or sets any assessment aside as `invalid`. ID is the assessment's, as `show` prints
   it. An `agent:<name>` is refused for an objection to a verified fact.
-- `assessment list [--group G] [--kind fact|finding|check] [--topic T] [--subject S] [--person P]
+- `assessment list [--group G]... [--kind fact|finding|check] [--topic T] [--subject S] [--person P]
   [--without MODEL [--since DATE]] [--limit N] [--offset N] [--all] [--json]` prints the size of each
   group (`disagree`, `doubt`, `recheck`, `open`, `agreed`) and then the records, worst first, 20 at a
   time, each with its current opinions and open objections. `--all` or `--group agreed` shows the
   agreed ones. `--without` takes `<maker>/<model>` or a maker and keeps the records it has not really
   looked at; `--since` ignores its looks before a day.
-- `assessment show ID` prints every opinion of one record, oldest first, with its settlements.
+- `assessment show ID` prints every opinion of one record, oldest first, with its settlements. ID is
+  the record's or that of one of its assessments.
 
 Two roles keep opinions independent. Whoever organises reads `assessment list` and chooses. Whoever
 judges gets only briefs, in a new conversation, and is not told why those records were chosen. Keep
@@ -978,7 +984,7 @@ in [facts-format.md](../spec/facts-format.md#an-assessment).
 ```bash
 tadu assessment brief n-5d0c7a1e --dir facts > brief.txt
 tadu assessment add --answer answer.json --by agent:reader --write
-tadu assessment list --group disagree
+tadu assessment list --group disagree --group doubt
 tadu assessment settle a-7c1e4b90 --as stands --by agent:reader --write \
   --reason "The signed inventory, page 2, gives the day."
 tadu assessment list --all --without example-labs/reader-6

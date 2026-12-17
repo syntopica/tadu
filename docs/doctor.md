@@ -240,7 +240,7 @@ version (V002) is checked no further. Evidence findings (V008 to V010, V019, V02
 facts; `tadu fact check` covers claimed ones. A scanned document that is skipped (over 2 MB, not
 UTF-8 text, or unreadable, D006) is a warning, so `doctor` exits `0` for it. A collection whose
 files are untracked and git-ignored is outside the history check: git has no record of it. V001 to
-V005, V009, V015 and V020 also cover the files in `findings/` and `checks/`, and V001 to V004 and
+[records.md](records.md) says what each record is for. V005, V009, V015 and V020 also cover the files in `findings/` and `checks/`, and V001 to V004 and
 V015 those in `assessments/`. `doctor` does not report what models object to: see
 [`tadu assessment list`](commands.md#assessment).
 

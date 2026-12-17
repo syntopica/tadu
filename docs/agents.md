@@ -118,6 +118,21 @@ with `tadu mark --state blocked --note` naming the decision, and goes on with th
 `tadu inbox` shows the decision when the person is back; once it is closed,
 `tadu mark --state open` reopens the task.
 
+## Facts and conclusions
+
+In a repository with a fact collection (a `tadu-facts.json`), `tadu prime .` tells the agent so. It
+then reads before it states: `tadu fact list --current`, `tadu check list` and `tadu finding list`
+say what is established, what was already searched for and what was concluded, and
+`tadu assessment list` what a model objected to. What it learns goes back as a claimed fact, a check
+or a finding; verifying stays with a person. [records.md](records.md) says which record to use when,
+with one example, and how an assessment goes from its brief to its settlement.
+
+The rule block covers the backlog only. A repository with a collection says in its own instructions
+which directory holds it and who verifies.
+
+The MCP server offers `fact_list` and `fact_show`; checks, findings, assessments and every change to
+a collection are command line only.
+
 ## MCP server
 
 `tadu mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server on standard input
@@ -127,7 +142,7 @@ know when to use them.
 
 | `--allow` | Tools |
 | --------- | ----- |
-| `read` (default) | `list`, `show`, `changes`, `ready`, `next`, `inbox`, `urgent`, `similar`, `feed`, `doctor` |
+| `read` (default) | `list`, `show`, `changes`, `ready`, `next`, `inbox`, `urgent`, `prime`, `similar`, `feed`, `doctor`; with a fact collection, also `fact_list` and `fact_show` |
 | `write` | also `add`, `close`, `mark`, `set` and `claim` |
 | `admin` | also `sync`, `init`, `archive`, `fmt` and `migrate` (marked destructive) |
 
