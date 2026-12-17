@@ -1,6 +1,6 @@
 # Findings, checks and persons in a fact collection
 
-Status: draft, waiting for the owner's approval. Nothing here is implemented.
+Status: approved 2026-12-17.
 
 Extends [Record types beyond tasks, starting with verified facts](2026-12-12-record-types-and-facts-design.md) and the [facts format](../../../spec/facts-format.md).
 

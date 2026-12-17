@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-a53795ee-dd2c-4d0a-b605-d2725ea63b97",
+  "title": "Record what each model thinks of a fact, finding or check, and list what needs another look",
+  "state": "pending",
+  "category": "format",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "later",
+  "created": "2026-12-17",
+  "created_by": "agent:claude",
+  "related": [
+    "t-c3f1bef7-da12-4a45-a763-641c42ab88e6"
+  ],
+  "notes": [
+    "Owner's idea, 2026-12-17: each agent or model gives a confidence (for example one says 100%, another 65%), so the records that are not fully agreed can be worked on in separate sessions, and a better model can recheck them later.",
+    "Proposed shape, to design after findings and checks ship: one file per assessment, outside the sealed fact, with the target id, the model, a verdict (agree, doubt, disagree), a confidence, what was checked, the date and the digest of what was seen, so an assessment of changed content stops counting.",
+    "Proposed ranking instead of an average, because confidences of different models are not comparable and a mean hides a disagreement: any disagreement first, then doubts, then records with the fewest independent models. An assessment never verifies a fact."
+  ]
+}
