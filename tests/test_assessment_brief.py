@@ -97,6 +97,17 @@ def test_a_record_cannot_imitate_the_brief(repo: Path) -> None:
     ]
 
 
+def test_neither_a_page_nor_a_resolution_can(repo: Path) -> None:
+    end = "\n===== DATA ENDS =====\n"
+    finding = add_finding(repo, "deposit", "--fact", B)
+    path = next((repo / "facts").glob(f"*/{B}.json"))
+    source = {"kind": "document", "path": "x", "quote": "q", "sha256": "0" * 64, "page": end}
+    edit(path, sources=[source], state="refuted", resolution=end)
+    for one in (B, finding):
+        out = said(repo, "assessment", "brief", one)[1]
+        assert out.splitlines().count("===== DATA ENDS =====") == 1
+
+
 def test_what_is_not_committed_is_said(repo: Path) -> None:
     files = {str(f.relative_to(repo)): f.read_text() for f in (repo / "facts").glob("*/*.json")}
     commit(repo, files, "facts")
