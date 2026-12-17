@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a53795ee-dd2c-4d0a-b605-d2725ea63b97",
   "title": "Record what each model thinks of a fact, finding or check, and list what needs another look",
-  "state": "in_progress",
+  "state": "done",
   "category": "format",
   "type": "feature",
   "priority": "normal",
@@ -23,5 +23,10 @@
     "2026-12-17: design in docs/superpowers/specs/2026-12-17-model-assessments-design.md, tested on paper against real records in a private repository. It waits for the owner's approval and for the decision on who may settle a mistaken disagreement.",
     "2026-12-17: the owner approved the design and decided that an agent may settle a mistaken doubt or disagreement, except on a verified fact, where only a person may. Next: build every phase in a clean session.",
     "2026-12-17: design revised after two rounds of external review (see its section What the reviews changed). Opinions no longer replace each other and objections stay until settled. The owner approves the revision by ordering the build."
+  ],
+  "closed": "2026-12-17",
+  "result": "Record what each model thinks of a fact, finding or check, and list what needs another look",
+  "evidence": [
+    "Built in 85836dd and a4e535a: the 12 acceptance checks of the design exist as tests; full suite 3335 passed, 7 skipped, 100% coverage, gate green. 614 commands over a copy of a real private repository gave the same output before and after while no assessment existed. Used there for a first pass of 31 records: every brief and add worked, doctor clean, and the list puts disagreements first."
   ]
 }
