@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 from claimed_fact import claimed_fact
-from record_repo import add_finding, record_repo, records, run
+from record_repo import add_check, add_finding, record_repo, records, run
 from sample_fact_tree import A, B, C, D, fact
 
 from tadu.checkout_fact_findings import checkout_fact_findings
@@ -105,6 +105,13 @@ def test_an_edited_claim_asks_for_a_review_and_a_new_source_does_not(repo: Path)
     assert messages(repo) == [("N003", f"review it: {E} is edited since the last review")]
     assert run(repo, "finding", "review", finding, "--by", "owner", "--write") == 0
     assert codes(repo) == []
+
+
+def test_a_check_that_came_out_differently_asks_for_a_review(repo: Path) -> None:
+    check = add_check(repo, "objection")
+    add_finding(repo, "deposit", "--check", check)
+    assert run(repo, "check", "set", check, "result=A letter of May", "--write") == 0
+    assert messages(repo) == [("N003", f"review it: {check} is changed since the last review")]
 
 
 def test_review_does_not_silence_a_fact_past_its_date(repo: Path) -> None:

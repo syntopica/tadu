@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.assess_record import assess_record
 from tadu.assessed_line import assessed_line
+from tadu.assessed_record_id import assessed_record_id
 from tadu.assessment_line import assessment_line
 from tadu.collection_assessments import collection_assessments
 from tadu.named_record import named_record
@@ -20,7 +21,7 @@ if TYPE_CHECKING:
 def run_assessment_show(args: argparse.Namespace, top: Path) -> int:
     """Print a record's heading and every opinion of it, oldest first, with its settlements."""
     index = repository_record_index(top)
-    found = named_record(index, args.record_id)
+    found = named_record(index, assessed_record_id(index, args.record_id))
     opinions = collection_assessments(found[0]).get(str(found[1]["id"]), [])
     record = assess_record(index, found, opinions, args.today)
     print(assessed_line(record))

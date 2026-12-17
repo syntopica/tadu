@@ -144,6 +144,8 @@ def test_filters(repo: Path) -> None:
     object_to(repo, check)
     for more, found in (
         (("--group", "disagree"), [check]),
+        (("--group", "disagree", "--group", "doubt"), [check]),
+        (("--group", "disagree", "--group", "open", "--kind", "check"), [check, plain]),
         (("--kind", "check"), [check, plain]),
         (("--topic", "tax"), [C]),
         (("--subject", "plain"), [plain]),

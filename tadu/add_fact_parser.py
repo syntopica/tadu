@@ -57,4 +57,9 @@ def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> N
     for key in ("topic", "subject", "person"):
         listing.add_argument(f"--{key}", help=f"only this {key}")
     listing.add_argument("--json", action="store_true", help="print the facts as JSON")
-    change.add_argument("changes", nargs="+", metavar="KEY=VALUE", help="the keys to change")
+    change.add_argument(
+        "changes",
+        nargs="+",
+        metavar="KEY=VALUE",
+        help="key=value; a list takes one text or a JSON array, and money is written 12.50 EUR",
+    )

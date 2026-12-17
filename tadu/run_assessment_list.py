@@ -31,8 +31,8 @@ def run_assessment_list(args: argparse.Namespace, top: Path) -> int:
     found = assessed_records(repository_record_index(top), args.dir, args.today)
     records = sorted((r for r in found if assessed_matches(args, r)), key=assessed_order)
     sizes = Counter(r.group for r in records)
-    hidden = None if args.all or args.group else "agreed"
-    rows = [r for r in records if r.group != hidden and args.group in (None, r.group)]
+    hidden = None if args.all or args.groups else "agreed"
+    rows = [r for r in records if r.group != hidden and r.group in (args.groups or (r.group,))]
     shown, note = card_page(tuple(rows), args.offset, args.limit)
     if note:
         print(note, file=sys.stderr)

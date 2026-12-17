@@ -28,7 +28,7 @@ def add_assessment_parser(commands: argparse._SubParsersAction[IntermixedParser]
     settle = sub.add_parser("settle", help="close or reopen an objection, or set an opinion aside")
     listing = sub.add_parser("list", help="list what needs another look, worst first")
     show = sub.add_parser("show", help="show every opinion of one record and its settlements")
-    add_record_reading_arguments("fact, finding or check", listing, show)
+    add_record_reading_arguments("fact, finding, check or assessment", listing, show)
     brief.add_argument("--dir", default=".", help="any directory of the checkout (default: .)")
     brief.add_argument("record_id", metavar="ID", help="a fact, finding or check id or prefix")
     for parser in (add, settle):
@@ -46,7 +46,13 @@ def add_assessment_parser(commands: argparse._SubParsersAction[IntermixedParser]
         "--as", required=True, dest="meaning", choices=("fixed", "stands", "invalid", "reopened")
     )
     settle.add_argument("--reason", required=True, help="why, in one line")
-    listing.add_argument("--group", choices=ASSESSMENT_GROUPS, help="only this group")
+    listing.add_argument(
+        "--group",
+        action="append",
+        dest="groups",
+        choices=ASSESSMENT_GROUPS,
+        help="only this group; repeat for more",
+    )
     listing.add_argument("--kind", choices=("fact", "finding", "check"), help="only this kind")
     listing.add_argument("--without", metavar="MODEL", help="no real look by this model or maker")
     listing.add_argument(

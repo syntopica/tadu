@@ -17,7 +17,10 @@ def add_record_writing_arguments(
         parser.add_argument("--write", action="store_true", help="write; without it a dry run")
     change.add_argument("record_id", metavar="ID", help=f"a {name} id or a unique prefix")
     change.add_argument(
-        "changes", nargs="+", metavar="KEY=VALUE", help="key=value; key+= and key-= change a list"
+        "changes",
+        nargs="+",
+        metavar="KEY=VALUE",
+        help="key=value (a list: one text or a JSON array); key+= and key-= change one item of a list",
     )
     for key in ("topic", "subject"):
         add.add_argument(f"--{key}", required=True, help=f"the {name}'s {key}, a slug")

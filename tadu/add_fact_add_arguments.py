@@ -13,8 +13,11 @@ if TYPE_CHECKING:
 
 def add_fact_add_arguments(parser: argparse.ArgumentParser) -> None:
     """The fields of a new claimed fact, who adds it, and at most one source."""
-    for name in ("topic", "subject", "predicate", "value", "title"):
+    for name in ("topic", "subject", "predicate", "title"):
         parser.add_argument(f"--{name}", required=True, help=f"the fact's {name}")
+    parser.add_argument(
+        "--value", required=True, help="the fact's value, of the predicate's type; money: 12.50 EUR"
+    )
     parser.add_argument("--as-of", required=True, help="the date the sources state the value for")
     parser.add_argument(
         "--statement", action="append", required=True, help="a line of the claim; repeat for more"

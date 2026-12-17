@@ -28,7 +28,7 @@ def finding_supports(
         elif one not in index.checks:
             found.append(Support(one, "unknown", None, "unknown or unreadable"))
         elif seen.get(one) != seen_digest(index.checks[one][1]):
-            found.append(Support(one, "edited", None, "its outcome changed since the last review"))
+            found.append(Support(one, "edited", None, "changed since the last review"))
         else:
             found.append(Support(one, "unchanged", None, "unchanged"))
     return tuple(found)
