@@ -1,0 +1,173 @@
+{
+  "records": {
+    "reading": {
+      "id": "f-00000000-0000-4000-8000-000000000001",
+      "record": "fact",
+      "title": "Widget reading",
+      "state": "claimed",
+      "subject": "widget",
+      "predicate": "signal",
+      "value": "ok",
+      "as_of": "2026-01-01",
+      "statement": [
+        "Señal recibida."
+      ],
+      "sources": [
+        {
+          "kind": "document",
+          "path": "w.txt",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "quote": "ok",
+          "checks": {
+            "hash": "ok",
+            "quote": "found"
+          }
+        }
+      ]
+    },
+    "empty keys": {
+      "id": "f-00000000-0000-4000-8000-000000000001",
+      "record": "fact",
+      "state": "claimed",
+      "value": false,
+      "statement": []
+    },
+    "search": {
+      "id": "c-00000000-0000-4000-8000-000000000001",
+      "record": "check",
+      "subject": "other-widget",
+      "question": "Is there another widget?",
+      "how": [
+        "Look in the drawer"
+      ],
+      "status": "not-found",
+      "result": [
+        "None."
+      ]
+    },
+    "conclusion": {
+      "id": "n-00000000-0000-4000-8000-000000000001",
+      "record": "finding",
+      "subject": "widget-works",
+      "statement": [
+        "The widget works."
+      ],
+      "strength": "firm",
+      "facts": [
+        "f-00000000-0000-4000-8000-000000000001"
+      ],
+      "checks": [
+        "c-00000000-0000-4000-8000-000000000001"
+      ]
+    },
+    "verified": {
+      "id": "f-00000000-0000-4000-8000-000000000001",
+      "record": "fact",
+      "state": "verified",
+      "value": "ok"
+    },
+    "successor": {
+      "id": "f-00000000-0000-4000-8000-000000000002",
+      "record": "fact",
+      "state": "verified",
+      "value": "lost",
+      "supersedes": "f-00000000-0000-4000-8000-000000000001"
+    },
+    "retraction": {
+      "id": "f-00000000-0000-4000-8000-000000000001",
+      "record": "fact",
+      "state": "verified",
+      "value": null
+    },
+    "refuted": {
+      "id": "f-00000000-0000-4000-8000-000000000001",
+      "record": "fact",
+      "state": "refuted",
+      "value": "ok"
+    }
+  },
+  "cases": [
+    {
+      "case": "a fact, without the checks tadu writes on a source",
+      "given": [
+        "reading"
+      ],
+      "of": "f-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"as_of\":\"2026-01-01\",\"id\":\"f-00000000-0000-4000-8000-000000000001\",\"predicate\":\"signal\",\"sources\":[{\"kind\":\"document\",\"path\":\"w.txt\",\"quote\":\"ok\",\"sha256\":\"0000000000000000000000000000000000000000000000000000000000000000\"}],\"statement\":[\"Señal recibida.\"],\"subject\":\"widget\",\"title\":\"Widget reading\",\"v\":1,\"value\":\"ok\"}",
+      "seen": "v1:sha256:766253e48894199d416e8e617fb202e76cd093180f4d5b04d210b778db69c469"
+    },
+    {
+      "case": "missing and empty keys are null, and false is a value",
+      "given": [
+        "empty keys"
+      ],
+      "of": "f-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"as_of\":null,\"id\":\"f-00000000-0000-4000-8000-000000000001\",\"predicate\":null,\"sources\":null,\"statement\":null,\"subject\":null,\"title\":null,\"v\":1,\"value\":false}",
+      "seen": "v1:sha256:80fceaebc53a63eaffec5de3c8e16ad15d18885853ab006d296744512b0d3723"
+    },
+    {
+      "case": "a check without evidence",
+      "given": [
+        "search"
+      ],
+      "of": "c-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"evidence\":null,\"how\":[\"Look in the drawer\"],\"id\":\"c-00000000-0000-4000-8000-000000000001\",\"question\":\"Is there another widget?\",\"result\":[\"None.\"],\"status\":\"not-found\",\"subject\":\"other-widget\",\"v\":1}",
+      "seen": "v1:sha256:08708698bfaaaaf3d8e399af19bc55af1c8fbcbe86026f172a1cd09a2f295503"
+    },
+    {
+      "case": "a finding on a claimed fact and a check",
+      "given": [
+        "conclusion",
+        "reading",
+        "search"
+      ],
+      "of": "n-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"correction\":null,\"favours\":null,\"id\":\"n-00000000-0000-4000-8000-000000000001\",\"missing\":null,\"statement\":[\"The widget works.\"],\"strength\":\"firm\",\"subject\":\"widget-works\",\"under\":{\"c-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:08708698bfaaaaf3d8e399af19bc55af1c8fbcbe86026f172a1cd09a2f295503\",\"fate\":null},\"f-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:766253e48894199d416e8e617fb202e76cd093180f4d5b04d210b778db69c469\",\"fate\":null}},\"v\":1}",
+      "seen": "v1:sha256:b614745b4a79231a6e9895b706fe5880dee1ea22a04bc00a8c578bd7965bd5c7"
+    },
+    {
+      "case": "its fact is superseded",
+      "given": [
+        "conclusion",
+        "verified",
+        "successor",
+        "search"
+      ],
+      "of": "n-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"correction\":null,\"favours\":null,\"id\":\"n-00000000-0000-4000-8000-000000000001\",\"missing\":null,\"statement\":[\"The widget works.\"],\"strength\":\"firm\",\"subject\":\"widget-works\",\"under\":{\"c-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:08708698bfaaaaf3d8e399af19bc55af1c8fbcbe86026f172a1cd09a2f295503\",\"fate\":null},\"f-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:7bfd833382f2f3cecc0bf5871caacb16869cf88daf9355fc6bec91d4fb6256e6\",\"fate\":\"superseded\"}},\"v\":1}",
+      "seen": "v1:sha256:c53a9788f318faaa4c16a148809e896dc87d49e329ed738b4cc227d522030198"
+    },
+    {
+      "case": "its fact is a retraction",
+      "given": [
+        "conclusion",
+        "retraction",
+        "search"
+      ],
+      "of": "n-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"correction\":null,\"favours\":null,\"id\":\"n-00000000-0000-4000-8000-000000000001\",\"missing\":null,\"statement\":[\"The widget works.\"],\"strength\":\"firm\",\"subject\":\"widget-works\",\"under\":{\"c-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:08708698bfaaaaf3d8e399af19bc55af1c8fbcbe86026f172a1cd09a2f295503\",\"fate\":null},\"f-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:cd5f36a290a4e0cb3985cf6f2cb10b71056541490c6c3640142d130e41ac298b\",\"fate\":\"retracted\"}},\"v\":1}",
+      "seen": "v1:sha256:a04faa55ec01b0a60b90af581ac5bc6d73ec619d32cc572db43683dfa7d3976c"
+    },
+    {
+      "case": "its fact was refuted",
+      "given": [
+        "conclusion",
+        "refuted",
+        "search"
+      ],
+      "of": "n-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"correction\":null,\"favours\":null,\"id\":\"n-00000000-0000-4000-8000-000000000001\",\"missing\":null,\"statement\":[\"The widget works.\"],\"strength\":\"firm\",\"subject\":\"widget-works\",\"under\":{\"c-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:08708698bfaaaaf3d8e399af19bc55af1c8fbcbe86026f172a1cd09a2f295503\",\"fate\":null},\"f-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:7bfd833382f2f3cecc0bf5871caacb16869cf88daf9355fc6bec91d4fb6256e6\",\"fate\":\"refuted\"}},\"v\":1}",
+      "seen": "v1:sha256:0172a851855a82f06bb75b20f8c1f21faf95e48e728de322b730d618dce17169"
+    },
+    {
+      "case": "nothing holds its check",
+      "given": [
+        "conclusion",
+        "reading"
+      ],
+      "of": "n-00000000-0000-4000-8000-000000000001",
+      "normal_form": "{\"correction\":null,\"favours\":null,\"id\":\"n-00000000-0000-4000-8000-000000000001\",\"missing\":null,\"statement\":[\"The widget works.\"],\"strength\":\"firm\",\"subject\":\"widget-works\",\"under\":{\"c-00000000-0000-4000-8000-000000000001\":{\"digest\":null,\"fate\":\"unknown\"},\"f-00000000-0000-4000-8000-000000000001\":{\"digest\":\"v1:sha256:766253e48894199d416e8e617fb202e76cd093180f4d5b04d210b778db69c469\",\"fate\":null}},\"v\":1}",
+      "seen": "v1:sha256:27a6b345ff0df5c3f48c4898eb5127fb97c6f1eab4ce5a2d5fc7050d28c1e1ee"
+    }
+  ]
+}

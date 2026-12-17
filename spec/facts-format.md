@@ -7,7 +7,8 @@ rules for one file per record, canonical bytes, dry runs and unknown keys carry 
 machine-readable schemas are [`fact.v1.schema.json`](fact.v1.schema.json) and
 [`fact-collection.v1.schema.json`](fact-collection.v1.schema.json), and for the records in
 [findings and checks](#findings-and-checks) [`finding.v1.schema.json`](finding.v1.schema.json) and
-[`check.v1.schema.json`](check.v1.schema.json); they cover structure only.
+[`check.v1.schema.json`](check.v1.schema.json), and for [assessments](#an-assessment)
+[`assessment.v1.schema.json`](assessment.v1.schema.json); they cover structure only.
 History, evidence and manifest-dependent typing are checked by `tadu doctor`. Seal test vectors are
 in [`fact-seal-vectors.json`](fact-seal-vectors.json).
 
@@ -29,6 +30,7 @@ facts/
   closed/<id>.json        verified, refuted and dropped facts
   findings/<id>.json      conclusions drawn from facts and checks (optional)
   checks/<id>.json        what was looked for and what came out (optional)
+  assessments/<id>.json   what each model thinks of one of the above (optional)
 ```
 
 The file name is the fact id. Facts are never archived and never read through a date cutoff.
@@ -337,6 +339,118 @@ A question, how to repeat the check, and what came out. "Looked for it, not ther
 `not-found` proves nothing beyond the places `how` names. No hash or quote is kept: what must be
 provable to the letter belongs in a fact.
 
+### An assessment
+
+What one model thinks of one fact, finding or check, in `assessments/a-<uuid>.json` of the
+collection that holds the record. Another opinion never replaces an earlier one, and none of them
+changes a fact's state, a finding's status or a check: a verified fact with a disagreement is still
+verified, and a claimed fact that every model agrees with is still claimed.
+
+```json
+{
+  "tadu": 2,
+  "id": "a-7c1e4b90-2f63-4d18-a5b7-0e9d3c6f8a21",
+  "record": "assessment",
+  "of": "n-5d0c7a1e-3b42-4c19-9f60-2a7be81d4c33",
+  "model": "example-labs/reader-5-2",
+  "verdict": "doubt",
+  "confidence": 60,
+  "did": ["opened", "recomputed"],
+  "looked_at": ["archive:home/letter-2026-03-14.pdf, page 1"],
+  "reason": ["The letter proves the date, but not that the landlord received the keys that day."],
+  "independent": true,
+  "seen": "v1:sha256:...",
+  "assessed": "2026-12-17",
+  "created": "2026-12-17",
+  "created_by": "agent:reader",
+  "settlement": [
+    {
+      "as": "stands",
+      "reason": "The signed inventory, page 2, gives the day the keys were handed over.",
+      "by": "agent:reader",
+      "on": "2026-12-20"
+    }
+  ]
+}
+```
+
+| key | required | meaning |
+|---|---|---|
+| `id` | yes | `a-` and a lowercase UUID4. Other files of the folder are not assessments: they are read as documents when `scan` selects them. |
+| `of` | yes | the fact, finding or check it judges, in the same collection (A001) |
+| `model` | yes | `<maker>/<model>` in lowercase letters, digits, `.`, `_` and `-`: the exact id when it is known, else the product name shown, never a guessed version |
+| `verdict` | yes | `agree`, `doubt` (a named question about whether it is right), `disagree` (something in it is wrong) or `unable` (the model could not judge) |
+| `confidence` | unless `unable`, which has none | a whole number from 0 to 100: how likely the model thinks the record is right. `agree` below 50 and `disagree` above 50 are refused, since they mean the number was read as "how sure I am". |
+| `did` | unless `unable` | `["text"]` when it only read the record, else one or more of `supports` (of a finding: read in full all it rests on), `opened` (evidence), `recomputed` and `searched` |
+| `looked_at` | unless `did` is `["text"]` or the verdict `unable` | lines naming the documents, calculations and searches |
+| `reason` | yes | lines |
+| `independent` | yes | `false` when the model had seen another opinion of the record, or wrote the record in the same conversation |
+| `seen` | yes | the [fingerprint](#the-fingerprint) of what it read |
+| `assessed` | yes | the day of the opinion |
+| `created`, `created_by` | yes | the day it was recorded and by whom, who may not be the model |
+| `settlement` | | what became of it, newest last: `as`, `reason`, `by` and `on` |
+
+`agree` means, of a fact, that its sources back the statement and value at its date; of a finding,
+that the conclusion follows from what it rests on as firmly as `strength` says; of a check, that
+doing what `how` says gives this result and `status` describes it. `did`, `independent` and `model`
+are declared: tadu cannot check them.
+
+#### The fingerprint
+
+`v1:sha256:` and the hex SHA-256 over the normal form that [seals](#sealing) use, of one object with
+`v` (1), the record's `id` and these keys. A missing or empty key is `null`.
+
+| record | keys |
+|---|---|
+| fact | `title`, `subject`, `predicate`, `value`, `as_of`, `statement`, and `sources` without the `checks` tadu writes |
+| finding | `subject`, `statement`, `strength`, `favours`, `missing`, `correction`, and `under` |
+| check | `subject`, `question`, `how`, `status`, `result`, `evidence` |
+
+`under` maps the id of each fact and check the finding rests on to `{"digest", "fate"}`: that
+record's own fingerprint, `null` when it cannot be read; and the fact's status when that is
+`superseded`, `retracted`, `refuted` or `dropped`, `unknown` when no collection of the checkout
+holds the id, else `null`. [`assessment-seen-vectors.json`](assessment-seen-vectors.json) lists
+records, normal forms and fingerprints.
+
+An assessment whose `seen` is not the record's present fingerprint is *outdated*; it is current
+again if the record goes back to that text. Verifying a fact, a note, a review date that passes, a
+review of a finding or a repeated check with the same outcome change no fingerprint. A check stores
+the path of its evidence and no hash, so a change inside that file is not seen.
+
+#### Objections
+
+A `doubt` or a `disagree` is an objection. It stays open, whatever other models say and however the
+record is edited, until `assessment settle` adds an entry. The last entry decides:
+
+| `as` | meaning |
+|---|---|
+| `fixed` | it was right, or asked for something that was missing, and the record changed. Refused while the assessment is current and no other finding corrects the one it judges. It stops holding when the record goes back to the text objected to. |
+| `stands` | the text objected to was right all along |
+| `invalid` | the assessment must not count, whatever its verdict: a wrong attachment or model, or not independent after all |
+| `reopened` | the last entry was wrong; the assessment is as if never settled |
+
+A settled assessment takes no second entry before a `reopened`. An agent may settle with its name
+and a reason, except an objection to a verified fact: that takes a person (`by` is never
+`agent:<name>`), also when a `verify` was interrupted and only one copy of the fact is verified.
+Anyone may reopen.
+
+#### What needs another look
+
+A *real look* is an assessment that is independent, did more than read the text, and is neither
+`unable` nor `invalid`. `assessment list` puts each record in the first group that fits:
+
+| group | when |
+|---|---|
+| `disagree`, `doubt` | an open objection to the present text |
+| `recheck` | an open objection to an earlier text, or real looks of which none is current |
+| `open` | anything else that is not agreed |
+| `agreed` | models of two makers took a current real look and agree with 80 or more; never a stale fact or a finding to review |
+
+Superseded, refuted and dropped facts are not listed. A corrected finding and a pending check are,
+in `recheck`, only while an objection to them is open. Within a group come findings, checks, claimed
+facts and verified facts; then those with the fewest makers that took a current real look; then
+those never looked at, and the oldest look first.
+
 ## Commands
 
 All write commands are dry runs until `--write` and go through one validator that receives the old
@@ -360,19 +474,25 @@ record, the proposed record and the collection, under the collection's lock. Fac
 | `finding set`, `check set` | changes keys; ids added to a finding are stamped, the others keep their stamp |
 | `finding review` | shows what changed under a finding; writing it puts each superseded fact's current successor in its place, stamps everything and records who reviewed it. Refused when a fact was retracted, refuted or dropped, or its chain forks. |
 | `finding list`, `check list` | the records of the collections in scope, as for `fact list` |
+| `assessment brief` | prints the self-contained text a model needs to judge a record: the rules, the record, all it rests on, the numbered evidence and a form; never an opinion |
+| `assessment add` | records the filled form; refused when the record changed since the brief, unless `--outdated` |
+| `assessment settle` | closes or reopens an objection, or sets an assessment aside |
+| `assessment list`, `assessment show` | what needs another look, worst first; every opinion of one record |
 | `finding show`, `check show` | a finding with the state of all it rests on; a check with the findings that rest on it |
 
 `tadu doctor` runs the fact checks once per checkout root, apart from the task checks. A checkout
 with a collection and no task backlog gets no task findings such as `T001`. `tadu prime` adds one
-line per collection, and a second one when it holds findings or checks. The MCP server offers the read-only tools `fact_list` and `fact_show`, run
+line per collection, a second one when it holds findings or checks, and one more, without numbers,
+when it holds assessments. The MCP server offers the read-only tools `fact_list` and `fact_show`, run
 once per scope checkout that holds a collection, without reading config files (`--no-config`).
 
 ## Documents: citations and tripwires
 
 A document cites a fact with `[[fact:<id>]]`; `fact cite` writes the full id, and a unique prefix of
 at least 8 hex digits is accepted. Citations and allow markers resolve against every collection in
-the checkout; an unknown or ambiguous id is D001 and lists the candidates. For every file in a
-collection's `scan` and not in its `scan_exclude`, `doctor` reports:
+the checkout; an unknown or ambiguous id is D001 and lists the candidates. The assessments of a
+collection are never documents. For every other file in a collection's `scan` and not in its
+`scan_exclude`, `doctor` reports:
 
 - a citation of a claimed, refuted or dropped fact (D002), of a superseded fact, naming its
   successor (D003), or of a stale one (D004);
@@ -396,8 +516,10 @@ the drift visible; they do not prove the surrounding sentence.
 
 ## Doctor findings
 
-`K` is for manifests, `V` for record files, `N` for what a finding rests on and `D` for documents.
-V001 to V005, V009, V015 and V020 also cover findings and checks. Errors exit 1; warnings alone
+`K` is for manifests, `V` for record files, `N` for what a finding rests on, `A` for assessments and `D` for documents.
+V001 to V005, V009, V015 and V020 also cover findings and checks, and V001 to V004 and V015
+assessments. An objection, an outdated assessment or a record nobody assessed gives no finding: that
+is work to do, not damage. Errors exit 1; warnings alone
 exit 0, so V009, V010, V013, V014, V015, V016, K004, N002, D002, D004 and D006 do not fail a run by themselves.
 
 | code | severity | finding |
@@ -431,6 +553,7 @@ exit 0, so V009, V010, V013, V014, V015, V016, K004, N002, D002, D004 and D006 d
 | N002 | warning | a finding rests on a fact past its review date |
 | N003 | error | a claimed fact or a check changed since the finding was last reviewed |
 | N004 | error | a finding names an unknown fact, check or finding, or its `corrects` is a fork or a cycle |
+| A001 | error | an assessment judges a record that its collection does not hold |
 | D001 | error | citation or allow marker of an unknown or ambiguous id |
 | D002 | warning | citation of a claimed, refuted or dropped fact |
 | D003 | error | citation of a superseded fact |

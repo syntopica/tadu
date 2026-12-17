@@ -29,6 +29,19 @@
   file. `fact list`, `finding list` and `check list` take `--person`; K004 names the facts no rule
   matches. An older tadu rejects a manifest with these keys (K001) and skips the collection, so
   upgrade every machine first.
+- `tadu assessment`: what each model thinks of a fact, finding or check, one file per opinion in
+  `assessments/`. `brief` prints a self-contained text to judge a record without seeing what others
+  said, `add` records the filled form, `settle` closes or reopens an objection, and `list` shows what
+  needs another look, worst first. A doubt or disagreement stays until someone settles it, also after
+  an edit; only a person settles one about a verified fact. An assessment never verifies a fact.
+  `doctor` adds A001, and the fingerprint has test vectors in `spec/assessment-seen-vectors.json`.
+  Collections without assessments read and print as before.
+
+### Fixed
+
+- `tadu fmt --write` could overwrite a fact, finding or check saved while it ran: it read each file
+  twice and compared the second text. It now compares the text it parsed, and holds the collection's
+  lock. `finding set`, `finding review` and `check set` had the same double read.
 
 ### Changed
 

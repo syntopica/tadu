@@ -46,7 +46,7 @@ def run_fmt(args: argparse.Namespace) -> int:
                 return 2
             write_file_atomically(file.path, canonical_task_text(file.task))
     try:
-        facts = fmt_fact_files(top, write=args.write) if top is not None else ()
+        facts = fmt_fact_files(top, write=args.write, held=root) if top is not None else ()
     except FactWriteError as error:
         print(f"tadu fmt: {error}", file=sys.stderr)
         return 2

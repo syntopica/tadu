@@ -1,4 +1,4 @@
-"""Write a finding or check, or plan to."""
+"""Write a finding, check or assessment, or plan to."""
 
 from __future__ import annotations
 
@@ -7,10 +7,10 @@ from typing import TYPE_CHECKING
 from tadu.canonical_fact_text import canonical_fact_text
 from tadu.create_file_exclusively import create_file_exclusively
 from tadu.fact_write_error import FactWriteError
-from tadu.record_kinds import RECORD_KINDS
 from tadu.record_path import record_path
 from tadu.record_problems import record_problems
 from tadu.rewrite_fact_file import rewrite_fact_file
+from tadu.stored_record_kinds import STORED_RECORD_KINDS
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -30,7 +30,7 @@ def save_record(
     `before` is the text the file held when read, None for a new record. FactWriteError for a
     refused record or a file that changed since.
     """
-    kind = RECORD_KINDS[str(record["record"])]
+    kind = STORED_RECORD_KINDS[str(record["record"])]
     broken, undeclared = record_problems(record, kind, collection)
     if broken or undeclared:
         raise FactWriteError((*broken, *undeclared))

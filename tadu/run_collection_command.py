@@ -1,4 +1,4 @@
-"""Run one subcommand of `tadu fact`, `tadu finding` or `tadu check`."""
+"""Run one subcommand of `tadu fact`, `finding`, `check` or `assessment`."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def run_collection_command(args: argparse.Namespace, group: str, name: str, runn
     try:
         if name == "init":
             return run_command(runner, args)
-        if name in ("list", "show", "cite"):
+        if name in ("list", "show", "cite", "brief"):
             return run_command(runner, args, fact_checkout(Path(args.dir)))
         collection = fact_scope(args.dir)
         with (

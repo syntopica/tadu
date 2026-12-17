@@ -1,4 +1,4 @@
-"""The finding and check commands: run one subcommand of either."""
+"""The finding, check and assessment commands: run one subcommand of any."""
 
 from __future__ import annotations
 

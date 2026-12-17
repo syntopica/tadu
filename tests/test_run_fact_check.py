@@ -42,10 +42,12 @@ def test_an_unreadable_fact_file_is_exit_one(
     main([*fact_add_argv(directory), "--write"])
     path = next((directory / "open").glob("f-*.json"))
     capsys.readouterr()
-    real = Path.open
+    real, reads = Path.open, []
 
     def unreadable(self: Path, *args: object, **kwargs: object) -> object:
-        if self == path and kwargs.get("newline") == "":
+        if self == path:
+            reads.append(self)
+        if len(reads) > 1:  # it vanished after the index was read
             raise PermissionError(13, "Permission denied")
         return real(self, *args, **kwargs)  # type: ignore[call-overload]
 

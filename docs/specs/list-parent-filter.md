@@ -56,7 +56,7 @@ To list every child of a task, closed ones of any age included, use `tadu list -
 
 The `Param` itself:
 
-```python
+```text
 Param("parent", "text", "children of this task: its id, a unique prefix of 10 characters or more, or a key list prints", metavar="ID"),
 ```
 

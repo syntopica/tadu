@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from tadu.build_fact_index import build_fact_index
 from tadu.build_record_index import build_record_index
 from tadu.fact_status import fact_status
+from tadu.prime_assessment_line import prime_assessment_line
 from tadu.prime_record_line import prime_record_line
 from tadu.repository_collections import repository_collections
 
@@ -39,6 +40,9 @@ def prime_fact_lines(tops: tuple[Path, ...], today: date) -> tuple[str, ...]:
                 f"`tadu fact list --current --dir {where}`; "
                 "state a fact only from that list, with its citation."
             )
-            if about := prime_record_line(collection, where, records, today):
-                lines.append(about)
+            about = (
+                prime_record_line(collection, where, records, today),
+                prime_assessment_line(collection, where),
+            )
+            lines += [line for line in about if line]
     return tuple(lines)

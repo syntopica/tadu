@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 
+from tadu.add_assessment_parser import add_assessment_parser
 from tadu.add_check_parser import add_check_parser
 from tadu.add_config_arguments import add_config_arguments
 from tadu.add_fact_parser import add_fact_parser
@@ -30,6 +31,7 @@ def build_parser(
     add_fact_parser(commands)
     add_finding_parser(commands)
     add_check_parser(commands)
+    add_assessment_parser(commands)
     for command in commands.choices.values():
         add_config_arguments(command)
     return parser, dict(commands.choices)

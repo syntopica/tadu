@@ -1,4 +1,4 @@
-"""A valid finding and check of an invented matter, with every key."""
+"""A valid finding, check and assessment of an invented matter, with every key."""
 
 F = "f-aaaaaaaa-0000-4000-8000-000000000001"
 N = "n-aaaaaaaa-0000-4000-8000-000000000001"
@@ -51,4 +51,26 @@ def sample_check() -> dict[str, object]:
         "links": ["l"],
         "created": "2026-05-01",
         "created_by": "agent:a",
+    }
+
+
+def sample_assessment() -> dict[str, object]:
+    """A disagreement with `N`, settled."""
+    return {
+        "tadu": 2,
+        "id": "a-aaaaaaaa-0000-4000-8000-000000000001",
+        "record": "assessment",
+        "of": N,
+        "model": "example-labs/reader-5-2",
+        "verdict": "disagree",
+        "confidence": 20,
+        "did": ["opened"],
+        "looked_at": ["the letter, page 1"],
+        "reason": ["The date is another."],
+        "independent": True,
+        "seen": "v1:sha256:" + "0" * 64,
+        "assessed": "2026-05-01",
+        "created": "2026-05-01",
+        "created_by": "agent:a",
+        "settlement": [{"as": "stands", "reason": "r", "by": "agent:a", "on": "2026-05-02"}],
     }

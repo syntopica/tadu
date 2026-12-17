@@ -6,7 +6,7 @@ from tadu.build_parser import build_parser
 def test_every_subcommand_parses() -> None:
     parser, commands = build_parser(None)
     assert "fact" in commands
-    assert list(commands)[-3:] == ["fact", "finding", "check"]
+    assert list(commands)[-4:] == ["fact", "finding", "check", "assessment"]
     args = parser.parse_args(["fact", "set", "f-1", "a=b", "c=d", "--write", "--dir", "x"])
     assert (args.fact_command, args.fact_id, args.changes) == ("set", "f-1", ["a=b", "c=d"])
     assert (args.write, args.dir) == (True, "x")

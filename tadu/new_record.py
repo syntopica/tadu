@@ -1,4 +1,4 @@
-"""Start a new finding or check."""
+"""Start a new finding, check or assessment."""
 
 from __future__ import annotations
 
@@ -12,14 +12,14 @@ if TYPE_CHECKING:
 
 
 def new_record(args: argparse.Namespace, kind: RecordKind) -> dict[str, object]:
-    """A new id and every key given on the command line; `created` is today."""
+    """A new id and every key given, `false` and 0 included; `created` is today."""
     # keys: the kind names each key once
     given = {key: getattr(args, key, None) for key in kind.keys if key not in kind.managed}
     return {
         "tadu": 2,
         "id": f"{kind.prefix}{uuid.uuid4()}",
         "record": kind.name,
-        **{key: value for key, value in given.items() if value},
+        **{key: value for key, value in given.items() if value not in (None, "", [])},
         "created": args.today.isoformat(),
         "created_by": args.by,
     }

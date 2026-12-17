@@ -11,9 +11,13 @@ if TYPE_CHECKING:
 
 @dataclass(frozen=True)
 class FactFile:
-    """Its path and state folder, the parsed object, or the problem that kept it from parsing."""
+    """Its path and state folder, the parsed object, or the problem that kept it from parsing.
+
+    `text` is what `data` was parsed from, line endings included.
+    """
 
     path: Path
     folder: str
     data: dict[str, object] | None
     problem: str | None
+    text: str = ""

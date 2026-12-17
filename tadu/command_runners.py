@@ -28,6 +28,7 @@ DATED_COMMANDS = {
     "fact": "run_fact",
     "finding": "run_record",
     "check": "run_record",
+    "assessment": "run_record",
 }
 # Commands run as function(args).
 PLAIN_COMMANDS = {

@@ -16,12 +16,14 @@ def read_json_folder(directory: Path, folder: str) -> tuple[FactFile, ...]:
     out = []
     for path in sorted((directory / folder).glob("*.json")):
         try:
-            parsed = parse_strict_json(path.read_text(encoding="utf-8"))
+            with path.open(encoding="utf-8", newline="") as handle:
+                text = handle.read()
+            parsed = parse_strict_json(text)
         except (OSError, ValueError) as error:  # ValueError includes StrictJsonError
             out.append(FactFile(path, folder, None, str(error)))
             continue
         if isinstance(parsed, dict):
-            out.append(FactFile(path, folder, parsed, None))
+            out.append(FactFile(path, folder, parsed, None, text))
         else:
             out.append(FactFile(path, folder, None, "not a JSON object"))
     return tuple(out)

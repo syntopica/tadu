@@ -1,13 +1,14 @@
-"""Every doctor finding for the findings and checks of one collection."""
+"""Every doctor finding for the findings, checks and assessments of one collection."""
 
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.assessment_target_findings import assessment_target_findings
 from tadu.correction_findings import correction_findings
-from tadu.read_json_folder import read_json_folder
+from tadu.read_record_files import read_record_files
 from tadu.record_file_findings import record_file_findings
-from tadu.record_kinds import RECORD_KINDS
+from tadu.stored_record_kinds import STORED_RECORD_KINDS
 from tadu.support_findings import support_findings
 
 if TYPE_CHECKING:
@@ -21,14 +22,17 @@ if TYPE_CHECKING:
 def collection_record_findings(
     collection: FactCollection, index: RecordIndex, today: date
 ) -> tuple[Finding, ...]:
-    """The V codes of each file, then N001 to N004 of each finding that can be read."""
+    """The V codes of each file, then N001 to N004 of each finding and A001 of each assessment."""
     found: list[Finding] = []
-    for kind in RECORD_KINDS.values():
-        for file in read_json_folder(collection.directory, kind.folder):
+    for kind in STORED_RECORD_KINDS.values():
+        for file in read_record_files(collection.directory, kind):
             own = record_file_findings(file, kind, collection)
             found += own
-            readable = file.data is not None and not any(f.code in ("V001", "V002") for f in own)
-            if readable and file.data is not None and kind.name == "finding":
+            if file.data is None or any(f.code in ("V001", "V002") for f in own):
+                continue
+            if kind.name == "finding":
                 found += support_findings(file.path, file.data, index, today)
                 found += correction_findings(file.path, file.data, collection, index)
+            elif kind.name == "assessment":
+                found += assessment_target_findings(file.path, file.data, collection, index)
     return tuple(found)

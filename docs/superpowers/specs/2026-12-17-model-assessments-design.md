@@ -1,6 +1,6 @@
 # Model assessments in a fact collection
 
-Status: approved by the owner on 2026-12-17 and then revised the same day after two rounds of external review (see [What the reviews changed](#what-the-reviews-changed)). The owner approves this revision by ordering the build. Not built yet.
+Status: approved by the owner on 2026-12-17, in this revised form, by ordering the build (see [What the reviews changed](#what-the-reviews-changed)).
 
 Extends [Findings, checks and persons in a fact collection](2026-12-17-findings-checks-and-persons-design.md) and the [facts format](../../../spec/facts-format.md). Every example below is invented.
 
@@ -115,7 +115,7 @@ Verdict and percentage are stored as the model gave them. "I agree, 65%" is a va
 | finding | `subject`, `statement`, `strength`, `favours`, `missing`, `correction`, and `under` |
 | check | `subject`, `question`, `how`, `status`, `result`, `evidence` |
 
-A missing key is `null`. `under` maps the id of each fact and check the finding rests on to `{"digest", "fate"}`. `digest` is that record's own fingerprint by this table. `fate` is the fact's own status when that is `superseded`, `retracted`, `refuted` or `dropped`, `unknown` when no collection of the checkout holds the id, else `null`. The digest of a fact or check that cannot be read is `null`. `spec/assessment-seen-vectors.json` holds test vectors, as for seals.
+A missing or empty key is `null`. `under` maps the id of each fact and check the finding rests on to `{"digest", "fate"}`. `digest` is that record's own fingerprint by this table. `fate` is the fact's own status when that is `superseded`, `retracted`, `refuted` or `dropped`, `unknown` when no collection of the checkout holds the id, else `null`. The digest of a fact or check that cannot be read is `null`. `spec/assessment-seen-vectors.json` holds test vectors, as for seals.
 
 An assessment whose fingerprint differs from the record's present one is **outdated**. If the record goes back to its earlier text, it is current again.
 
@@ -258,7 +258,7 @@ These need a change, which belongs to phase 1:
 - `record_matches` reads `persons` from the record. An assessment is filtered by its target, and a fact's persons come from the rules.
 - `run_collection_command` would treat `brief` as a writing command.
 - `scanned_documents` must skip the assessment files of every collection, under the checkout and under evidence roots.
-- `fmt_record_files` parses a file and then reads it again to compare. A settlement written between the two reads would be lost. It has to parse and compare one read. Findings and checks have this fault today.
+- `fmt_record_files` parses a file and then reads it again to compare. A settlement written between the two reads would be lost. It has to parse and compare one read. Findings and checks have this fault today, and so do facts. `fmt` also has to hold the collection's lock, or a settlement written between its comparison and its rewrite would be lost.
 
 **Assessments stay out of the shared index and of `RECORD_KINDS`**, which every index construction reads. Three makers and 600 records give thousands of files in a year, and `fact show` or `finding list` should not parse them. Only the assessment commands, `doctor`, `fmt` and `prime` read the folder, and `prime` only looks whether it holds any.
 
@@ -334,6 +334,19 @@ A second round on the revised text found no reason to rethink it. It added:
 - the fault in `fmt`.
 
 Suggested and not done: an optional percentage, because the owner asked for one; dropping the line at 80, because "checked, 65%" is the owner's own example of something not clear, and without the line two such agreements would hide the record; storing the fact's state in each settlement, because git shows it; keeping the pasted brief, because the fingerprint and git history identify the text; and a waiting state for objections, because the backlog has one.
+
+## Settled while building
+
+Small choices the text above left open. None changes what it says.
+
+- An empty key counts as a missing one in the fingerprint. Otherwise `tadu fmt`, which drops empty keys, would make assessments outdated.
+- A support that exists but cannot be read has a `null` digest and a `null` fate; `unknown` is only for an id that nothing holds. A001 likewise stays quiet about a record that is there and cannot be read, which has its own message.
+- The form has an empty `assessed`, not today's date, because a brief may be answered on another day.
+- `--model` replaces the model written in the form.
+- `list` and `show` say on stderr how many assessment files they left out because they cannot be read, so that a damaged file never hides an objection in silence.
+- `--group agreed` shows that group without `--all`. `--since` without `--without` is a usage error.
+- An objection settled as `fixed` whose record went back to the old text is open again, and takes a `reopened` before another settlement.
+- A `fixed` settlement of a finding that another one corrects holds while that correction exists, although the corrected text never changed.
 
 ## Calls made here, for the owner to check
 

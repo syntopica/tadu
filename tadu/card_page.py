@@ -1,16 +1,9 @@
-"""Cut one page out of a list of cards."""
+"""Cut one page out of a list, such as one of cards."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from tadu.card import Card
-
-
-def card_page(
-    cards: tuple[Card, ...], offset: int, limit: int
-) -> tuple[tuple[Card, ...], str | None]:
+def card_page[T](cards: tuple[T, ...], offset: int, limit: int) -> tuple[tuple[T, ...], str | None]:
     """cards[offset:offset + limit] (limit 0 = all), and a note when more cards follow.
 
     The note tells an agent how many remain and how to get them, so a long answer is never

@@ -8,7 +8,7 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - Set up: [`init`](#init) · [`sync`](#sync) · [`migrate`](#migrate)
 - Read: [`list`](#list) · [`show`](#show) · [`changes`](#changes) · [`next`, `inbox`, `urgent`](#next-inbox-urgent) · [`ready`](#ready) · [`prime`](#prime) · [`similar`](#similar) · [`feed`](#feed)
 - Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`set`](#set) · [`claim`](#claim)
-- Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check)
+- Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check) · [`assessment`](#assessment)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
 - Integrate: [`board`](#board) · [`mcp`](#mcp) · [`hook claude`](#hook-claude)
 
@@ -525,7 +525,8 @@ rule block `sync` writes, it is computed from the backlog each time. Takes repos
 On a checkout that holds [fact](#fact) collections it then prints one line per collection, sorted by
 directory: `Facts <name> (<dir>): N current, N retracted, N stale, N claimed.` and the command
 `tadu fact list --current --dir <dir>` to read them. A collection with findings or checks gets a second
-line with their counts and commands. A checkout without a collection prints nothing
+line with their counts and commands, and one with [assessments](#assessment) a line that says so,
+without numbers. A checkout without a collection prints nothing
 more.
 
 ## similar
@@ -772,7 +773,9 @@ and the command has not run, `doctor` says so (`C006`); `tadu archive --write` m
 
 ## fmt
 
-Rewrite task files that are not in canonical form (format 2), as `doctor` reports with `J004`.
+Rewrite task files that are not in canonical form (format 2), as `doctor` reports with `J004`,
+and the fact, finding, check and assessment files of the checkout's collections (`V003`). It works
+under each collection's lock, and refuses a file that changed while it ran.
 
 ---
 
@@ -936,6 +939,49 @@ tadu check add --topic housing --subject landlord-objection --status not-found \
   --question "Did the landlord object to returning the deposit?" \
   --how 'Search the mailbox for "deposit", 2026-03-01 to 2026-04-30' \
   --result "No objection in the mailbox." --by agent:claude --write
+```
+
+## assessment
+
+What each model thinks of a fact, finding or check, so that records that are not clear can be worked
+on later and a better model can look again. tadu calls no model, and an assessment never verifies a
+fact. `--dir` follows the [fact](#fact) commands, changes are dry runs until `--write`, and ids may
+be unique prefixes.
+
+- `assessment brief ID` prints one self-contained text: what the verdicts and the percentage mean,
+  the record, the full content of each fact and check it rests on, the evidence numbered `E1`, `E2`
+  and so on (a file, a folder, missing on this machine or different from the recorded hash), and a
+  JSON form. It never mentions an opinion. When the record or something under it is not committed, a
+  note on stderr says so. For a web chat, paste it, attach the files it lists and ask for the form
+  back.
+- `assessment add --answer FILE --by WHO [--model M] [--new-maker] [--outdated]` records the filled
+  form; `-` reads it from standard input, and `--model` replaces the model in it. It refuses (exit 1)
+  a key outside the form, a record that changed since the brief (`--outdated` keeps the opinion as
+  one of the earlier text), and a maker the collection does not know yet, naming the known ones
+  (`--new-maker`).
+- `assessment settle ID --as fixed|stands|invalid|reopened --reason LINE --by WHO` closes a doubt or
+  disagreement, or sets any assessment aside as `invalid`. ID is the assessment's, as `show` prints
+  it. An `agent:<name>` is refused for an objection to a verified fact.
+- `assessment list [--group G] [--kind fact|finding|check] [--topic T] [--subject S] [--person P]
+  [--without MODEL [--since DATE]] [--limit N] [--offset N] [--all] [--json]` prints the size of each
+  group (`disagree`, `doubt`, `recheck`, `open`, `agreed`) and then the records, worst first, 20 at a
+  time, each with its current opinions and open objections. `--all` or `--group agreed` shows the
+  agreed ones. `--without` takes `<maker>/<model>` or a maker and keeps the records it has not really
+  looked at; `--since` ignores its looks before a day.
+- `assessment show ID` prints every opinion of one record, oldest first, with its settlements.
+
+Two roles keep opinions independent. Whoever organises reads `assessment list` and chooses. Whoever
+judges gets only briefs, in a new conversation, and is not told why those records were chosen. Keep
+verdicts out of commit messages and task titles. The groups, the fingerprint and the settlements are
+in [facts-format.md](../spec/facts-format.md#an-assessment).
+
+```bash
+tadu assessment brief n-5d0c7a1e --dir facts > brief.txt
+tadu assessment add --answer answer.json --by agent:reader --write
+tadu assessment list --group disagree
+tadu assessment settle a-7c1e4b90 --as stands --by agent:reader --write \
+  --reason "The signed inventory, page 2, gives the day."
+tadu assessment list --all --without example-labs/reader-6
 ```
 
 ## hook claude

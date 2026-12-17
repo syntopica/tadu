@@ -2,17 +2,26 @@
   "tadu": 2,
   "id": "t-e08501d8-1626-46e4-b8b7-f644701ec2c7",
   "title": "Stop tadu fmt overwriting a finding or check saved while it runs",
-  "state": "pending",
+  "state": "done",
   "category": "format",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-17",
   "created_by": "agent:claude",
+  "started": "2026-12-17",
+  "assignees": [
+    "agent:claude"
+  ],
   "related": [
     "t-a53795ee-dd2c-4d0a-b605-d2725ea63b97"
   ],
   "notes": [
     "2026-12-17: fmt_record_files.py parses each file, reads its text again and compares that second text with the canonical form of the first. A change saved between the two reads is overwritten, and rewrite_fact_file accepts it because its guard is the newer text. Found by reading the code in an external review; not reproduced. Smallest next step: parse and compare one read, with a test of that interleaving. The model assessments design includes it in its phase 1."
+  ],
+  "closed": "2026-12-17",
+  "result": "Stop tadu fmt overwriting a finding or check saved while it runs",
+  "evidence": [
+    "fmt compares and replaces the one text it parsed, and holds each collection's lock while it writes. Reproduced on 2d2da7c: a change saved between the two reads was lost. tests/test_assessment_files.py covers a change saved after the read (facts, checks and assessments) and a settlement that waits for fmt."
   ]
 }

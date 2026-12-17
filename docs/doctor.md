@@ -230,7 +230,7 @@ entries and attach one entry's `Evidence:` to the other.
 | R004 | warning | the marked rule block is older than the current version |
 | R005 | error | the rule markers are not exactly one open followed by one close |
 
-### Fact collections (K), record files (V), findings (N) and documents (D)
+### Fact collections (K), record files (V), findings (N), assessments (A) and documents (D)
 
 `doctor` reads each git checkout's fact collections once, apart from the task checks. A checkout
 that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets no task findings
@@ -240,7 +240,9 @@ version (V002) is checked no further. Evidence findings (V008 to V010, V019, V02
 facts; `tadu fact check` covers claimed ones. A scanned document that is skipped (over 2 MB, not
 UTF-8 text, or unreadable, D006) is a warning, so `doctor` exits `0` for it. A collection whose
 files are untracked and git-ignored is outside the history check: git has no record of it. V001 to
-V005, V009, V015 and V020 also cover the files in `findings/` and `checks/`.
+V005, V009, V015 and V020 also cover the files in `findings/` and `checks/`, and V001 to V004 and
+V015 those in `assessments/`. `doctor` does not report what models object to: see
+[`tadu assessment list`](commands.md#assessment).
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
@@ -273,6 +275,7 @@ V005, V009, V015 and V020 also cover the files in `findings/` and `checks/`.
 | N002 | warning | a finding rests on a fact past its review date |
 | N003 | error | a claimed fact or a check changed since the finding was last reviewed |
 | N004 | error | a finding names a fact, check or finding that does not exist or cannot be read, or its `corrects` is a fork or a cycle |
+| A001 | error | an assessment judges a fact, finding or check that its collection does not hold |
 | D001 | error | a citation or allow marker names an unknown or ambiguous fact id; the message lists the candidates |
 | D002 | warning | a document cites a claimed, refuted or dropped fact |
 | D003 | error | a document cites a superseded fact; the message names its successor |

@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.glob_matches import glob_matches
+from tadu.is_assessment_file import is_assessment_file
 from tadu.list_checkout_files import list_checkout_files
 from tadu.list_root_files import list_root_files
 from tadu.split_scan_entry import split_scan_entry
@@ -19,7 +20,7 @@ def scanned_documents(top: Path, collection: FactCollection) -> tuple[tuple[Path
 
     A plain glob lists what git lists under `top`, and `base` is `top`; a `<root>:<glob>` entry
     walks that evidence root, which is `base`. `name` is relative to `base`; an undeclared root
-    matches nothing.
+    matches nothing. An assessment is never a document: an opinion may quote what it doubts.
     """
     excludes = [split_scan_entry(g) for g in collection.scan_exclude]
     checkout: tuple[str, ...] | None = None
@@ -34,8 +35,10 @@ def scanned_documents(top: Path, collection: FactCollection) -> tuple[tuple[Path
         else:
             continue
         for name in names:
-            if glob_matches(name, glob) and not any(
-                r == root and glob_matches(name, g) for r, g in excludes
+            if (
+                glob_matches(name, glob)
+                and not any(r == root and glob_matches(name, g) for r, g in excludes)
+                and not is_assessment_file(base / name)
             ):
                 # keys: two entries matching one file must read it once
                 found[base, Path(name)] = None
