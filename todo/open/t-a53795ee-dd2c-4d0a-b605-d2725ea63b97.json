@@ -20,6 +20,7 @@
     "Owner's idea, 2026-12-17: each agent or model gives a confidence (for example one says 100%, another 65%), so the records that are not fully agreed can be worked on in separate sessions, and a better model can recheck them later.",
     "Proposed shape, to design after findings and checks ship: one file per assessment, outside the sealed fact, with the target id, the model, a verdict (agree, doubt, disagree), a confidence, what was checked, the date and the digest of what was seen, so an assessment of changed content stops counting.",
     "Proposed ranking instead of an average, because confidences of different models are not comparable and a mean hides a disagreement: any disagreement first, then doubts, then records with the fewest independent models. An assessment never verifies a fact.",
-    "2026-12-17: design in docs/superpowers/specs/2026-12-17-model-assessments-design.md, tested on paper against real records in a private repository. It waits for the owner's approval and for the decision on who may settle a mistaken disagreement."
+    "2026-12-17: design in docs/superpowers/specs/2026-12-17-model-assessments-design.md, tested on paper against real records in a private repository. It waits for the owner's approval and for the decision on who may settle a mistaken disagreement.",
+    "2026-12-17: the owner approved the design and decided that an agent may settle a mistaken doubt or disagreement, except on a verified fact, where only a person may. Next: build every phase in a clean session."
   ]
 }

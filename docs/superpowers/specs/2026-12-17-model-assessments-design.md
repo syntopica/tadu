@@ -1,6 +1,6 @@
 # Model assessments in a fact collection
 
-Status: draft of 2026-12-17, awaiting the owner's approval. Nothing is built.
+Status: approved by the owner on 2026-12-17. Not built yet.
 
 Extends [Findings, checks and persons in a fact collection](2026-12-17-findings-checks-and-persons-design.md) and the [facts format](../../../spec/facts-format.md). Every example below is invented.
 
@@ -189,7 +189,7 @@ Another version, even of the same maker, is another model: it replaces nothing. 
 - **The model was wrong:** `settle`, with the reason. The disagreement stays in the file and in `show`.
 - **The model changes its mind** after an equal or deeper look: its new assessment replaces the old one.
 
-Who may settle is the open decision below.
+An agent may settle an assessment of a finding, a check or a claimed fact. For a verified fact only a person may: `settle` refuses (exit 1) an `agent:` name there.
 
 ## How it combines with the existing states
 
@@ -257,22 +257,17 @@ One invented repository, driven through the command line:
 4. **Consistency.** `agree` at 79, `disagree` at 50, confidence 101, `opened` without `looked_at` and a model without a maker are refused. Confidence 0 and `independent: false` survive the canonical form.
 5. **Order.** One record per group comes out in the stated order. Five agreements at 100 do not hide one disagreement. Two models of one maker count as one, and an agreement that only read the text counts as none.
 6. **Looking again.** The same model replaces its own opinion, another version does not, and a text-only look does not replace a deeper one.
-7. **Settling.** It needs a reason, refuses an agreement, takes the record out of `disagree`, and a new disagreement brings it back.
+7. **Settling.** It needs a reason, refuses an agreement, refuses an `agent:` name on a verified fact and accepts it elsewhere, takes the record out of `disagree`, and a new disagreement brings it back.
 8. **Blindness.** With a disagreement on file that contains a marker word, neither the marker nor the verdict appears in `brief`, `add`, `list --blind`, `doctor` or the `show` and `list` commands of facts, findings and checks. `prime` shows group sizes and names no record.
 9. **Never verifies.** With every model at 100, a claimed fact is still claimed, and `fact list --current` does not show it.
 10. **Never runs.** A check whose `how` would create a file, and an assessment whose `reason` would: no subcommand creates it.
 11. **Doctor.** An unknown `of` gives A001. A disagreement, a doubt, an outdated assessment and an unassessed record give no message.
 
-## Decision for the owner
+## Decision of the owner
 
-**Who may settle a disagreement or doubt that turned out to be mistaken?** Recommended: an agent may do it, with a written reason and its name, for findings, checks and claimed facts. For a fact that a person has verified, only a person may.
+**Who may settle a doubt or disagreement that turned out to be mistaken. Decided 2026-12-17: an agent may, with a written reason and its name, for findings, checks and claimed facts. For a fact that a person has verified, only a person may.** Only a person in every case would leave each mistaken objection waiting for the owner. Always an agent would let one model dismiss another's objection to something the owner signed. As with `fact verify`, tadu cannot tell whether an agent typed a person's name.
 
-- *Only a person:* safest, but every mistaken objection waits for the owner.
-- *Always an agent:* least work, but one model could dismiss another's objection to something the owner signed.
-
-`settle` would enforce the rule by refusing an `agent:` name on a verified fact. As with `fact verify`, tadu cannot tell whether an agent typed a person's name.
-
-## Calls made here, for the owner to check
+## Calls made here, approved with the design
 
 - The percentage is the chance that the record is right; below 80 a model cannot say it agrees.
 - Two makers are enough to call a record looked at.
