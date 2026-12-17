@@ -236,7 +236,7 @@ record, the proposed record and the collection, under the collection's lock. Fac
 | `fact verify` | re-runs the checks, refuses on any failure or an `agent:` verifier, records `checks`, seals, moves to `closed/` |
 | `fact refute`, `fact drop` | closes without verifying; neither takes `--by` |
 | `fact set` | changes keys of a claimed fact |
-| `fact list` | default: current, stale (labelled), retracted (labelled) and claimed; `--current` is the same without claimed facts |
+| `fact list` | the facts of the collection `--dir` names, or of every collection when it names another directory; default: current, stale (labelled), retracted (labelled) and claimed; `--current` is the same without claimed facts |
 | `fact show` | the fact, its successors and predecessor, and the documents that cite it; a citation in a frozen file is marked `(frozen)` |
 | `fact cite` | prints the citation marker with the full id |
 

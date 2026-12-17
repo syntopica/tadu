@@ -838,9 +838,10 @@ unknown or ambiguous id, a newer format).
   `unchecked` with its reason. `verified` is today and `seal` covers the final content.
 - `fact refute ID --resolution TEXT` closes a claimed fact shown false (it needs at least one
   source); `fact drop ID --resolution TEXT` closes one that no longer matters. Neither seals.
-- `fact list [--current] [--stale] [--claimed] [--topic T] [--subject S] [--json]` reads every
-  collection of the checkout (`--dir` is any directory of it, default `.`; a manifest that does not
-  load is skipped with one warning on stderr). A stale fact is a current one past its review date, so
+- `fact list [--current] [--stale] [--claimed] [--topic T] [--subject S] [--json]` lists one
+  collection when `--dir` is its directory, and every collection of the checkout when `--dir` is any
+  other directory of it (default `.`; a manifest that does not load is skipped with one warning on
+  stderr). A stale fact is a current one past its review date, so
   without a status option it shows current facts (stale ones labelled `stale`, retractions
   `retracted`) and claimed facts; `--current` shows the same without claimed facts, `--stale` only
   stale facts, `--claimed` only claimed ones, and options combine. A line

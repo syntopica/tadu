@@ -23,6 +23,9 @@
 
 ### Changed
 
+- `tadu fact list --dir DIR` lists only the collection in `DIR` when `DIR` is one. Before, `--dir`
+  only located the checkout and every collection was listed; pass any other directory of the
+  checkout, such as its root, to list them all.
 - The rule block tells agents to keep formatters and linters off the backlog
   files, listing them in `.prettierignore` and in hook and lint excludes, and
   that a commit changing only the backlog needs `tadu doctor .` and no other

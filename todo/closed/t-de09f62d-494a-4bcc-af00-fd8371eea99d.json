@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-de09f62d-494a-4bcc-af00-fd8371eea99d",
   "title": "Let tadu fact list filter by collection",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "normal",
@@ -16,5 +16,10 @@
     "Observed 2026-12-13 in ~/p/gestoria: `tadu fact list --current --dir facts/vibra-lab` prints all 113 facts of the checkout, Segunda Oportunidad included, because --dir only locates the checkout. The gestoria CLAUDE.md tells agents that command lists the Vibra Lab facts, so a reader states facts from the wrong collection.",
     "Smallest next step: make --dir pointing at a collection (a directory holding tadu-facts.json) restrict the listing to it, or add --collection; print the collection in --json output.",
     "2026-12-17: goes first for the finding and check design (docs/superpowers/specs/2026-12-17-findings-checks-and-persons-design.md), whose lists use the same scope. A private program already relies on the unscoped output, so note the change in the changelog."
+  ],
+  "closed": "2026-12-17",
+  "result": "Let tadu fact list filter by collection",
+  "evidence": [
+    "tests/test_run_fact_list.py::test_a_collection_directory_lists_only_that_collection; on a real checkout --dir on each collection lists only its facts and the root lists all"
   ]
 }

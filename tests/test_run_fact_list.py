@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
-from sample_fact_repo import CLAIMED, sample_fact_repo
+from sample_fact_repo import CLAIMED, MANIFEST, sample_fact_repo
 from sample_fact_tree import B, C, D
 
 from tadu.cli import main
@@ -61,3 +61,14 @@ def test_outside_git_is_a_scope_error(tmp_path: Path, capsys: pytest.CaptureFixt
     capsys.readouterr()
     assert main(["fact", "list", "--dir", str(tmp_path)]) == 2
     assert "git checkout" in capsys.readouterr().err
+
+
+def test_a_collection_directory_lists_only_that_collection(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = sample_fact_repo(tmp_path)
+    (root / "more").mkdir()
+    (root / "more" / "tadu-facts.json").write_text(json.dumps(MANIFEST))
+    assert listed(root / "facts", capsys=capsys) == [B, D, CLAIMED, C]
+    assert listed(root / "more", capsys=capsys) == []
+    assert listed(root, capsys=capsys) == [B, D, CLAIMED, C]

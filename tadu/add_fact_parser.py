@@ -35,8 +35,11 @@ def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> N
     show = sub.add_parser("show", help="show a fact, its chain and the documents that cite it")
     cite = sub.add_parser("cite", help="print a fact's citation marker")
     listing = sub.add_parser("list", help="list the facts of the checkout")
-    for parser in (listing, show, cite):
+    for parser in (show, cite):
         parser.add_argument("--dir", default=".", help="any directory of the checkout (default: .)")
+    listing.add_argument(
+        "--dir", default=".", help="a collection, or a directory of the checkout for all of them"
+    )
     for parser in (init, add, source, change, check, verify, refute, drop):
         parser.add_argument("--dir", default="facts", help="the collection (default: facts)")
     for parser in (init, add, source, change, verify, refute, drop):
