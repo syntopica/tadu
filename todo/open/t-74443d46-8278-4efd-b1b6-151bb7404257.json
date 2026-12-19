@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-74443d46-8278-4efd-b1b6-151bb7404257",
+  "title": "Doctor reports claimed facts whose document quote is missing",
+  "state": "pending",
+  "category": "doctor",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-19",
+  "notes": [
+    "2026-12-19, gestoria facts/segunda-oportunidad: 13 claimed CPI facts quoted 'desde Agosto de 2025 ...' while the sourced annex says 'desde Septiembre de 2025 ...'. tadu fact check gave quote=missing code=V019, but tadu doctor . exited 0 with no line about them; an outside reviewer found it.",
+    "Repro: claim a fact with a document source and a quote absent from the file, run tadu doctor . : no warning. Smallest step: run the document hash and quote checks in doctor for open facts (warning for claimed, error for verified).",
+    "Also: fact set refuses sources, so a wrong quote can only be fixed by drop and re-add, which changes the id."
+  ],
+  "done_when": [
+    "doctor prints V019 for a claimed fact whose quote is not in its document"
+  ]
+}
