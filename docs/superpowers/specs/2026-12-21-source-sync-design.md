@@ -1,7 +1,6 @@
 # Closing the source of a task: adopt, settle and providers
 
-Status: draft for the owner's approval. No code written. The command name
-`settle` is a proposal: `tadu sync` already exists and updates rule blocks.
+Status: approved by the owner on 2026-12-21. No code written.
 
 ## Why
 
