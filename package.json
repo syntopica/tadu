@@ -6,7 +6,8 @@
   "license": "MIT",
   "scripts": {
     "duplicates": "jscpd",
-    "browser": "uv run pytest -m browser"
+    "browser": "uv run pytest -m browser",
+    "ship": "npx --yes @syntopica/codeality ship"
   },
   "devDependencies": {
     "@sparticuz/chromium": "^158.0.1",
