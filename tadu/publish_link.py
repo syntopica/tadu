@@ -9,8 +9,8 @@ from tadu.history_error import HistoryError
 from tadu.is_ancestor import is_ancestor
 from tadu.link_commit import link_commit
 from tadu.read_source_links import read_source_links
+from tadu.require_remote_workspace import require_remote_workspace
 from tadu.run_remote_git import run_remote_git
-from tadu.source_link_folder import SOURCE_LINK_FOLDER
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -34,14 +34,11 @@ def publish_link(
     A push that fails on a branch that moved is tried once more, `edit` included. HistoryError
     when the change has not happened, or when that is not known.
     """
-    tip = fetch_remote_tip(directory)
     retry = True
     while True:
-        links, invalid = read_source_links(tip)
-        # git would replace the file with a folder
-        if (SOURCE_LINK_FOLDER, "not a folder") in invalid:
-            msg = f"the link was not published: {SOURCE_LINK_FOLDER} on origin is not a folder"
-            raise HistoryError(msg)
+        tip = fetch_remote_tip(directory)
+        require_remote_workspace(tip)
+        links = read_source_links(tip)[0]
         link = edit(links)
         if link in links:
             return link
@@ -54,14 +51,15 @@ def publish_link(
         except HistoryError:
             # git's own words are not read: they start with the remote's address
             try:
-                found = fetch_remote_tip(directory)
+                # the branch that was pushed, whatever the default is by now
+                found = fetch_remote_tip(directory, branch=tip.branch)
                 landed = is_ancestor(found.root, commit, found.commit)
             except HistoryError:
                 msg = "not known whether the link was published; run the command again"
                 raise HistoryError(msg) from None
             if not landed:
                 if retry and found.commit != tip.commit:
-                    tip, retry = found, False
+                    retry = False
                     continue
                 msg = "the link was not published: git push to origin failed"
                 raise HistoryError(msg) from None

@@ -4,31 +4,18 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from add_sample_link import add_sample_link
 from git_repo import commit, git
-from remote_repo import remote_repo
+from remote_workspace import remote_workspace
+from sample_link import LINK
 
 from tadu.history_error import HistoryError
-from tadu.linked_task import LinkedTask
 from tadu.publish_link import publish_link
 from tadu.source_link import SourceLink
 from tadu.source_link_text import source_link_text
 
-TASK = LinkedTask(
-    "shop",
-    "t-22222222-2222-4222-8222-222222222222",
-    "urn:uuid:11111111-1111-4111-8111-111111111111",
-)
-LINK = SourceLink("0b6f.json", "mail:a", "r1", (TASK,), None)
 OTHER = replace(LINK, name="1c7a.json", source="mail:b")
 MESSAGE = "chore: link a source"
-
-
-def workspace(directory: Path) -> tuple[Path, Path]:
-    """A bare remote and a clone whose workspace is its folder ops/."""
-    bare, clone = remote_repo(directory)
-    commit(clone, {"ops/tadu-workspace.toml": "version = 1\n"}, "Workspace")
-    git(clone, "push", "-q", "origin", "main")
-    return bare, clone
 
 
 def pushed_by_another(bare: Path, directory: Path, link: SourceLink) -> None:
@@ -52,12 +39,8 @@ def checkout_state(clone: Path) -> tuple[str, str, str]:
     return git(clone, "rev-parse", "HEAD"), git(clone, "status", "--porcelain"), index
 
 
-def add(_links: tuple[SourceLink, ...]) -> SourceLink:
-    return LINK
-
-
 def test_the_checkout_is_not_touched(tmp_path: Path) -> None:
-    bare, clone = workspace(tmp_path)
+    bare, clone = remote_workspace(tmp_path, "ops/")
     pushed_by_another(bare, tmp_path, OTHER)
     (clone / "README.md").write_text("changed\n")
     (clone / "staged.md").write_text("staged\n")
@@ -67,7 +50,7 @@ def test_the_checkout_is_not_touched(tmp_path: Path) -> None:
     git(clone, "tag", "-a", "-m", "mine", "v1")
     git(clone, "config", "push.followTags", "true")
     before = checkout_state(clone)
-    assert publish_link(clone / "ops", add, MESSAGE) == LINK
+    assert publish_link(clone / "ops", add_sample_link, MESSAGE) == LINK
     assert checkout_state(clone) == before
     shown = git(bare, "show", "--name-status", "--format=", "main")
     assert shown.split() == ["A", "ops/source-links/0b6f.json"]
@@ -75,7 +58,7 @@ def test_the_checkout_is_not_touched(tmp_path: Path) -> None:
 
 
 def test_a_rejected_push_is_retried_on_the_new_links(tmp_path: Path) -> None:
-    bare, clone = workspace(tmp_path)
+    bare, clone = remote_workspace(tmp_path, "ops/")
     seen: list[tuple[SourceLink, ...]] = []
 
     def edit(links: tuple[SourceLink, ...]) -> SourceLink:
@@ -90,7 +73,7 @@ def test_a_rejected_push_is_retried_on_the_new_links(tmp_path: Path) -> None:
 
 
 def test_a_second_rejection_changes_nothing(tmp_path: Path) -> None:
-    bare, clone = workspace(tmp_path)
+    bare, clone = remote_workspace(tmp_path, "ops/")
     calls: list[int] = []
 
     def edit(_links: tuple[SourceLink, ...]) -> SourceLink:
@@ -114,37 +97,55 @@ def moved(bare: Path, *ref: str) -> Callable[[tuple[SourceLink, ...]], SourceLin
 
 
 def test_a_branch_moved_back_is_not_restored(tmp_path: Path) -> None:
-    bare, clone = workspace(tmp_path)
+    bare, clone = remote_workspace(tmp_path, "ops/")
+    first = head(bare)
+    commit(clone, {"later.md": "later\n"}, "Later")
+    git(clone, "push", "-q", "origin", "main")
     dropped = head(bare)
-    first = git(bare, "rev-parse", "main^").strip()
-    # ops/ is gone from the branch too: the link is all the new commit adds
     publish_link(clone / "ops", moved(bare, "refs/heads/main", first), MESSAGE)
     assert git(bare, "rev-parse", "main^").strip() == first
     assert dropped not in git(bare, "rev-list", "main").split()
 
 
 def test_a_deleted_branch_is_not_restored(tmp_path: Path) -> None:
-    bare, clone = workspace(tmp_path)
+    bare, clone = remote_workspace(tmp_path, "ops/")
     with pytest.raises(HistoryError, match="not known whether"):
         publish_link(clone / "ops", moved(bare, "-d", "refs/heads/main"), MESSAGE)
     assert git(bare, "for-each-ref") == ""
 
 
 def test_a_hook_that_refuses_is_not_retried(tmp_path: Path) -> None:
-    bare, clone = workspace(tmp_path)
+    bare, clone = remote_workspace(tmp_path, "ops/")
     hook = clone / ".git" / "hooks" / "pre-push"
     hook.write_text('#!/bin/sh\necho ran >> "$(git rev-parse --git-dir)/ran"\nexit 1\n')
     hook.chmod(0o755)
     before = head(bare)
     with pytest.raises(HistoryError, match="the link was not published"):
-        publish_link(clone / "ops", add, MESSAGE)
+        publish_link(clone / "ops", add_sample_link, MESSAGE)
     assert (clone / ".git" / "ran").read_text() == "ran\n"
     assert head(bare) == before
 
 
 def test_no_change_makes_no_commit(tmp_path: Path) -> None:
-    bare, clone = workspace(tmp_path)
+    bare, clone = remote_workspace(tmp_path, "ops/")
     pushed_by_another(bare, tmp_path, LINK)
     before = head(bare)
     assert publish_link(clone / "ops", lambda links: links[0], MESSAGE) == LINK
     assert head(bare) == before
+
+
+def test_a_retry_starts_from_the_default_branch_of_now(tmp_path: Path) -> None:
+    bare, clone = remote_workspace(tmp_path, "ops/")
+    git(bare, "branch", "dev", "main")
+    calls: list[int] = []
+
+    def edit(_links: tuple[SourceLink, ...]) -> SourceLink:
+        if not calls:
+            pushed_by_another(bare, tmp_path, OTHER)
+            git(bare, "symbolic-ref", "HEAD", "refs/heads/dev")
+        calls.append(1)
+        return LINK
+
+    assert publish_link(clone / "ops", edit, MESSAGE) == LINK
+    assert git(bare, "ls-tree", "--name-only", "dev:ops/source-links") == f"{LINK.name}\n"
+    assert names(bare) == [OTHER.name]
