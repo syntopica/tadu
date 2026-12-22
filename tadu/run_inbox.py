@@ -10,6 +10,7 @@ from tadu.inbox_cards import inbox_cards
 from tadu.next_cards import next_cards
 from tadu.print_problems import print_problems
 from tadu.print_sections import print_sections
+from tadu.print_settle_notice import print_settle_notice
 from tadu.workspace_error import WorkspaceError
 
 if TYPE_CHECKING:
@@ -34,4 +35,5 @@ def run_inbox(args: argparse.Namespace, today: date) -> int:
             f"tadu inbox: `tadu next` lists {tasks} task(s) an agent can do alone", file=sys.stderr
         )
     print_problems("inbox", problems)
+    print_settle_notice(args)
     return 0

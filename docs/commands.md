@@ -75,6 +75,7 @@ characters; an ambiguous prefix is refused with the candidates listed.
 | `TADU_CONFIG` | the user's [config file](workspace-and-board.md#config-files), instead of `config.toml` in tadu's config directory |
 | `TADU_CACHE_DIR` | where the item cache lives (default: the system's cache directory for tadu: `$XDG_CACHE_HOME/tadu` or `~/.cache/tadu` on Linux, `~/Library/Caches/tadu` on macOS, `%LOCALAPPDATA%\tadu\Cache` on Windows) |
 | `TADU_NO_CACHE` | set to turn the item cache off |
+| `TADU_STATE_DIR` | where [`settle --write`](#settle) saves its last result (default: the system's state directory for tadu: `$XDG_STATE_HOME/tadu` or `~/.local/state/tadu` on Linux, `~/Library/Application Support/tadu` on macOS, `%LOCALAPPDATA%\tadu` on Windows) |
 | `TADU_GITHUB_CLIENT_ID`, `TADU_GITHUB_CLIENT_SECRET` | the GitHub App of a [team board](team-board.md); the secret is read from the environment only |
 
 The item cache keeps what was parsed from each task file, outside the repository. Every run still
@@ -496,6 +497,10 @@ shop:TODO.md:26 [blocked] high **Shipping:** Switch to live carrier rates.
 - `inbox` and `urgent` group items under headings that say who acts: Do, Decide, Chase, Check and
   Blocked. With `--json` each object adds a `section` key (`do`, `decide`, `chase`, `check` or
   `blocked`) to the `list` keys.
+- With `--workspace` and a configured [provider](workspace-and-board.md#sources), `inbox` also
+  prints at most one line on standard error about the last [`settle --write`](#settle) on this
+  machine: it never ran, it failed, it is more than a day old, or how many source links need a
+  person. Standard output is the same with or without it.
 - `next` and `inbox` act for `--person ID`, else the workspace's `me`: an item assigned only to
   others is left out, and an unassigned one is anyone's. Without a person every item counts, and
   the inbox has no blocked tasks, since nobody is named on them.
@@ -812,7 +817,13 @@ A `due` source is completed only with `--write` in a workspace the provider's `a
 otherwise it is reported. Before each completion settle fetches the workspace and that link's
 repositories again, asks the provider again, and completes only if the link is unchanged and still
 due. A dry run also fetches and asks the provider for each source; it never asks it to complete
-one. settle writes nothing in any repository and keeps no state.
+one. settle writes nothing in any repository.
+
+With `--write`, settle saves on this machine, per workspace, when it ran, whether it `ran` (exit
+`0` or `1`) or `failed` (exit `2`), and how many entries it reported and how many need a person:
+no ID, name or message. A dry run saves nothing. When the state directory cannot be written,
+settle says so on standard error and exits as it would have. [`inbox`](#next-inbox-urgent) with
+`--workspace` reads it.
 
 After asking to complete, the `code` can also be:
 

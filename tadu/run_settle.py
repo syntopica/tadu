@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import sys
+from datetime import UTC, datetime
+from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 from tadu.active_link import active_link
@@ -14,8 +16,10 @@ from tadu.invalid_link_sources import invalid_link_sources
 from tadu.print_settle import print_settle
 from tadu.read_source_links import read_source_links
 from tadu.remote_reader import RemoteReader
+from tadu.save_settle_status import save_settle_status
 from tadu.settle_exit import settle_exit
 from tadu.settle_row import SettleRow
+from tadu.settle_status import SettleStatus
 from tadu.shown_text import shown_text
 from tadu.source_scope import source_scope
 from tadu.unallowed_row import unallowed_row
@@ -33,7 +37,7 @@ _FAILURES = (ConfigError, HistoryError, WorkspaceError, OSError, RuntimeError, V
 
 
 def run_settle(args: argparse.Namespace, _today: date) -> int:
-    """Exit status of `tadu settle`; it writes no repository and keeps nothing."""
+    """Exit status of `tadu settle`; it writes no repository; `--write` keeps its result."""
     entries: list[tuple[str, tuple[LinkedTask, ...], SettleRow]] = []
     invalid: set[tuple[str, str]] = set()
     failed = False
@@ -57,5 +61,11 @@ def run_settle(args: argparse.Namespace, _today: date) -> int:
         entries.append(
             (f"source-links/{name}", (), SettleRow("invalid", person=True, detail=reason))
         )
+    rows = [row for _, _, row in entries]
+    status = settle_exit(rows, failed=failed)
+    if args.write:
+        result, person = "failed" if failed else "ran", sum(row.person for row in rows)
+        last = SettleStatus(datetime.now(UTC), result, len(rows), person)
+        save_settle_status(Path(args.workspace), last)
     print_settle(entries, as_json=args.json)
-    return settle_exit([row for _, _, row in entries], failed=failed)
+    return status

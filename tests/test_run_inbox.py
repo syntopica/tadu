@@ -39,3 +39,22 @@ def test_empty_inbox_says_so(tmp_path: Path, capsys: pytest.CaptureFixture[str])
     assert capsys.readouterr() == ("", "tadu inbox: nothing waits on a person\n")
     assert main(["inbox", str(repo), "--person", "ana"]) == 0
     assert capsys.readouterr().err == "tadu inbox: nothing waits on ana\n"
+
+
+def test_the_settle_line_leaves_output_and_status_alone(
+    tmp_path: Path, user_file: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    attention_repo(tmp_path)
+    argv = ["inbox", "--workspace", str(tmp_path), "--json"]
+    assert main(argv) == 0
+    without = capsys.readouterr()
+    for table, said in (
+        ('[providers.mail]\ncommand = ["/bin/false"]\n', "settle has never run on this machine"),
+        ("providers = 3\n", "providers must be tables"),
+    ):
+        user_file.write_text(f"version = 1\n{table}")
+        assert main(argv) == 0
+        out, err = capsys.readouterr()
+        assert out == without.out
+        assert err.count(said) == 1
+        assert err.count("\n") == without.err.count("\n") + 1

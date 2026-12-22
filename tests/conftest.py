@@ -52,6 +52,16 @@ def private_item_cache(
 
 
 @pytest.fixture(autouse=True)
+def private_state_dir(
+    monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
+) -> Path:
+    """Every test gets its own state directory, never the user's."""
+    directory = tmp_path_factory.mktemp("state")
+    monkeypatch.setenv("TADU_STATE_DIR", str(directory))
+    return directory
+
+
+@pytest.fixture(autouse=True)
 def config_home(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory) -> Path:
     """Every test gets an empty user config directory, never the user's ~/.config/tadu.
 
