@@ -21,6 +21,10 @@ OLD = NOW - timedelta(hours=25)
         (SettleStatus(NOW, "ran", 4, 1), "1 source link needs a person"),
         (SettleStatus(NOW, "ran", 4, 2), "2 source links need a person"),
         (SettleStatus(NOW, "ran", 4, 0), None),
+        (
+            SettleStatus(NOW + timedelta(hours=2), "ran", 4, 0),
+            "settle last ran more than a day ago",
+        ),
     ],
 )
 def test_the_line(status: SettleStatus | None, said: str | None) -> None:

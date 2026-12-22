@@ -822,7 +822,9 @@ one. settle writes nothing in any repository.
 With `--write`, settle saves on this machine, per workspace, when it ran, whether it `ran` (exit
 `0` or `1`) or `failed` (exit `2`), and how many entries it reported and how many need a person:
 no ID, name or message. A dry run saves nothing. When the state directory cannot be written,
-settle says so on standard error and exits as it would have. [`inbox`](#next-inbox-urgent) with
+settle says so on standard error and exits as it would have. A run stopped by an error or by Ctrl-C
+saves `failed`; one killed by SIGTERM or SIGKILL saves nothing, so the previous result stays until
+the next run or until it is more than a day old. [`inbox`](#next-inbox-urgent) with
 `--workspace` reads it.
 
 After asking to complete, the `code` can also be:
