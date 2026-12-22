@@ -5,6 +5,7 @@ import pytest
 from git_repo import commit, git
 from meanwhile_gaps import meanwhile_gaps
 from meanwhile_workspace import meanwhile_workspace
+from provider_requests import provider_requests
 from push_link import push_link
 from push_links import push_links
 from settle_argv import settle_argv
@@ -14,9 +15,11 @@ from source_state import source_state
 from source_workspace import source_workspace
 from stale_clone import stale_clone
 
+import tadu.complete_link
 import tadu.run_settle
 from tadu.cli import main
 from tadu.complete_link import complete_link
+from tadu.evaluate_links import evaluate_links
 from tadu.source_link import SourceLink
 
 OPEN: dict[str, object] = {"state": "open", "revision": "r1"}
@@ -95,6 +98,29 @@ def test_what_another_clone_pushes_before_a_completion(
     assert "second-2.json, second.json" in rows["mail:second"][1]
     completed = [name for name in links if source_state(work, name) == "completed"]
     assert completed == ["other"]
+
+
+def test_what_is_pushed_while_the_provider_is_asked_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    work, links, extra = meanwhile_workspace(tmp_path)
+    gaps = meanwhile_gaps(work, links, extra)
+
+    def during(found: tuple[SourceLink, ...], *rest: object) -> object:
+        rows = evaluate_links(found, *rest)  # type: ignore[arg-type]
+        name = found[0].source.removeprefix("mail:")
+        # a task reopened or a branch changed this late is the window the spec accepts
+        if name not in ("reopened", "branch"):
+            gaps[name]()
+        return rows
+
+    monkeypatch.setattr(tadu.complete_link, "evaluate_links", during)
+    assert main(settle_argv(work, "--write", "--json")) == 1
+    codes = {s.removeprefix("mail:"): code for s, (code, _) in settled_rows(capsys).items()}
+    for name in ("added", "released", "deleted", "again", "second", "named", "unread"):
+        assert (name, codes[name]) == (name, "held")
+    asked = [r["id"] for r in provider_requests(work) if r["operation"] == "complete"]
+    assert asked == ["branch", "other", "reopened"]
 
 
 def test_a_clone_never_pulled_sees_the_new_link_and_the_new_default_branch(

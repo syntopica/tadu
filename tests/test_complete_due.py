@@ -19,6 +19,7 @@ def test_a_completion_and_what_can_go_wrong(
     refused = complete_due(tmp_path, LINK, {"mail": replace(allowed, auto=())})
     assert (refused.code, refused.person) == ("due", True)
     assert not (tmp_path / "requests.jsonl").exists()
+    assert complete_due(tmp_path, LINK, {}).code == "due"
     assert complete_due(tmp_path, LINK, {"mail": allowed}).code == "completed"
     assert complete_due(tmp_path, LINK, {"mail": allowed}).code == "held"
     silent = replace(allowed, command=(sys.executable, "-c", "raise SystemExit(3)"))

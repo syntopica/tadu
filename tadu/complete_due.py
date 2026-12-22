@@ -20,8 +20,9 @@ if TYPE_CHECKING:
 def complete_due(directory: Path, link: SourceLink, providers: dict[str, Provider]) -> SettleRow:
     """The provider is given the link's revision and refuses one that is no longer current."""
     name, source_id = split_source(link.source)
-    provider = providers[name]
-    if not may_complete(provider, directory):
+    # the config is read again during a run: the provider may be gone by now
+    provider = providers.get(name)
+    if provider is None or not may_complete(provider, directory):
         return SettleRow(
             "due", person=True, detail="this workspace is not in `auto` for its provider"
         )

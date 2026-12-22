@@ -37,4 +37,9 @@ def complete_link(
     ((_, _, row),) = evaluate_links((link,), providers, reader, {})
     if row.code != "due":
         return row
+    # asking took a while: only the completion itself may leave room for a release or a new link
+    _, tip, _, providers = source_scope(args)
+    held = held_since_read(tip, link, invalid, first)
+    if held is not None:
+        return SettleRow("held", person=True, detail=held)
     return complete_due(Path(args.workspace), link, providers)

@@ -815,8 +815,8 @@ workspace's remote too, so a clone that was never pulled decides the same.
 
 A `due` source is completed only with `--write` in a workspace the provider's `auto` lists;
 otherwise it is reported. Before each completion settle fetches the workspace and that link's
-repositories again, asks the provider again, and completes only if the link is unchanged and still
-due. A dry run also fetches and asks the provider for each source; it never asks it to complete
+repositories again, asks the provider again, reads the workspace once more, and completes only if
+the link is unchanged and still due. A dry run also fetches and asks the provider for each source; it never asks it to complete
 one. settle writes nothing in any repository.
 
 With `--write`, settle saves on this machine, per workspace, when it ran, whether it `ran` (exit
