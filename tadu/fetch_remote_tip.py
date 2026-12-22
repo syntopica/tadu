@@ -26,6 +26,9 @@ def fetch_remote_tip(
     HistoryError when origin is not `remote`, cannot be reached, or has no such branch. Git's
     own words for a network failure are dropped: they may quote an address with a password.
     """
+    if not directory.is_dir():
+        msg = f"no checkout at {directory}"
+        raise HistoryError(msg)
     place = git_checkout(directory)[0]
     root = Path(run_git(directory, ("rev-parse", "--show-toplevel")).strip())
     check_origin(root, remote)

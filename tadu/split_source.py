@@ -15,7 +15,7 @@ def split_source(source: str) -> tuple[str, str]:
     if (
         not PROVIDER_NAME_PATTERN.fullmatch(name)
         or len(source_id) not in range(1, 1001)
-        or any(unicodedata.category(c) == "Cc" for c in source_id)
+        or any(unicodedata.category(c) in ("Cc", "Cs") for c in source_id)
     ):
         msg = shown_text(f"not a source, PROVIDER:ID: {source}")
         raise ProviderError(msg)

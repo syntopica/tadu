@@ -97,3 +97,8 @@ def test_a_failed_fetch_shows_no_address(tmp_path: Path, monkeypatch: pytest.Mon
         fetch_remote_tip(clone)
     assert str(raised.value) == "could not fetch main from origin"
     assert raised.value.__suppress_context__
+
+
+def test_a_checkout_that_is_not_on_this_machine(tmp_path: Path) -> None:
+    with pytest.raises(HistoryError, match=r"no checkout at .*gone"):
+        fetch_remote_tip(tmp_path / "gone")

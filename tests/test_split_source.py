@@ -21,6 +21,8 @@ def test_split_at_the_first_colon() -> None:
         "m\n:a",
         "m:a\nb",
         "m:\x7f",
+        "m:a\udcff",
+        "m:\ud800",
         "m:" + "x" * 1001,
     ],
 )
