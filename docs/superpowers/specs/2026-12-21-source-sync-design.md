@@ -1,6 +1,7 @@
 # Closing the source of a task: adopt, settle and providers
 
-Status: approved by the owner on 2026-12-21. No code written.
+Status: approved by the owner on 2026-12-21, implemented on 2026-12-22 (`5348b74..7a622e4`). Not
+rolled out: no provider is configured on any machine yet.
 
 ## Why
 

@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-ae6ab655-73d9-4cdf-89c8-8211668eed22",
+  "title": "Decide whether settled source links are ever retired",
+  "state": "pending",
+  "category": "cli",
+  "type": "improvement",
+  "priority": "low",
+  "kind": "decision",
+  "created": "2026-12-22",
+  "notes": [
+    "Settled links stay in source-links/ and each settle run asks the provider about all of them, 100 per request, so that a source reopened later is noticed. The list only grows. Choices: keep them all, or stop asking about a link some time after it settled."
+  ]
+}

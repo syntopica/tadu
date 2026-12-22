@@ -1,0 +1,13 @@
+{
+  "tadu": 2,
+  "id": "t-bd90f1cd-973b-4517-8034-417877b29369",
+  "title": "Bound git's on-demand fetch of missing objects in a partial clone",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "created": "2026-12-22",
+  "notes": [
+    "Reading a fetched commit in a partial clone can make git fetch missing objects through git_process, which has no time limit and can prompt; a missing object must never read as an absent file. Found while building adopt, settle and release. Smallest next step: run those reads with GIT_NO_LAZY_FETCH=1 and report a missing object as an error."
+  ]
+}
