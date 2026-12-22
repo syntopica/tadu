@@ -82,3 +82,36 @@ def test_a_timeout_while_asking_one_by_one_stops(monkeypatch: pytest.MonkeyPatch
         "c": "provider mail: no answer",
     }
     assert len(calls) == 3
+
+
+def test_a_hundred_ids_go_in_one_request(tmp_path: Path) -> None:
+    ids = tuple(f"i{number:03}" for number in range(101))
+    fake = Provider("mail", tuple(fake_provider(tmp_path, dict.fromkeys(ids, GOOD))), ())
+    found = provider_items_each(fake, ids)
+    assert list(found) == list(ids)
+    assert all(isinstance(item, ProviderItem) for item in found.values())
+    assert asked(tmp_path) == [list(ids[:100]), [ids[100]]]
+
+
+def test_a_bad_item_leaves_the_other_batch_alone(tmp_path: Path) -> None:
+    ids = tuple(f"i{number:03}" for number in range(102))
+    items = dict.fromkeys(ids, GOOD) | {ids[101]: {"state": "open"}}
+    fake = Provider("mail", tuple(fake_provider(tmp_path, items)), ())
+    found = provider_items_each(fake, ids)
+    assert [key for key, item in found.items() if isinstance(item, str)] == [ids[101]]
+    assert asked(tmp_path) == [list(ids[:100]), list(ids[100:]), [ids[100]], [ids[101]]]
+
+
+def test_a_silent_provider_is_not_asked_the_next_batch(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[object] = []
+
+    def late(*args: object, **_: object) -> None:
+        calls.append(args)
+        msg = "no answer"
+        raise ProgramError(msg)
+
+    monkeypatch.setattr("tadu.provider_answer.run_program", late)
+    ids = tuple(f"i{number:03}" for number in range(250))
+    found = provider_items_each(Provider("mail", ("/bin/x",), ()), ids)
+    assert found == dict.fromkeys(ids, "provider mail: no answer")
+    assert len(calls) == 1
