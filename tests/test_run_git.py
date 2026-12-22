@@ -26,3 +26,9 @@ def test_silent_failure(tmp_path: Path) -> None:
     (root / "a.md").write_text("b\n")
     with pytest.raises(HistoryError, match=r"^git diff failed$"):
         run_git(root, ("diff", "--quiet"))
+
+
+def test_an_added_environment_reaches_git(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "shop")
+    env = {"GIT_AUTHOR_NAME": "Zoe", "GIT_AUTHOR_EMAIL": "zoe@example.com"}
+    assert run_git(root, ("var", "GIT_AUTHOR_IDENT"), env=env).startswith("Zoe ")

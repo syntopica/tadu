@@ -10,11 +10,16 @@ from typing import TYPE_CHECKING
 from tadu.history_error import HistoryError
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from pathlib import Path
 
 
 def git_process(
-    root: Path, args: tuple[str, ...], errors: int = subprocess.PIPE
+    root: Path,
+    args: tuple[str, ...],
+    errors: int = subprocess.PIPE,
+    *,
+    env: Mapping[str, str] | None = None,
 ) -> subprocess.Popen[bytes]:
     """Git started in `root` with `args`, its standard input, output and error piped.
 
@@ -32,5 +37,5 @@ def git_process(
     pipe, argv = subprocess.PIPE, (git, *args)
     # argv is git's absolute path and fixed options; data is on stdin or attached to its option
     # LC_ALL=C: the messages tadu shows and tests are git's English ones, whatever the locale
-    env = {**os.environ, "LC_ALL": "C"}
-    return subprocess.Popen(argv, cwd=root, stdin=pipe, stdout=pipe, stderr=errors, env=env)  # noqa: S603
+    added = {**os.environ, **(env or {}), "LC_ALL": "C"}
+    return subprocess.Popen(argv, cwd=root, stdin=pipe, stdout=pipe, stderr=errors, env=added)  # noqa: S603

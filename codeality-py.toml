@@ -38,6 +38,7 @@ data = [
   "tadu/fact_id_pattern.py",
   "tadu/fact_key_order.py",
   "tadu/fact_layout.py",
+  "tadu/fetched_env.py",
   "tadu/fact_manifest_keys.py",
   "tadu/fact_value_types.py",
   "tadu/fact_money_amount_pattern.py",

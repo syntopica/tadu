@@ -10,6 +10,7 @@ from tadu.git_process import git_process
 from tadu.history_error import HistoryError
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from pathlib import Path
     from types import TracebackType
 
@@ -19,9 +20,11 @@ _HEADER_FIELDS = 3
 class GitObjectReader:
     """One long-lived `cat-file --batch`: a request is a line, the reply a header and the bytes."""
 
-    def __init__(self, root: Path) -> None:
-        """Start git in `root`; HistoryError without git."""
-        self._process = git_process(root, ("cat-file", "--batch"), errors=subprocess.DEVNULL)
+    def __init__(self, root: Path, *, env: Mapping[str, str] | None = None) -> None:
+        """Start git in `root`, `env` added to the environment; HistoryError without git."""
+        self._process = git_process(
+            root, ("cat-file", "--batch"), errors=subprocess.DEVNULL, env=env
+        )
         # both streams are piped by git_process
         self._stdin = cast("IO[bytes]", self._process.stdin)
         self._stdout = cast("IO[bytes]", self._process.stdout)

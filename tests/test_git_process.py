@@ -17,3 +17,13 @@ def test_without_git(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(shutil, "which", lambda _: None)
     with pytest.raises(HistoryError, match="git is not installed"):
         git_process(tmp_path, ("--version",))
+
+
+def test_an_added_environment_never_changes_the_locale(tmp_path: Path) -> None:
+    env = {"LC_ALL": "es_ES.UTF-8", "GIT_AUTHOR_NAME": "Zoe", "GIT_AUTHOR_EMAIL": "z@example.com"}
+    with git_process(tmp_path, ("var", "GIT_AUTHOR_IDENT"), env=env) as process:
+        out, _ = process.communicate()
+    assert out.startswith(b"Zoe ")
+    with git_process(tmp_path, ("rev-parse", "HEAD"), env=env) as process:
+        _, err = process.communicate()
+    assert b"not a git repository" in err
