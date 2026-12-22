@@ -23,6 +23,11 @@ from team_workspace import team_workspace
 if TYPE_CHECKING:
     from playwright.sync_api import Browser, BrowserContext
 
+# git gives its hooks GIT_INDEX_FILE and the like: inherited, the tests' own git commands would
+# write that repository. Dropped at import, before any fixture runs git.
+for name in [name for name in os.environ if name.startswith("GIT_")]:
+    del os.environ[name]
+
 
 def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
