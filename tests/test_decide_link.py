@@ -46,3 +46,11 @@ def test_the_detail_says_why() -> None:
     assert decide_link(LINK, "timed out", tasks("done")).detail == "timed out"
     for found in (item("open"), item("completed")):
         assert "two files" in decide_link(LINK, found, tasks("unreadable")).detail
+
+
+def test_the_detail_names_the_next_step() -> None:
+    held = decide_link(LINK, item("open", "r2"), tasks("done")).detail
+    assert "`tadu release` it, or `tadu adopt` it again with an open task" in held
+    assert "`tadu release` it" in decide_link(LINK, item("missing", None), tasks("done")).detail
+    cancelled = decide_link(LINK, item("open"), tasks("cancelled")).detail
+    assert "close the source in its own system, or `tadu release` it" in cancelled

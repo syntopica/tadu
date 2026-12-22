@@ -26,13 +26,19 @@ def decide_link(
     closed = states <= {"done", "cancelled"}
     moved = isinstance(item, ProviderItem) and item.revision != link.revision
     unclosed = "the source is completed, its tasks are not" + (f": {why}" if why else "")
+    gone = "the provider does not have the source: `tadu release` it"
+    decided = (
+        "someone decided on the source since it was adopted: `tadu release` it, or "
+        "`tadu adopt` it again with an open task"
+    )
+    cancelled = "a task was cancelled: close the source in its own system, or `tadu release` it"
     table = (
         (failed or state == "unknown", "provider_failed", True, said),
-        (state == "missing", "missing", True, "the provider does not have the source"),
+        (state == "missing", "missing", True, gone),
         (done and closed, "settled", False, ""),
         (done, "tasks_not_closed", True, unclosed),
-        (moved, "held", True, "someone decided on the source since it was adopted"),
-        ("cancelled" in states, "cancelled", True, "a task was cancelled: close or release it"),
+        (moved, "held", True, decided),
+        ("cancelled" in states, "cancelled", True, cancelled),
         ("unreadable" in states, "unreadable", True, why),
         (states != {"done"}, "waiting", False, ""),
         (True, "due", True, "every task is done"),
