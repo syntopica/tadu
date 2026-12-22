@@ -51,6 +51,7 @@ data = [
   "tadu/fact_required_keys.py",
   "tadu/add_field_params.py",
   "tadu/add_operation.py",
+  "tadu/adopt_params.py",
   "tadu/admin_operations.py",
   "tadu/attention_operations.py",
   "tadu/backlog_file_names.py",

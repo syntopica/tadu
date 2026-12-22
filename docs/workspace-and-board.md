@@ -11,6 +11,7 @@ changes.
 - [Who may change what](#who-may-change-what)
 - [Who may read the board](#who-may-read-the-board)
 - [A board for a team: sign in with GitHub](#a-board-for-a-team-sign-in-with-github)
+- [Sources](#sources): providers, links, the provider protocol
 - [Config files](#config-files)
 
 ## A workspace
@@ -389,6 +390,86 @@ access changes on GitHub take effect within 5 minutes, items are what the server
 (pull them on a schedule), anyone with a GitHub account can sign in and sees the workspace's public
 repositories, and a board that first sees a repository after its name was taken over cannot tell
 unless `github_id` is set. The guide lists them all.
+
+## Sources
+
+A *source* is an item of another system, such as a mail or a ticket, named `PROVIDER:ID`.
+[`tadu adopt`](commands.md#adopt) turns one into a task. tadu holds no code for any system: a
+*provider*, a program of yours, answers for it.
+
+### Providers
+
+Providers are named in your own `config.toml` (the default file described under
+[Config files](#config-files)), and nowhere else: not in a workspace, not in a file given with
+`--config` or `$TADU_CONFIG`. `--no-config` means no providers.
+
+```toml
+version = 1
+
+[providers.mail]
+command = ["/usr/local/bin/mailapp", "tadu-provider"]   # the program is an absolute path
+auto = ["/home/ana/work"]                               # workspaces that may complete; default none
+```
+
+A provider's name is a lower-case letter, then letters, digits or `-`.
+
+`auto` lists the workspaces whose links may complete their sources once the tasks are done; any
+other workspace only gets a report. **Whoever can push to a listed workspace can complete your
+sources, so list only private repositories you control.**
+
+### Links
+
+A link is the file `source-links/<uuid>.json` beside `tadu-workspace.toml`, joining one source to
+its tasks. Only the copy on the workspace's remote counts.
+
+```json
+{
+  "version": 1,
+  "source": "mail:a1",
+  "revision": "r1",
+  "tasks": [
+    {
+      "repository": "shop",
+      "task": "t-00000001-0000-4000-8000-000000000001",
+      "mark": "urn:uuid:11111111-1111-4111-8111-111111111111"
+    }
+  ]
+}
+```
+
+`repository` is a workspace key, and `mark` is what that task carries in its `links`. A released
+link also has `released`, a date. Keep nothing else in `source-links/`: any entry that is not a
+valid `<name>.json`, a `README` or `.gitkeep` included, is reported as an invalid link, and `adopt`
+refuses to add a link while there is one.
+
+### Provider protocol, version 1
+
+tadu runs `command` without a shell, in an empty directory, writes one JSON object to standard
+input and reads one from standard output. A non-zero exit, no answer within 60 seconds or an answer
+that does not fit is a failure.
+
+```json
+{"protocol": 1, "operation": "get", "ids": ["a1"], "details": true}
+{"protocol": 1, "items": [{"id": "a1", "state": "open", "revision": "r1", "title": "Quote", "parts": ["Send the quote"]}]}
+```
+
+```json
+{"protocol": 1, "operation": "complete", "id": "a1", "revision": "r1"}
+{"protocol": 1, "result": "completed"}
+```
+
+- `get` answers for exactly the IDs asked, once each. `state` is `open`, `completed`, `missing` or
+  `unknown`; a state the provider cannot tell is `unknown`, never a guess.
+- `revision` is an opaque text of 1 to 200 characters, required for `open` and `completed`. It
+  changes whenever someone completes, dismisses or reopens the item, and never returns to an
+  earlier value.
+- `title` (which may be null) and `parts` (a list of texts) are sent when `details` is true.
+- `result` is `completed`, `changed` (the revision was not current, nothing was done) or `refused`
+  with a `reason`. `complete` affects that one item only, and checks the revision and completes in
+  one step; a provider that cannot do that answers `refused`.
+
+What a provider returns is untrusted: tadu prints it without control characters and stores none of
+its text in a task or a link.
 
 ## Config files
 

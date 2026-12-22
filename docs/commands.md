@@ -8,6 +8,7 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - Set up: [`init`](#init) · [`sync`](#sync) · [`migrate`](#migrate)
 - Read: [`list`](#list) · [`show`](#show) · [`changes`](#changes) · [`next`, `inbox`, `urgent`](#next-inbox-urgent) · [`ready`](#ready) · [`prime`](#prime) · [`similar`](#similar) · [`feed`](#feed)
 - Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`set`](#set) · [`claim`](#claim)
+- Sources: [`adopt`](#adopt)
 - Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check) · [`assessment`](#assessment)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
 - Integrate: [`board`](#board) · [`mcp`](#mcp) · [`hook claude`](#hook-claude)
@@ -25,7 +26,7 @@ config file at all (before or after the command name). `--no-json` turns off a `
 set. A config file that cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `set`,
-`claim`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
+`claim`, `adopt`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
 `--write`. It validates before writing, so none can produce a file `doctor` would reject. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
 directory (POSIX) while they read and write, so two of them never interleave. A command stopped
@@ -37,7 +38,7 @@ command again finishes it (see [Half-done writes](doctor.md#half-done-writes)).
 its history. `2` when the command refuses: invalid input, a target it will not
 touch, or a change that would break the format; nothing is written then.
 
-**Which repositories.** Every command but `board`, `mcp` and `hook` takes repository roots as
+**Which repositories.** Every command but `adopt`, `board`, `mcp` and `hook` takes repository roots as
 paths (default `.`; `set` and `claim` take them as `--root`), or `--workspace DIR` for every
 repository of a [workspace](workspace-and-board.md); giving both exits `2`. A repository is
 named by its directory, unless another path given has a directory of the same name: then both
@@ -51,10 +52,10 @@ one repository: the only one given, or the one `--repository` names; with severa
 it exits `2` and lists them. Through a workspace, a change also needs the repository's
 [`access`](workspace-and-board.md#who-may-change-what) to allow it.
 
-**Same everywhere.** Every command here is also an [MCP tool](agents.md#mcp-server) and a call of
-the [board](workspace-and-board.md#changing-items-on-the-board), with the same arguments under the
-same names (`--due-before` is `due_before`), checked the same way, since both run the command
-itself.
+**Same everywhere.** Every command here but `adopt`, which runs programs and uses the network, is
+also an [MCP tool](agents.md#mcp-server) and a call of the
+[board](workspace-and-board.md#changing-items-on-the-board), with the same arguments under the same
+names (`--due-before` is `due_before`), checked the same way, since both run the command itself.
 
 **Closed items.** Reading commands include the done and cancelled items of the last
 `--done-days` days (default 14): entries of `TODO_LOG.md` and of the log's archived years
@@ -746,6 +747,35 @@ else has in progress unless `--force`, which makes the claimer its only assignee
 claiming the same item on two branches change the same lines, so the race is a git conflict,
 never a silent double claim. The key is as [`mark`](#mark) takes it; `--root DIR` names the
 repository, or `--workspace` and `--repository`.
+
+## adopt
+
+Turns one item of another system, a *source* such as a mail, into a task and links the two. It
+needs a [workspace with a provider](workspace-and-board.md#sources).
+
+```bash
+tadu adopt mail:a1 --workspace ~/work/acme-workspace --repository shop --title "Prepare the quote"
+tadu adopt mail:a1 --workspace ~/work/acme-workspace --repository shop --title "Prepare the quote" --write
+tadu adopt mail:a1 --workspace ~/work/acme-workspace --repository blog --task t-9f1c2a7e --write
+```
+
+`SOURCE` is `PROVIDER:ID`. It prints the source's title and its parts, the separate things it asks
+for (the first 20), since completing a source completes all of them. `--title` adds a task and
+takes the field options of [`add`](#add), but for `--no-id`; `--task` links an existing open task
+and takes none of them. Nothing from the source is written to the task: the only thing added to it
+is a mark, a random `urn:uuid:` in `links`. The task file is yours to commit.
+
+With `--write` it writes the task first, then commits the link on the workspace's remote branch and
+pushes it, leaving the working tree alone. When the link is not published, or that is not known, it
+exits `2` with the task written: run it again with `--task ID`. Adopting a source that already has a
+link adds the task to it and stores the current revision. After the push it asks the provider again
+and warns on standard error if the source was completed meanwhile.
+
+It refuses, writing nothing: an unknown provider; a source that is not open; a repository that is
+not in the workspace, has no checkout or no remote here, or is `read` only; a `TODO.md` backlog; a
+`--task` that is not found or not open; a workspace repository without a git identity; and any
+invalid file in `source-links/`. `--json` prints the source, the task and its path as one object.
+`--workspace` is not read from a config file. Exit `0` or `2`.
 
 ---
 

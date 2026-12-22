@@ -25,6 +25,7 @@ DATED_COMMANDS = {
     "similar": "run_similar",
     "feed": "run_feed",
     "doctor": "doctor_command",
+    "adopt": "run_adopt",
     "fact": "run_fact",
     "finding": "run_record",
     "check": "run_record",
