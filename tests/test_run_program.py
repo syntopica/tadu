@@ -1,8 +1,10 @@
 import os
+import signal
 import subprocess
 import sys
 import threading
 import time
+from contextlib import suppress
 from pathlib import Path
 
 import pytest
@@ -26,6 +28,29 @@ def test_a_child_holding_the_pipe_does_not_outlive_the_limit(tmp_path: Path) -> 
     with pytest.raises(ProgramError, match="no answer within 1 second"):
         run_program(python(HOLDER.format(30)), tmp_path, seconds=1)
     assert time.monotonic() - start < 10
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows has no process groups")
+def test_a_stopped_program_takes_its_children_with_it(tmp_path: Path) -> None:
+    pid_file = tmp_path / "pid"
+    # the child itself causes the stop, so however loaded the machine, it is running by then
+    child = (
+        "import os, pathlib, time; "
+        f"pathlib.Path({str(pid_file)!r}).write_text(str(os.getpid())); "
+        "print('x' * 2000, flush=True); time.sleep(60)"
+    )
+    script = f"import subprocess, sys; subprocess.Popen([sys.executable, '-c', {child!r}])"
+    with pytest.raises(ProgramError, match="more than 1000 bytes"):
+        run_program(python(script), tmp_path, seconds=20, limit=1000)
+    assert pid_file.exists()
+    pid = int(pid_file.read_text())
+    end = time.monotonic() + 5  # well before the child ends by itself
+    with suppress(ProcessLookupError):  # raised once the child is gone
+        while time.monotonic() < end:
+            os.kill(pid, 0)
+            time.sleep(0.05)
+        os.kill(pid, signal.SIGKILL)
+        pytest.fail("the child outlived the program that was stopped")
 
 
 def test_output_status_and_input(tmp_path: Path) -> None:
