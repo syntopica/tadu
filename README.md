@@ -198,6 +198,7 @@ Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queu
 | | `tadu mark` | an item's state (blocked, open, in progress) or fields |
 | | `tadu close` | close an item with its evidence or resolution |
 | | `tadu set`, `tadu claim` | change a task's own keys (format 2); take an item |
+| **Sources** | `tadu adopt`, `tadu settle`, `tadu release` | link a task to the item it came from, such as an email; complete that item when its tasks are done; give the link up |
 | **Maintain** | `tadu doctor` | check repositories against their format; never writes |
 | | `tadu archive`, `tadu fmt` | archive old closed tasks; rewrite task and fact files canonically |
 | **Integrate** | `tadu mcp` | serve the commands as MCP tools: reading ones, or all with `--allow write` |

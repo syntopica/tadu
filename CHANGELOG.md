@@ -6,8 +6,19 @@
 
 - The rule block is v6. Repositories synced with an older one get an `R004`
   warning until `tadu sync . --write` updates them.
+- `[providers]` in the default config file breaks tadu 0.2.0 and older for the commands that read
+  config files (`list`, `show`, `next`, `ready`, `inbox`, `urgent`, `prime`, `similar`, `feed`,
+  `doctor`, `init`, `sync`, `board`, `mcp`): they exit 2 on the unknown table unless run with
+  `--no-config`. Upgrade tadu on every machine that reads that file before adding it.
 
 ### Added
+
+- `tadu adopt PROVIDER:ID`, `tadu settle` and `tadu release`: link a task to the item it came
+  from, such as an email, and complete that item through a provider program once its tasks are
+  done, or give the link up. `tadu inbox` counts the sources waiting on a person. See
+  [Sources](docs/workspace-and-board.md#sources).
+- `[providers]` in the config file names the provider programs and the workspaces where `settle`
+  may complete their items.
 
 - `tadu fact`: verified facts in a collection (`tadu-facts.json` and one JSON file per fact, inside
   a git checkout). A fact carries machine-checkable evidence (file hash and quote, statute,
