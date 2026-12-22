@@ -394,7 +394,8 @@ unless `github_id` is set. The guide lists them all.
 ## Sources
 
 A *source* is an item of another system, such as a mail or a ticket, named `PROVIDER:ID`.
-[`tadu adopt`](commands.md#adopt) turns one into a task, and
+[`tadu adopt`](commands.md#adopt) turns one into a task,
+[`tadu settle`](commands.md#settle) completes it once its tasks are done, and
 [`tadu release`](commands.md#release) stops following it. tadu holds no code for any system: a
 *provider*, a program of yours, answers for it.
 

@@ -27,6 +27,7 @@ DATED_COMMANDS = {
     "doctor": "doctor_command",
     "adopt": "run_adopt",
     "release": "run_release",
+    "settle": "run_settle",
     "fact": "run_fact",
     "finding": "run_record",
     "check": "run_record",

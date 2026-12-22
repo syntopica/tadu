@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def add_source_parsers(commands: argparse._SubParsersAction[IntermixedParser]) -> None:
-    """Add `adopt` and `release`. Each takes `--workspace DIR`, `--write` and `--json`."""
+    """Add `adopt`, `release` and `settle`. Each takes `--workspace DIR`, `--write` and `--json`."""
     adopt = commands.add_parser("adopt", help="link a source, such as a mail, to a task")
     adopt.add_argument(
         "source", metavar="SOURCE", help="PROVIDER:ID, the provider from [providers]"
@@ -31,7 +31,8 @@ def add_source_parsers(commands: argparse._SubParsersAction[IntermixedParser]) -
     adopt.set_defaults(no_id=False)
     release = commands.add_parser("release", help="stop following a source and leave it as it is")
     release.add_argument("source", metavar="SOURCE", help="PROVIDER:ID, as it was adopted")
-    for command in (adopt, release):
+    settle = commands.add_parser("settle", help="complete the sources whose tasks are done")
+    for command in (adopt, release, settle):
         command.add_argument(
             "--workspace", required=True, metavar="DIR", help="the workspace directory"
         )

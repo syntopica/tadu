@@ -21,3 +21,10 @@ def test_release_takes_a_source() -> None:
     assert "release" in commands
     args = parser.parse_args(["release", "mail:a", "--workspace", "w"])
     assert (args.source, args.workspace, args.write, args.json) == ("mail:a", "w", False, False)
+
+
+def test_settle_takes_a_workspace() -> None:
+    parser, commands = build_parser(None)
+    assert "settle" in commands
+    args = parser.parse_args(["settle", "--workspace", "w"])
+    assert (args.workspace, args.write, args.json) == ("w", False, False)

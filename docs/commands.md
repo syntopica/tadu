@@ -8,7 +8,7 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - Set up: [`init`](#init) · [`sync`](#sync) · [`migrate`](#migrate)
 - Read: [`list`](#list) · [`show`](#show) · [`changes`](#changes) · [`next`, `inbox`, `urgent`](#next-inbox-urgent) · [`ready`](#ready) · [`prime`](#prime) · [`similar`](#similar) · [`feed`](#feed)
 - Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`set`](#set) · [`claim`](#claim)
-- Sources: [`adopt`](#adopt) · [`release`](#release)
+- Sources: [`adopt`](#adopt) · [`settle`](#settle) · [`release`](#release)
 - Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check) · [`assessment`](#assessment)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
 - Integrate: [`board`](#board) · [`mcp`](#mcp) · [`hook claude`](#hook-claude)
@@ -26,7 +26,7 @@ config file at all (before or after the command name). `--no-json` turns off a `
 set. A config file that cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `set`,
-`claim`, `adopt`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
+`claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
 `--write`. It validates before writing, so none can produce a file `doctor` would reject. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
 directory (POSIX) while they read and write, so two of them never interleave. A command stopped
@@ -38,7 +38,7 @@ command again finishes it (see [Half-done writes](doctor.md#half-done-writes)).
 its history. `2` when the command refuses: invalid input, a target it will not
 touch, or a change that would break the format; nothing is written then.
 
-**Which repositories.** Every command but `adopt`, `release`, `board`, `mcp` and `hook` takes repository roots as
+**Which repositories.** Every command but `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
 paths (default `.`; `set` and `claim` take them as `--root`), or `--workspace DIR` for every
 repository of a [workspace](workspace-and-board.md); giving both exits `2`. A repository is
 named by its directory, unless another path given has a directory of the same name: then both
@@ -52,7 +52,7 @@ one repository: the only one given, or the one `--repository` names; with severa
 it exits `2` and lists them. Through a workspace, a change also needs the repository's
 [`access`](workspace-and-board.md#who-may-change-what) to allow it.
 
-**Same everywhere.** Every command here but `adopt` and `release`, which run programs and use the
+**Same everywhere.** Every command here but `adopt`, `settle` and `release`, which run programs and use the
 network, is also an [MCP tool](agents.md#mcp-server) and a call of the
 [board](workspace-and-board.md#changing-items-on-the-board), with the same arguments under the same
 names (`--due-before` is `due_before`), checked the same way, since both run the command itself.
@@ -776,6 +776,68 @@ not in the workspace, has no checkout or no remote here, or is `read` only; a `T
 `--task` that is not found or not open; a workspace repository without a git identity; and any
 invalid file in `source-links/`. `--json` prints the source, the task and its path as one object.
 `--workspace` is not read from a config file. Exit `0` or `2`.
+
+## settle
+
+Completes each adopted source whose tasks are all done. It needs a
+[workspace with a provider](workspace-and-board.md#sources).
+
+```bash
+tadu settle --workspace ~/work/acme-workspace
+tadu settle --workspace ~/work/acme-workspace --write
+tadu settle --workspace ~/work/acme-workspace --json
+```
+
+For every link not released it reads the tasks, asks the provider and applies the first row that
+matches:
+
+| Source | Tasks | `code` | Needs a person |
+| ------ | ----- | ------ | -------------- |
+| provider failed, or `unknown` | any | `provider_failed` | yes |
+| `missing` | any | `missing` | yes |
+| `completed` | all done or cancelled | `settled` | no |
+| `completed` | any other | `tasks_not_closed` | yes |
+| `open`, revision differs from the link | any | `held` | yes |
+| `open` | any cancelled | `cancelled` | yes |
+| `open` | any unreadable | `unreadable` | yes |
+| `open` | any open, or not on the remote yet | `waiting` | no |
+| `open` | all done | `due` | yes |
+
+A task counts as done only on the remote: settle asks each repository's remote for its default
+branch (or uses the workspace's `branch`), fetches it and reads the task there, with its mark. A
+task closed but not pushed is still open. The workspace file and the links are read from the
+workspace's remote too, so a clone that was never pulled decides the same.
+
+A `due` source is completed only with `--write` in a workspace the provider's `auto` lists;
+otherwise it is reported. Before each completion settle fetches the workspace and that link's
+repositories again, asks the provider again, and completes only if the link is unchanged and still
+due. A dry run also fetches and asks the provider for each source; it never asks it to complete
+one. settle writes nothing in any repository and keeps no state.
+
+After asking to complete, the `code` can also be:
+
+| `code` | Meaning | Needs a person |
+| ------ | ------- | -------------- |
+| `completed` | the provider completed the source | no |
+| `held` | the link or the source changed during the run; nothing was done | yes |
+| `refused` | the provider refuses, with its reason | yes |
+| `outcome_unknown` | the provider failed while completing; the next run will tell | yes |
+
+An entry of `source-links/` that is not a valid link is reported as `invalid`, with
+`source-links/<name>` as its source, and two active links for one source are `invalid` too: keep
+one, remove the others from `source-links/` and push. An invalid file does not stop the other
+links. A source it names is `held`, and so is one whose turn comes after a file that cannot be
+read appears during the run.
+
+It prints one line for each link that is not `settled` or `waiting`, with the tasks of those that
+need a person. `--json` prints one object for every link, those two included: `source`, `code`,
+`person`, `detail` and `tasks`.
+
+Exit `0` when nothing needs a person, `1` when something does, and `2` when it could not run: the
+workspace cannot be fetched or read, or your config cannot be used. When the workspace is lost
+between two completions it completes no more, prints what it had, and exits `2`.
+
+---
 
 ## release
 

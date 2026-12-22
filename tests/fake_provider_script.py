@@ -17,11 +17,19 @@ elif request["operation"] == "get":
     sys.stdout.write(json.dumps({"protocol": 1, "items": found}))
 else:
     item = items[request["id"]]
-    result = "changed"
-    if item["revision"] == request["revision"]:
+    answer = {"protocol": 1, "result": "changed"}
+    # someone decided on it between the `get` and this call
+    if item.pop("moves", False):
+        item["revision"] += "+"
+    if "refuse" in item:
+        answer = {"protocol": 1, "result": "refused", "reason": item["refuse"]}
+    elif item["revision"] == request["revision"]:
         item.update(state="completed", revision=item["revision"] + "+")
-        (folder / "state.new").write_text(json.dumps(state))
-        (folder / "state.new").replace(folder / "state.json")
-        result = "completed"
-    sys.stdout.write(json.dumps({"protocol": 1, "result": result}))
+        answer["result"] = "completed"
+    (folder / "state.new").write_text(json.dumps(state))
+    (folder / "state.new").replace(folder / "state.json")
+    # the item is completed and the answer is lost
+    if item.pop("crash", False):
+        sys.exit(1)
+    sys.stdout.write(json.dumps(answer))
 sys.exit(state["exit_code"])
