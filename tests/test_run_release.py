@@ -52,7 +52,7 @@ def test_a_stale_clone_finds_no_active_link(
     assert main([*release_argv(tmp_path / "stale"), "--write"]) == 2
     err = capsys.readouterr().err
     assert "no active link for mail:a: it was released on" in err
-    assert "safe" not in err
+    assert "without --write" not in err
     assert main([*release_argv(clone, "gone:b"), "--write"]) == 2
     assert "no active link for gone:b" in capsys.readouterr().err
     assert main(release_argv(clone, "nothing")) == 2
@@ -78,7 +78,9 @@ def test_what_stops_the_publish(
         assert main([*release_argv(clone), "--write"]) == 2
     err = capsys.readouterr().err
     assert "the link was not published" in err
-    assert "running the same command again is safe" in err
+    assert "without --write first" in err
+    assert "adopted again" in err
+    assert "is safe" not in err
     assert "git push --dry-run" in err
     assert git(bare, "log", "--format=%s", "-3", "main").split() == ["Meanwhile"] * 2 + ["Link"]
 

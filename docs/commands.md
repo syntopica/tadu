@@ -793,9 +793,11 @@ source after removing its provider from your config. The tasks keep their marks,
 without the link. Adopting the source again starts a new link.
 
 It refuses, changing nothing: a source with no active link, or with two, and any invalid file in
-`source-links/`. When the release is not published, or that is not known, it exits `2`; running the
-same command again is safe, and if the release had been published it answers that there is no active
-link and names the day. `--json` prints the source, the day, the tasks and whether it was written.
+`source-links/`. When the release is not published, or that is not known, it exits `2`. Run it again
+without `--write` first: the dry run lists the tasks the link holds now. No active link means the
+release was published (the message names the day); tasks you do not expect mean the source was
+adopted again, and `--write` would release that new link. `--json` prints the source, the day, the
+tasks and whether it was written.
 `--workspace` is not read from a config file. Exit `0` or `2`.
 
 ---

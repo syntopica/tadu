@@ -50,8 +50,10 @@ def run_release(args: argparse.Namespace, today: date) -> int:
         print(f"tadu release: {error}", file=sys.stderr)
         if publishing and isinstance(error, HistoryError):
             print(
-                "tadu release: running the same command again is safe: if the release was "
-                "published after all, it says there is no active link\n"
+                "tadu release: run it again without --write first: the dry run lists the tasks "
+                "the link holds now\n"
+                "tadu release: no active link means the release was published; tasks you do not "
+                "expect mean the source was adopted again\n"
                 "tadu release: if the push was refused, `git push --dry-run` in the workspace "
                 "may say why",
                 file=sys.stderr,
