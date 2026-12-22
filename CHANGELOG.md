@@ -42,6 +42,8 @@
 
 ### Fixed
 
+- `tadu board` lets 128 connections wait instead of 5, so its page no longer loads slowly or stops
+  halfway on a busy machine.
 - `tadu fmt --write` could overwrite a fact, finding or check saved while it ran: it read each file
   twice and compared the second text. It now compares the text it parsed, and holds the collection's
   lock. `finding set`, `finding review` and `check set` had the same double read.
