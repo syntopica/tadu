@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def add_source_parsers(commands: argparse._SubParsersAction[IntermixedParser]) -> None:
-    """Add `adopt`. Each takes `--workspace DIR`, `--write` and `--json`."""
+    """Add `adopt` and `release`. Each takes `--workspace DIR`, `--write` and `--json`."""
     adopt = commands.add_parser("adopt", help="link a source, such as a mail, to a task")
     adopt.add_argument(
         "source", metavar="SOURCE", help="PROVIDER:ID, the provider from [providers]"
@@ -29,6 +29,11 @@ def add_source_parsers(commands: argparse._SubParsersAction[IntermixedParser]) -
         names, options = param_arguments(param)
         adopt.add_argument(*names, **options)  # type: ignore[arg-type]
     adopt.set_defaults(no_id=False)
-    adopt.add_argument("--workspace", required=True, metavar="DIR", help="the workspace directory")
-    adopt.add_argument("--write", action="store_true", help="write; without it a dry run")
-    adopt.add_argument("--json", action="store_true", help="print the result as JSON")
+    release = commands.add_parser("release", help="stop following a source and leave it as it is")
+    release.add_argument("source", metavar="SOURCE", help="PROVIDER:ID, as it was adopted")
+    for command in (adopt, release):
+        command.add_argument(
+            "--workspace", required=True, metavar="DIR", help="the workspace directory"
+        )
+        command.add_argument("--write", action="store_true", help="write; without it a dry run")
+        command.add_argument("--json", action="store_true", help="print the result as JSON")

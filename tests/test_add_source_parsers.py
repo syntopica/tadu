@@ -14,3 +14,10 @@ def test_adopt_takes_a_title_or_a_task() -> None:
     for extra in ([], ["--title", "a", "--task", "t-1"]):
         with pytest.raises(SystemExit):
             parser.parse_args([*BASE, *extra])
+
+
+def test_release_takes_a_source() -> None:
+    parser, commands = build_parser(None)
+    assert "release" in commands
+    args = parser.parse_args(["release", "mail:a", "--workspace", "w"])
+    assert (args.source, args.workspace, args.write, args.json) == ("mail:a", "w", False, False)

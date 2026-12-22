@@ -71,6 +71,7 @@ ignore = [
 "tadu/print_source.py" = ["T201"]
 "tadu/publish_adoption.py" = ["T201"]
 "tadu/run_adopt.py" = ["T201"]
+"tadu/run_release.py" = ["T201"]
 "tadu/print_fact_saved.py" = ["T201"]
 "tadu/print_similar_facts.py" = ["T201"]
 "tadu/fact_error_status.py" = ["T201"]

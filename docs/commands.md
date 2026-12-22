@@ -8,7 +8,7 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - Set up: [`init`](#init) · [`sync`](#sync) · [`migrate`](#migrate)
 - Read: [`list`](#list) · [`show`](#show) · [`changes`](#changes) · [`next`, `inbox`, `urgent`](#next-inbox-urgent) · [`ready`](#ready) · [`prime`](#prime) · [`similar`](#similar) · [`feed`](#feed)
 - Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`set`](#set) · [`claim`](#claim)
-- Sources: [`adopt`](#adopt)
+- Sources: [`adopt`](#adopt) · [`release`](#release)
 - Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check) · [`assessment`](#assessment)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
 - Integrate: [`board`](#board) · [`mcp`](#mcp) · [`hook claude`](#hook-claude)
@@ -26,7 +26,7 @@ config file at all (before or after the command name). `--no-json` turns off a `
 set. A config file that cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `set`,
-`claim`, `adopt`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
+`claim`, `adopt`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
 `--write`. It validates before writing, so none can produce a file `doctor` would reject. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
 directory (POSIX) while they read and write, so two of them never interleave. A command stopped
@@ -38,7 +38,7 @@ command again finishes it (see [Half-done writes](doctor.md#half-done-writes)).
 its history. `2` when the command refuses: invalid input, a target it will not
 touch, or a change that would break the format; nothing is written then.
 
-**Which repositories.** Every command but `adopt`, `board`, `mcp` and `hook` takes repository roots as
+**Which repositories.** Every command but `adopt`, `release`, `board`, `mcp` and `hook` takes repository roots as
 paths (default `.`; `set` and `claim` take them as `--root`), or `--workspace DIR` for every
 repository of a [workspace](workspace-and-board.md); giving both exits `2`. A repository is
 named by its directory, unless another path given has a directory of the same name: then both
@@ -52,8 +52,8 @@ one repository: the only one given, or the one `--repository` names; with severa
 it exits `2` and lists them. Through a workspace, a change also needs the repository's
 [`access`](workspace-and-board.md#who-may-change-what) to allow it.
 
-**Same everywhere.** Every command here but `adopt`, which runs programs and uses the network, is
-also an [MCP tool](agents.md#mcp-server) and a call of the
+**Same everywhere.** Every command here but `adopt` and `release`, which run programs and use the
+network, is also an [MCP tool](agents.md#mcp-server) and a call of the
 [board](workspace-and-board.md#changing-items-on-the-board), with the same arguments under the same
 names (`--due-before` is `due_before`), checked the same way, since both run the command itself.
 
@@ -775,6 +775,27 @@ It refuses, writing nothing: an unknown provider; a source that is not open; a r
 not in the workspace, has no checkout or no remote here, or is `read` only; a `TODO.md` backlog; a
 `--task` that is not found or not open; a workspace repository without a git identity; and any
 invalid file in `source-links/`. `--json` prints the source, the task and its path as one object.
+`--workspace` is not read from a config file. Exit `0` or `2`.
+
+## release
+
+Stops following a source: the source stays as it is, and its link no longer counts.
+
+```bash
+tadu release mail:a1 --workspace ~/work/acme-workspace
+tadu release mail:a1 --workspace ~/work/acme-workspace --write
+```
+
+It marks the source's link `released` with today's date, commits that on the workspace's remote
+branch and pushes it, leaving the working tree alone. A dry run still fetches, which updates
+remote-tracking branches and nothing else. It neither needs nor asks a provider, so you can release a
+source after removing its provider from your config. The tasks keep their marks, which mean nothing
+without the link. Adopting the source again starts a new link.
+
+It refuses, changing nothing: a source with no active link, or with two, and any invalid file in
+`source-links/`. When the release is not published, or that is not known, it exits `2`; running the
+same command again is safe, and if the release had been published it answers that there is no active
+link and names the day. `--json` prints the source, the day, the tasks and whether it was written.
 `--workspace` is not read from a config file. Exit `0` or `2`.
 
 ---
