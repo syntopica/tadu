@@ -1,5 +1,6 @@
 import socket
 import sys
+from contextlib import ExitStack
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -25,6 +26,14 @@ def test_a_client_gone_away_is_not_a_traceback(capfd: pytest.CaptureFixture[str]
     assert "ValueError: a bug" in capfd.readouterr().err
     server.server_close()
     assert sys.exc_info() == (None, None, None)
+
+
+def test_a_burst_of_connections_waits_its_turn() -> None:
+    with BoardHttpServer(("127.0.0.1", 0), BaseHTTPRequestHandler) as server, ExitStack() as opened:
+        for _ in range(64):  # none is accepted yet
+            opened.enter_context(
+                socket.create_connection(("127.0.0.1", server.server_port), timeout=1)
+            )
 
 
 def test_a_request_cannot_write_control_characters_into_the_log(

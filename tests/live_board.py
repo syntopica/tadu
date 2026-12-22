@@ -12,6 +12,7 @@ from pathlib import Path
 from fake_github import FakeGithub
 
 from tadu.allowed_hosts import allowed_hosts
+from tadu.board_http_server import BoardHttpServer
 from tadu.board_memory import board_memory
 from tadu.board_state import BoardState
 from tadu.cli import main
@@ -53,7 +54,7 @@ class LiveBoard:
         self.token = secrets.token_urlsafe(16)
         hosts = allowed_hosts("127.0.0.1", self.port)
         state = BoardState(self.workspace, 14, self.token, hosts, "read", main, sign_in)
-        self.server = ThreadingHTTPServer(("127.0.0.1", self.port), BaseHTTPRequestHandler)
+        self.server = BoardHttpServer(("127.0.0.1", self.port), BaseHTTPRequestHandler)
         self.server.RequestHandlerClass = make_board_handler(state)
         self.thread = threading.Thread(target=self.server.serve_forever, args=(0.01,), daemon=True)
         self.thread.start()

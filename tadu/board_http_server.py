@@ -15,6 +15,10 @@ class BoardHttpServer(ThreadingHTTPServer):
     prints one.
     """
 
+    # The page opens a connection for each of its few hundred files; Python's default of 5
+    # waiting ones makes the system drop some on a busy machine, each tried again seconds later.
+    request_queue_size = 128
+
     @override
     def handle_error(self, request: object, client_address: object) -> None:
         """Stay quiet for a connection the client dropped; report anything else."""
