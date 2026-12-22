@@ -44,8 +44,8 @@ def publish_adoption(args: argparse.Namespace, task: LinkedTask, path: str, revi
         )
         if isinstance(error, HistoryError):
             print(
-                "tadu adopt: if the push was refused, `git push --dry-run` in the workspace "
-                "may say why",
+                "tadu adopt: if the push was refused, check that you may push to that branch "
+                "of the workspace's remote, and its protection rules",
                 file=sys.stderr,
             )
         return False

@@ -54,8 +54,8 @@ def run_release(args: argparse.Namespace, today: date) -> int:
                 "the link holds now\n"
                 "tadu release: no active link means the release was published; tasks you do not "
                 "expect mean the source was adopted again\n"
-                "tadu release: if the push was refused, `git push --dry-run` in the workspace "
-                "may say why",
+                "tadu release: if the push was refused, check that you may push to that branch "
+                "of the workspace's remote, and its protection rules",
                 file=sys.stderr,
             )
         return 2

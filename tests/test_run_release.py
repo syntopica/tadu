@@ -101,7 +101,8 @@ def test_what_stops_the_publish(
     assert "without --write first" in err
     assert "adopted again" in err
     assert "is safe" not in err
-    assert "git push --dry-run" in err
+    assert "may push to that branch" in err
+    assert "--dry-run` in the workspace" not in err
     assert git(bare, "log", "--format=%s", "-3", "main").split() == ["Meanwhile"] * 2 + ["Link"]
 
     def bad_file_first(*args: object) -> object:

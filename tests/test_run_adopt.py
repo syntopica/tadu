@@ -55,7 +55,8 @@ def test_an_existing_task_after_a_crash(
     (task,) = work.open_tasks("shop")
     err = capsys.readouterr().err
     assert f"--task {task['id']}" in err
-    assert "git push --dry-run" in err
+    assert "may push to that branch" in err
+    assert "--dry-run` in the workspace" not in err
     assert work.links() == ()
     assert main([*adopt_argv(work, task=str(task["id"])), "--write"]) == 0
     (link,), (again,) = work.links(), work.open_tasks("shop")
