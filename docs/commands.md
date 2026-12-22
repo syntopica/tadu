@@ -22,8 +22,9 @@ marks them `format 1:` or `format 2:`.
 **Config files.** Options you would give every time can live in a [config
 file](workspace-and-board.md#config-files); a flag on the command line always wins. Every command
 takes `--config FILE`, to read that file instead of the user's, and `--no-config`, to read no
-config file at all (before or after the command name). `--no-json` turns off a `json = true` a file
-set. A config file that cannot be used exits `2`.
+config file at all (before or after the command name). On a command that takes options from a file,
+`--no-json` turns off a `json = true` it set; the others have no `--no-json`. A config file that
+cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `set`,
 `claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
@@ -765,10 +766,13 @@ tadu adopt mail:a1 --workspace ~/work/acme-workspace --repository blog --task t-
 ```
 
 `SOURCE` is `PROVIDER:ID`. It prints the source's title and its parts, the separate things it asks
-for (the first 20), since completing a source completes all of them. `--title` adds a task and
+for (the first 20), since completing a source completes all of them. A dry run already fetches the
+workspace and the repository and runs the provider's program. `--title` adds a task and
 takes the field options of [`add`](#add), but for `--no-id`; `--task` links an existing open task
 and takes none of them. Nothing from the source is written to the task: the only thing added to it
-is a mark, a random `urn:uuid:` in `links`. The task file is yours to commit.
+is a mark, a random `urn:uuid:` in `links`. The task file is yours to commit. With `--title` the
+new task's ID is drawn when it is written, so the `task` and `path` a dry run prints are not those
+of the real write.
 
 With `--write` it writes the task first, then commits the link on the workspace's remote branch and
 pushes it, leaving the working tree alone. When the link is not published, or that is not known, it
@@ -780,7 +784,10 @@ It refuses, writing nothing: an unknown provider; a source that is not open; a r
 not in the workspace, has no checkout or no remote here, or is `read` only; a `TODO.md` backlog; a
 `--task` that is not found or not open, in this checkout or on the remote (one the remote does not
 have yet is accepted); a workspace repository without a git identity; and any
-invalid file in `source-links/`. `--json` prints the source, the task and its path as one object.
+invalid file in `source-links/`.
+
+`--json` prints one object: `source` (as given), `state`, `title`, `parts` (the first 20),
+`parts_left_out` (how many more there are), `repository`, `task`, `path` and `written`.
 `--workspace` is not read from a config file. Exit `0` or `2`.
 
 ## settle
@@ -817,8 +824,8 @@ workspace's remote too, so a clone that was never pulled decides the same.
 A `due` source is completed only with `--write` in a workspace the provider's `auto` lists;
 otherwise it is reported. Before each completion settle fetches the workspace and that link's
 repositories again, asks the provider again, reads the workspace once more, and completes only if
-the link is unchanged and still due. A dry run also fetches and asks the provider for each source; it never asks it to complete
-one. settle writes nothing in any repository.
+the link is unchanged and still due. A dry run also fetches and asks the provider for each source;
+it never asks it to complete one. settle writes nothing in any repository.
 
 With `--write`, settle saves on this machine, per workspace, when it ran, whether it `ran` (exit
 `0` or `1`) or `failed` (exit `2`), and how many entries it reported and how many need a person:
@@ -847,7 +854,7 @@ during the run.
 
 It prints one line for each link that is not `settled` or `waiting`, with the tasks of those that
 need a person. `--json` prints one object for every link, those two included: `source`, `code`,
-`person`, `detail` and `tasks`.
+`person`, `detail` and `tasks` (each `repository task-id`), with the source and the tasks unaltered.
 
 Exit `0` when nothing needs a person, `1` when something does, and `2` when it could not run: the
 workspace cannot be fetched or read, or your config cannot be used. When the workspace is lost
@@ -874,8 +881,8 @@ It refuses, changing nothing: a source with no active link, or with two, and any
 `source-links/` ([what to do](#settle) about those is the same as for `settle`). When the release is not published, or that is not known, it exits `2`. Run it again
 without `--write` first: the dry run lists the tasks the link holds now. No active link means the
 release was published (the message names the day); tasks you do not expect mean the source was
-adopted again, and `--write` would release that new link. `--json` prints the source, the day, the
-tasks and whether it was written.
+adopted again, and `--write` would release that new link. `--json` prints one object: `source` (as
+given), `released` (the day), `tasks` (each `repository task-id`) and `written`.
 `--workspace` is not read from a config file. Exit `0` or `2`.
 
 ---
