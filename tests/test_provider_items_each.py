@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 from fake_provider import fake_provider
+from late_program import late_program
 
 from tadu.program_error import ProgramError
 from tadu.provider import Provider
@@ -52,14 +53,7 @@ def test_a_single_id_is_not_asked_twice(tmp_path: Path) -> None:
 
 
 def test_a_timeout_is_not_repeated_for_each_id(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls: list[object] = []
-
-    def late(*args: object, **_: object) -> None:
-        calls.append(args)
-        msg = "no answer"
-        raise ProgramError(msg)
-
-    monkeypatch.setattr("tadu.provider_answer.run_program", late)
+    calls = late_program(monkeypatch)
     found = provider_items_each(Provider("mail", ("/bin/x",), ()), ("a", "b"))
     assert found == dict.fromkeys("ab", "provider mail: no answer")
     assert len(calls) == 1
@@ -103,14 +97,7 @@ def test_a_bad_item_leaves_the_other_batch_alone(tmp_path: Path) -> None:
 
 
 def test_a_silent_provider_is_not_asked_the_next_batch(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls: list[object] = []
-
-    def late(*args: object, **_: object) -> None:
-        calls.append(args)
-        msg = "no answer"
-        raise ProgramError(msg)
-
-    monkeypatch.setattr("tadu.provider_answer.run_program", late)
+    calls = late_program(monkeypatch)
     ids = tuple(f"i{number:03}" for number in range(250))
     found = provider_items_each(Provider("mail", ("/bin/x",), ()), ids)
     assert found == dict.fromkeys(ids, "provider mail: no answer")
