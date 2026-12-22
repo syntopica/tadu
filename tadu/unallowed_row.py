@@ -20,10 +20,11 @@ def unallowed_row(
     args: argparse.Namespace, link: SourceLink, providers: dict[str, Provider]
 ) -> SettleRow | None:
     """None when it may: then nothing has to be read again to say the source stays due."""
-    if not args.write:
-        said = "every task is done: add --write to complete it"
-    elif not may_complete(providers[split_source(link.source)[0]], Path(args.workspace)):
+    # first what --write would not change
+    if not may_complete(providers[split_source(link.source)[0]], Path(args.workspace)):
         said = "this workspace is not in `auto` for its provider"
+    elif not args.write:
+        said = "every task is done: add --write to complete it"
     else:
         return None
     return SettleRow("due", person=True, detail=said)

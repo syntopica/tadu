@@ -16,5 +16,6 @@ def test_only_write_in_a_listed_workspace_goes_on(tmp_path: Path) -> None:
         return None if row is None else row.detail
 
     assert "add --write" in str(said(write=False, folder=tmp_path))
-    assert "not in `auto`" in str(said(write=True, folder=tmp_path / "other"))
+    for write in (False, True):
+        assert "not in `auto`" in str(said(write=write, folder=tmp_path / "other"))
     assert said(write=True, folder=tmp_path) is None
