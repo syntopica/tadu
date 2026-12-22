@@ -1,12 +1,12 @@
 from pathlib import Path
 
-from git_repo import commit, git
-from remote_repo import remote_repo
+from build_pushed_repo import build_pushed_repo
+from copy_repo import copy_repo
+from ready_template import ready_template
 
 
 def remote_workspace(directory: Path, folder: str = "") -> tuple[Path, Path]:
     """A bare remote and a clone whose workspace file is pushed in `folder` ("" or `name/`)."""
-    bare, clone = remote_repo(directory)
-    commit(clone, {f"{folder}tadu-workspace.toml": "version = 1\n"}, "Workspace")
-    git(clone, "push", "-q", "origin", "main")
-    return bare, clone
+    file = f"{folder}tadu-workspace.toml"
+    template = ready_template(build_pushed_repo, file, "version = 1\n", "Workspace")
+    return copy_repo(template, directory)

@@ -4,13 +4,14 @@ import json
 import os
 from pathlib import Path
 
+from build_pushed_repo import build_pushed_repo
+from copy_repo import copy_repo
 from fake_provider import fake_provider
-from git_repo import commit, git
-from remote_repo import remote_repo
+from ready_template import ready_template
 from source_checkouts import SourceWorkspace
 
 WORKSPACE = 'version = 1\n[[repository]]\nkey = "shop"\n[[repository]]\nkey = "blog"\n'
-BACKLOG = {"todo/tadu.json": json.dumps({"tadu": 2, "categories": {"sales": "Sales"}})}
+BACKLOG = json.dumps({"tadu": 2, "categories": {"sales": "Sales"}})
 
 
 def source_workspace(
@@ -20,15 +21,10 @@ def source_workspace(
 
     The user's config names the fake provider `mail`, which answers with `items`.
     """
-    _, root = remote_repo(tmp_path / "workspace")
-    commit(root, {"tadu-workspace.toml": WORKSPACE}, "Workspace")
-    git(root, "push", "-q", "origin", "main")
-    repositories: dict[str, Path] = {}
-    for key in ("shop", "blog"):
-        _, clone = remote_repo(tmp_path / key)
-        commit(clone, BACKLOG, "Backlog")
-        git(clone, "push", "-q", "origin", "main")
-        repositories[key] = clone
+    workspace = ready_template(build_pushed_repo, "tadu-workspace.toml", WORKSPACE, "Workspace")
+    _, root = copy_repo(workspace, tmp_path / "workspace")
+    backlog = ready_template(build_pushed_repo, "todo/tadu.json", BACKLOG, "Backlog")
+    repositories = {key: copy_repo(backlog, tmp_path / key)[1] for key in ("shop", "blog")}
     paths = "".join(f"{key} = {json.dumps(str(path))}\n" for key, path in repositories.items())
     (root / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\n{paths}")
     provider = tmp_path / "provider"
