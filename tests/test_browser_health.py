@@ -44,8 +44,9 @@ def test_the_board_stays_while_all_is_well(
     checks: list[str] = []
     page.on("request", lambda request: checks.append(request.url))
     for _ in range(3):
-        with page.expect_request(lambda request: request.url.endswith("/api/session")):
+        with page.expect_response(lambda answer: answer.url.endswith("/api/session")):
             page.clock.run_for(EVERY)
+        page.wait_for_timeout(100)  # the page sets its next check once it has the answer
     assert sum(url.endswith("/api/session") for url in checks) == 3
     assert shows_board(page)
     assert page.title() == "All work · tadu"
