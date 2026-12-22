@@ -71,7 +71,7 @@ def run_program(  # noqa: PLR0913 - the callers' contract: two limits and an env
             process.wait()
     if max(len(out), len(err)) > limit:
         msg = f"{argv[0]} wrote more than {limit} bytes"
-        raise ProgramError(msg)
+        raise ProgramError(msg, flooded=True)
     if late:
         msg = f"{argv[0]}: no answer within {seconds:g} second{'' if seconds == 1 else 's'}"
         raise ProgramError(msg)

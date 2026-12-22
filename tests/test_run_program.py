@@ -86,8 +86,9 @@ def test_the_limit_covers_the_wait_for_the_exit(tmp_path: Path) -> None:
 def test_endless_output_is_stopped(tmp_path: Path, stream: str) -> None:
     script = f"import sys\nwhile True: print('x' * 99, file=sys.{stream})"
     start = time.monotonic()
-    with pytest.raises(ProgramError, match="more than 1000 bytes"):
+    with pytest.raises(ProgramError, match="more than 1000 bytes") as caught:
         run_program(python(script), tmp_path, seconds=20, limit=1000)
+    assert caught.value.flooded
     assert time.monotonic() - start < 10
 
 
@@ -97,8 +98,9 @@ def test_output_of_exactly_the_limit_is_kept(tmp_path: Path) -> None:
 
 
 def test_a_program_that_is_not_there(tmp_path: Path) -> None:
-    with pytest.raises(ProgramError, match="cannot run"):
+    with pytest.raises(ProgramError, match="cannot run") as caught:
         run_program((str(tmp_path / "none"),), tmp_path, seconds=1)
+    assert not caught.value.flooded
 
 
 def test_an_argument_no_program_can_take(tmp_path: Path) -> None:

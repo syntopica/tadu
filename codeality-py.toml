@@ -119,6 +119,7 @@ data = [
   "tadu/priorities.py",
   "tadu/proposal_modes.py",
   "tadu/proposal_review.py",
+  "tadu/provider_name_pattern.py",
   "tadu/queues.py",
   "tadu/redirected_checkouts.py",
   "tadu/required_log_labels.py",
