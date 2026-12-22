@@ -1,4 +1,4 @@
-"""Start git, the one place tadu runs another program."""
+"""Start git with its streams piped, for a caller that talks to it."""
 
 from __future__ import annotations
 
