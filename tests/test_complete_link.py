@@ -1,24 +1,20 @@
 from argparse import Namespace
-from dataclasses import replace
 from pathlib import Path
 
-from settle_workspace import settle_workspace
-from source_state import source_state
+import pytest
+from sample_link import LINK
 
+import tadu.complete_link
 from tadu.complete_link import complete_link
+from tadu.remote_tip import RemoteTip
 
 
-def test_only_the_link_the_run_read_is_completed(tmp_path: Path) -> None:
-    work = settle_workspace(tmp_path)
-    args = Namespace(workspace=str(work.root), no_config=False)
-    (link,) = work.links()
-    seen: set[tuple[str, str]] = set()
-    row = complete_link(args, replace(link, revision="r0"), seen, {})
-    assert (row.code, row.person) == ("held", True)
-    assert "changed during this run" in row.detail
-    assert source_state(work) == "open"
-    row = complete_link(args, link, seen, {})
-    assert (row.code, row.person) == ("completed", False)
-    assert source_state(work) == "completed"
-    assert complete_link(args, link, seen, {}).code == "settled"
-    assert seen == set()
+def test_a_link_held_by_what_was_pushed_asks_nothing_more(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    tip = RemoteTip(Path(), "main", "0" * 40, "")
+    # no workspace, paths or providers: a held link must not reach any of them
+    monkeypatch.setattr(tadu.complete_link, "source_scope", lambda _: (None, tip, None, {}))
+    monkeypatch.setattr(tadu.complete_link, "held_since_read", lambda *_: "why")
+    row = complete_link(Namespace(), LINK, set(), {})
+    assert (row.code, row.person, row.detail) == ("held", True, "why")

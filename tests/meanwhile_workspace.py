@@ -6,7 +6,7 @@ import json
 from typing import TYPE_CHECKING
 
 from git_repo import commit, git
-from push_link import push_link
+from push_links import push_links
 from settle_task import settle_task
 from source_workspace import source_workspace
 
@@ -43,13 +43,15 @@ def meanwhile_workspace(
     }
     work = source_workspace(tmp_path, items)
     links: dict[str, LinkedTask] = {}
+    tasks: dict[str, list[dict[str, object]]] = {"shop": [], "blog": []}
     for number, name in enumerate(NAMES, 1):
         key = "blog" if name == "branch" else "shop"
         task, links[name] = settle_task(number, key)
-        work.push_task(key, task)
-        push_link(work, name, f"mail:{name}", links[name])
+        tasks[key].append(task)
     extra_task, extra = settle_task(99, state="pending")
-    work.push_task("shop", extra_task)
+    work.push_task("shop", *tasks["shop"], extra_task)
+    work.push_task("blog", *tasks["blog"])
+    push_links(work, {name: (f"mail:{name}", linked) for name, linked in links.items()})
     blog = work.repositories["blog"]
     git(blog, "switch", "-q", "-c", "next")
     opened = settle_task(NAMES.index("branch") + 1, "blog", "pending")[0]

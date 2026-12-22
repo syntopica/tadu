@@ -6,6 +6,7 @@ from git_repo import commit, git
 from meanwhile_gaps import meanwhile_gaps
 from meanwhile_workspace import meanwhile_workspace
 from push_link import push_link
+from push_links import push_links
 from settle_argv import settle_argv
 from settle_task import settle_task
 from settle_workspace import settle_workspace
@@ -36,10 +37,9 @@ def test_what_the_provider_does_between_get_and_the_answer(
         "no": OPEN | {"refuse": "it has a draft\x1b[2J"},
     }
     work = source_workspace(tmp_path, items)
-    for number, source_id in enumerate(items, 1):
-        task, linked = settle_task(number)
-        work.push_task("shop", task)
-        push_link(work, source_id, f"mail:{source_id}", linked)
+    made = {source_id: settle_task(number) for number, source_id in enumerate(items, 1)}
+    work.push_task("shop", *(task for task, _ in made.values()))
+    push_links(work, {name: (f"mail:{name}", linked) for name, (_, linked) in made.items()})
     assert main(settle_argv(work, "--write", "--json")) == 1
     rows = settled_rows(capsys)
     assert {source: code for source, (code, _) in rows.items()} == {

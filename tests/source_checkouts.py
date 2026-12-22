@@ -20,10 +20,10 @@ class SourceWorkspace:
     repositories: dict[str, Path]
     provider: Path
 
-    def push_task(self, repository: str, task: dict[str, object]) -> None:
+    def push_task(self, repository: str, *tasks: dict[str, object]) -> None:
         clone = self.repositories[repository]
         config = {"tadu": 2, "categories": {"core": "Core", "sales": "Sales"}}
-        task_backlog(clone, [task], config)
+        task_backlog(clone, list(tasks), config)
         git(clone, "add", "-A")
         git(clone, "commit", "-q", "-m", "Task")
         git(clone, "push", "-q", "origin", "main")
