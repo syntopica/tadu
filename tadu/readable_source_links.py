@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.invalid_link_advice import INVALID_LINK_ADVICE
 from tadu.read_source_links import read_source_links
 from tadu.shown_text import shown_text
 from tadu.source_link_error import SourceLinkError
@@ -18,6 +19,7 @@ def readable_source_links(tip: RemoteTip) -> tuple[SourceLink, ...]:
     valid, invalid = read_source_links(tip)
     if invalid:
         named = "; ".join(f"{name}: {reason}" for name, reason in invalid)
-        msg = f"fix or remove these in source-links/ first: {shown_text(named, 1000)}"
+        # the advice comes first, so no number of names can cut it
+        msg = f"an invalid file in source-links/: {INVALID_LINK_ADVICE}: {shown_text(named, 1000)}"
         raise SourceLinkError(msg)
     return valid

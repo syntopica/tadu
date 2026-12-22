@@ -18,8 +18,8 @@ def active_link(links: tuple[SourceLink, ...], source: str) -> SourceLink | None
         named = ", ".join(link.name for link in found)
         # each part is bounded on its own: a long ID must not cut the names or the repair
         msg = (
-            f"{len(found)} active links ({shown_text(named, 600)}): keep one, remove the others "
-            f"from source-links/, push; source {shown_text(source, 200)}"
+            f"{len(found)} active links ({shown_text(named, 600)}): merge their `tasks` into one "
+            f"file, delete the others from source-links/, push; source {shown_text(source, 200)}"
         )
         raise SourceLinkError(msg)
     return found[0] if found else None

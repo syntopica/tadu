@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.active_link import active_link
 from tadu.decide_link import decide_link
+from tadu.invalid_link_advice import INVALID_LINK_ADVICE
 from tadu.invalid_may_hold import invalid_may_hold
 from tadu.settle_row import SettleRow
 from tadu.source_items import source_items
@@ -40,7 +41,7 @@ def evaluate_links(
             continue
         row = decide_link(held[0], items[source], tuple(map(reader.task, tasks)))
         if row.code == "due" and invalid_may_hold(source, doubts, doubts):
-            said = "an invalid file in source-links/ names this source: fix or remove it"
+            said = f"an invalid file in source-links/ names this source: {INVALID_LINK_ADVICE}"
             row = SettleRow("held", person=True, detail=said)
         found.append((source, tasks, row))
     return found

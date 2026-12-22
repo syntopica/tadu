@@ -94,6 +94,7 @@ data = [
   "tadu/item_cache_settings.py",
   "tadu/item_date_prefix_pattern.py",
   "tadu/item_state_pattern.py",
+  "tadu/invalid_link_advice.py",
   "tadu/kind_filters.py",
   "tadu/kinds.py",
   "tadu/label_pattern.py",

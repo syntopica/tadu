@@ -42,7 +42,7 @@ def test_one_row_for_each_source_still_followed(tmp_path: Path) -> None:
     }
     said = {source: row.detail for source, _, row in found}
     assert "c1.json, c2.json" in said["mail:c"]
-    assert "remove the others from source-links/, push" in said["mail:c"]
+    assert "delete the others from source-links/, push" in said["mail:c"]
     assert "no provider gone" in said["gone:d"]
     assert [len(tasks) for source, tasks, _ in found if source == "mail:c"] == [2]
     # one question for all the ids, none about a released or doubled link

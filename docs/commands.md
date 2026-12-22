@@ -837,10 +837,12 @@ After asking to complete, the `code` can also be:
 | `outcome_unknown` | the provider failed while completing; the next run will tell | yes |
 
 An entry of `source-links/` that is not a valid link is reported as `invalid`, with
-`source-links/<name>` as its source, and two active links for one source are `invalid` too: keep
-one, remove the others from `source-links/` and push. An invalid file does not stop the other
-links. A source it names is `held`, and so is one whose turn comes after a file that cannot be
-read appears during the run.
+`source-links/<name>` as its source, and two active links for one source are `invalid` too. For two
+links, merge their `tasks` into one file, delete the others and push: deleting one as it is can
+drop a task that is still open. Fix an invalid file, or upgrade tadu if a newer one wrote it, and
+delete it only if its tasks no longer matter. An invalid file does not stop the other links. A
+source it names is `held`, and so is one whose turn comes after a file that cannot be read appears
+during the run.
 
 It prints one line for each link that is not `settled` or `waiting`, with the tasks of those that
 need a person. `--json` prints one object for every link, those two included: `source`, `code`,
@@ -868,7 +870,7 @@ source after removing its provider from your config. The tasks keep their marks,
 without the link. Adopting the source again starts a new link.
 
 It refuses, changing nothing: a source with no active link, or with two, and any invalid file in
-`source-links/`. When the release is not published, or that is not known, it exits `2`. Run it again
+`source-links/` ([what to do](#settle) about those is the same as for `settle`). When the release is not published, or that is not known, it exits `2`. Run it again
 without `--write` first: the dry run lists the tasks the link holds now. No active link means the
 release was published (the message names the day); tasks you do not expect mean the source was
 adopted again, and `--write` would release that new link. `--json` prints the source, the day, the

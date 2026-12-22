@@ -95,7 +95,7 @@ def test_what_cannot_be_read_stays_open(tmp_path: Path, capsys: pytest.CaptureFi
     }
     assert rows["mail:blog"]["detail"] == "blog: origin could not be reached"
     assert "two-again.json, two.json" in rows["mail:two"]["detail"]
-    assert "keep one" in rows["mail:two"]["detail"]
+    assert "merge their `tasks`" in rows["mail:two"]["detail"]
     assert rows["source-links/empty.json"]["detail"] == "it has no tasks"
     assert "no provider gone" in rows["gone:x"]["detail"]
     states = [source_state(work, i) for i in ("blog", "two", "empty", "fine")]

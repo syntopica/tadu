@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
@@ -6,6 +7,7 @@ from add_sample_link import add_sample_link
 from adopt_argv import adopt_argv
 from git_repo import commit, git
 from remote_workspace import remote_workspace
+from sample_link import LINK
 from source_workspace import source_workspace
 
 import tadu.run_release
@@ -13,6 +15,7 @@ from tadu.cli import main
 from tadu.local_today import local_today
 from tadu.publish_link import publish_link
 from tadu.run_remote_git import run_remote_git
+from tadu.source_link_text import source_link_text
 
 
 def release_argv(workspace: Path, source: str = "mail:a") -> list[str]:
@@ -57,6 +60,23 @@ def test_a_stale_clone_finds_no_active_link(
     assert "no active link for gone:b" in capsys.readouterr().err
     assert main(release_argv(clone, "nothing")) == 2
     assert "PROVIDER:ID" in capsys.readouterr().err
+    assert git(bare, "rev-parse", "main") == before
+
+
+def test_two_active_links_are_merged_not_dropped(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    bare, clone = remote_workspace(tmp_path)
+    publish_link(clone, add_sample_link, "Link")
+    git(clone, "pull", "-q", "--rebase", "origin", "main")
+    text = source_link_text(replace(LINK, name="second.json"))
+    commit(clone, {"source-links/second.json": text}, "Second")
+    git(clone, "push", "-q", "origin", "main")
+    before = git(bare, "rev-parse", "main")
+    assert main([*release_argv(clone, LINK.source), "--write"]) == 2
+    err = capsys.readouterr().err
+    assert "2 active links" in err
+    assert "merge their `tasks` into one file, delete the others" in err
     assert git(bare, "rev-parse", "main") == before
 
 
