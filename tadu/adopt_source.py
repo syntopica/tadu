@@ -15,6 +15,7 @@ from tadu.linked_task import LinkedTask
 from tadu.print_source import print_source
 from tadu.publish_adoption import publish_adoption
 from tadu.readable_source_links import readable_source_links
+from tadu.refuse_closed_on_remote import refuse_closed_on_remote
 from tadu.require_git_identity import require_git_identity
 from tadu.save_task import save_task
 from tadu.similar_task_lines import similar_task_lines
@@ -40,6 +41,8 @@ def adopt_source(args: argparse.Namespace, today: date) -> int:
     require_git_identity(tip.root)
     link = active_link(readable_source_links(tip), args.source)
     task, old, _ = adopted_task(args, today, root / "todo", link)
+    # this checkout may be behind: a task closed elsewhere would let settle complete the source
+    refuse_closed_on_remote(args, workspace, local, str(task["id"]))
     provider = providers[name]
     item = adoptable_item(provider, source_id)
     path = save_task(root / "todo", task, old, write=False)

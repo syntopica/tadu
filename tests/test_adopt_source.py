@@ -151,3 +151,21 @@ def test_the_second_question(
     assert main([*adopt_argv(work), "--write"]) == 0
     assert said in capsys.readouterr().err
     assert len(work.links()) == 1
+
+
+@pytest.mark.parametrize("state", ["done", "cancelled"])
+def test_a_task_the_remote_has_closed(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], state: str
+) -> None:
+    work = source_workspace(tmp_path, {"a": ITEM})
+    checkout = work.repositories["shop"]
+    work.push_task("shop", sample_task(1))
+    (checkout / "todo" / "open" / f"{sample_id(1)}.json").unlink()
+    work.push_task("shop", sample_task(1, state))
+    git(checkout, "reset", "-q", "--hard", "HEAD~1")
+    argv = adopt_argv(work, task=sample_id(1))
+    for extra in ((), ("--write",)):
+        assert main([*argv, *extra]) == 2
+        assert f"is {state} on the remote of shop" in capsys.readouterr().err
+    assert work.links() == ()
+    assert work.open_tasks("shop") == [sample_task(1)]

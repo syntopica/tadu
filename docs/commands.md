@@ -778,7 +778,8 @@ and warns on standard error if the source was completed meanwhile.
 
 It refuses, writing nothing: an unknown provider; a source that is not open; a repository that is
 not in the workspace, has no checkout or no remote here, or is `read` only; a `TODO.md` backlog; a
-`--task` that is not found or not open; a workspace repository without a git identity; and any
+`--task` that is not found or not open, in this checkout or on the remote (one the remote does not
+have yet is accepted); a workspace repository without a git identity; and any
 invalid file in `source-links/`. `--json` prints the source, the task and its path as one object.
 `--workspace` is not read from a config file. Exit `0` or `2`.
 

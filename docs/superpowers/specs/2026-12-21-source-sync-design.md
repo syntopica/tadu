@@ -99,7 +99,8 @@ fetches, which updates remote-tracking branches and nothing else.
   separate things it asks for. Completing the source completes all of them, so
   the person sees what one task would stand for.
 - `--title` adds a task, taking the same field options as `tadu add`; `--task`
-  uses an existing open one. Text from the source is never copied by itself.
+  uses an existing open one, and is refused when the remote has it done or cancelled (one the remote
+  does not have yet is accepted). Text from the source is never copied by itself.
 - Writes the task and its mark first and pushes the link second. A crash between
   them leaves an ordinary task, and running it again with `--task` finishes the
   job. The task file is committed by the person, as always.

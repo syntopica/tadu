@@ -22,5 +22,5 @@ def remote_task_problem(file: TaskFile, linked: LinkedTask) -> str | None:
     if task["id"] != file.path.stem:
         return "the id does not match the file name"
     links = task.get("links")
-    marked = isinstance(links, list) and linked.mark in links
+    marked = linked.mark is None or (isinstance(links, list) and linked.mark in links)
     return task_place_problem(file) or (None if marked else "it does not carry the link's mark")
