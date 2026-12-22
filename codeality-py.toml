@@ -131,6 +131,8 @@ data = [
   "tadu/rule_block_version.py",
   "tadu/secret_patterns.py",
   "tadu/sign_in_settings.py",
+  "tadu/source_link_folder.py",
+  "tadu/source_mark_pattern.py",
   "tadu/section_titles.py",
   "tadu/shared_params.py",
   "tadu/single_line_start_pattern.py",
