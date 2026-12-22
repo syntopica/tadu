@@ -18,14 +18,15 @@ def print_source(
 ) -> None:
     """The source with its title and first parts; `outcome` follows, one line per key.
 
-    Everything the provider said is printed through shown_text.
+    Everything the provider said is printed through shown_text. JSON gives the source exactly,
+    escaped, so a program can pass it back.
     """
     title = shown_text(item.title or "")
     parts = [shown_text(part) for part in item.parts[:MAX_PARTS]]
     left_out = len(item.parts) - len(parts)
     name = shown_text(source, 1100)
     if as_json:
-        value = {"source": name, "state": item.state, "title": title, "parts": parts}
+        value = {"source": source, "state": item.state, "title": title, "parts": parts}
         print(json.dumps(value | {"parts_left_out": left_out} | outcome))
         return
     print(f"{name} ({item.state}): {title}")

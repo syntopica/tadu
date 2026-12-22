@@ -25,7 +25,10 @@ def test_one_json_object_for_each_link(capsys: pytest.CaptureFixture[str]) -> No
         "detail": "",
         "tasks": [f"shop {LINK.tasks[0].task}"],
     }
-    assert "\x1b" not in second["source"] + second["detail"]
+    assert second["source"] == f"mail:{NASTY}"
+    assert out.isascii()
+    assert "\x1b" not in out
+    assert "\x1b" not in second["detail"]
     assert len(second["detail"]) <= 1000
 
 

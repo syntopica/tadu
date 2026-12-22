@@ -59,18 +59,15 @@ def run_release(args: argparse.Namespace, today: date) -> int:
                 file=sys.stderr,
             )
         return 2
-    outcome: dict[str, object] = {
-        "source": shown_text(args.source, 1100),
-        "released": link.released,
-        "tasks": [shown_text(f"{task.repository} {task.task}") for task in link.tasks],
-        "written": args.write,
-    }
+    keys = [f"{task.repository} {task.task}" for task in link.tasks]
     if args.json:
-        print(json.dumps(outcome))
+        # exact, so a program can pass them back; json.dumps escapes what a terminal would act on
+        value = {"source": args.source, "released": link.released, "tasks": keys}
+        print(json.dumps(value | {"written": args.write}))
         return 0
-    print(f"{outcome['source']}: released {link.released}")
-    for task in link.tasks:
-        print(f"  - {shown_text(f'{task.repository} {task.task}')}")
+    print(f"{shown_text(args.source, 1100)}: released {link.released}")
+    for key in keys:
+        print(f"  - {shown_text(key)}")
     if not args.write:
         print("tadu release: dry run: add --write to publish the release")
     return 0

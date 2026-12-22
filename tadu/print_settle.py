@@ -18,20 +18,19 @@ _SILENT = ("settled", "waiting")
 def print_settle(
     entries: list[tuple[str, tuple[LinkedTask, ...], SettleRow]], *, as_json: bool
 ) -> None:
-    """One object per link with `--json`; else lines, without the silent rows."""
+    """One object per link with `--json`; else lines, without the silent rows.
+
+    JSON gives the source and the task keys exactly, escaped, so a program can pass them back.
+    """
     for source, tasks, row in entries:
-        shown: dict[str, object] = {
-            "source": shown_text(source, 1100),
-            "code": row.code,
-            "person": row.person,
-            "detail": shown_text(row.detail, 1000),
-            "tasks": [shown_text(f"{task.repository} {task.task}") for task in tasks],
-        }
+        detail = shown_text(row.detail, 1000)
+        keys = [f"{task.repository} {task.task}" for task in tasks]
         if as_json:
-            print(json.dumps(shown))
+            value: dict[str, object] = {"source": source, "code": row.code, "person": row.person}
+            print(json.dumps(value | {"detail": detail, "tasks": keys}))
         elif row.code not in _SILENT:
-            said = f": {shown['detail']}" if shown["detail"] else ""
-            print(f"{shown['source']}: {row.code}{said}")
+            said = f": {detail}" if detail else ""
+            print(f"{shown_text(source, 1100)}: {row.code}{said}")
             if row.person:
-                for task in tasks:
-                    print(f"  - {shown_text(f'{task.repository} {task.task}')}")
+                for key in keys:
+                    print(f"  - {shown_text(key)}")
