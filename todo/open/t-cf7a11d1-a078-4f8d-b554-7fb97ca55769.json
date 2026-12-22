@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-cf7a11d1-a078-4f8d-b554-7fb97ca55769",
+  "title": "Find the tests that fail now and then in the quality gate",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-22",
+  "notes": [
+    "2026-12-22: npm run ship of 9505ecc failed in pytest after 36.69 s, inside the 60 s budget; the same commit passed on the next try in 48.86 s. The name of the failing test was not kept.",
+    "2026-12-22: tests/test_browser_health.py::test_the_board_stays_while_all_is_well[subfolder] failed once with a load average of 135 and passed alone and in later full runs. It is a candidate, not a confirmed cause of the failure above.",
+    "Next step: keep the full gate log of every failure, then repeat the named test under load."
+  ],
+  "done_when": [
+    "The failing test is named and its cause is fixed, or ten gate runs in a row pass under load."
+  ]
+}
