@@ -77,24 +77,36 @@ def test_a_child_holding_the_pipe_does_not_outlive_the_limit(tmp_path):
         run_program((sys.executable, "-c", script), tmp_path, seconds=1)
     assert time.monotonic() - start < 10
 
+
 def test_output_status_and_input(tmp_path):
-    done = run_program((sys.executable, "-c", "import sys; print(sys.stdin.read()); sys.exit(3)"), tmp_path, b"hi", seconds=20)
+    done = run_program(
+        (sys.executable, "-c", "import sys; print(sys.stdin.read()); sys.exit(3)"),
+        tmp_path,
+        b"hi",
+        seconds=20,
+    )
     assert (done.code, done.out.split()) == (3, [b"hi"])
+
 
 def test_endless_output_is_stopped(tmp_path):
     with pytest.raises(ProgramError, match="more than 1000 bytes"):
-        run_program((sys.executable, "-c", "while True: print('x' * 99)"), tmp_path, seconds=20, limit=1000)
+        run_program(
+            (sys.executable, "-c", "while True: print('x' * 99)"), tmp_path, seconds=20, limit=1000
+        )
     # the same for standard error
+
 
 def test_a_program_that_is_not_there(tmp_path):
     with pytest.raises(ProgramError, match="cannot run"):
         run_program((str(tmp_path / "none"),), tmp_path, seconds=1)
+
 
 def test_git_never_waits_for_a_password(tmp_path, monkeypatch):
     # monkeypatch run_program in tadu.run_remote_git to record its arguments
     assert seen["env"]["GIT_TERMINAL_PROMPT"] == "0"
     assert seen["env"]["LC_ALL"] == "C"
     assert seen["seconds"] == 60
+
 
 def test_a_git_failure_gives_its_first_line(tmp_path):
     with pytest.raises(HistoryError, match="not a git repository"):
@@ -130,50 +142,89 @@ def test_a_git_failure_gives_its_first_line(tmp_path):
 
 ```python
 def test_a_provider_of_the_user(user_file):
-    user_file.write_text('version = 1\n[providers.mail]\ncommand = ["/bin/mailapp", "x"]\nauto = ["/home/ana/work"]\n')
-    assert load_providers(no_config=False) == {"mail": Provider("mail", ("/bin/mailapp", "x"), (Path("/home/ana/work"),))}
+    user_file.write_text(
+        'version = 1\n[providers.mail]\ncommand = ["/bin/mailapp", "x"]\nauto = ["/home/ana/work"]\n'
+    )
+    assert load_providers(no_config=False) == {
+        "mail": Provider("mail", ("/bin/mailapp", "x"), (Path("/home/ana/work"),))
+    }
     assert load_providers(no_config=True) == {}
 
-@pytest.mark.parametrize("body", ['command = ["mailapp"]', "command = []", 'command = "x"', 'command = ["/a"]\nauto = ["work"]', 'command = ["/a"]\nextra = 1'])
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        'command = ["mailapp"]',
+        "command = []",
+        'command = "x"',
+        'command = ["/a"]\nauto = ["work"]',
+        'command = ["/a"]\nextra = 1',
+    ],
+)
 def test_a_provider_that_is_not_valid(user_file, body):
     user_file.write_text(f"version = 1\n[providers.mail]\n{body}\n")
     with pytest.raises(ConfigError, match="providers.mail"):
         load_providers(no_config=False)
+
 
 def test_only_the_default_file_names_providers(tmp_path, monkeypatch):
     other = tmp_path / "other.toml"
     other.write_text('version = 1\n[providers.mail]\ncommand = ["/bin/x"]\n')
     monkeypatch.setenv("TADU_CONFIG", str(other))
     assert load_providers(no_config=False) == {}
-    assert main(["list", str(tmp_path)]) == 2          # rejected as an unknown key, as today
+    assert main(["list", str(tmp_path)]) == 2  # rejected as an unknown key, as today
 
-def test_other_commands_accept_a_config_with_providers(user_file, tmp_path): ...  # main(["list", ...]) does not fail on [providers]
+
+def test_other_commands_accept_a_config_with_providers(
+    user_file, tmp_path
+): ...  # main(["list", ...]) does not fail on [providers]
+
 
 def test_control_characters_and_length():
     assert shown_text("a\x1b[31mb\nc\u202ed") == "a[31mb cd"
     assert len(shown_text("x" * 900)) == 300
 
-@pytest.mark.parametrize("answer", ["", "[]", '{"protocol": 2, "items": []}', '{"protocol": 1, "items": []}',
-    '{"protocol": 1, "items": [{"id": "b", "state": "open", "revision": "r"}]}',
-    '{"protocol": 1, "items": [{"id": "a", "state": "closed", "revision": "r"}]}',
-    '{"protocol": 1, "items": [{"id": "a", "state": "open"}]}', '{"protocol": true, "items": []}',
-    '{"protocol": 1, "items": [{"id": "a", "state": "open", "revision": "r", "title": 3}]}',
-    '{"protocol": 1, "items": [{"id": "a", "state": "open", "revision": "r", "parts": ["x", null]}]}',
-    '{"protocol": 1, "items": [{"id": "a", "state": "open", "revision": "r"}, {"id": "a", "state": "open", "revision": "r"}]}'])
+
+@pytest.mark.parametrize(
+    "answer",
+    [
+        "",
+        "[]",
+        '{"protocol": 2, "items": []}',
+        '{"protocol": 1, "items": []}',
+        '{"protocol": 1, "items": [{"id": "b", "state": "open", "revision": "r"}]}',
+        '{"protocol": 1, "items": [{"id": "a", "state": "closed", "revision": "r"}]}',
+        '{"protocol": 1, "items": [{"id": "a", "state": "open"}]}',
+        '{"protocol": true, "items": []}',
+        '{"protocol": 1, "items": [{"id": "a", "state": "open", "revision": "r", "title": 3}]}',
+        '{"protocol": 1, "items": [{"id": "a", "state": "open", "revision": "r", "parts": ["x", null]}]}',
+        '{"protocol": 1, "items": [{"id": "a", "state": "open", "revision": "r"}, {"id": "a", "state": "open", "revision": "r"}]}',
+    ],
+)
 def test_an_answer_that_does_not_fit(tmp_path, answer):
     provider = Provider("mail", tuple(fake_provider(tmp_path, {}, answer=answer)), ())
     with pytest.raises(ProviderError):
         provider_items(provider, ("a",))
 
+
 def test_complete(tmp_path):
-    provider = Provider("mail", tuple(fake_provider(tmp_path, {"a": {"state": "open", "revision": "r1"}})), ())
+    provider = Provider(
+        "mail", tuple(fake_provider(tmp_path, {"a": {"state": "open", "revision": "r1"}})), ()
+    )
     assert complete_source(provider, "a", "r0") == ("changed", None)
     assert complete_source(provider, "a", "r1") == ("completed", None)
     assert provider_items(provider, ("a",))["a"].state == "completed"
 
-def test_a_refusal_needs_a_reason(tmp_path): ...      # {"result": "refused"} and a reason that is no text: ProviderError
-def test_one_bad_item_fails_alone(tmp_path): ...      # "b" has no revision: "a" and "c" are items, "b" is a text
-def test_a_timeout_is_not_repeated_for_each_id(tmp_path, monkeypatch): ...  # run_program raises ProgramError: called once
+
+def test_a_refusal_needs_a_reason(
+    tmp_path,
+): ...  # {"result": "refused"} and a reason that is no text: ProviderError
+def test_one_bad_item_fails_alone(
+    tmp_path,
+): ...  # "b" has no revision: "a" and "c" are items, "b" is a text
+def test_a_timeout_is_not_repeated_for_each_id(
+    tmp_path, monkeypatch
+): ...  # run_program raises ProgramError: called once
 ```
 
 - [ ] **Step 2: Run them.** Expected: FAIL, modules not found.
@@ -201,22 +252,38 @@ def test_a_timeout_is_not_repeated_for_each_id(tmp_path, monkeypatch): ...  # ru
 - [ ] **Step 1: Write the failing tests**
 
 ```python
-def test_the_tip_is_the_remotes_and_not_the_checkouts(tmp_path): ...
+def test_the_tip_is_the_remotes_and_not_the_checkouts(tmp_path):
+    ...
     # a second clone pushes; tip.commit == its sha; the first clone's HEAD and `git status` are unchanged
-def test_a_changed_default_branch_is_followed(tmp_path): ...       # bare HEAD moved to "next": tip.branch == "next"
-def test_the_branch_of_the_workspace_wins(tmp_path): ...           # branch="release": tip.branch == "release"
+
+
+def test_a_changed_default_branch_is_followed(
+    tmp_path,
+): ...  # bare HEAD moved to "next": tip.branch == "next"
+def test_the_branch_of_the_workspace_wins(
+    tmp_path,
+): ...  # branch="release": tip.branch == "release"
 def test_a_fork_is_not_the_remote(tmp_path):
     with pytest.raises(HistoryError, match="origin is not the remote the workspace names"):
         fetch_remote_tip(clone, remote="https://example.com/shop/api")
-def test_the_address_git_uses_is_the_one_checked(tmp_path): ...
+
+
+def test_the_address_git_uses_is_the_one_checked(tmp_path):
+    ...
     # HistoryError for: url.<other>.insteadOf rewriting origin, a pushurl elsewhere, two urls,
     # and ssh://host:2222/a/b against ssh://host/a/b; the message shows no URL.
     # https://host/a/b and git@host:a/b.git are the same remote
-def test_the_workspace_file_is_the_remotes(tmp_path): ...          # a second clone pushes another branch, remote and backlog for shop: fetched_workspace gives the new ones
-def test_a_replaced_commit_is_not_read(tmp_path): ...              # `git replace` swaps the tip for a commit where the task is done: still open
+
+
+def test_the_workspace_file_is_the_remotes(
+    tmp_path,
+): ...  # a second clone pushes another branch, remote and backlog for shop: fetched_workspace gives the new ones
+def test_a_replaced_commit_is_not_read(
+    tmp_path,
+): ...  # `git replace` swaps the tip for a commit where the task is done: still open
 @pytest.mark.parametrize("branch", ["-x", "a:b", "a..b"])
-def test_a_branch_name_that_is_not_one(tmp_path, branch): ...      # HistoryError, "not a branch name"
-def test_no_origin_and_an_unreachable_one(tmp_path): ...           # HistoryError both times
+def test_a_branch_name_that_is_not_one(tmp_path, branch): ...  # HistoryError, "not a branch name"
+def test_no_origin_and_an_unreachable_one(tmp_path): ...  # HistoryError both times
 ```
 
 `read_remote_task`, with the backlog in the subfolder `apps/api` and everything pushed:
@@ -261,23 +328,41 @@ def test_no_origin_and_an_unreachable_one(tmp_path): ...           # HistoryErro
 ```python
 LINK = SourceLink("0b6f.json", "mail:a:b", "r1", (LinkedTask("shop", TASK, MARK),), None)
 
+
 def test_a_link_survives_the_file():
     assert parse_source_link("0b6f.json", source_link_text(LINK)) == LINK
     released = replace(LINK, released="2026-12-22")
     assert parse_source_link("0b6f.json", source_link_text(released)) == released
 
-@pytest.mark.parametrize("change", [{"version": 2}, {"tasks": []}, {"source": "mail"}, {"revision": ""}, {"extra": 1},
-    {"released": "soon"}, {"tasks": [{"repository": "shop", "task": "t-1", "mark": MARK}]},
-    {"tasks": [{"repository": "shop", "task": TASK, "mark": "https://example.com"}]}])
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"version": 2},
+        {"tasks": []},
+        {"source": "mail"},
+        {"revision": ""},
+        {"extra": 1},
+        {"released": "soon"},
+        {"tasks": [{"repository": "shop", "task": "t-1", "mark": MARK}]},
+        {"tasks": [{"repository": "shop", "task": TASK, "mark": "https://example.com"}]},
+    ],
+)
 def test_a_link_that_is_not_valid(change):
     with pytest.raises(SourceLinkError):
         parse_source_link("0b6f.json", json.dumps({**json.loads(source_link_text(LINK)), **change}))
 
-def test_only_the_remote_copy_counts(tmp_path): ...
+
+def test_only_the_remote_copy_counts(tmp_path):
+    ...
     # a link pushed from a second clone is read; one only in the first clone's working tree is not
+
+
 def test_two_active_links_for_one_source():
     with pytest.raises(SourceLinkError, match="2 active links"):
         active_link((LINK, replace(LINK, name="1c7a.json")), LINK.source)
+
+
 def test_a_released_link_is_not_active():
     assert active_link((replace(LINK, released="2026-12-22"),), LINK.source) is None
 ```
@@ -305,25 +390,43 @@ def test_a_released_link_is_not_active():
 ```python
 def test_the_checkout_is_not_touched(tmp_path):
     # clone behind its remote, one unstaged change, one staged file, .gitignore "*", workspace in the subfolder "ops"
-    before = checkout_state(clone)      # HEAD, status --porcelain, sha256 of .git/index
+    before = checkout_state(clone)  # HEAD, status --porcelain, sha256 of .git/index
     publish_link(clone / "ops", lambda links: LINK, "chore: link a source")
     assert checkout_state(clone) == before
-    assert git(bare, "show", "--name-status", "--format=", "main").split() == ["A", "ops/source-links/0b6f.json"]
+    assert git(bare, "show", "--name-status", "--format=", "main").split() == [
+        "A",
+        "ops/source-links/0b6f.json",
+    ]
+
 
 def test_a_rejected_push_is_retried_on_the_new_links(tmp_path):
     # the first call of `edit` pushes OTHER from a second clone before it returns
     assert seen == [(), (OTHER,)]
     assert {link.name for link in remote_links(bare)} == {LINK.name, OTHER.name}
 
-def test_a_second_rejection_changes_nothing(tmp_path): ...    # every `edit` pushes first: HistoryError, LINK not on the remote
-def test_a_push_whose_answer_was_lost_counts(tmp_path, monkeypatch): ...
+
+def test_a_second_rejection_changes_nothing(
+    tmp_path,
+): ...  # every `edit` pushes first: HistoryError, LINK not on the remote
+def test_a_push_whose_answer_was_lost_counts(tmp_path, monkeypatch):
+    ...
     # run_remote_git pushes, then raises HistoryError: publish_link returns LINK and the remote has one new commit
-def test_an_outcome_that_cannot_be_checked_says_so(tmp_path, monkeypatch): ...
+
+
+def test_an_outcome_that_cannot_be_checked_says_so(tmp_path, monkeypatch):
+    ...
     # the push and the fetch after it both fail: "not known whether the link was published; run the command again"
-def test_a_branch_moved_back_or_deleted_is_not_restored(tmp_path): ...
+
+
+def test_a_branch_moved_back_or_deleted_is_not_restored(tmp_path):
+    ...
     # between fetch and push the remote branch goes back one commit: the old commits do not return by this push
-def test_a_hook_that_refuses_is_not_retried(tmp_path): ...    # pre-push hook exits 1: HistoryError, the hook ran once
-def test_no_change_makes_no_commit(tmp_path): ...             # edit returns the link as it is: no new commit
+
+
+def test_a_hook_that_refuses_is_not_retried(
+    tmp_path,
+): ...  # pre-push hook exits 1: HistoryError, the hook ran once
+def test_no_change_makes_no_commit(tmp_path): ...  # edit returns the link as it is: no new commit
 ```
 
 - [ ] **Step 2: Run them.** Expected: FAIL, modules not found.
@@ -350,25 +453,66 @@ def test_no_change_makes_no_commit(tmp_path): ...             # edit returns the
 
 ```python
 def test_a_new_task_and_its_link(tmp_path, capsys):
-    work = source_workspace(tmp_path, {"a": {"state": "open", "revision": "r1", "title": "Quote", "parts": ["Send it", "Call Ana"]}})
-    argv = ["adopt", "mail:a", "--workspace", str(work.root), "--repository", "shop", "--title", "Prepare the quote", "--category", "sales"]
+    work = source_workspace(
+        tmp_path,
+        {
+            "a": {
+                "state": "open",
+                "revision": "r1",
+                "title": "Quote",
+                "parts": ["Send it", "Call Ana"],
+            }
+        },
+    )
+    argv = [
+        "adopt",
+        "mail:a",
+        "--workspace",
+        str(work.root),
+        "--repository",
+        "shop",
+        "--title",
+        "Prepare the quote",
+        "--category",
+        "sales",
+    ]
     assert main(argv) == 0
-    assert work.links() == () and work.open_tasks("shop") == []      # dry run
+    assert work.links() == () and work.open_tasks("shop") == []  # dry run
     assert "Send it" in capsys.readouterr().out
     assert main([*argv, "--write"]) == 0
     (link,), (task,) = work.links(), work.open_tasks("shop")
-    assert (link.source, link.revision, link.tasks) == ("mail:a", "r1", (LinkedTask("shop", task["id"], task["links"][0]),))
+    assert (link.source, link.revision, link.tasks) == (
+        "mail:a",
+        "r1",
+        (LinkedTask("shop", task["id"], task["links"][0]),),
+    )
     assert task["links"][0].startswith("urn:uuid:") and "Quote" not in json.dumps(task)
 
-def test_an_existing_task_after_a_crash(tmp_path): ...
+
+def test_an_existing_task_after_a_crash(tmp_path):
+    ...
     # publish_link raises: exit 2, the task is there and stderr names `--task <id>`; running that finishes the job
-def test_adopting_again_adds_the_task_and_arms_the_link(tmp_path): ...   # second repository, provider now at r2: one link, two tasks, "r2"
-def test_the_same_task_again_only_stores_the_revision(tmp_path): ...     # one task, its first mark kept
-def test_a_released_source_starts_a_new_link(tmp_path): ...              # two files, the new one holds only the new task
-def test_the_source_completed_meanwhile(tmp_path, capsys): ...           # exit 0, stderr says it was completed meanwhile
-def test_the_second_question_fails(tmp_path, capsys): ...                # timeout, missing, bad answer: exit 0, the link is there, stderr says it was linked but could not be checked again
-def test_every_add_option_reaches_the_task(tmp_path): ...                # category, type, priority, kind, milestone and each of ADD_FIELD_PARAMS and TASK_LINK_PARAMS
-def test_a_task_that_names_the_source_is_refused_as_a_tool(): ...        # "adopt" is not in OPERATIONS nor in the MCP tool list
+
+
+def test_adopting_again_adds_the_task_and_arms_the_link(
+    tmp_path,
+): ...  # second repository, provider now at r2: one link, two tasks, "r2"
+def test_the_same_task_again_only_stores_the_revision(
+    tmp_path,
+): ...  # one task, its first mark kept
+def test_a_released_source_starts_a_new_link(
+    tmp_path,
+): ...  # two files, the new one holds only the new task
+def test_the_source_completed_meanwhile(
+    tmp_path, capsys
+): ...  # exit 0, stderr says it was completed meanwhile
+def test_the_second_question_fails(
+    tmp_path, capsys
+): ...  # timeout, missing, bad answer: exit 0, the link is there, stderr says it was linked but could not be checked again
+def test_every_add_option_reaches_the_task(
+    tmp_path,
+): ...  # category, type, priority, kind, milestone and each of ADD_FIELD_PARAMS and TASK_LINK_PARAMS
+def test_a_task_that_names_the_source_is_refused_as_a_tool(): ...  # "adopt" is not in OPERATIONS nor in the MCP tool list
 ```
 
 Each refusal exits 2 and leaves neither a task nor a link: unknown provider, source `completed`, `missing` or `unknown`, provider failure, repository not in the workspace, no checkout on this machine, no remote, workspace access `read`, format 1 backlog, `--task` that is closed, not found or not open in its own state, `--task` with an add option, no git identity in the workspace's repository (`git var GIT_AUTHOR_IDENT` and `GIT_COMMITTER_IDENT`, each tested missing alone, with `user.useConfigOnly=true`).
@@ -430,20 +574,25 @@ The command, with real remotes and the fake provider:
 
 ```python
 def test_done_on_the_remote_completes_the_source(work):
-    work.adopt("mail:a", "shop"); work.close_and_push("shop")
-    assert main(["settle", "--workspace", str(work.root)]) == 1           # due, dry run
+    work.adopt("mail:a", "shop")
+    work.close_and_push("shop")
+    assert main(["settle", "--workspace", str(work.root)]) == 1  # due, dry run
     assert work.state("a") == "open"
     assert main(["settle", "--workspace", str(work.root), "--write"]) == 0
     assert work.state("a") == "completed"
     assert main(["settle", "--workspace", str(work.root), "--write"]) == 0  # settled, silent
-def test_a_workspace_not_in_auto_only_reports(work): ...                   # exit 1, still open
-def test_closed_but_not_pushed_waits(work): ...                            # exit 0, still open
-def test_one_failing_link_does_not_stop_the_others(work): ...              # same provider, one item without a revision: exit 1, the other source completed
-def test_a_repository_that_cannot_be_fetched(work): ...                    # unreadable with git's reason, still open
-def test_a_workspace_that_cannot_be_fetched(work): ...                     # exit 2, no request reached the provider
-def test_an_invalid_link_is_reported(work): ...                            # no tasks; two active links: neither completes
-def test_a_provider_no_longer_configured(work): ...                        # provider_failed, exit 1
-def test_a_provider_in_a_workspace_file_never_runs(work): ...              # exit 2, no requests.jsonl
+
+
+def test_a_workspace_not_in_auto_only_reports(work): ...  # exit 1, still open
+def test_closed_but_not_pushed_waits(work): ...  # exit 0, still open
+def test_one_failing_link_does_not_stop_the_others(
+    work,
+): ...  # same provider, one item without a revision: exit 1, the other source completed
+def test_a_repository_that_cannot_be_fetched(work): ...  # unreadable with git's reason, still open
+def test_a_workspace_that_cannot_be_fetched(work): ...  # exit 2, no request reached the provider
+def test_an_invalid_link_is_reported(work): ...  # no tasks; two active links: neither completes
+def test_a_provider_no_longer_configured(work): ...  # provider_failed, exit 1
+def test_a_provider_in_a_workspace_file_never_runs(work): ...  # exit 2, no requests.jsonl
 ```
 
 Races, in `tests/test_settle_races.py`: the provider completes and then exits 1, giving `outcome_unknown` and exit 1, and the next run is `settled`; after that crash a person reopens the source, and the next run is `held`; the source changes between `get` and `complete`, giving `held`; between the evaluation and the completion another clone adds an open task, releases the link, deletes it, releases it and adopts again, or pushes a second active link for the source, and in each case the source stays open; in that same gap, or before the run on a clone never pulled, the workspace file names another branch where the task is open, and the source stays open; a task is reopened and pushed in that same gap, and the source stays open; from a clone never pulled, both changes are also seen; the remote's default branch changes, and the task is read from the new one; `refused` shows the reason and exits 1.
@@ -467,13 +616,21 @@ Races, in `tests/test_settle_races.py`: the provider completes and then exits 1,
 
 ```python
 NOW = datetime(2026, 12, 22, 12, tzinfo=UTC)
-@pytest.mark.parametrize(("status", "said"), [
-    (None, "settle has never run on this machine"),
-    (SettleStatus(NOW, "failed", 0, 0), "the last settle failed"),
-    (SettleStatus(NOW - timedelta(hours=25), "ran", 4, 0), "settle last ran more than a day ago"),
-    (SettleStatus(NOW, "ran", 4, 2), "2 source links need a person"),
-    (SettleStatus(NOW, "ran", 4, 0), None),
-])
+
+
+@pytest.mark.parametrize(
+    ("status", "said"),
+    [
+        (None, "settle has never run on this machine"),
+        (SettleStatus(NOW, "failed", 0, 0), "the last settle failed"),
+        (
+            SettleStatus(NOW - timedelta(hours=25), "ran", 4, 0),
+            "settle last ran more than a day ago",
+        ),
+        (SettleStatus(NOW, "ran", 4, 2), "2 source links need a person"),
+        (SettleStatus(NOW, "ran", 4, 0), None),
+    ],
+)
 def test_the_line(status, said): ...
 ```
 
