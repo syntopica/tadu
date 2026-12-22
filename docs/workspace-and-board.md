@@ -480,7 +480,8 @@ named here are ignored.
 **`get`.** `ids` holds at most 100 IDs, none twice, and `items` answers for exactly those, once
 each. When a request for more than one ID fails, tadu asks again with one ID per request, so that
 one bad item fails alone. It does not after a program that cannot start or runs out of time: then
-that provider is asked nothing more about the remaining sources.
+that provider is asked nothing more about the IDs that are left, although `settle` still asks again
+about each source it is about to complete.
 
 | Field | Value |
 | ----- | ----- |

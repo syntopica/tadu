@@ -22,9 +22,9 @@ marks them `format 1:` or `format 2:`.
 **Config files.** Options you would give every time can live in a [config
 file](workspace-and-board.md#config-files); a flag on the command line always wins. Every command
 takes `--config FILE`, to read that file instead of the user's, and `--no-config`, to read no
-config file at all (before or after the command name). On a command that takes options from a file,
-`--no-json` turns off a `json = true` it set; the others have no `--no-json`. A config file that
-cannot be used exits `2`.
+config file at all (before or after the command name). On `doctor`, `list`, `show`, `ready`,
+`next`, `inbox`, `urgent` and `similar`, `--no-json` turns off a `json = true` a file set; no other
+command has it. A config file that cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `set`,
 `claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
