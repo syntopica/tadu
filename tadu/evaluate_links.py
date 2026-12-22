@@ -17,8 +17,6 @@ if TYPE_CHECKING:
     from tadu.remote_reader import RemoteReader
     from tadu.source_link import SourceLink
 
-_REPAIR = "keep one, remove the others from source-links/, push"
-
 
 def evaluate_links(
     links: tuple[SourceLink, ...],
@@ -38,9 +36,7 @@ def evaluate_links(
         try:
             active_link(links, source)
         except SourceLinkError as error:
-            found.append(
-                (source, tasks, SettleRow("invalid", person=True, detail=f"{error}; {_REPAIR}"))
-            )
+            found.append((source, tasks, SettleRow("invalid", person=True, detail=str(error))))
             continue
         row = decide_link(held[0], items[source], tuple(map(reader.task, tasks)))
         if row.code == "due" and invalid_may_hold(source, doubts, doubts):
