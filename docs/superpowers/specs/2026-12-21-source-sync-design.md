@@ -170,11 +170,12 @@ task, which also repairs a link whose task or repository key moved.
 
 ## Provider protocol, version 1
 
-tadu runs `command` without a shell, from a neutral directory, writes one JSON
-object to standard input and reads one from standard output. A non-zero exit, a
-timeout (60 seconds) or an answer that does not fit the schema or the requested
-IDs is a provider failure. Failing during `complete` means the outcome is not
-known; the next run finds out.
+tadu runs `command` without a shell, from a new empty directory and with its own environment,
+writes one JSON object to standard input, closes it, and reads one from standard output. A non-zero
+exit, a timeout (60 seconds), more than 1 MiB on standard output or on standard error, or an answer
+that does not fit the schema or the requested IDs is a provider failure. At either limit the process
+group is killed. The start of standard error appears in tadu's messages after a non-zero exit.
+Failing during `complete` means the outcome is not known; the next run finds out.
 
 ```json
 {"protocol": 1, "operation": "get", "ids": ["a"], "details": true}
@@ -188,18 +189,26 @@ known; the next run finds out.
 {"protocol": 1, "result": "completed"}
 ```
 
-- `state` is `open`, `completed`, `missing` or `unknown`. A state the provider
-  cannot map is `unknown`, never a guess.
-- `title` (which may be null) and `parts` come only with `details`, which only
-  `adopt` asks for.
-- `result` is `completed`, `changed` (the revision was not current; nothing was
-  done) or `refused` with a `reason`.
-- `complete` affects that one item and nothing else.
-- Checking the revision and completing must be one atomic step. A provider whose
-  system cannot do that answers `refused`, so it can report but never close.
+- An ID is opaque: 1 to 1000 characters without control characters or surrogates; it may hold `:`
+  and spaces. `protocol` is the integer 1 in every answer.
+- One `get` asks at most 100 IDs. When a request for more than one fails, tadu asks again with one
+  ID per request, unless the program could not start or ran out of time.
+- `state` is `open`, `completed`, `missing` or `unknown`. A state the provider cannot map is
+  `unknown`, never a guess.
+- `revision` is 1 to 200 characters, required for `open` and `completed`; one sent with `missing` or
+  `unknown` must still be valid.
+- `title` (which may be null) and `parts` (which may be left out, but not null) come only with
+  `details`, which only `adopt` asks for.
+- `result` is `completed`, `changed` (the revision was not current, or the item is gone; nothing was
+  done) or `refused` with a `reason`, not empty once control characters are removed.
+- `complete` affects that one item and nothing else. After it, `get` says `completed` with a new
+  revision.
+- Checking the revision and completing must be one atomic step. A provider whose system cannot do
+  that answers `refused`, so it can report but never close.
 
-Everything a provider returns is untrusted text: length-limited, printed with
-control characters removed, never run and never stored.
+Everything a provider returns is untrusted text: length-limited, printed with control characters
+removed and never run. `title` and `parts` are never stored. The `revision` is stored in the link
+and pushed with it, so it must hold nothing private.
 
 ## Later, each with its own design
 

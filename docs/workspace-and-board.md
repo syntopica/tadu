@@ -446,9 +446,8 @@ refuses to add a link while there is one.
 
 ### Provider protocol, version 1
 
-tadu runs `command` without a shell, in an empty directory, writes one JSON object to standard
-input and reads one from standard output. A non-zero exit, no answer within 60 seconds or an answer
-that does not fit is a failure.
+tadu runs `command` without a shell, writes one JSON object to standard input, closes it, and reads
+one JSON object from standard output. Each run is one request.
 
 ```json
 {"protocol": 1, "operation": "get", "ids": ["a1"], "details": true}
@@ -460,18 +459,53 @@ that does not fit is a failure.
 {"protocol": 1, "result": "completed"}
 ```
 
-- `get` answers for exactly the IDs asked, once each. `state` is `open`, `completed`, `missing` or
-  `unknown`; a state the provider cannot tell is `unknown`, never a guess.
-- `revision` is an opaque text of 1 to 200 characters, required for `open` and `completed`. It
-  changes whenever someone completes, dismisses or reopens the item, and never returns to an
-  earlier value.
-- `title` (which may be null) and `parts` (a list of texts) are sent when `details` is true.
-- `result` is `completed`, `changed` (the revision was not current, nothing was done) or `refused`
-  with a `reason`. `complete` affects that one item only, and checks the revision and completes in
-  one step; a provider that cannot do that answers `refused`.
+**How the program is run.** It starts in a new empty directory, removed afterwards, with the
+environment of tadu. It has 60 seconds, counted until it has exited and closed both outputs, so a
+child that keeps one open counts too. Standard output and standard error take at most 1 MiB
+(1,048,576 bytes) each. At either limit its process group is killed (on Windows, the process alone).
+When it exits with a status other than 0, tadu's messages quote the start of its standard error, so
+write no secret there.
 
-What a provider returns is untrusted: tadu prints it without control characters and stores none of
-its text in a task or a link.
+**What fails.** A program that cannot start, a timeout, more output than the limit, an exit status
+other than 0, or an answer that does not fit what follows. A failed `complete` means the outcome is
+not known.
+
+**IDs.** An ID is the part of `PROVIDER:ID` after the first `:`, and tadu reads no meaning into it:
+1 to 1000 characters, without control characters or surrogates. It may hold `:` and spaces, and
+comes back in the answer exactly as sent.
+
+**Answers.** One JSON object in UTF-8, with `protocol` the integer `1` in every answer. Fields not
+named here are ignored.
+
+**`get`.** `ids` holds at most 100 IDs, none twice, and `items` answers for exactly those, once
+each. When a request for more than one ID fails, tadu asks again with one ID per request, so that
+one bad item fails alone. It does not after a program that cannot start or runs out of time: then
+that provider is asked nothing more about the remaining sources.
+
+| Field | Value |
+| ----- | ----- |
+| `id` | the ID asked for |
+| `state` | `open`, `completed`, `missing` or `unknown`; a state the provider cannot tell is `unknown`, never a guess |
+| `revision` | a text of 1 to 200 characters, required for `open` and `completed`; may be left out or null for `missing` and `unknown`, and when sent it must still be valid |
+| `title` | a text or null; asked for by `details` |
+| `parts` | a list of texts, the separate things the item asks for; asked for by `details`; may be left out, but not null |
+
+A `revision` is opaque. It changes whenever someone completes, dismisses or reopens the item, and
+never returns to an earlier value.
+
+**`complete`.** Completes that one item and nothing else, only if `revision` is still the current
+one. Checking it and completing are one atomic step. `result` is:
+
+- `completed`: done. From then on `get` says `completed`, with a new revision.
+- `changed`: the revision was not current, or the item is gone. Nothing was done.
+- `refused`: nothing was done, and `reason` says why, a text that still holds something once control
+  and formatting characters and surrounding space are removed. A provider whose system cannot check
+  and complete in one step answers this, so it can report but never close.
+
+**What tadu keeps.** What a provider returns is untrusted: tadu never runs it, and prints it with
+control characters removed and its length limited. `title` and `parts` are stored nowhere. The
+`revision` is stored in the link, with the source's ID, and pushed to the workspace's remote, so it
+must hold nothing private.
 
 ## Config files
 
