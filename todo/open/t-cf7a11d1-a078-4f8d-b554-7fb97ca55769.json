@@ -11,7 +11,8 @@
   "notes": [
     "2026-12-22: npm run ship of 9505ecc failed in pytest after 36.69 s, inside the 60 s budget; the same commit passed on the next try in 48.86 s. The name of the failing test was not kept.",
     "2026-12-22: tests/test_browser_health.py::test_the_board_stays_while_all_is_well[subfolder] failed once with a load average of 135 and passed alone and in later full runs. It is a candidate, not a confirmed cause of the failure above.",
-    "Next step: keep the full gate log of every failure, then repeat the named test under load."
+    "Next step: keep the full gate log of every failure, then repeat the named test under load.",
+    "2026-12-22: tests/test_browser_session_warning.py::test_stay_signed_in_keeps_the_session_and_the_board failed in one full run and once with its file alone (load average about 39), then passed in two later full runs. It is a second candidate; the change under test touched no board file."
   ],
   "done_when": [
     "The failing test is named and its cause is fixed, or ten gate runs in a row pass under load."
