@@ -17,11 +17,12 @@ def read_source_link_entry(reader: GitObjectReader, entry: str) -> SourceLink | 
     """The link of one `ls-tree` line, or the reason it is not one."""
     meta, _, name = entry.partition("\t")
     mode, _, sha = meta.split()
-    if problem := source_link_entry_problem(mode, name):
-        return problem
-    found = reader.read(sha)
+    problem = source_link_entry_problem(mode, name)
+    found = None if problem else reader.read(sha)
+    if found is None:
+        return problem or "git does not have its content"
     try:
-        return parse_source_link(name, found[1].decode() if found else "")
+        return parse_source_link(name, found[1].decode())
     except UnicodeDecodeError:
         return "not UTF-8"
     except SourceLinkError as error:

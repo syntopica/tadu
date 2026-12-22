@@ -15,8 +15,11 @@ def parse_source_link(name: str, text: str) -> SourceLink:
     """The link; SourceLinkError for anything not exactly version 1, so nothing is half read."""
     data = source_link_data(text)
     source, revision = data["source"], data["revision"]
-    if not isinstance(source, str) or not isinstance(revision, str) or not revision:
+    if not isinstance(source, str) or not isinstance(revision, str):
         msg = "source and revision must be texts"
+        raise SourceLinkError(msg)
+    if len(revision) not in range(1, 201):
+        msg = "revision is not 1 to 200 characters"
         raise SourceLinkError(msg)
     try:
         split_source(source)

@@ -12,12 +12,15 @@ if TYPE_CHECKING:
 
 
 def parse_linked_tasks(entries: object) -> tuple[LinkedTask, ...]:
-    """At least one task, none twice; SourceLinkError otherwise."""
+    """At least one task, none twice, each with its own mark; SourceLinkError otherwise."""
     if not isinstance(entries, list) or not entries:
         msg = "it has no tasks"
         raise SourceLinkError(msg)
     tasks = tuple(parse_linked_task(entry) for entry in entries)
     if len({(task.repository, task.task) for task in tasks}) != len(tasks):
         msg = "a task is listed twice"
+        raise SourceLinkError(msg)
+    if len({task.mark for task in tasks}) != len(tasks):
+        msg = "two tasks carry the same mark"
         raise SourceLinkError(msg)
     return tasks

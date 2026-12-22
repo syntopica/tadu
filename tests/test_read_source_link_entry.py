@@ -34,4 +34,4 @@ def test_a_link_and_an_entry_that_is_none(stored: tuple[Path, str]) -> None:
 def test_a_blob_git_does_not_have(stored: tuple[Path, str]) -> None:
     with GitObjectReader(stored[0]) as reader:
         found = read_source_link_entry(reader, f"100644 blob {'0' * 40}\ta.json")
-    assert isinstance(found, str)
+    assert found == "git does not have its content"
