@@ -1,0 +1,6 @@
+{
+  "npm:adoption": {
+    "reason": "The Python baseline covers the package; package.json only holds tools for the board checks. The board's plain browser JavaScript has no lint: it is tested through pytest (the node and browser marks). Adopt the JavaScript gates if the board gets a build or its own package.",
+    "expires": "2027-06-30"
+  }
+}

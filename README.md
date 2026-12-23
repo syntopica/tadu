@@ -426,7 +426,7 @@ with npm for the checks that run on it.
 ```bash
 git clone https://github.com/syntopica/tadu && cd tadu
 uv sync                          # the package and the Python quality tools
-npm ci                           # jscpd, axe-core, jsdom and puppeteer-core, for `-m node` (package.json)
+npm ci                           # jscpd, axe-core, jsdom and puppeteer-core for `-m node`, and commitlint for the commit hook
 uv run playwright install chromium   # once, for the tests that drive the board in a real Chromium
 uv run pytest                    # the test suite, one worker per CPU core, with the `browser` tests
 uv run pytest -m node            # the board's scripts and page audits that need Node.js (slow)

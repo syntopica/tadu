@@ -10,6 +10,8 @@
     "ship": "npx --yes @syntopica/codeality ship"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@sparticuz/chromium": "^158.0.1",
     "axe-core": "^4.14.1",
     "jscpd": "^5.4.3",

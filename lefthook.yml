@@ -16,6 +16,11 @@ pre-commit:
       exclude: "{docs/**,todo/**,TODO_HISTORY_INDEX.jsonl}"
       run: uv run codeality-py affected
 
+commit-msg:
+  commands:
+    commitlint:
+      run: npx --no-install commitlint --edit {1}
+
 pre-push:
   piped: true
   commands:
