@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8d82fc78-39aa-4721-8235-2b2a9f285c7e",
   "title": "adopt and release cannot publish when the push prints more than 1 MiB, and do not say why",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "A push whose hook prints 1.2 MB and exits 0 is published, or the message names the output limit."
+  ],
+  "closed": "2026-12-24",
+  "result": "adopt and release cannot publish when the push prints more than 1 MiB, and do not say why",
+  "evidence": [
+    "tadu/run_remote_git.py; tests/test_publish_link.py::test_a_hook_that_prints_a_lot_does_not_stop_the_push"
   ]
 }

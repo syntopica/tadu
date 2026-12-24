@@ -15,6 +15,10 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 
+# a push passes on all its hooks print, such as a test run; the default is meant for providers
+_OUTPUT_LIMIT = 64 * 1_048_576
+
+
 def run_remote_git(root: Path, args: tuple[str, ...], *, seconds: float = 60) -> str:
     """Git's standard output for `args` in `root`, with nobody there to answer it.
 
@@ -28,7 +32,7 @@ def run_remote_git(root: Path, args: tuple[str, ...], *, seconds: float = 60) ->
     # no GIT_SSH_COMMAND: it would override the user's core.sshCommand
     env = {**without_git_location(os.environ), "LC_ALL": "C", "GIT_TERMINAL_PROMPT": "0"}
     try:
-        done = run_program((git, *args), root, seconds=seconds, env=env)
+        done = run_program((git, *args), root, seconds=seconds, limit=_OUTPUT_LIMIT, env=env)
     except ProgramError as error:
         raise HistoryError(str(error)) from error
     if done.code:

@@ -12,6 +12,7 @@ from tadu.log_entry_conflict import log_entry_conflict
 from tadu.markdown_headings import markdown_headings
 from tadu.remove_lines import remove_lines
 from tadu.render_log_entry import render_log_entry
+from tadu.with_gained_lines import with_gained_lines
 
 if TYPE_CHECKING:
     from tadu.backlog_item import BacklogItem
@@ -31,8 +32,9 @@ def finish_close(
 
     The entry already written is the record: its date, title and category stay, and nothing
     is logged twice. What the close run again would add and the entry lacks is kept: new
-    evidence goes after the entry's last line, and a result the entry has none of, or text
-    the item gained since, goes before its proof line. A different state, result or
+    evidence goes after the entry's last line, and a result the entry has none of goes
+    before its proof line, and text the item gained since goes where the item has it (see
+    with_gained_lines). A different state, result or
     resolution is refused, so nothing recorded is replaced. A close run on another day than
     the entry's adds that day (`Close run again:`), as the entry keeps its own: the day a
     stopped close was finished, or an item reopened under its old ID was closed again.
@@ -47,17 +49,19 @@ def finish_close(
             f"TODO_LOG.md:{entry.line}; remove the `ID:` line of the open item if they are two "
             "pieces of work, or give that text with --title if they are one"
         )
-    if entry.day is not None and entry.day != closing.day:
-        wanted.append(f"{AGAIN}{closing.day.isoformat()}")
     recorded = log[entry.line : entry.end_line]
     conflict = log_entry_conflict(entry, recorded, wanted, closing.state)
     if conflict is not None:
         return conflict
-    missing = [line for line in wanted if line.strip() and line not in recorded]
+    added = len(wanted) - (1 + bool(closing.result))  # what follows is this close's own
+    whole = with_gained_lines(recorded, wanted[:added])
+    missing = [line for line in wanted[added:] if line not in whole]
+    if entry.day is not None and entry.day != closing.day:
+        missing += [day] if (day := f"{AGAIN}{closing.day.isoformat()}") not in whole else []
     proofs = [line for line in missing if line.startswith(TAIL_PREFIXES)]
-    others = [line for line in missing if not line.startswith(TAIL_PREFIXES)]
-    offsets = [index for index, line in enumerate(recorded) if line.startswith(PROOF_PREFIXES)]
-    at = entry.line + offsets[0] if offsets else entry.end_line
-    stop = entry.end_line
-    finished = [*log[:at], *others, *log[at:stop], *proofs, *log[stop:]]
-    return remove_lines(todo, first, end), finished
+    results = [line for line in missing if not line.startswith(TAIL_PREFIXES)]
+    offsets = [index for index, line in enumerate(whole) if line.startswith(PROOF_PREFIXES)]
+    at = offsets[0] if offsets else len(whole)
+    finished = [*whole[:at], *results, *whole[at:], *proofs]
+    kept = remove_lines(todo, first, end)
+    return kept, [*log[: entry.line], *finished, *log[entry.end_line :]]

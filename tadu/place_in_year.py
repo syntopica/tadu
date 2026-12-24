@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.first_heading import first_heading
 from tadu.is_day_section import is_day_section
+from tadu.is_later_heading import is_later_heading
 from tadu.new_month_heading import new_month_heading
 from tadu.place_in_section import place_in_section
 from tadu.section_stop import section_stop
@@ -30,7 +31,7 @@ def place_in_year(
         span = range(section + 1, section_stop(view.headings, section, 3, body.stop))
         return place_in_section(view, span, newest_first=newest_first), []
     heading = [f"### {new_month_heading(view.headings, body, 3, day)}", ""]
-    first = first_heading(view.headings, 3, body, lambda _text: True)
+    first = first_heading(view.headings, 3, body, lambda text: not is_later_heading(text, day))
     if newest_first and first is not None:
         return first, heading
     return trim_blank_tail(view.lines, body.stop, year), heading

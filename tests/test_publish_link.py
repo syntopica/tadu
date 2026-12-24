@@ -150,3 +150,14 @@ def test_a_retry_starts_from_the_default_branch_of_now(tmp_path: Path) -> None:
     assert publish_link(clone / "ops", edit, MESSAGE) == LINK
     assert git(bare, "ls-tree", "--name-only", "dev:ops/source-links") == f"{LINK.name}\n"
     assert names(bare) == [OTHER.name]
+
+
+def test_a_hook_that_prints_a_lot_does_not_stop_the_push(tmp_path: Path) -> None:
+    bare, clone = remote_workspace(tmp_path, "ops/")
+    hook = clone / ".git" / "hooks" / "pre-push"
+    hook.parent.mkdir()
+    hook.write_text("#!/bin/sh\nhead -c 1300000 /dev/zero | tr '\\0' x >&2\n")
+    hook.chmod(0o755)
+    before = git(bare, "rev-parse", "main")
+    publish_link(clone / "ops", lambda _: LINK, MESSAGE)
+    assert git(bare, "rev-parse", "main") != before

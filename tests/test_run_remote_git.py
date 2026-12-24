@@ -16,9 +16,9 @@ def answer(monkeypatch: pytest.MonkeyPatch, result: FinishedProgram | ProgramErr
     seen: list[Call] = []
 
     def fake(
-        argv: tuple[str, ...], cwd: Path, *, seconds: float, env: Mapping[str, str]
+        argv: tuple[str, ...], cwd: Path, *, env: Mapping[str, str], **limits: float
     ) -> FinishedProgram:
-        seen.append((argv, cwd, seconds, env))
+        seen.append((argv, cwd, limits["seconds"], env))
         if isinstance(result, ProgramError):
             raise result
         return result

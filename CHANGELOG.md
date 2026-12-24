@@ -67,6 +67,14 @@
 
 ### Fixed
 
+- `tadu close --title` keeps the item's own category and replaces the whole title, not only its first
+  line.
+- `tadu close --date` with an older day puts a new year or month after the newer ones in a log that
+  is newest first.
+- Finishing a close that stopped adds the text the item gained whole, with its blank lines and
+  fences.
+- `tadu adopt` and `tadu release` sign the commit of a link when `commit.gpgSign` is set, and publish
+  it when the push prints more than 1 MiB.
 - `tadu doctor` reports a checkout git refuses to read (`E002`), such as one owned by another user in
   a CI container. Its facts went unchecked with exit status 0.
 - `tadu doctor` reports a task file outside `open/`, `closed/` and `archive/` (`J006`), a task folder

@@ -52,7 +52,7 @@ def test_new_evidence_and_a_first_result_are_added_and_the_record_kept(
     assert finish(root, done("CI run 812 green", "The logo shows"), capsys) == (0, "")
     assert (root / "TODO_LOG.md").read_text() == HEAD + (
         f"- [x] 2026-11-18 — **General:** Fix the header.\n\n  ID: {UID}\n"
-        "  Found on the pricing page.\n  - Result: The logo shows\n"
+        "\n  Found on the pricing page.\n  - Result: The logo shows\n"
         "  - Evidence: tests pass\n  - Evidence: CI run 812 green\n"
     )
 

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3976546b-0081-41ae-af44-1a9c04b5be5e",
   "title": "close --date with an older year puts that year above the newer ones in a newest-first log",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "In a newest-first log with 2026, closing on a day of 2025 adds the 2025 section after 2026; an older month goes after the newer months."
+  ],
+  "closed": "2026-12-24",
+  "result": "close --date with an older year puts that year above the newer ones in a newest-first log",
+  "evidence": [
+    "tadu/place_new_year.py, tadu/is_later_heading.py; tests/test_place_new_year.py, tests/test_place_in_year.py"
   ]
 }

@@ -18,3 +18,11 @@ def test_oldest_first_goes_at_the_end() -> None:
 
 def test_log_without_years_takes_it_at_the_end() -> None:
     assert place_new_year(["# Log", ""], [(0, 1, "Log")], DAY, newest_first=True) == (1, HEADING)
+
+
+def test_newest_first_an_older_year_goes_after_the_newer_ones() -> None:
+    older = date(2024, 3, 1)
+    assert place_new_year(LINES, HEADINGS, older, newest_first=True) == (
+        7,
+        ["## 2024", "", "### 2024-03", ""],
+    )

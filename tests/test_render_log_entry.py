@@ -42,3 +42,15 @@ def test_resolution_for_an_obsolete_item() -> None:
 def test_item_with_its_own_date_and_category_keeps_the_category() -> None:
     item = ["- [ ] 2026-10-18 — **Coverage:** a"]
     assert render_log_entry(item, closing(), "Section")[0] == "- [x] 2026-10-19 — **Coverage:** a"
+
+
+def test_a_title_replaces_the_whole_title_and_leaves_the_category() -> None:
+    item = ["- [ ] **Billing:** Retry the failed", "  webhook deliveries", "", "  See the log."]
+    assert render_log_entry(item, closing(title="Add retries"), "UI") == [
+        "- [x] 2026-10-19 — **Billing:** Add retries",
+        "",
+        "  See the log.",
+        "  - Evidence: pytest green",
+    ]
+    named = render_log_entry(item, closing(title="**Mail:** Add retries"), "UI")
+    assert named[0] == "- [x] 2026-10-19 — **Mail:** Add retries"

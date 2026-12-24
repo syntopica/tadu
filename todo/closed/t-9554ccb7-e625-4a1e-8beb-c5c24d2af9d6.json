@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-9554ccb7-e625-4a1e-8beb-c5c24d2af9d6",
   "title": "adopt and release push unsigned commits when commit.gpgSign is set",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "With commit.gpgSign true the link commit is signed with the user's key, or the docs say that link commits are not signed."
+  ],
+  "closed": "2026-12-24",
+  "result": "adopt and release push unsigned commits when commit.gpgSign is set",
+  "evidence": [
+    "tadu/signs_commits.py, tadu/link_commit.py; tests/test_signs_commits.py"
   ]
 }

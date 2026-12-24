@@ -38,3 +38,9 @@ def test_empty_year_takes_a_new_month() -> None:
         1,
         ["### 2026-10", ""],
     )
+
+
+def test_newest_first_an_older_month_goes_after_the_newer_ones() -> None:
+    lines = ["## 2026", "", "### 2026-12", "", "- [x] 2026-12-01 — a", "", "### 2026-09", ""]
+    assert place_in_year(view(lines), 0, DAY, newest_first=True) == (6, ["### 2026-10", ""])
+    assert place_in_year(view(lines[:6]), 0, DAY, newest_first=True) == (5, ["### 2026-10", ""])

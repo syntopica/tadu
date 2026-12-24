@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-97267d8f-167e-4dc6-b1aa-51e063ba5290",
   "title": "close --title loses the item's bold category and keeps the rest of the old wrapped title",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "close --title 'Add retries' on '- [ ] **Billing:** Retry the failed' + 'webhook deliveries' logs '**Billing:** Add retries' without the old second line."
+  ],
+  "closed": "2026-12-24",
+  "result": "close --title loses the item's bold category and keeps the rest of the old wrapped title",
+  "evidence": [
+    "tadu/render_log_entry.py; tests/test_render_log_entry.py::test_a_title_replaces_the_whole_title_and_leaves_the_category"
   ]
 }

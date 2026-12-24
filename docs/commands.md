@@ -728,7 +728,8 @@ into `TODO_LOG.md` as a dated entry; `close` prints the diff of both files, and 
 runs `doctor` and exits with its status.
 
 - The category is `--category`, else a `**Category:**` prefix the item already has, else the `##`
-  section the item sits in, else `General`. Continuation lines of the item are kept under the
+  section the item sits in, else `General`. `--title` takes the place of the whole title and may
+  name a category of its own. Continuation lines of the item are kept under the
   entry, before `Result:`.
 - The entry goes under the `## YYYY` heading of its date, into the `### YYYY-MM` section, else a
   `###` section headed by that very day, else a new section; missing headings are created.
@@ -747,8 +748,8 @@ runs `doctor` and exits with its status.
   both files, which `doctor` reports as `T005`. Run the same close again to finish it: the item
   is removed from `TODO.md` and nothing is logged twice. The entry already written is the record,
   so its date, title and category stay; evidence the new run gives that the entry lacks is added
-  as another `Evidence:` line, and a `Result:` the entry has none of, or text the item gained
-  since, goes in before its proof. Run on another day than the entry's, it adds that day as
+  as another `Evidence:` line, and a `Result:` the entry has none of, goes in before its proof, and
+  text the item gained since where the item has it. Run on another day than the entry's, it adds that day as
   `Close run again: YYYY-MM-DD`, as the entry keeps its own. A close asking for another state, or
   another `Result:` or `Resolution:` than the entry has, is refused and names what is recorded, so
   nothing is replaced; so is an item with the `ID:` of an entry about something else. Items without
@@ -866,7 +867,7 @@ files they need from the remote, with a limit of 60 seconds for each and without
 password. A file that cannot be fetched is an error, never read as one that is not there.
 
 With `--write` it writes the task first, then commits the link on the workspace's remote branch and
-pushes it, leaving the working tree alone. When the link is not published, or that is not known, it
+pushes it, leaving the working tree alone; the commit is signed when `commit.gpgSign` is set. When the link is not published, or that is not known, it
 exits `2` with the task written: run it again with `--task ID`. Adopting a source that already has a
 link adds the task to it and stores the current revision. After the push it asks the provider again
 and warns on standard error if the source was completed meanwhile.

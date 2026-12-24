@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from tadu.fetched_env import FETCHED_ENV
 from tadu.history_error import HistoryError
 from tadu.run_git import run_git
+from tadu.signs_commits import signs_commits
 from tadu.source_link_folder import SOURCE_LINK_FOLDER
 from tadu.source_link_text import source_link_text
 
@@ -41,5 +42,6 @@ def link_commit(tip: RemoteTip, link: SourceLink, message: str) -> str:
     if changed not in (["A", path], ["M", path]):
         msg = f"the link was not published: writing {path} would change more than its own file"
         raise HistoryError(msg)
-    commit = ("commit-tree", tree, "-p", tip.commit)
+    signed = ("-S",) if signs_commits(tip.root) else ()
+    commit = ("commit-tree", *signed, tree, "-p", tip.commit)
     return run_git(tip.root, commit, f"{message}\n", env=FETCHED_ENV).strip()
