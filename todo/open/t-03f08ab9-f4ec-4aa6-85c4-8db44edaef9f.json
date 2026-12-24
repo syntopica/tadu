@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-03f08ab9-f4ec-4aa6-85c4-8db44edaef9f",
+  "title": "tadu prime gives the TODO.md commands in a task backlog without tasks",
+  "state": "in_progress",
+  "category": "agent-ergonomics",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "tadu/prime_briefing.py tells the format from the paths of the cards, so a repository with todo/tadu.json and no task is told to add work \"into TODO.md\" and to close with --match."
+  ],
+  "done_when": [
+    "The workflow follows the format of the backlog, with or without tasks."
+  ]
+}

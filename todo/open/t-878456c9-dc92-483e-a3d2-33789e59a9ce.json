@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-878456c9-dc92-483e-a3d2-33789e59a9ce",
+  "title": "tadu similar never matches a title outside the English alphabet",
+  "state": "in_progress",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "WORD in tadu/title_words.py is [a-z0-9]+: a title in Cyrillic has no words, so its duplicate is never shown, and \"información\" is cut at the accent."
+  ],
+  "done_when": [
+    "Words are letters and digits of any script, and an accent makes no difference."
+  ]
+}
