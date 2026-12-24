@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-4f4842be-8fc7-470d-a781-274238d5db88",
   "title": "Keep the gate's pytest run clear of its 60 s budget",
-  "state": "pending",
+  "state": "in_progress",
   "category": "general",
   "type": "chore",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-13",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "2026-12-13: the pre-push gate ran pytest in 59.89 s against the 60 s budget in codeality-py.toml (push of b7a38f6 and 9f0085b); a standalone run took 49.74 s, so a slightly busier machine fails the push. Smallest next step: read the --durations=10 output and speed up or batch the slowest tests.",
     "2026-12-17: the pre-push gate refused a push of one design document and two task files twice, only because pytest took 72.6 s and 65.9 s against the 60 s budget (load average 75). Every other check passed. Pushed with --no-verify. Smallest next step: skip the pre-push gate when the pushed commits touch only docs/ and todo/, as the pre-commit affected step already does.",
