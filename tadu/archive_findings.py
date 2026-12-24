@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.archive_moves import archive_moves
+from tadu.archive_policy_problems import archive_policy_problems
 from tadu.finding import Finding
-from tadu.planned_archive_moves import planned_archive_moves
 from tadu.relative_posix import relative_posix
-from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, TODO_CONFIG
+from tadu.todo_layout import ARCHIVE_DIR, TODO_CONFIG
 
 if TYPE_CHECKING:
     from datetime import date
@@ -22,7 +23,8 @@ def archive_findings(
     """Archive layout and policy findings.
 
     A year that mixes YYYY/ and YYYY/MM/ folders, an archive without a policy, and the moves
-    the policy calls for that were not made (a warning: closing tasks makes them due).
+    the policy calls for that were not made (a warning: closing tasks makes them due; none is
+    planned for an invalid policy).
     """
     layouts: dict[str, set[int]] = {}
     for file in files:
@@ -45,10 +47,8 @@ def archive_findings(
         message = "archive/ holds tasks but tadu.json has no archive policy"
         findings.append(Finding("C003", "warning", archive, 0, message))
     policy = config.get("archive")
-    if isinstance(policy, dict):
-        closed = tuple(file for file in files if file.path.parent == todo / CLOSED_DIR)
-        archived = tuple(file for file in files if file.path.is_relative_to(todo / ARCHIVE_DIR))
-        due = len(planned_archive_moves((closed, archived), todo, policy, today))
+    if isinstance(policy, dict) and not archive_policy_problems(policy):
+        due = len(archive_moves(files, todo, policy, today))
         message = (
             f"{due} task file(s) are due to move under the archive policy; run tadu archive --write"
         )

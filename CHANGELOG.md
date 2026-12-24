@@ -84,6 +84,16 @@
 - `tadu fmt --write` could overwrite a fact, finding or check saved while it ran: it read each file
   twice and compared the second text. It now compares the text it parsed, and holds the collection's
   lock. `finding set`, `finding review` and `check set` had the same double read.
+- `tadu show` finds an item closed before the `--done-days` window, where it said there was no such
+  item unless `--history` was given.
+- `tadu doctor` reports a `todo/` folder that holds task files but no `tadu.json` (C001) and checks
+  those files. Before, it checked the folder as a `TODO.md` backlog, so C001 never showed.
+- `tadu archive` exits 2 for a policy `doctor` rejects, where `keep_closed: -1` moved every closed
+  task, and leaves invalid task files out of its count, as C006 does.
+- `tadu claim --force` takes over a task in progress and nothing else. A blocked task whose blocker
+  contains the words "in progress by" could be claimed with it.
+- A `*`, `?` or `[` in a task key given to `set`, `claim` or `close` is an ordinary character, not a
+  pattern that can match another task.
 - The MCP instructions and docs/agents.md tell an agent to add a decision to the `blocked_by` of the
   task it holds up, as the rule block and `prime` do, so that closing the decision reports the task.
 

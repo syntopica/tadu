@@ -61,6 +61,41 @@ def test_archive_regroups_a_year_that_became_busy(tmp_path: Path) -> None:
     assert files(root, "archive") == [f"2024/03/{sample_id(n)}.json" for n in (1, 2, 3)]
 
 
+@pytest.mark.parametrize(
+    ("policy", "why"),
+    [
+        ({"keep_closed": -1}, "archive keep_closed must be a whole number from 1"),
+        ({}, "archive needs after_days, keep_closed, or both"),
+        (None, "archive must be an object"),
+    ],
+)
+def test_archive_refuses_a_policy_doctor_rejects(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], policy: object, why: str
+) -> None:
+    tasks = [sample_task(1, "done", closed="2020-01-01")]
+    root = task_backlog(tmp_path, tasks, {**CONFIG, "archive": policy})
+    assert main(["archive", str(root), "--write"]) == 2
+    assert capsys.readouterr().err == f"tadu archive: todo/tadu.json: {why}\n"
+    assert files(root, "closed") == [f"{sample_id(1)}.json"]
+    assert main(["doctor", str(root)]) == 1
+    out = capsys.readouterr().out
+    assert why in out
+    assert "C006" not in out
+
+
+def test_archive_leaves_a_task_doctor_rejects_and_counts_as_doctor_does(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tasks = [sample_task(n, "done", closed=f"2020-01-0{n}") for n in range(1, 5)]
+    tasks.append(sample_task(5, "done", closed="yesterday"))
+    root = task_backlog(tmp_path, tasks, {**CONFIG, "archive": {"keep_closed": 2}})
+    assert main(["doctor", str(root)]) == 1
+    assert "C006 2 task file(s) are due to move" in capsys.readouterr().out
+    assert main(["archive", str(root), "--write"]) == 0
+    assert "tadu archive: 2 move(s)" in capsys.readouterr().out
+    assert files(root, "closed") == [f"{sample_id(n)}.json" for n in (3, 4, 5)]
+
+
 def test_archive_refusals(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["archive", str(tmp_path)]) == 2
     root = task_backlog(tmp_path, [])

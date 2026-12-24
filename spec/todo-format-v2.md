@@ -230,7 +230,7 @@ rule block checks; format 1's TODO and log checks do not apply.
 
 | code | severity | finding |
 |---|---|---|
-| C001 | error | `todo/tadu.json` is missing |
+| C001 | error | `todo/tadu.json` is missing while `todo/` holds task files |
 | C002 | error | `todo/tadu.json` is not valid |
 | C003 | warning | `archive/` holds tasks but there is no archive policy |
 | C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `todo/` and removes it |

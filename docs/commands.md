@@ -322,11 +322,16 @@ tadu show t-8c41d2e7 --history
 | `--field NAME` | only the history's changes of this field; repeat or comma-separate |
 | `--since DAY`, `--until DAY` | only the history's commits from, or up to, this day (`YYYY-MM-DD`) |
 | `--author TEXT` | only the history's commits whose author name contains it |
-| `--done-days N` | how far back closed items are found (ignored with `--history`, which finds any) |
+| `--done-days N` | how far back closed items are read for the relations that point at the item (default 14; `--history` reads them all) |
 
 A task id may be a unique prefix of at least 10 characters. An item without an `ID:` field has a
 derived `k-` key, which `list --json` shows; it changes when the item's title or file does. Exit
 status `1` when no item has the key, or a prefix matches several tasks.
+
+A closed item is found however long ago it closed. When the key names nothing among the open items and
+those of the last `--done-days` days, `show` reads every closed item, and then the relations and the
+short ids cover them all. Otherwise a closed item outside those days is not listed as pointing at this
+one, and a prefix is only compared with the items read; `--history` reads everything.
 
 ### History
 
@@ -961,6 +966,9 @@ Move old closed tasks to `todo/archive/YYYY/`, or `YYYY/MM/` for a busy year, as
 policy in `todo/tadu.json` says (format 2). Without a policy nothing moves. Files move unchanged;
 the archive year and month come from each task's `closed` day. When closed tasks are due to move
 and the command has not run, `doctor` says so (`C006`); `tadu archive --write` moves them.
+
+A policy that `doctor` rejects (`C002`) moves nothing and exits `2`. A closed task whose file `doctor`
+rejects (`J003`) stays where it is, and does not count towards `keep_closed`.
 
 ## fmt
 

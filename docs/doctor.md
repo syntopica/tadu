@@ -312,7 +312,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
-| C001 | error | `todo/tadu.json` is missing |
+| C001 | error | `todo/tadu.json` is missing while `todo/` holds task files |
 | C002 | error | `todo/tadu.json` is not valid |
 | C003 | warning | `todo/archive/` holds tasks but `tadu.json` has no archive policy |
 | C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `todo/` and removes it |

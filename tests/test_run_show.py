@@ -2,6 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
+from sample_task import sample_id, sample_task
+from task_backlog import task_backlog
 
 from tadu.cli import main
 
@@ -51,3 +53,26 @@ def test_problem_and_workspace_error(tmp_path: Path, capsys: pytest.CaptureFixtu
     assert "tadu show: gone: " in capsys.readouterr().err
     assert main(["show", "k", "--workspace", str(tmp_path)]) == 2
     assert capsys.readouterr().err.startswith("tadu show: ")
+
+
+def test_a_task_closed_long_ago_is_found_with_what_points_at_it(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    old = sample_task(1, "done", closed="2020-01-02")
+    root = task_backlog(tmp_path, [old, sample_task(2, discovered_from=sample_id(1))])
+    assert main(["show", sample_id(1), str(root)]) == 0
+    shown = capsys.readouterr().out
+    assert '"closed": "2020-01-02"' in shown
+    assert "discovered: " in shown
+
+
+def test_a_logged_item_of_long_ago_is_found(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = repo(tmp_path)
+    (root / "TODO_LOG.md").write_text(
+        f"# Log\n\n## 2020\n\n### 2020-01\n\n- [x] 2020-01-02 \u2014 **Core:** Old.\n\n"
+        f"  ID: {sample_id(1)}\n  - Result: R\n  - Evidence: E\n"
+    )
+    assert main(["show", sample_id(1), str(root)]) == 0
+    assert "Old." in capsys.readouterr().out

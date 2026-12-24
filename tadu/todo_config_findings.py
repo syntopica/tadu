@@ -14,6 +14,8 @@ from tadu.unreadable_file_error import UnreadableFileError
 if TYPE_CHECKING:
     from pathlib import Path
 
+MISSING = "missing; restore it from git, or create it with tadu init --format 2 --write"
+
 
 def todo_config_findings(todo: Path) -> tuple[tuple[Finding, ...], dict[str, object]]:
     """C001 when todo/tadu.json is missing, C002 per problem, E001 when unreadable; and the config.
@@ -26,7 +28,8 @@ def todo_config_findings(todo: Path) -> tuple[tuple[Finding, ...], dict[str, obj
     except UnreadableFileError as error:
         return (Finding("E001", "error", path, 0, str(error)),), {}
     except TaskFileError as error:
-        code = "C001" if error.reason == "missing" else "C002"
-        return (Finding(code, "error", path, 0, error.reason),), {}
+        if error.reason == "missing":
+            return (Finding("C001", "error", path, 0, MISSING),), {}
+        return (Finding("C002", "error", path, 0, error.reason),), {}
     problems = todo_config_problems(config)
     return tuple(Finding("C002", "error", path, 0, problem) for problem in problems), config

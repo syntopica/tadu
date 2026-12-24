@@ -207,7 +207,9 @@ def test_claim(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     ):
         assert main(["claim", sample_id(number), "--as", "ana", "--root", root]) == 2
         assert reason in capsys.readouterr().err
-    assert main(["claim", sample_id(2), "--as", "ana", "--force", "--root", root]) == 2
+    for blocker in ("Vendor.", "The vendor's fix is in progress by bob"):
+        assert main(["set", sample_id(2), f"blocker={blocker}", "--root", root, "--write"]) == 0
+        assert main(["claim", sample_id(2), "--as", "ana", "--force", "--root", root]) == 2
     assert main(["claim", sample_id(3), "--as", "ana", "--force", "--root", root, "--write"]) == 0
     assert "claimed" in capsys.readouterr().out
     assert (task_at(Path(root), 3)["assignees"], task_at(Path(root), 3)["started"]) == (

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.archive_findings import archive_findings
 from tadu.checked_task_files import checked_task_files
+from tadu.is_valid_task_file import is_valid_task_file
 from tadu.migration_state_findings import migration_state_findings
 from tadu.same_id_finding import same_id_finding
 from tadu.task_contradiction_findings import task_contradiction_findings
@@ -41,7 +42,7 @@ def task_backlog_findings(root: Path, today: date) -> tuple[Finding, ...]:
         elif task_id:
             # keys: duplicate ids are reported by the check next to it
             by_id[task_id] = file
-        if file.writable and not any(finding.code == "J003" for finding in own):
+        if is_valid_task_file(file, own):
             valid.append(file)
             location = task_location_finding(file, todo)
             findings += [location] if location else []

@@ -24,8 +24,8 @@ def claimed_task(
     TaskCommandError when it may not be claimed; --force only overrides someone else's claim,
     never a blocked, deferred or closed task. With --force the claimer replaces the assignees.
     """
-    refusal = claim_refusal(todo, old.task, args.who, today)
-    if refusal and not (args.force and "in progress by" in refusal):
+    refusal = claim_refusal(todo, old.task, args, today)
+    if refusal:
         msg = f"{old.path.stem}: {refusal}"
         raise TaskCommandError(msg)
     current = task_strings(old.task, "assignees")

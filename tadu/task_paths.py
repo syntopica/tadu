@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from glob import escape
 from typing import TYPE_CHECKING
 
 from tadu.short_keys import MIN_LENGTH
@@ -25,7 +26,7 @@ def task_paths(todo: Path, key: str) -> list[Path]:
     found = [
         path
         for folder in (OPEN_DIR, CLOSED_DIR, ARCHIVE_DIR)
-        for path in sorted((todo / folder).rglob(f"{key}*{TASK_SUFFIX}"))
+        for path in sorted((todo / folder).rglob(f"{escape(key)}*{TASK_SUFFIX}"))
     ]
     # path-name: the file stem is the task id, unique within one backlog
     found = [path for path in found if path.stem == key] or found

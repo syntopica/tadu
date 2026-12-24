@@ -35,8 +35,8 @@ def markdown_claim(args: argparse.Namespace, today: date) -> int:
         "assignees": list(fields.assignees),
         "defer_until": iso_date(fields.not_before),
     }
-    refusal = claim_refusal(Path(args.path), task, who, today)
-    if refusal is not None and not (args.force and "in progress by" in refusal):
+    refusal = claim_refusal(Path(args.path), task, args, today)
+    if refusal is not None:
         print(f"tadu claim: {card.item.key}: {refusal}", file=sys.stderr)
         return 2
     team = [who] if args.force else [*fields.assignees, *([] if who in fields.assignees else [who])]
