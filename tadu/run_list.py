@@ -3,18 +3,21 @@
 from __future__ import annotations
 
 import sys
+from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from tadu.args_scope import args_scope
 from tadu.card_page import card_page
 from tadu.filter_from_args import filter_from_args
 from tadu.history_days import history_days
+from tadu.list_parent_error import ListParentError
 from tadu.list_view import list_view
 from tadu.load_cards import load_cards
 from tadu.merge_filters import merge_filters
 from tadu.print_card_lines import print_card_lines
 from tadu.print_problems import print_problems
 from tadu.query_from_args import query_from_args
+from tadu.resolve_parent import resolve_parent
 from tadu.select_cards import select_cards
 from tadu.short_keys import short_keys
 from tadu.workspace_error import WorkspaceError
@@ -33,10 +36,13 @@ def run_list(args: argparse.Namespace, today: date) -> int:
         # shortcut: the view reads the workspace file a second time; pass the loaded workspace if it grows slow.
         if args.view is not None:
             card_filter = merge_filters(list_view(args), card_filter)
-    except WorkspaceError as error:
+        query = query_from_args(args)
+        if args.parent is not None:
+            repository, parent = resolve_parent(cards, args.parent)
+            query = replace(query, parent=parent, parent_repository=repository)
+    except (ListParentError, WorkspaceError) as error:
         print(f"tadu list: {error}", file=sys.stderr)
         return 2
-    query = query_from_args(args)
     selected = select_cards(cards, card_filter, query, today)
     keys = short_keys(tuple(card.item.key for card in cards))
     shown, note = card_page(selected, query.offset, query.limit)

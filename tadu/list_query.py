@@ -16,6 +16,8 @@ class ListQuery:
     categories: frozenset[str] = frozenset()
     types: frozenset[str] = frozenset()
     milestone: str | None = None
+    parent: str | None = None
+    parent_repository: str | None = None
     text: re.Pattern[str] | None = None
     due_within: int | None = None
     overdue: bool = False

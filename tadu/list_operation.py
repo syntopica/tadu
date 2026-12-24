@@ -31,6 +31,13 @@ LIST_OPERATION = Operation(
         Param("category", "text", "categories, comma-separated (any of)"),
         Param("type", "text", "task types, comma-separated (any of)"),
         Param("milestone", "text", "milestone slug"),
+        Param(
+            "parent",
+            "text",
+            "children of this task: its id, a unique prefix (10 characters or more) or a key list "
+            "prints",
+            metavar="ID",
+        ),
         Param("text", "text", "case-insensitive regular expression over title and text"),
         Param("due_within", "count", "due within N days, overdue included", metavar="DAYS"),
         Param("overdue", "flag", "due before today"),
@@ -53,5 +60,6 @@ LIST_OPERATION = Operation(
     ),
     describe="Items of the backlog as `repository:path:line [column] priority kind title` lines, "
     "filtered. Closed items of the last 14 days (`done_days`) are included unless `open` is "
-    "true; `history` includes every closed item.",
+    "true; `history` includes every closed item. "
+    "`parent` keeps the children of one task.",
 )

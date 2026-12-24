@@ -285,6 +285,7 @@ hard-wrapped item shows whole; a title over 160 characters is cut to 157 plus `.
 | `--label` | items with that label |
 | `--category`, `--type` | any of the given, comma-separated |
 | `--milestone` | items of that milestone (format 2) |
+| `--parent ID` | the children of a task, one level only (format 2). `ID` is a task id, a unique prefix of 10 characters or more, or the key `list` prints (`shop:t-8c41d2e7`, which also keeps to that repository) |
 | `--text REGEX` | case-insensitive match over title and text |
 | `--due-before DAY`, `--due-within N`, `--overdue` | due before a day, within N days (overdue included), or before today |
 | `--check-before DAY` | items to look at again before that day |
@@ -292,6 +293,10 @@ hard-wrapped item shows whole; a title over 160 characters is cut to 157 plus `.
 | `--open` | open items only; closed ones are not even read, so it is the fastest query for pending work |
 | `--history` | closed items of all time instead of `--done-days` |
 | `--view NAME` | a saved view of the workspace; filters given beside it win (needs `--workspace`) |
+
+A closed child follows `--done-days`, `--history` and `--open` like any other item, so
+`tadu list --parent ID --history --include-cancelled` lists every child a task ever had. A prefix
+that names no task or several exits `2`; a full id with no children prints nothing.
 
 **Order and paging.** `--sort file|priority|due|closed` orders the items. At most `--limit` print
 (default 100, `0` for all), from `--offset`; when more match, a note on standard error says how

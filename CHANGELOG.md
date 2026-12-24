@@ -20,6 +20,8 @@
 - `[providers]` in the config file names the provider programs and the workspaces where `settle`
   may complete their items.
 
+- `tadu list --parent ID` lists the children of a task (also `parent` in the MCP `list` tool).
+
 - `tadu fact`: verified facts in a collection (`tadu-facts.json` and one JSON file per fact, inside
   a git checkout). A fact carries machine-checkable evidence (file hash and quote, statute,
   ruling, url, message, attestation), is verified by a person and sealed, and is corrected only by
@@ -53,6 +55,13 @@
 
 ### Fixed
 
+- A task id, slug, actor or link that ends in a newline, and `evidence`, `notes` or `done_when`
+  with only blank lines, are now J003 errors; the JSON schema says the same. Before, `doctor`
+  passed them, and the writer then dropped the blank list.
+- `tadu close` refuses a blank `--evidence`, `--resolution`, `--result`, `--duplicate-of` or
+  `--superseded-by` in format 2, as it did in format 1.
+- `tadu set` and `tadu close` refuse a relation to the task itself and a `blocked_by` that closes a
+  cycle, which `doctor` would then report as J020 and J013.
 - `tadu board` lets 128 connections wait instead of 5, so its page no longer loads slowly or stops
   halfway on a busy machine.
 - `tadu fmt --write` could overwrite a fact, finding or check saved while it ran: it read each file

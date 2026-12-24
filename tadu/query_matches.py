@@ -31,6 +31,8 @@ def query_matches(card: Card, query: ListQuery, today: date) -> bool:
         not query.categories or (extras.category or "") in query.categories,
         not query.types or (extras.task_type or "") in query.types,
         query.milestone in (None, extras.milestone),
+        query.parent is None or ("parent", query.parent) in extras.relations,
+        query.parent_repository in (None, card.repository),
         query.text is None or bool(query.text.search(f"{item.title}\n{item.text}")),
         last_day is None or (due is not None and due <= last_day),
         query.min_priority is None
