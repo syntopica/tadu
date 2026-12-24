@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c761626e-1a02-4526-be0a-a51b2d8eb22b",
   "title": "Run the test suite on Python 3.14 and keep it green there",
-  "state": "in_progress",
+  "state": "done",
   "category": "ci-portability",
   "type": "chore",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "The full suite passes with 100% coverage on 3.12, 3.13 and 3.14, and CI runs all three."
+  ],
+  "closed": "2026-12-24",
+  "result": "Run the test suite on Python 3.14 and keep it green there",
+  "evidence": [
+    "6ff8e41 on origin/main: the CI matrix runs 3.12, 3.13 and 3.14; gate (3.14) passed in Quality run 51528151526 with 100% coverage. Before that, locally on 3.14.11: 3 unclosed JSON samples failed, fixed in the same commit."
   ]
 }
