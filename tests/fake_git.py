@@ -40,7 +40,7 @@ class FakeGit:
         self.refs[repository] = {f"heads/{self.default_branch}": f"commit-{repository}"}
 
     def get(self, repository: str, path: str, query: str) -> tuple[int, object]:
-        """Answer a GET under /repos/<repository>/git/ (`path` is what follows `git/`)."""
+        """Answer a GET under /repos/<repository>/git/ (`path` is what follows `git/`) or for a pull request."""
         if path.startswith("ref/") and path.removeprefix("ref/") in self.refs.get(repository, {}):
             sha = self.refs[repository][path.removeprefix("ref/")]
             return 200, {"object": {"sha": sha}}
@@ -50,7 +50,8 @@ class FakeGit:
         if tree is not None and query == "recursive=1":
             entries = [{"path": p, "type": "blob", "sha": s} for p, s in sorted(tree.items())]
             return 200, {"tree": entries, "truncated": False}
-        return 404, {"message": "Not Found"}
+        pull = path.startswith("pulls/")
+        return (200, {"merged": path in self.merged}) if pull else (404, {"message": "Not Found"})
 
     def post(
         self, repository: str, login: str, tail: str, body: dict[str, object]
@@ -67,6 +68,14 @@ class FakeGit:
         if tail in made:
             return 201, made[tail]
         return self.post_git(repository, tail, body, number)
+
+    def exchange(
+        self, repository: str, login: str, call: str, body: dict[str, object]
+    ) -> tuple[int, object]:
+        """What `change` answers, or status 0 when the answer is lost (see `lost`)."""
+        made = self.lost.get(call.split(" ", 1)[0])
+        answer = (0, {}) if made is False else self.change(repository, login, call, body)
+        return answer if made is None else (0, {})
 
     def change(
         self, repository: str, login: str, call: str, body: dict[str, object]

@@ -20,6 +20,9 @@ class FakeHandler(BaseHTTPRequestHandler):
     github: ClassVar[FakeGithub]
 
     def reply(self, status: int, body: object, *headers: tuple[str, str]) -> None:
+        """Send the answer; none at all, and the connection closed, for status 0."""
+        if status == 0:
+            return
         data = body if isinstance(body, bytes) else json.dumps(body).encode()
         etag = f'"{hashlib.sha256(data).hexdigest()[:16]}"'
         if status == 200 and self.headers.get("If-None-Match") == etag:
@@ -56,17 +59,8 @@ class FakeHandler(BaseHTTPRequestHandler):
         if login is None:
             self.reply(401, {"message": "Bad credentials"})
         elif found is not None:
-            repository, tail = found
-            git = self.github.git
-            answer = (
-                git.change(repository, login, f"{method} {tail}", json.loads(raw))
-                if git.lost.get(method, True)
-                else (0, {})
-            )
-            if method in git.lost:
-                self.close_connection = True
-            else:
-                self.reply(*answer)
+            call = (found[0], login, f"{method} {found[1]}")
+            self.reply(*self.github.git.exchange(*call, json.loads(raw)))
 
     def do_POST(self) -> None:
         github = self.github
@@ -204,10 +198,7 @@ class FakeHandler(BaseHTTPRequestHandler):
             self.reply(200, body if login != "nobody" else [])
         elif path == "/api/user/repos":
             self.list_page(login, query)
-        elif "/pulls/" in path:
-            tail = path[path.index("/pulls/") + 1 :]
-            self.reply(200, {"merged": tail in self.github.git.merged})
-        elif "/git/" in path:
+        elif "/git/" in path or "/pulls/" in path:
             found = self.repository_part(login, path.removeprefix("/api/repos/"))
             if found is not None:
                 repository, tail = found
