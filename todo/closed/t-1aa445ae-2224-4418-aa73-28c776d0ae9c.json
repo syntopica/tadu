@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1aa445ae-2224-4418-aa73-28c776d0ae9c",
   "title": "doctor and record commands stop with a traceback on odd record keys",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "doctor reports the file and the commands answer with a message."
+  ],
+  "closed": "2026-12-24",
+  "result": "doctor and record commands stop with a traceback on odd record keys",
+  "evidence": [
+    "tadu/save_record.py, tadu/seen_digest.py and tadu/fact_current_findings.py; tests/test_odd_record_keys.py"
   ]
 }

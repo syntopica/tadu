@@ -30,7 +30,10 @@ def save_record(
     `before` is the text the file held when read, None for a new record. FactWriteError for a
     refused record or a file that changed since.
     """
-    kind = STORED_RECORD_KINDS[str(record["record"])]
+    kind = STORED_RECORD_KINDS.get(str(record.get("record")))
+    if kind is None:
+        msg = f"record: must be {', '.join(STORED_RECORD_KINDS)}; fix the file by hand"
+        raise FactWriteError((msg,))
     broken, undeclared = record_problems(record, kind, collection)
     if broken or undeclared:
         raise FactWriteError((*broken, *undeclared))

@@ -67,6 +67,8 @@
 
 ### Fixed
 
+- `doctor`, `check set`, `finding set` and `finding review` no longer stop with a traceback on a
+  record whose `record` or `subject` holds something else; `doctor` reports it.
 - A task file that holds another task's id, as a copy made by hand does, is no longer changed:
   `set`, `mark`, `claim`, `close` and `reopen` wrote over the file of that other task and lost it.
 - `close`, `claim` and `reopen` no longer stop with a traceback on a task file without `id`,

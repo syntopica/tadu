@@ -15,11 +15,12 @@ def fact_current_findings(
     sound: tuple[tuple[FactFile, dict[str, object]], ...], index: FactIndex
 ) -> tuple[Finding, ...]:
     """V012 on each current fact that shares its subject and predicate with another."""
-    groups: dict[tuple[object, object], dict[object, FactFile]] = {}
+    groups: dict[tuple[str, str], dict[str, FactFile]] = {}
     for file, data in sound:
         if data.get("state") == "verified" and not index.successors.get(str(data.get("id"))):
-            key = (data.get("subject"), data.get("predicate"))
-            groups.setdefault(key, {}).setdefault(data.get("id"), file)
+            # as text: a file with a problem in one of them can hold a list
+            key = (str(data.get("subject")), str(data.get("predicate")))
+            groups.setdefault(key, {}).setdefault(str(data.get("id")), file)
     return tuple(
         Finding(
             "V012",

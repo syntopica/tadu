@@ -14,6 +14,8 @@ _KEYS = {
 
 def seen_digest(record: dict[str, object]) -> str:
     """`sha256:` over the keys a conclusion can rest on; sources, notes and dates are not among them."""
+    # a finding rests on facts and checks only, and a check in the index names its kind
+    kind = "check" if record.get("record") == "check" else "fact"
     # keys: fixed names, each once
-    body = {key: record.get(key) for key in _KEYS[str(record["record"])]}
+    body = {key: record.get(key) for key in _KEYS[kind]}
     return "sha256:" + hashlib.sha256(fact_normal_form(body)).hexdigest()
