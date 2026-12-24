@@ -519,7 +519,8 @@ the drift visible; they do not prove the surrounding sentence.
 `K` is for manifests, `V` for record files, `N` for what a finding rests on, `A` for assessments and `D` for documents.
 V001 to V005, V009, V015 and V020 also cover findings and checks, and V001 to V004 and V015
 assessments. An objection, an outdated assessment or a record nobody assessed gives no finding: that
-is work to do, not damage. Errors exit 1; warnings alone
+is work to do, not damage. V008, V019 and V020 are
+warnings while the fact is claimed: verification refuses it until they are gone. Errors exit 1; warnings alone
 exit 0, so V009, V010, V013, V014, V015, V016, K004, N002, D002, D004 and D006 do not fail a run by themselves.
 
 | code | severity | finding |

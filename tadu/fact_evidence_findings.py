@@ -1,4 +1,4 @@
-"""The evidence findings of verified facts: V008, V009, V010, V019 and V020."""
+"""The evidence findings of open and verified facts: V008, V009, V010, V019 and V020."""
 
 from __future__ import annotations
 
@@ -16,16 +16,21 @@ if TYPE_CHECKING:
 def fact_evidence_findings(
     collection: FactCollection, sound: tuple[tuple[FactFile, dict[str, object]], ...]
 ) -> tuple[Finding, ...]:
-    """The machine checks of every source of every verified fact; claimed facts are `fact check`'s."""
+    """The machine checks of every source of every claimed and verified fact.
+
+    A claimed fact is still being written, so its findings are warnings; `fact verify` refuses it.
+    """
     found: list[Finding] = []
     for file, data in sound:
         sources = data.get("sources")
-        if data.get("state") != "verified" or not isinstance(sources, list):
+        claimed = data.get("state") == "claimed"
+        if not (claimed or data.get("state") == "verified") or not isinstance(sources, list):
             continue
         for number, source in enumerate(sources):
             checked = check_source(collection, source) if isinstance(source, dict) else None
             if checked is not None and checked.problem_code is not None:
-                severity = FACT_EVIDENCE_SEVERITY[checked.problem_code]
+                code = checked.problem_code
+                severity = "warning" if claimed else FACT_EVIDENCE_SEVERITY[code]
                 message = f"sources[{number}]: {checked.message}"
-                found.append(Finding(checked.problem_code, severity, str(file.path), 0, message))
+                found.append(Finding(code, severity, str(file.path), 0, message))
     return tuple(found)

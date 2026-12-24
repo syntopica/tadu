@@ -237,7 +237,7 @@ that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets
 such as `T001`. Warnings alone exit `0`, so V009 (evidence missing on this machine), V010, V016 (shallow history) and the
 stale warnings do not fail a run. A fact file that is unreadable or invalid (V001) or from a newer
 version (V002) is checked no further. Evidence findings (V008 to V010, V019, V020) cover verified
-facts; `tadu fact check` covers claimed ones. A scanned document that is skipped (over 2 MB, not
+facts, and claimed ones as warnings, since `tadu fact verify` refuses them until they are right. A scanned document that is skipped (over 2 MB, not
 UTF-8 text, or unreadable, D006) is a warning, so `doctor` exits `0` for it. A collection whose
 files are untracked and git-ignored is outside the history check: git has no record of it. V001 to
 [records.md](records.md) says what each record is for. V005, V009, V015 and V020 also cover the files in `findings/` and `checks/`, and V001 to V004 and
@@ -268,7 +268,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | V016 | warning | git history is shallow or absent: the history check is skipped for the collection |
 | V017 | error | a `null` value without `supersedes` and sources |
 | V018 | error | the same fact is in `open/` and `closed/`: a close stopped halfway; run it again |
-| V019 | error | a checkable quote is not found in its document, or not on its page |
+| V019 | error | a checkable quote is not found in its document, or not on its page; a warning while the fact is claimed, as V008 and V020 are |
 | V020 | error | an evidence path escapes its root |
 | V021 | error | a tripwire is not a valid pattern, or repeats a group that holds a repeat (`(a+)+$`) and could hang the scan |
 | N001 | error | a finding rests on a fact that was superseded (the message names its current successor), retracted, refuted or dropped; run `tadu finding review`, change the finding or correct it |

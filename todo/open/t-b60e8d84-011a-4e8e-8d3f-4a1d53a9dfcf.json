@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-b60e8d84-011a-4e8e-8d3f-4a1d53a9dfcf",
   "title": "Escape control characters when a list or show command prints a record",
-  "state": "pending",
+  "state": "in_progress",
   "category": "facts",
   "type": "security",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-17",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "fact, finding, check, assessment and task lists print stored text as it is, so an escape sequence in a record, or in an answer pasted from a model, reaches the terminal. board_handler.py already escapes with isprintable. Next step: one shared print helper used by every list and show command, with a test."
   ]
