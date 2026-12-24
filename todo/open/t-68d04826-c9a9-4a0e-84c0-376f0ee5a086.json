@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-68d04826-c9a9-4a0e-84c0-376f0ee5a086",
+  "title": "The board opens and changes another repository's item when two items share an ID",
+  "state": "pending",
+  "category": "board",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24 in a headless browser. Two repositories of one workspace each hold an item with the same ID, which doctor only warns about (W002). A click on the first one's card opens the detail of the second one's item and marks both cards. Dragging it to In progress answers 'In progress: <the other item>: done.' and writes the other repository's TODO.md.",
+    "Cause: tadu/board/adopt-payload.js:45 keeps the cards by key alone, so the last repository wins, and drag-card.js:14, drop-column.js:9 and the detail read that map. The command line lists an ambiguous key and takes repository:key. Smallest next step: identify a card on the page by repository and key, and keep a lookup by key alone only for relations and changes."
+  ],
+  "done_when": [
+    "a click, a drag and a key act on the card they were used on, whatever ID another repository holds"
+  ]
+}

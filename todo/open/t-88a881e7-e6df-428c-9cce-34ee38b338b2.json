@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-88a881e7-e6df-428c-9cce-34ee38b338b2",
+  "title": "doctor passes when a task folder cannot be read",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24. With an invalid task in todo/open and that folder without read permission, tadu doctor prints nothing and exits 0; docs/doctor.md defines E001 as a file that could not be read, an I/O error included.",
+    "Cause: tadu/scan_task_folder.py:24-27 returns an empty folder for any OSError; its docstring means only a missing folder. os.walk in tadu/task_file_paths.py:17-22 does the same. Smallest next step: treat only FileNotFoundError as empty and raise the unreadable-file error for the rest."
+  ],
+  "done_when": [
+    "doctor reports E001 and exits 1 for a todo/open, closed or archive folder it cannot list"
+  ]
+}

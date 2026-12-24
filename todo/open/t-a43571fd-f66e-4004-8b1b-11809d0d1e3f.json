@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-a43571fd-f66e-4004-8b1b-11809d0d1e3f",
+  "title": "A key with a line break in a JSON file forges a finding line in doctor's output",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24. A todo/tadu.json with the key \"a\\nTODO.md:1: error T003 forged\" makes doctor print 'TODO.md:1: error T003 forged' as a line of its own; docs/doctor.md says each finding is one line, and scripts read them that way. --json is not affected.",
+    "Cause: tadu/todo_config_problems.py:18 and tadu/task_vocabulary_findings.py:57 print the unknown key as it is. Smallest next step: print unknown keys with !r, as values already are."
+  ],
+  "done_when": [
+    "every finding is printed on one line whatever the key holds"
+  ]
+}

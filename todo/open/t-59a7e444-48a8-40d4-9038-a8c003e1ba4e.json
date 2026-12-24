@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-59a7e444-48a8-40d4-9038-a8c003e1ba4e",
+  "title": "With GIT_DIR set, tadu changes gives one repository's history under every name",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24. tadu changes ra rb prints one change of each. With GIT_DIR pointing at the first, both lines carry the first repository's item, the second one under the wrong name and without a warning. Git exports GIT_DIR to its hooks, where tadu may run.",
+    "Cause: tadu/git_process.py:40 and tadu/git_output.py:20 pass the whole environment on. Smallest next step: drop GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE and GIT_COMMON_DIR from the inherited environment there, keeping what a caller sets on purpose."
+  ],
+  "done_when": [
+    "tadu reads the repository of the folder it was given, whatever GIT_DIR says"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-6668063b-38bf-4407-b35e-6db9ed53d679",
+  "title": "show --history prints nothing for a multi-line item of a TODO.md kept with CRLF",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24. TODO.md committed with CRLF line ends, an item with a second line, and two commits: tadu show KEY --history prints the item and no commit. The same file with LF prints both commits. tadu changes sees the commits in both cases, so the page and the command disagree.",
+    "Cause: tadu/pickaxe_commit.py:29 searches for the item's text joined with LF, which never matches the CRLF bytes, and tadu/follow_lead.py:34 gives up when the search finds nothing. After a migration, everything before it is missing too. Smallest next step: when the item has several lines and the search finds nothing, read the commits one by one with first_change, as is done for an item too long to search."
+  ],
+  "done_when": [
+    "the history of a multi-line item is the same with CRLF and with LF"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-b9185646-a0c6-4022-a327-af3121f4b6a6",
+  "title": "Every redraw of the board view scrolls its columns back to the top",
+  "state": "pending",
+  "category": "board",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and measured on 2026-12-24 in a headless browser. A column with more cards than fit, scrolled to 900 px: a click on a card opens the detail and the column is at 0. A reload of the data does the same, so a person working down a long column loses the place each time.",
+    "Cause: tadu/board/render-board.js:75 replaces the whole board, and .column-cards is its own scroller. Smallest next step: keep each column's scrollTop and the board's scrollLeft before replaceChildren and set them again after."
+  ],
+  "done_when": [
+    "opening a card or a reload leaves each column where it was"
+  ]
+}

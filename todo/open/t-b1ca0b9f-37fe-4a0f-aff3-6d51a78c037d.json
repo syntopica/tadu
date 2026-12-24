@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-b1ca0b9f-37fe-4a0f-aff3-6d51a78c037d",
+  "title": "doctor passes when git refuses the checkout, without checking its facts",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24. A repository with a task backlog and a fact collection that holds an unreadable fact file: tadu doctor prints V001 and exits 1. The same command when git reports dubious ownership (GIT_TEST_ASSUME_DIFFERENT_OWNER=1, as in a CI container whose user does not own the checkout) prints no fact finding and exits 0.",
+    "Cause: tadu/checkout_top.py:14-16 and tadu/list_checkout_files.py:21-24 turn every git failure into 'not under git', and tadu/roots_fact_findings.py then has nothing to check. spec/facts-format.md allows the skip only for a folder that is not under git. V016 does not fire, because no collection is found.",
+    "Smallest next step: when a .git exists at or above the root and rev-parse or ls-files fails, report an error finding with what git said."
+  ],
+  "done_when": [
+    "doctor on a checkout git refuses or cannot read ends with an error that names git's message"
+  ]
+}

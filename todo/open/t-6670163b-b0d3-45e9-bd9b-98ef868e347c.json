@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-6670163b-b0d3-45e9-bd9b-98ef868e347c",
+  "title": "A refused change on the board is lost when Esc is pressed before the answer",
+  "state": "pending",
+  "category": "board",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24 in a headless browser. Open a card, press Start and then Esc while the server is answering; the server refuses. No dialog, no notice and no message appear, so the change looks accepted. docs/workspace-and-board.md says a refusal shows what tadu said.",
+    "Cause: tadu/board/bind-keys.js:29-31 drops store.change even when it is a direct change with no visible dialog, and tadu/board/run-change.js:42-44 and 57-60 write the refusal on that dropped object. A change that was written does set a notice. Smallest next step: when store.change is no longer this change, put the refusal in store.notice."
+  ],
+  "done_when": [
+    "a refusal that arrives after the change was dismissed is still shown"
+  ]
+}

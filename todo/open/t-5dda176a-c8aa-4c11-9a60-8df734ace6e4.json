@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-5dda176a-c8aa-4c11-9a60-8df734ace6e4",
+  "title": "show --history finds nothing when TODO.md has a textconv diff driver",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "Read and reproduced on 2026-12-24. With 'TODO.md diff=up' in .gitattributes and diff.up.textconv set, tadu show KEY --history prints no commit; without the setting it prints them.",
+    "Cause: git log -S searches the converted text. Smallest next step: add --no-textconv to OPTIONS in tadu/pickaxe_commit.py:16."
+  ],
+  "done_when": [
+    "a textconv driver does not change what the history finds"
+  ]
+}
