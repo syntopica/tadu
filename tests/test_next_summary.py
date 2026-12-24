@@ -34,7 +34,11 @@ def summary(*cards: Card, person: str | None = None) -> str:
         (make_card("a", kind="waiting", due=TODAY), "to chase", INBOX),
         (make_card("a", "!", due=TODAY), "blocked", LIST),
         (make_card("a", "!", check_on=TODAY), "blocked with a check due", INBOX),
-        (make_card("a", kind="later", check_on=TODAY, not_before=AHEAD), "not before", LIST),
+        (
+            make_card("a", kind="later", check_on=TODAY, not_before=AHEAD),
+            "deferred to a later day",
+            LIST,
+        ),
         (make_card("a", kind="later", assignees=("bo",)), "assigned to others", LIST),
     ],
 )

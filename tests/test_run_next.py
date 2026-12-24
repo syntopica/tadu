@@ -65,6 +65,6 @@ def test_an_item_not_started_yet_is_counted_apart(
     out, err = capsys.readouterr()
     assert out == ""
     assert err == (
-        "tadu next: nothing an agent can do alone; not for an agent alone: 1 not before a "
-        "later date (`tadu list --open` lists them)\n"
+        "tadu next: nothing an agent can do alone; not for an agent alone: 1 deferred to a "
+        "later day (`tadu list --open` lists them)\n"
     )

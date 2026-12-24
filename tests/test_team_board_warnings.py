@@ -35,5 +35,5 @@ def test_proxy_hops_on_a_reachable_board_warns() -> None:
 def test_session_problems_and_ended_sessions_and_write_access_warn() -> None:
     found = warn("127.0.0.1", "write", problem="unreadable")
     assert "unreadable" in found
-    assert any(line.startswith("2 saved session(s)") for line in found)
+    assert any(line.startswith("2 saved sessions had") for line in found)
     assert any(line.startswith("--allow write") for line in found)

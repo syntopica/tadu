@@ -34,7 +34,7 @@ def refusal(**given: object) -> str | None:
         ({"repository": "docs"}, "allows read only"),
         ({"repository": "far"}, "no checkout"),
         ({"task": "t-1", "category": "sales"}, "it takes no --category"),
-        ({"not_before": "2025-01-01", "defer_until": "2025-01-02"}, "the same day"),
+        ({"not_before": "2025-01-01", "defer_until": "2025-01-02"}, "the same key and differ"),
     ],
 )
 def test_refusals(given: dict[str, object], said: str) -> None:

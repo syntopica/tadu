@@ -22,7 +22,7 @@ def test_a_shortened_idle_timeout_ends_longer_saved_sessions(
     argv = ["board", "--workspace", str(workspace), "--port", "0", "--auth", "github"]
     assert main([*argv, "--idle-timeout", "30m"]) == 0
     assert (
-        "tadu board: warning: 1 saved session(s) had longer to last than --idle-timeout "
+        "tadu board: warning: 1 saved session had longer to last than --idle-timeout "
         "and ended; they sign in again\n"
     ) in capsys.readouterr().err
     state = serving[0].RequestHandlerClass.state  # type: ignore[attr-defined]

@@ -172,4 +172,4 @@ def test_without_a_model_or_maker(repo: Path) -> None:
 def test_a_broken_opinion_is_counted_aloud(repo: Path) -> None:
     one = object_to(repo, B)
     opinions(repo)[one].write_text("{")
-    assert "left out 1 file(s)" in said(repo, "assessment", "list")[2]
+    assert "left out 1 file of " in said(repo, "assessment", "list")[2]

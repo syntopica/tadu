@@ -35,10 +35,10 @@ def test_fmt_write_rewrites_a_verified_fact_and_leaves_doctor_clean(
     assert "warning V003" in capsys.readouterr().out
     assert fmt(root, write=False) == 0
     assert capsys.readouterr().out == (
-        f"facts/closed/{A}.json\ntadu fmt: would rewrite 1 file(s) (dry run: add --write)\n"
+        f"facts/closed/{A}.json\ntadu fmt: would rewrite 1 file (dry run: add --write)\n"
     )
     assert fmt(root, write=True) == 0
-    assert capsys.readouterr().out.endswith("tadu fmt: rewrote 1 file(s)\n")
+    assert capsys.readouterr().out.endswith("tadu fmt: rewrote 1 file\n")
     assert json.loads((root / "facts" / "closed" / f"{A}.json").read_text())["seal"] == seal
     assert run_doctor((str(root),), as_json=False) == 0
     assert "V003" not in capsys.readouterr().out
