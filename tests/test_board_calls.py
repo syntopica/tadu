@@ -58,7 +58,7 @@ def test_only_the_page_itself_may_call(tmp_path: Path) -> None:
             ],
             415: [{"Content-Type": "text/plain"}, {"Content-Type": ""}],
             411: [{"Content-Length": ""}, {"Content-Length": "\u00b2"}],
-            413: [{"Content-Length": str(BOARD_BODY_LIMIT + 1)}],
+            413: [{"Content-Length": str(BOARD_BODY_LIMIT + 1)}, {"Content-Length": "9" * 5000}],
         }
         for status, variants in refusals.items():
             for headers in variants:

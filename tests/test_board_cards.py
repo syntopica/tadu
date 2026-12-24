@@ -34,6 +34,12 @@ def test_a_done_window_of_whole_days(tmp_path: Path) -> None:
     assert payload["writable"] == ["shop"]
     reading = json.loads(board_cards(board_state(tmp_path), "", TODAY)[1])
     assert reading["writable"] == []
-    for bad in ("done_days=-1", "done_days=x", "done_days=36501", "done_days=%C2%B2"):
+    for bad in (
+        "done_days=-1",
+        "done_days=x",
+        "done_days=36501",
+        f"done_days={'9' * 5000}",
+        "done_days=%C2%B2",
+    ):
         status, body, _ = board_cards(state, bad, TODAY)
         assert (status, json.loads(body)) == (400, {"error": "done_days must be 0 to 36500"})

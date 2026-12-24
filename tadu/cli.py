@@ -20,6 +20,12 @@ def main(argv: list[str] | None = None) -> int:
     try:
         args = read_arguments(argv, __doc__)
         return args if isinstance(args, int) else dispatch(args, main)
+    except UnicodeEncodeError:
+        message = (
+            "tadu: a text is not valid Unicode (half a character, or a byte that is not UTF-8)"
+        )
+        print(message, file=sys.stderr)
+        return 2
     except NewerFormatError as error:
         print(f"tadu: {escape_controls(str(error))}", file=sys.stderr)
         return 0 if (sys.argv[1:] if argv is None else argv)[:1] == ["hook"] else 2

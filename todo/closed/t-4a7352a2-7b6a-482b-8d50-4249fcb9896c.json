@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4a7352a2-7b6a-482b-8d50-4249fcb9896c",
   "title": "Text that is not valid Unicode stops commands with a traceback",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "Such a file is J001 and such an argument is refused, exit 2; tested."
+  ],
+  "closed": "2026-12-24",
+  "result": "Text that is not valid Unicode stops commands with a traceback",
+  "evidence": [
+    "parse_file_json, cli.main, json_line and is_short_number; tests/test_cli.py, tests/test_json_line.py, tests/test_is_short_number.py"
   ]
 }

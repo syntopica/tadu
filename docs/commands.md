@@ -990,6 +990,7 @@ Move old closed tasks to `todo/archive/YYYY/`, or `YYYY/MM/` for a busy year, as
 policy in `todo/tadu.json` says (format 2). Without a policy nothing moves. Files move unchanged;
 the archive year and month come from each task's `closed` day. When closed tasks are due to move
 and the command has not run, `doctor` says so (`C006`); `tadu archive --write` moves them.
+A task with files in several folders (`J007`) is left where it is and named on standard error.
 
 A policy that `doctor` rejects (`C002`) moves nothing and exits `2`. A closed task whose file `doctor`
 rejects (`J003`) stays where it is, and does not count towards `keep_closed`.

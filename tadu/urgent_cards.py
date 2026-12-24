@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from tadu.card_section import card_section
+from tadu.day_after import day_after
 from tadu.is_deferred import is_deferred
 from tadu.open_cards import open_cards
 
@@ -21,7 +21,7 @@ def urgent_cards(cards: tuple[Card, ...], today: date, days: int) -> list[tuple[
     The dates are the `Due:` deadline and the `Check on:` day; an overdue one always
     counts. An item whose `Not before:` is still ahead is not urgent yet.
     """
-    horizon = today + timedelta(days=days)
+    horizon = day_after(today, days)
     return [
         (card_section(card), card)
         for card in open_cards(cards)

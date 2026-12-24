@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 from typing import TYPE_CHECKING
 
+from tadu.day_after import day_after
 from tadu.path_cards import path_cards
 from tadu.scope_root import scope_root
 from tadu.scope_workspace import scope_workspace
@@ -25,7 +26,7 @@ def load_cards(
     A negative done_days asks for open items only, so no closed ones are read. WorkspaceError
     on a bad scope, such as a repository it does not have.
     """
-    cutoff = date.max if done_days < 0 else today - timedelta(days=done_days)
+    cutoff = date.max if done_days < 0 else day_after(today, -done_days)
     if scope.workspace is None:
         label = scope_root(scope)[0] if scope.repository is not None else None
         cards, problems = path_cards(scope.paths or (".",), cutoff)

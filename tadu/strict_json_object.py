@@ -1,4 +1,7 @@
-"""Build a JSON object from its pairs, refusing a repeated key."""
+"""Build a JSON object from its pairs, refusing a repeated key.
+
+Python keeps the last of two equal keys, so what the first one held would be lost.
+"""
 
 from __future__ import annotations
 

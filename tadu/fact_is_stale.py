@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import date, timedelta
+from datetime import date
 from typing import TYPE_CHECKING
 
+from tadu.day_after import day_after
 from tadu.is_fact_date import is_fact_date
 
 if TYPE_CHECKING:
@@ -20,4 +21,4 @@ def fact_is_stale(collection: FactCollection, fact: dict[str, object], today: da
     as_of = fact.get("as_of")
     if predicate is None or predicate.stale_after_days is None or not is_fact_date(as_of):
         return False
-    return today > date.fromisoformat(str(as_of)) + timedelta(days=predicate.stale_after_days)
+    return today > day_after(date.fromisoformat(str(as_of)), predicate.stale_after_days)

@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import TYPE_CHECKING
 
+from tadu.day_after import day_after
 from tadu.priority_rank import priority_rank
 
 if TYPE_CHECKING:
@@ -24,9 +24,9 @@ def query_matches(card: Card, query: ListQuery, today: date) -> bool:
     due = item.fields.due
     last_day = None
     if query.due_within is not None:
-        last_day = today + timedelta(days=query.due_within)
+        last_day = day_after(today, query.due_within)
     if query.overdue:
-        last_day = today - timedelta(days=1)
+        last_day = day_after(today, -1)
     checks = (
         not query.categories or (extras.category or "") in query.categories,
         not query.types or (extras.task_type or "") in query.types,

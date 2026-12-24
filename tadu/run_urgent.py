@@ -3,10 +3,10 @@
 from __future__ import annotations
 
 import sys
-from datetime import timedelta
 from typing import TYPE_CHECKING
 
 from tadu.attention_scope import attention_scope
+from tadu.day_after import day_after
 from tadu.print_problems import print_problems
 from tadu.print_sections import print_sections
 from tadu.short_keys import short_keys
@@ -29,7 +29,7 @@ def run_urgent(args: argparse.Namespace, today: date) -> int:
     keys = short_keys(tuple(card.item.key for card in cards))
     print_sections(found, keys, as_json=args.json)
     if not found:
-        horizon = (today + timedelta(days=args.days)).isoformat()
+        horizon = day_after(today, args.days).isoformat()
         print(f"tadu urgent: nothing is urgent, high priority or due by {horizon}", file=sys.stderr)
     print_problems("urgent", problems)
     return 0

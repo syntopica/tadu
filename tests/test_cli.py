@@ -53,3 +53,15 @@ def test_help_names_the_commands_for_each_request(capsys: pytest.CaptureFixture[
     assert "next tasks an agent can do now without a person" in text
     assert "inbox what waits on a person" in text
     assert "urgent urgent or high priority items" in text
+
+
+@pytest.mark.parametrize("name", ["1", "2"], ids=["TODO.md", "tasks"])
+def test_a_text_that_is_not_unicode_is_refused(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], name: str
+) -> None:
+    assert main(["init", str(tmp_path), "--format", name, "--write"]) == 0
+    before = {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()}
+    # as Python reads an argument with a byte that is not UTF-8
+    assert main(["add", str(tmp_path), "--title", "bad \udcff byte", "--write"]) == 2
+    assert "tadu: a text is not valid Unicode" in capsys.readouterr().err
+    assert {path: path.read_bytes() for path in tmp_path.rglob("*") if path.is_file()} == before

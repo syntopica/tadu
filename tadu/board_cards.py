@@ -40,7 +40,11 @@ def board_cards(
     SignedOutError from `narrow` escapes.
     """
     asked = parse_qs(query).get("done_days", [str(state.done_days)])[0]
-    if not (asked.isascii() and asked.isdecimal()) or int(asked) > LONGEST:
+    if (
+        not (asked.isascii() and asked.isdecimal())
+        or len(asked) > len(str(LONGEST))
+        or int(asked) > LONGEST
+    ):
         return json_error(HTTPStatus.BAD_REQUEST, f"done_days must be 0 to {LONGEST}")
     try:
         payload = board_payload(state, int(asked), today, narrow)

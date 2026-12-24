@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import os
+import stat
 from typing import TYPE_CHECKING
 
+from tadu.entry_status import entry_status
 from tadu.todo_layout import TASK_SUFFIX
 
 if TYPE_CHECKING:
@@ -14,7 +16,9 @@ if TYPE_CHECKING:
 def scan_task_folder(folder: Path, prefix: str = "") -> dict[str, os.stat_result]:
     """Path below the folder (with "/") -> os.stat_result, for every task file; empty when missing.
 
-    One stat per file is what lets the item cache prove an entry is still current.
+    One stat per file is what lets the item cache prove an entry is still current. A file another
+    command moved meanwhile is left out; a link to nothing has the status of the link, and
+    reading it says what is wrong.
     """
     found: dict[str, os.stat_result] = {}
     try:
@@ -24,11 +28,14 @@ def scan_task_folder(folder: Path, prefix: str = "") -> dict[str, os.stat_result
     for entry in entries:
         # path-name: entries of one folder, joined into a path relative to the backlog root
         name = prefix + entry.name
-        if entry.is_dir():
+        status = entry_status(entry)
+        if status is None:
+            continue
+        if stat.S_ISDIR(status.st_mode):
             # path-name: entries of one folder, joined into a path relative to the backlog root
             found.update(scan_task_folder(folder / entry.name, name + "/"))
         # path-name: entries of one folder, joined into a path relative to the backlog root
         elif entry.name.endswith(TASK_SUFFIX):
             # keys: relative paths inside one backlog root, unique
-            found[name] = entry.stat()
+            found[name] = status
     return found

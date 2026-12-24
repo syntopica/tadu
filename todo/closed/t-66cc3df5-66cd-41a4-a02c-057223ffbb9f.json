@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-66cc3df5-66cd-41a4-a02c-057223ffbb9f",
   "title": "One broken link in todo/open stops every command that reads the backlog",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A vanished file is skipped and a broken link is doctor's J001; tested."
+  ],
+  "closed": "2026-12-24",
+  "result": "One broken link in todo/open stops every command that reads the backlog",
+  "evidence": [
+    "entry_status falls back to the link and skips a vanished file; tests/test_entry_status.py, tests/test_scan_task_folder.py"
   ]
 }

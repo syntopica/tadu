@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-import json
 from typing import TYPE_CHECKING
 
+from tadu.json_line import json_line
 from tadu.mcp_handle import mcp_handle
 from tadu.parse_json import parse_json
 
@@ -36,4 +36,4 @@ def mcp_serve(
         else:
             reply = mcp_handle(message, tools, call)
         if reply is not None:
-            write(json.dumps(reply, ensure_ascii=False) + "\n")
+            write(json_line(reply))

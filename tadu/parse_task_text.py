@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from tadu.parse_json import parse_json
+from tadu.parse_file_json import parse_file_json
 from tadu.task_file import TaskFile
 from tadu.task_file_error import TaskFileError
 from tadu.task_format_version import TASK_FORMAT_VERSION
@@ -21,7 +21,7 @@ def parse_task_text(path: Path, text: str) -> TaskFile:
     Later versions will add upgrade steps here, so a newer tool keeps reading older files.
     """
     try:
-        task: object = parse_json(text)
+        task: object = parse_file_json(text)
     except ValueError as error:
         raise TaskFileError(path, f"not JSON ({error})") from error
     if not isinstance(task, dict):

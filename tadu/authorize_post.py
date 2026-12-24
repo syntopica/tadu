@@ -53,7 +53,7 @@ def authorize_post(headers: Message, state: BoardState) -> tuple[int, str] | Non
         (kind != "application/json", HTTPStatus.UNSUPPORTED_MEDIA_TYPE, "send JSON"),
         (not stated, HTTPStatus.LENGTH_REQUIRED, "length required"),
         (
-            stated and int(length) > BOARD_BODY_LIMIT,
+            stated and (len(length) > len(str(BOARD_BODY_LIMIT)) or int(length) > BOARD_BODY_LIMIT),
             HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
             "call too large",
         ),

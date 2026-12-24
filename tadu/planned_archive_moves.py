@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
-from datetime import timedelta
 from typing import TYPE_CHECKING
 
+from tadu.day_after import day_after
 from tadu.task_defaults import MONTH_FOLDERS_MIN
 from tadu.task_str import task_str
 from tadu.todo_layout import ARCHIVE_DIR
@@ -34,7 +34,7 @@ def planned_archive_moves(
     after, keep = policy.get("after_days"), policy.get("keep_closed")
     moving = set()
     if isinstance(after, int):
-        cutoff = (today - timedelta(days=after)).isoformat()
+        cutoff = day_after(today, -after).isoformat()
         moving |= {path for day, path in dated if day and day < cutoff}
     if isinstance(keep, int) and len(dated) > keep:
         moving |= {path for _, path in dated[: len(dated) - keep]}

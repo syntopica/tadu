@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-62177298-59cd-48a7-b040-d54d51319739",
   "title": "tadu archive replaces another copy of the task it moves",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "A task with several files is left where it is and named, and tests cover each place its copy can be."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu archive replaces another copy of the task it moves",
+  "evidence": [
+    "archive_moves leaves out tasks with several files; tests/test_copied_task_files.py"
   ]
 }

@@ -323,7 +323,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
-| J001 | error | a task file is not JSON (or is nested deeper than 200 levels), not an object, or has no usable `tadu` version |
+| J001 | error | a task file is not JSON (or is nested deeper than 200 levels, gives a key twice or holds half of a surrogate pair), not an object, or has no usable `tadu` version |
 | J002 | warning | a task file from a newer format version: read, never rewritten |
 | J003 | error | a task is invalid (missing key, bad value, or a rule of its state) |
 | J004 | warning | a task file is not in canonical form; `tadu fmt` rewrites it |

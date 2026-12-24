@@ -108,6 +108,16 @@
 - `tadu set` with nothing to change says `nothing to change` and leaves the file alone.
 - `doctor` no longer asks to block a task on a `blocked_by` task that does not exist (J015 beside
   J012), and J006 for a year with mixed folders names the missing archive policy when there is none.
+- `tadu archive` no longer replaces another copy of the task it moves: a task with files in several
+  folders (J007) stays where it is and is named.
+- A task file or `tadu.json` that gives a key twice, as a merge that keeps both sides of a conflict
+  can, is refused (J001, C002). Before, the next `set`, `close` or `fmt` dropped the first value.
+- A window of days longer than the calendar, such as `--done-days 999999` or an archive policy of
+  `after_days` 999999, reaches to its end instead of stopping the command with a traceback.
+- One broken link in a task folder, or a file another tadu process moves at that moment, no longer
+  stops every command that reads the backlog; doctor reports the link (J001).
+- A text that is not valid Unicode is refused (exit 2), and a task file with one is J001, instead of
+  a traceback.
 - `adopt`, `settle` and `release` work in a partial clone with git 2.43 (Ubuntu 24.04), which ends
   at a file it may not fetch instead of reporting it missing. They failed with "git cat-file gave
   an unreadable answer".
