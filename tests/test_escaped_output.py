@@ -10,6 +10,7 @@ from sample_task import sample_id, sample_task
 from task_backlog import task_backlog
 
 from tadu.cli import main
+from tadu.with_escaped_output import with_escaped_output
 
 ATTACK = "Pay\x1b]0;owned\x07 \x9b31mnow"
 SHOWN = "Pay\\u001b]0;owned\\u0007 \\u009b31mnow"
@@ -49,6 +50,20 @@ def test_a_message_printed_before_the_command_runs_is_escaped(
         err = capsys.readouterr().err
         assert "\\u001b[31m" in err
         assert "\x1b" not in err
+
+
+def test_an_escaped_stream_is_otherwise_the_stream_it_wraps(
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    def run() -> int:
+        assert sys.stdout.encoding == encoding
+        sys.stdout.flush()
+        sys.stdout.write("\x07\n")
+        return 0
+
+    encoding = sys.stdout.encoding
+    assert with_escaped_output(run) == 0
+    assert capsys.readouterr().out == "\\u0007\n"
 
 
 def test_the_streams_are_the_callers_again_afterwards(tmp_path: Path) -> None:
