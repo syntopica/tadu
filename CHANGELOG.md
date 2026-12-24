@@ -109,6 +109,7 @@
   J012), and J006 for a year with mixed folders names the missing archive policy when there is none.
 - In a partial clone, `adopt`, `settle` and `release` no longer let git fetch missing files without a
   time limit or ask for a password, and a file git cannot get is an error, not an absent file.
+- `tadu changes` names a folder that does not exist and goes on, instead of stopping with a traceback.
 
 ### Changed
 

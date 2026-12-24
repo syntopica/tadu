@@ -27,7 +27,7 @@ def git_process(
     search for is attached to its option (`-S<text>`), so nothing taken from files or the user
     can be read as an option. A process that runs on while tadu talks to it passes
     `errors=subprocess.DEVNULL`: what it says on standard error is never read, and a full pipe
-    would stop it. HistoryError without git.
+    would stop it. HistoryError without git, or when `root` is no directory git can start in.
     """
     # writes: nothing; shutil.which only looks git up on PATH
     git = shutil.which("git")
@@ -38,4 +38,8 @@ def git_process(
     # argv is git's absolute path and fixed options; data is on stdin or attached to its option
     # LC_ALL=C: the messages tadu shows and tests are git's English ones, whatever the locale
     added = {**os.environ, **(env or {}), "LC_ALL": "C"}
-    return subprocess.Popen(argv, cwd=root, stdin=pipe, stdout=pipe, stderr=errors, env=added)  # noqa: S603
+    try:
+        return subprocess.Popen(argv, cwd=root, stdin=pipe, stdout=pipe, stderr=errors, env=added)  # noqa: S603
+    except OSError as error:
+        msg = f"cannot run git in {root}: {error.strerror}"
+        raise HistoryError(msg) from error

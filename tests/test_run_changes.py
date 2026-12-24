@@ -68,3 +68,13 @@ def test_refusals_and_problems(tmp_path: Path, capsys: pytest.CaptureFixture[str
     captured = capsys.readouterr()
     assert captured.out == "tadu changes: 2026-11-01 to 2026-11-30 · no change\n"
     assert captured.err.startswith(f"tadu changes: {tmp_path.name}: not a git repository")
+
+
+def test_a_folder_that_is_not_there_is_named(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = changes_repo(tmp_path / "shop")
+    assert main(["changes", str(tmp_path / "gone"), str(root), *DAYS]) == 0
+    out, err = capsys.readouterr()
+    assert "9 changes" in out
+    assert err.startswith("tadu changes: gone: cannot run git in ")
