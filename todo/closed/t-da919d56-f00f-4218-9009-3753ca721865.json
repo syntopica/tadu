@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-da919d56-f00f-4218-9009-3753ca721865",
   "title": "tadu migrate drops the heading of a section whose items name another category",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "Each such task keeps the heading in its notes."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu migrate drops the heading of a section whose items name another category",
+  "evidence": [
+    "tadu/v1_task.py; tests/test_v1_task.py::test_a_section_the_category_hides_stays_in_the_notes; a random round trip of 7275 commands loses no word"
   ]
 }

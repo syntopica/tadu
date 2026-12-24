@@ -200,6 +200,8 @@ tadu migrate --write    # write todo/, then remove the converted files (git keep
   its notes; only what is sure becomes a key: the title is its heading (or first line), and
   `closed` the day its heading gives (a month or a year gives its first day, and the note says so,
   as it does that the log recorded no state or evidence). The plan lists these blocks.
+- The category of a task is the item's `**Category:**`, else its `##` section. An item whose own
+  category differs from its section keeps the section's name in its notes, as `Section: Launch week`.
 - A `Depends on:` that says more than its task ids stays in the notes whole, besides giving
   `blocked_by`, and an entry without a closing day says in its notes that it is closed on the
   migration day.

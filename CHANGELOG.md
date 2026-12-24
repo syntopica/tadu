@@ -67,6 +67,8 @@
 
 ### Fixed
 
+- `tadu migrate` dropped the heading of a section whose items name another category; each such task
+  now keeps it in its notes.
 - `doctor`, `check set`, `finding set` and `finding review` no longer stop with a traceback on a
   record whose `record` or `subject` holds something else; `doctor` reports it.
 - A task file that holds another task's id, as a copy made by hand does, is no longer changed:

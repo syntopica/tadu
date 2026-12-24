@@ -23,3 +23,12 @@ def test_an_id_that_is_not_a_task_id_stays_in_the_notes() -> None:
     for text in ("../../../x", "a/b", "SHOP-12"):
         task = converted(text)
         assert (task["id"], task["notes"]) == (derived, [f"ID: {text}"])
+
+
+def test_a_section_the_category_hides_stays_in_the_notes() -> None:
+    def notes(line: str, section: str) -> object:
+        return v1_task((line,), section, "TODO.md:1")[0]["notes"]
+
+    assert notes("- [ ] **Bugs:** Fix it", "Launch week") == ["Section: Launch week"]
+    assert notes("- [ ] **Bugs:** Fix it", "bugs") == []
+    assert notes("- [ ] Fix it", "Launch week") == []

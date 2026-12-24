@@ -55,7 +55,9 @@ def v1_task(
     if state == "blocked" and notes:
         blocker, unblock, notes = split_blocker(notes)
     undated = [UNDATED] if state in ("done", "cancelled") and not day else []
-    for line in [*unheld, *undated]:  # one paragraph each, as the fields were
+    # the section's name, when the item's own category hides it
+    hidden = [f"Section: {section}"] if section and section.lower() != shown.lower() else []
+    for line in [*unheld, *hidden, *undated]:  # one paragraph each, as the fields were
         notes = [*notes, *([""] if notes else []), line]
     closing = legacy_closing_fields(
         state,
