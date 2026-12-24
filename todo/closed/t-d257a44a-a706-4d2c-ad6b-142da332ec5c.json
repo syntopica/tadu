@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d257a44a-a706-4d2c-ad6b-142da332ec5c",
   "title": "Make id, slug, actor and URI patterns reject a trailing newline",
-  "state": "in_progress",
+  "state": "done",
   "category": "format",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "each pattern rejects a value ending in a newline, covered by a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "Make id, slug, actor and URI patterns reject a trailing newline",
+  "evidence": [
+    "tests/test_trailing_newline.py: every stored id, slug, actor and link with a final newline is a problem, and the five patterns stop at the end of the text. ITEM_CACHE_VERSION bumped so cached clean results are read again."
   ]
 }

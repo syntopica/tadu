@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-fddd9b03-7355-4182-a0db-f0a72d2f20e4",
   "title": "Refuse blank evidence, resolution and result, and validate Markdown lines after trimming",
-  "state": "pending",
+  "state": "done",
   "category": "close",
   "type": "bug",
   "priority": "high",
@@ -15,5 +15,10 @@
   ],
   "done_when": [
     "close refuses blank proof options, a done task with evidence [\"\"] is J003, and tests cover both"
+  ],
+  "closed": "2026-12-24",
+  "result": "Refuse blank evidence, resolution and result, and validate Markdown lines after trimming",
+  "evidence": [
+    "tests/test_blank_close.py: close refuses blank --evidence, --resolution, --duplicate-of and --result and writes nothing; doctor reports J003 for evidence with only blank lines. The JSON schema says the same (tests/test_schema_agreement.py)."
   ]
 }
