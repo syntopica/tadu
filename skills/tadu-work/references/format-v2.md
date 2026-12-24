@@ -87,7 +87,7 @@ left out, never written as `null`, `""` or `[]`; any other key keeps its value, 
 | `due` | date | | deadline |
 | `defer_until` | date | | not before this day: left out of `tadu ready`, `next`, `inbox` and `urgent` until then (format 1's `Not before:`) |
 | `check_on` | date | | the day to look at it again, to chase, revisit or verify it; not a deadline (format 1's `Check on:`) |
-| `queue` | `backlog` `ready` | | ready = can start now (pending only) |
+| `queue` | `backlog` `ready` | | ready = can start now; it says nothing about a task that is not pending, which may keep it |
 | `assignees` | person ids or `agent:<name>` | | who works on it |
 | `estimate` | whole minutes, 1 to 999999999 | | effort |
 | `parent` | task id | | epic or larger task |
@@ -103,13 +103,15 @@ left out, never written as `null`, `""` or `[]`; any other key keeps its value, 
 | `result` | one line | done | what changed |
 | `evidence` | Markdown lines | done | the test, command, commit or PR that proves it |
 | `resolution` | one line | cancelled | why it no longer applies |
-| `superseded_by` | task id | | what replaced it (cancelled) |
+| `superseded_by` | task id | | what replaced it, usually on a cancelled task |
 | `duplicate_of` | task id | cancelled only | closed as a duplicate of this task |
 | `files` | paths | | files the work touched |
 | `x-...` | anything | | team extensions, kept untouched |
 
 Dates are real calendar days written `YYYY-MM-DD`; slugs are lowercase letters, digits and hyphens.
-One-line values hold no line break.
+One-line values and the elements of Markdown lines hold no line break: neither `\n` or `\r` nor
+the characters Unicode also breaks lines at, U+000B, U+000C, U+001C to U+001E, U+0085, U+2028 and
+U+2029.
 
 **Markdown lines.** `notes`, `done_when` and `evidence` store Markdown as an array with one line
 per element, `""` for a blank line, read back with `"\n".join(...)`. Any Markdown round-trips,
@@ -119,7 +121,9 @@ a list with no line of text is refused, so blank evidence is no evidence.
 
 **Rules tied to the state.** `done` needs `closed`, `result` and `evidence`; `cancelled` needs
 `closed` and `resolution`; `blocked` needs `blocker`, `blocked_by` or both. An open task has none
-of `closed`, `result`, `resolution`, `superseded_by`, `duplicate_of`.
+of `closed`, `result`, `resolution`, `superseded_by`, `duplicate_of`, and only a cancelled task has
+`duplicate_of`. Every other combination is valid and kept: `evidence` on an open task, `result` or
+`evidence` on a cancelled one, `resolution` or `superseded_by` on a done one.
 
 **Form.** The same task always gives the same bytes: canonical key order, unknown keys after the
 known ones and `x-` keys last, both sorted by name, two-space indent, one array element per line,
@@ -287,7 +291,7 @@ Every file carries its version. A reader upgrades older files through small step
 still opens a version-2 file; format 1 is Markdown and is converted once by `tadu migrate`. A tool
 never rewrites a file with a newer version than it knows: it reads the keys it understands and
 reports J002, so agents on different tadu versions cannot strip each other's fields. A newer
-version in `todo/tadu.json` is different: the whole backlog moved to a format the tool does not
-know, so it stops before reading or writing anything and says to upgrade. Unknown keys
-are kept on rewrite. The version only changes for a breaking change; new optional keys do not
+version in `todo/tadu.json`, also one written as `"3"` or `3.0`, is different: the whole backlog
+moved to a format the tool does not know, so it stops before reading or writing anything and says
+to upgrade. Unknown keys are kept on rewrite. The version only changes for a breaking change; new optional keys do not
 change it.

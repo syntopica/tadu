@@ -23,7 +23,12 @@ def refuse_newer_format(config: Path) -> None:
     except (OSError, ValueError):
         return
     found = data.get("tadu") if isinstance(data, dict) else None
-    if isinstance(found, int) and not isinstance(found, bool) and found > TASK_FORMAT_VERSION:
+    try:
+        # "3" and 3.0 are a newer format too; as text, true and null are no number
+        newer = float(str(found)) > TASK_FORMAT_VERSION
+    except ValueError:
+        return
+    if newer:
         from importlib.metadata import version  # noqa: PLC0415 - only on the refusal; startup stays light
 
         msg = (

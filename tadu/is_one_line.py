@@ -4,5 +4,5 @@ from __future__ import annotations
 
 
 def is_one_line(value: str) -> bool:
-    """True when the text holds no line break of any kind."""
-    return len(value.splitlines()) <= 1 and not value.endswith(("\n", "\r"))
+    """True when the text holds no line break of any kind, at its end neither."""
+    return len(f"{value}x".splitlines()) == 1

@@ -48,7 +48,21 @@ def test_the_hook_names_it_but_never_blocks(
     assert "written in tadu format 3" in capsys.readouterr().err
 
 
-@pytest.mark.parametrize("text", ["not json", "[]", '{"tadu": true}', '{"tadu": 2}'])
+@pytest.mark.parametrize("version", ["3", 3.0, 3])
+def test_a_newer_version_is_known_however_it_is_written(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    version: object,
+) -> None:
+    monkeypatch.chdir(task_backlog(tmp_path, [], {**NEWER, "tadu": version}))
+    assert main(["list"]) == 2
+    assert f"written in tadu format {version}, and" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    "text", ["not json", "[]", '{"tadu": true}', '{"tadu": 2}', '{"tadu": "two"}', "{}"]
+)
 def test_other_configs_are_left_to_doctor(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], text: str
 ) -> None:

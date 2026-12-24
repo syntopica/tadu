@@ -19,7 +19,11 @@ if TYPE_CHECKING:
 def task_vocabulary_findings(
     file: TaskFile, config: dict[str, object], today: date
 ) -> tuple[Finding, ...]:
-    """Undeclared category, type or milestone, triage left to do, stale work, unknown keys."""
+    """Undeclared category, type or milestone, triage left to do, stale work, unknown keys.
+
+    What tadu.json declares is left out when it could not be read (an empty config) or names no
+    category: its own finding says so, and every task would repeat it.
+    """
     task, path = file.task, str(file.path)
     types = config_names(config, "types") or frozenset(DEFAULT_TASK_TYPES)
     declared = {
@@ -31,6 +35,7 @@ def task_vocabulary_findings(
     findings = [
         Finding(codes[key], "warning", path, 0, f"{key} {value!r} is not declared in tadu.json")
         for key, names in declared.items()
+        if config and (key != "category" or config_names(config, "categories"))
         if (value := task_str(task, key)) is not None and value not in names
     ]
     state = task_str(task, "state")

@@ -43,7 +43,14 @@ command again finishes it (see [Half-done writes](doctor.md#half-done-writes)).
 **Exit status.** `0` on success. `1` when `doctor` found an error (format 1 `add`, `mark`,
 `claim` and `close` run it after writing and exit with its status), or `show` found no item or could not read
 its history. `2` when the command refuses: invalid input, a target it will not
-touch, or a change that would break the format; nothing is written then.
+touch, or a change that would break the format; nothing is written then. So an item nobody has is `1`
+for `show`, which found nothing, and `2` for a command that was to change it or list its children.
+A dry run exits as the write would, but does not say by its status that something would change: to
+check in CI that every task file is in its canonical form, look for `J004` in `tadu doctor`.
+
+**Output.** What a command was asked for, and what a write did or would do, goes to standard output.
+Refusals, notes, counts, "more items follow" and repositories that could not be read go to standard
+error, so `--json` output can be piped as it is.
 
 **Which repositories.** Every command but `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
 paths (default `.`; `set`, `claim` and `reopen` take them as `--root`), or `--workspace DIR` for every

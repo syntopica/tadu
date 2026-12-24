@@ -110,6 +110,11 @@
 - In a partial clone, `adopt`, `settle` and `release` no longer let git fetch missing files without a
   time limit or ask for a password, and a file git cannot get is an error, not an absent file.
 - `tadu changes` names a folder that does not exist and goes on, instead of stopping with a traceback.
+- A `todo/tadu.json` with a newer version written as `"3"` or `3.0` is refused as a newer format too.
+- `doctor` reports a `tadu.json` it cannot read, or one without categories, once, not again as an
+  undeclared category, type or milestone of every task (J008, J009, J019, C003).
+- The JSON Schemas refuse the same line breaks in one-line values as tadu does (U+2028 and the like),
+  and tadu refuses one at the end of a value too.
 
 ### Changed
 

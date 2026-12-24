@@ -34,7 +34,7 @@ def archive_findings(
             layouts.setdefault(parts[1], set()).add(len(parts))
     archive = str(todo / ARCHIVE_DIR)
     remedy = "run tadu archive --write"
-    if "archive" not in config:
+    if config and "archive" not in config:
         remedy = "set an archive policy in tadu.json, then " + remedy
     findings = [
         Finding(
@@ -47,7 +47,8 @@ def archive_findings(
         for year, depths in sorted(layouts.items())
         if len(depths) > 1
     ]
-    if layouts and "archive" not in config:
+    # an empty config is one that could not be read: it says nothing about a policy
+    if layouts and config and "archive" not in config:
         message = "archive/ holds tasks but tadu.json has no archive policy"
         findings.append(Finding("C003", "warning", archive, 0, message))
     policy = config.get("archive")

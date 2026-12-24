@@ -40,6 +40,7 @@ def test_dates_and_lines() -> None:
     assert is_one_line("")
     assert not is_one_line("two\nlines")
     assert not is_one_line("ends with a break\n")
+    assert not is_one_line("ends with a Unicode break\u2028")
     assert check_task_date("2026-11-20") is None
     assert check_task_date("tomorrow") == "must be a YYYY-MM-DD date"
 

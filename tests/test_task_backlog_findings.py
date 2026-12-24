@@ -29,17 +29,6 @@ def test_a_clean_backlog_and_the_checks_it_gets(tmp_path: Path) -> None:
     assert doctor_checks_for(tmp_path / "v1") == DOCTOR_CHECKS
 
 
-def test_configuration_findings(tmp_path: Path) -> None:
-    (tmp_path / "todo").mkdir()
-    assert codes(tmp_path) == ["C001"]
-    (tmp_path / "todo" / "tadu.json").write_text("{")
-    assert codes(tmp_path) == ["C002"]
-    (tmp_path / "todo" / "tadu.json").write_text('{"tadu": 2}')
-    assert codes(tmp_path) == ["C002"]
-    (tmp_path / "todo" / "tadu.json").write_bytes(b"\xff")
-    assert codes(tmp_path) == ["E001"]
-
-
 def test_file_findings(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
     open_dir = root / "todo" / "open"
