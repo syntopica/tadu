@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-12282e0e-a04a-478e-8660-640771cf64bf",
   "title": "Filter tadu list by parent with --parent ID",
-  "state": "pending",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "high",
@@ -11,10 +11,19 @@
     "bot-directions"
   ],
   "created": "2026-12-01",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Needed by syntopica/bot directed work discovery (bot docs/superpowers/specs/2026-12-01-directed-work-discovery-design.md): bot lists the children of an owner direction to decide whether discovery may run."
   ],
   "done_when": [
     "tadu list --parent <id> --json prints exactly the open and closed children of that task (with --open, only open ones), covered by a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "Filter tadu list by parent with --parent ID",
+  "evidence": [
+    "tests/test_list_parent.py: open, closed and cancelled children, prefix and printed key, closed parent under --open, two repositories, Markdown backlog and the MCP argument."
   ]
 }

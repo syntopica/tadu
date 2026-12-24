@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-030cc22f-dbca-469c-95fe-22ba32574f5e",
   "title": "Refuse self relations and blocked_by cycles in tadu set and tadu close",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "set and close refuse a self relation and a new blocked_by cycle, covered by tests"
+  ],
+  "closed": "2026-12-24",
+  "result": "Refuse self relations and blocked_by cycles in tadu set and tadu close",
+  "evidence": [
+    "tests/test_new_relation_problems.py: set and close refuse a relation to the task itself and a change that closes a blocked_by cycle; a cycle already there does not stop other changes."
   ]
 }
