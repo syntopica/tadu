@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-250dbf6c-2a77-4606-aa25-d73883dc87fc",
   "title": "Fix the spec and docs gaps found by the 2026-12-08 conformance audit",
-  "state": "in_progress",
+  "state": "done",
   "category": "documentation",
   "type": "docs",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "spec/todo-format-v2.md and docs/ state each behaviour the audit lists, and the skills reference copies match"
+  ],
+  "closed": "2026-12-24",
+  "result": "Fix the spec and docs gaps found by the 2026-12-08 conformance audit",
+  "evidence": [
+    "Commit 3da4ad4 on main: the spec, both skill copies, docs/commands.md, docs/doctor.md and docs/agents.md state what the audit found missing, and tadu mark takes --kind and --check-on on a task. Full gate on that commit: ruff, format, mypy, codeality-py, deptry, pip-audit, gitleaks and doctor exit 0; pytest 3971 passed, 37 skipped, 100% coverage."
   ]
 }
