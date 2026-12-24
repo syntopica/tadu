@@ -14,10 +14,10 @@ import { renderListWindow } from "./render-list-window.js";
 import { requestRender } from "./request-render.js";
 import { restoreSignInHash } from "./restore-sign-in-hash.js";
 import { signOutChannel } from "./sign-out-channel.js";
+import { startWatch } from "./start-watch.js";
 import { store } from "./store.js";
 import { storedTheme } from "./stored-theme.js";
 import { VIEW_TITLES } from "./view-titles.js";
-import { watchBoard } from "./watch-board.js";
 
 // Entry point of the tadu board page: renders /api/cards, read only. Every
 // piece of backlog text reaches the page through textContent or text nodes.
@@ -51,7 +51,12 @@ export function start() {
       openDetail(item.dataset.key);
     }
   });
-  window.addEventListener("tadu:render", () => store.left || renderApp(store));
+  window.addEventListener("tadu:render", () => {
+    if (!store.left) {
+      renderApp(store);
+      startWatch(store);
+    }
+  });
   window.addEventListener("scroll", () => store.list && renderListWindow(store, store.list), {
     passive: true,
   });
@@ -62,8 +67,7 @@ export function start() {
   window.addEventListener("pageshow", (event) => event.persisted && window.location.reload());
   window.addEventListener("resize", requestRender);
   requestRender();
-  // Once the board is on screen, keep checking that it may stay there.
-  loadBoard().then(() => store.payload && watchBoard(store));
+  loadBoard();
 }
 
 start();

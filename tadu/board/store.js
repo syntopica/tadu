@@ -10,6 +10,7 @@ export const store = {
   error: "",
   loading: false,
   left: false,
+  watching: false,
   requests: 0,
   view: "board",
   text: "",

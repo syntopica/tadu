@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-974e19ee-ed87-4518-bf27-941332681d29",
+  "title": "A board whose first load failed never notices that the session ended",
+  "state": "done",
+  "category": "board",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "tadu/board/app.js starts watchBoard only when the first loadBoard brought a payload. If it fails and Reload then works, nothing checks the session: signed out by the idle timeout or by the operator, the cards stay on screen."
+  ],
+  "closed": "2026-12-24",
+  "result": "A board whose first load failed never notices that the session ended",
+  "evidence": [
+    "tadu/board/start-watch.js; tests/test_browser_health.py::test_a_board_that_loads_at_the_second_try_is_watched_too"
+  ]
+}

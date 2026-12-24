@@ -138,3 +138,19 @@ def test_a_token_board_restarted_leaves_its_stale_data(
         assert not shows_board(page)
     finally:
         board.stop()
+
+
+def test_a_board_that_loads_at_the_second_try_is_watched_too(
+    live_team_board: LiveBoard, browser_context: "BrowserContext"
+) -> None:
+    page = signed_in_page(live_team_board, browser_context)
+    page.route("**/api/cards*", lambda route: route.abort(), times=1)
+    page.reload()
+    page.get_by_text("Load failed").first.wait_for()
+    page.locator("#reload").click()
+    page.get_by_text(BOARD_TEXT).first.wait_for()
+    live_team_board.stop()
+    (live_team_board.workspace / "tadu-workspace.sessions.json").unlink()
+    live_team_board.start()
+    page.clock.run_for(EVERY)
+    wait_for_title(page, SIGN_IN_TITLE)

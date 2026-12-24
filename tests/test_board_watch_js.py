@@ -6,6 +6,16 @@ answers again, then the page reloads.
 from watch_js import run
 
 SCENARIOS = {
+    "started_once": """
+const { startWatch } = await load("start-watch.js");
+const before = timers.length;
+const started = [null, { cards: [] }, { cards: [] }].map((payload) => {
+  store.payload = payload;
+  startWatch(store);
+  return timers.length - before;
+});
+out({ started });
+""",
     "ok": """
 const next = await tick({ status: 200, body: { ok: true } });
 out({ firstWait, next, log, requests, left: store.left });
@@ -115,3 +125,7 @@ def test_a_token_board_refusing_its_token_leaves() -> None:
     assert run(refused, with_token=True)["log"] == ["emptied", "reload"]
     # Without a token, a 403 is not the board's refusing it: it counts as down.
     assert run(refused)["log"] == []
+
+
+def test_the_watch_starts_once_there_is_something_to_watch() -> None:
+    assert run(SCENARIOS["started_once"]) == {"started": [0, 1, 1]}

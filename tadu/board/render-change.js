@@ -73,6 +73,11 @@ export function renderChange(store) {
   const { fields, error, similar, output, buttons } = dialog.parts;
   for (const label of fields.children) {
     label.hidden = !fieldFits(change.spec, change.values, label.field);
+    // Two formats may each have a field of one name: the one shown holds what will be sent.
+    const [, input] = label.children;
+    if (input.value !== change.values[label.field.name]) {
+      input.value = change.values[label.field.name];
+    }
   }
   error.textContent = change.error;
   error.hidden = change.error === "";

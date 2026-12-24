@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-90021b00-6dcc-4645-b612-964efe812c5d",
+  "title": "The new item form sends a category it does not show after another repository is chosen",
+  "state": "done",
+  "category": "board",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "tadu/board/new-item-spec.js has a Category field per backlog format, both on values.category. Type one for a TODO.md repository, then choose a repository with a task backlog: the shown input is empty but tadu/board/change-arguments.js sends the hidden text."
+  ],
+  "closed": "2026-12-24",
+  "result": "The new item form sends a category it does not show after another repository is chosen",
+  "evidence": [
+    "tadu/board/render-change.js; tests/test_board_change_dialog_js.py::test_a_field_two_formats_share_shows_what_will_be_sent"
+  ]
+}

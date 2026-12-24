@@ -196,3 +196,31 @@ def test_a_refusal_after_the_change_was_dismissed_is_a_notice() -> None:
         [None, "Block: Fix it: The change failed: boom"],
         [None, ""],
     ]
+
+
+def test_a_field_two_formats_share_shows_what_will_be_sent() -> None:
+    shown = run("""
+    const { openChange } = await load("open-change.js");
+    const { renderChange } = await load("render-change.js");
+    const { changeArguments } = await load("change-arguments.js");
+    const field = (name, format, value = "") => (
+      { name, label: name, input: "text", choices: [], hint: "", required: false, value, format });
+    openChange(store, { title: "New item", operation: "add", args: {}, formats: { shop: 1, site: 2 },
+      fields: [field("repository", 0, "shop"), field("category", 1), field("category", 2)] });
+    renderChange(store);
+    const labels = document.getElementById("change").parts.fields.children;
+    const type = (at, value) => {
+      labels[at].children[1].value = value;
+      labels[at].children[1].dispatch("input");
+      renderChange(store);
+    };
+    type(1, "Billing");
+    type(0, "site");
+    const shared = [labels.map((label) => label.hidden), labels[2].children[1].value];
+    type(2, "");
+    out({ shared, sent: changeArguments(store.change.spec, store.change.values) });
+    """)
+    assert shown == {
+        "shared": [[False, True, False], "Billing"],
+        "sent": {"repository": "site"},
+    }

@@ -67,6 +67,9 @@
 
 ### Fixed
 
+- In the board's New item form, a category typed before another repository is chosen shows in that
+  repository's field, instead of being sent unseen.
+- A board whose first load failed and then worked with Reload also notices that the session ended.
 - On the board, two items with the same ID in two repositories are told apart: a click, a drag,
   a key or the detail acts on the card it was used on.
 - On the board, a change refused after its dialog was dismissed with Esc says so in a notice.
