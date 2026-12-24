@@ -5,8 +5,9 @@ from __future__ import annotations
 from glob import escape
 from typing import TYPE_CHECKING
 
-from tadu.short_keys import MIN_LENGTH
+from tadu.several_match import several_match
 from tadu.task_command_error import TaskCommandError
+from tadu.task_key_problem import task_key_problem
 from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR, TASK_SUFFIX
 
 if TYPE_CHECKING:
@@ -20,8 +21,9 @@ def task_paths(todo: Path, key: str) -> list[Path]:
     Files are found by name, so the archive is not parsed. TaskCommandError when no task or
     more than one matches.
     """
-    if not key.startswith("t-") or len(key) < MIN_LENGTH:
-        msg = f"{key}: give a task id, or at least its first {MIN_LENGTH} characters"
+    problem = task_key_problem(key)
+    if problem:
+        msg = f"{key}: {problem}"
         raise TaskCommandError(msg)
     found = [
         path
@@ -36,6 +38,6 @@ def task_paths(todo: Path, key: str) -> list[Path]:
     # path-name: the file stem is the task id, unique within one backlog
     ids = sorted({path.stem for path in found})
     if len(ids) > 1:
-        msg = f"{key}: ambiguous: {', '.join(ids)}"
+        msg = f"{key}: {several_match(ids, 'tasks')}"
         raise TaskCommandError(msg)
     return found

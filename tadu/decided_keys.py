@@ -9,7 +9,7 @@ def decided_keys(task: dict[str, object], answer: str, result: str | None) -> di
     """Done, with the answer as its result; TaskCommandError when the task is no decision."""
     if task.get("kind") != "decision":
         kind = task.get("kind", "none")
-        msg = f"--decided is for a decision, and {task['id']} has kind {kind}: give --evidence"
+        msg = f"--decided is for a decision, and this task has kind {kind}: give --evidence"
         raise TaskCommandError(msg)
     if result:
         msg = "--decided is the result already: leave --result out"

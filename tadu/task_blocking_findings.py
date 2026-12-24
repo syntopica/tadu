@@ -34,10 +34,14 @@ def task_blocking_findings(file: TaskFile, by_id: dict[str, TaskFile]) -> tuple[
                 Finding("J016", "warning", path, 0, f"blocked_by {target} was cancelled{hint}")
             )
     waiting = open_blockers(task, by_id)
+    known = [target for target in waiting if target in by_id]  # J012 reports a missing one
     if state == "blocked" and not waiting and "blocker" not in task:
-        message = "every blocked_by task is closed: decide whether it moves to pending"
+        message = (
+            "no blocked_by task is open any more: "
+            "move it to pending, or say what still blocks it in blocker"
+        )
         findings.append(Finding("J014", "warning", path, 0, message))
-    if state != "blocked" and waiting:
-        message = f"{state} but waits on open {', '.join(waiting)}; mark it blocked"
+    if state != "blocked" and known:
+        message = f"{state} but waits on open {', '.join(known)}; mark it blocked"
         findings.append(Finding("J015", "warning", path, 0, message))
     return tuple(findings)

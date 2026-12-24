@@ -1,7 +1,7 @@
 {
   "exit": 0,
   "stderr": "",
-  "stdout": "tadu close: closed t-00000000-0000-4000-8000-000000000201 as done -> todo/closed/t-00000000-0000-4000-8000-000000000201.json\n  t-00000000-0000-4000-8000-000000000202 'Review the export format': nothing blocks it now; decide whether it moves to pending\n",
+  "stdout": "tadu close: closed t-00000000-0000-4000-8000-000000000201 as done -> todo/closed/t-00000000-0000-4000-8000-000000000201.json\n  t-00000000-0000-4000-8000-000000000202 'Review the export format': nothing blocks it now\n",
   "tree": {
     "todo/archive/2025/t-00000000-0000-4000-8000-000000000206.json": "{\n  \"tadu\": 2,\n  \"id\": \"t-00000000-0000-4000-8000-000000000206\",\n  \"title\": \"Retire the old importer\",\n  \"state\": \"done\",\n  \"category\": \"core\",\n  \"type\": \"feature\",\n  \"priority\": \"normal\",\n  \"created\": \"2026-11-01\",\n  \"closed\": \"2025-01-05\",\n  \"result\": \"Removed.\",\n  \"evidence\": [\n    \"CI passes\"\n  ]\n}\n",
     "todo/closed/t-00000000-0000-4000-8000-000000000201.json": "{\n  \"tadu\": 2,\n  \"id\": \"t-00000000-0000-4000-8000-000000000201\",\n  \"title\": \"Draft the onboarding guide\",\n  \"state\": \"done\",\n  \"category\": \"core\",\n  \"type\": \"feature\",\n  \"priority\": \"high\",\n  \"labels\": [\n    \"docs\"\n  ],\n  \"created\": \"2026-11-01\",\n  \"closed\": \"2026-11-15\",\n  \"result\": \"Draft the onboarding guide\",\n  \"evidence\": [\n    \"E\"\n  ]\n}\n",

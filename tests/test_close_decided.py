@@ -57,7 +57,7 @@ def test_a_decision_closed_as_dropped_says_so_and_can_be_put_right(
     assert close(root, "--resolution", "Owner decided: split them.") == 0
     assert "this decision is now recorded as dropped" in capsys.readouterr().err
     assert close(root, "--decided", "Split them.") == 2
-    assert "is already cancelled; tadu reopen brings it back" in capsys.readouterr().err
+    assert "is cancelled; tadu reopen t-00000001" in capsys.readouterr().err
     assert main(["reopen", ID, "--root", str(root), "--reason", "It was decided.", "--write"]) == 0
     assert close(root, "--decided", "Split them.") == 0
 

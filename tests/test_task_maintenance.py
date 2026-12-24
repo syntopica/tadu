@@ -37,7 +37,7 @@ def test_archive_by_age_and_by_count_with_month_folders_only_when_busy(
     policy = {**CONFIG, "archive": {"after_days": 30, "keep_closed": 2}}
     root = task_backlog(tmp_path, [*quiet, *busy, *recent], policy)
     assert main(["archive", str(root)]) == 0
-    assert "33 move(s) (dry run: add --write)" in capsys.readouterr().out
+    assert "33 moves (dry run: add --write)" in capsys.readouterr().out
     assert len(files(root, "closed")) == 35
     assert main(["archive", str(root), "--write"]) == 0
     assert files(root, "closed") == [f"{sample_id(301)}.json", f"{sample_id(302)}.json"]
@@ -46,7 +46,7 @@ def test_archive_by_age_and_by_count_with_month_folders_only_when_busy(
     assert f"2025/01/{sample_id(100)}.json" in archived
     assert f"2999/{sample_id(300)}.json" in archived
     assert main(["archive", str(root)]) == 0
-    assert "0 move(s)" in capsys.readouterr().out
+    assert "0 moves" in capsys.readouterr().out
 
 
 def test_archive_regroups_a_year_that_became_busy(tmp_path: Path) -> None:
@@ -90,9 +90,9 @@ def test_archive_leaves_a_task_doctor_rejects_and_counts_as_doctor_does(
     tasks.append(sample_task(5, "done", closed="yesterday"))
     root = task_backlog(tmp_path, tasks, {**CONFIG, "archive": {"keep_closed": 2}})
     assert main(["doctor", str(root)]) == 1
-    assert "C006 2 task file(s) are due to move" in capsys.readouterr().out
+    assert "C006 2 closed tasks due to move" in capsys.readouterr().out
     assert main(["archive", str(root), "--write"]) == 0
-    assert "tadu archive: 2 move(s)" in capsys.readouterr().out
+    assert "tadu archive: 2 moves" in capsys.readouterr().out
     assert files(root, "closed") == [f"{sample_id(n)}.json" for n in (3, 4, 5)]
 
 
@@ -111,12 +111,12 @@ def test_fmt(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["fmt", str(root)]) == 0
     assert capsys.readouterr().out.splitlines() == [
         f"todo/open/{sample_id(1)}.json",
-        "tadu fmt: would rewrite 1 file(s) (dry run: add --write)",
+        "tadu fmt: would rewrite 1 file (dry run: add --write)",
     ]
     assert main(["fmt", str(root), "--write"]) == 0
     assert json.loads(messy.read_text()) == sample_task(1)
     assert main(["fmt", str(root)]) == 0
-    assert capsys.readouterr().out.endswith("tadu fmt: would rewrite 0 file(s)\n")
+    assert capsys.readouterr().out.endswith("tadu fmt: would rewrite 0 files\n")
     assert main(["fmt", str(tmp_path / "none")]) == 2
 
 

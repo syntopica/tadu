@@ -170,8 +170,7 @@ to the log with its proof:
 An item's **kind** says who can act on it: `task` (work you can do), `decision` (a choice a person
 must make), `waiting` (something someone else owes) or `later` (not now). An item without a kind
 is unclassified; tadu never guesses one. Three dates stay apart: `Due:` is the deadline,
-`Check on:` the day to look at the item again, `Not before:` the day before which it cannot
-start.
+`Check on:` the day to look at the item again, `Not before:` the first day it can start.
 
 Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queue:` and
 `Estimate:`. Format 2 tasks have category, type, milestone, relations (`blocked_by`, `parent`,
@@ -230,7 +229,7 @@ tadu mark --match "Accept charges over 10,000 EUR" --state blocked \
   --note 'Blocked on the decision "Raise the acquirer limit or split large charges".' --write
 ```
 
-`tadu inbox` shows the decision to the person; once it is closed, `tadu mark --state open`
+`tadu inbox` shows the decision to the person; once it is closed, `tadu mark --state pending`
 unblocks the task. `mark`, `claim` and `close` work the same on both formats, and take an item's
 key (`--id`) as well as text from its title. See [next, inbox, urgent](https://github.com/syntopica/tadu/blob/main/docs/commands.md#next-inbox-urgent).
 

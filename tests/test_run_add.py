@@ -64,6 +64,18 @@ def test_invalid_values_exit_two(
     assert capsys.readouterr().err == message
 
 
+def test_a_missing_repository_is_not_taken_for_a_todo_file(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "none"
+    assert (
+        main(["add", str(root), "--title", "Fix it", "--type", "bug", "--parent", "t-00000001"])
+        == 2
+    )
+    assert capsys.readouterr().err == f"tadu add: {root}: not a directory\n"
+    assert not root.exists()
+
+
 def test_missing_directory_and_backlog(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["add", str(tmp_path / "none"), "--title", "T"]) == 2
     assert capsys.readouterr().err == f"tadu add: {tmp_path / 'none'}: not a directory\n"

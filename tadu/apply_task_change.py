@@ -5,7 +5,9 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
+from tadu.held_task_ids import held_task_ids
 from tadu.resolve_task_ids import resolve_task_ids
+from tadu.task_change_refusal import task_change_refusal
 from tadu.task_command_error import TaskCommandError
 from tadu.task_field_kinds import (
     TASK_ID_KEYS,
@@ -13,7 +15,6 @@ from tadu.task_field_kinds import (
     TASK_LINE_KEYS,
     TASK_LIST_KEYS,
 )
-from tadu.task_key_refusal import task_key_refusal
 from tadu.task_strings import task_strings
 
 if TYPE_CHECKING:
@@ -33,7 +34,7 @@ def apply_task_change(task: dict[str, object], change: str, todo: Path) -> dict[
         msg = f"{change!r}: write key=value, key+=value, key-=value or key="
         raise TaskCommandError(msg)
     key, operation, value = match.groups()
-    refusal = task_key_refusal(key, value)
+    refusal = task_change_refusal(todo, task, key, value)
     if refusal:
         raise TaskCommandError(refusal)
     if key not in TASK_LIST_KEYS:
@@ -45,8 +46,9 @@ def apply_task_change(task: dict[str, object], change: str, todo: Path) -> dict[
         single = resolve_task_ids(todo, [value])[0] if key in TASK_ID_KEYS else value
         return {**task, key: int(single) if key == "estimate" and single.isdecimal() else single}
     parts = [value] if key in TASK_LINE_KEYS else [p.strip() for p in value.split(",") if p.strip()]
-    items = resolve_task_ids(todo, parts) if key in TASK_ID_LIST_KEYS else parts
     current = list(task_strings(task, key))
+    held = current if operation == "-=" else []
+    items = held_task_ids(todo, parts, held) if key in TASK_ID_LIST_KEYS else parts
     if operation == "+=":
         items = current + [item for item in items if key in TASK_LINE_KEYS or item not in current]
     elif operation == "-=":

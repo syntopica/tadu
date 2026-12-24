@@ -11,6 +11,7 @@ from task_backlog import task_backlog
 from tadu.cli import main
 
 ID = sample_id(1)
+SHORT = ID[:10]
 
 
 def reopen(root: Path, *options: str, reason: str = "Closed by mistake.") -> int:
@@ -31,7 +32,7 @@ def test_a_done_task_moves_back_and_keeps_its_proof_in_the_notes(
     closed = root / "todo" / "closed" / f"{ID}.json"
     assert reopen(root) == 0
     assert capsys.readouterr().out == (
-        f"tadu reopen: would reopen {ID} as pending -> todo/open/{ID}.json\n"
+        f"tadu reopen: would reopen {SHORT} as pending -> todo/open/{ID}.json\n"
         "(dry run: add --write)\n"
     )
     assert closed.exists()
@@ -85,8 +86,8 @@ def test_tasks_it_waits_on_or_that_wait_on_it_are_reported_and_left_alone(
     before = {p: p.read_text() for p in (root / "todo" / "open").iterdir()}
     assert reopen(root, "--write") == 0
     assert capsys.readouterr().out.splitlines()[1:] == [
-        f"  {sample_id(2)} 'Task 2' waits on this task but is pending: decide whether to block it",
-        f"  this task still waits on {sample_id(4)} 'Task 4': decide whether to block it",
+        "  t-00000002 'Task 2' waits on this task but is pending: decide whether to block it",
+        "  this task still waits on t-00000004 'Task 4': decide whether to block it",
     ]
     assert {p: p.read_text() for p in before} == before
 
@@ -94,7 +95,7 @@ def test_tasks_it_waits_on_or_that_wait_on_it_are_reported_and_left_alone(
 @pytest.mark.parametrize(
     ("state", "reason", "why"),
     [
-        ("in_progress", "Why.", f"{ID} is in_progress, not closed"),
+        ("in_progress", "Why.", f"{SHORT} is in_progress, not closed"),
         ("done", "  ", "--reason must not be blank"),
         ("done", "One.\nTwo.", "refused, the task would be invalid: notes"),
     ],

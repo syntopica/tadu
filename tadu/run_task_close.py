@@ -10,6 +10,7 @@ from tadu.closed_copy import closed_copy
 from tadu.closed_task import closed_task
 from tadu.finished_task import finished_task
 from tadu.save_task import save_task
+from tadu.short_task_id import short_task_id
 from tadu.task_backlog_dir import task_backlog_dir
 from tadu.task_command_error import TaskCommandError
 from tadu.task_to_change import task_to_change
@@ -37,6 +38,7 @@ def run_task_close(args: argparse.Namespace, day: date) -> int:
         report = waiting_report(todo, task)
         if args.write and recorded and not backlog_unchanged((recorded.path, recorded.text)):
             return 2
+        name = short_task_id(todo, str(task["id"]))
         where = save_task(todo, task, old, write=args.write)
     except TaskCommandError as error:
         print(f"tadu close: {error}", file=sys.stderr)
@@ -44,7 +46,7 @@ def run_task_close(args: argparse.Namespace, day: date) -> int:
     verb = "closed" if args.write else "would close"
     if recorded is not None:
         verb = f"{'finished' if args.write else 'would finish'} the stopped close of"
-    print(f"tadu close: {verb} {old.path.stem} as {task['state']} -> {where}")
+    print(f"tadu close: {verb} {name} as {task['state']} -> {where}")
     if task["state"] == "cancelled" and task.get("kind") == "decision":
         print(
             "tadu close: note: this decision is now recorded as dropped; if somebody made it, "

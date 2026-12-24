@@ -85,10 +85,13 @@ def test_a_full_id_without_children_lists_nothing(
     ("key", "message"),
     [
         ("t-0000", "t-0000: give a task id, or at least its first 10 characters"),
-        ("k-1234567890", "k-1234567890: give a task id"),
+        (
+            "k-1234567890",
+            "k-1234567890: a k- key names an item of a TODO.md backlog; give a task id",
+        ),
         ("t-99999999", "t-99999999: no such task"),
         ("elsewhere:t-00000001", "elsewhere:t-00000001: no such task"),
-        ("t-00000002", f"t-00000002 is ambiguous: {sample_id(2)}, {TWIN}"),
+        ("t-00000002", f"t-00000002: matches several tasks: {sample_id(2)}, {TWIN}"),
     ],
 )
 def test_a_key_that_names_no_one_task_is_refused(

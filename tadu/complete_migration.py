@@ -6,6 +6,7 @@ import sys
 from typing import TYPE_CHECKING
 
 from tadu.apply_completion import apply_completion
+from tadu.counted import counted
 from tadu.leftover_patterns import REPOSITORY_TEMPORARY
 from tadu.plan_completion import plan_completion
 from tadu.print_completion import print_completion
@@ -42,7 +43,7 @@ def complete_migration(
     verb = "" if write else "would "
     changes = len(plan.created) + len(plan.renamed) + len(plan.rewritten) + bool(plan.config)
     print(
-        f"tadu migrate: {verb}make {changes} change(s) from {source}"
+        f"tadu migrate: {verb}make {counted(changes, 'change')} from {source}"
         + (f"; {verb}remove {' and '.join(texts)}" if removed else "")
         + ("" if write else " (dry run: add --write)")
     )

@@ -103,7 +103,7 @@ def test_show_accepts_the_repository_qualified_key_list_prints(
     shown = json.loads(out(capsys, "show", f"shop:{sample_id(1)}", root, "--json")[0])
     assert shown["key"] == sample_id(1)
     assert main(["show", f"elsewhere:{sample_id(1)}", root]) == 1
-    assert f"no item elsewhere:{sample_id(1)}" in capsys.readouterr().err
+    assert f"elsewhere:{sample_id(1)}: no such item" in capsys.readouterr().err
 
 
 def test_show_refuses_an_ambiguous_or_unknown_prefix(
@@ -116,11 +116,11 @@ def test_show_refuses_an_ambiguous_or_unknown_prefix(
     root = str(task_backlog(tmp_path, twins))
     assert main(["show", "t-abcdef12", root]) == 1
     assert (
-        "is ambiguous: t-abcdef12-0000-4000-8000-000000000001, t-abcdef12"
+        "matches several items: t-abcdef12-0000-4000-8000-000000000001, t-abcdef12"
         in capsys.readouterr().err
     )
     assert main(["show", "t-9999", root]) == 1
-    assert "no item t-9999" in capsys.readouterr().err
+    assert "t-9999: no such item" in capsys.readouterr().err
     assert out(capsys, "list", root)[0].startswith(
         f"{tmp_path.name}:t-abcdef12-0000-4000-8000-000000000001 "
     )

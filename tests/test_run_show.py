@@ -36,7 +36,7 @@ def test_json(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_unknown_key(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["show", "nope", str(repo(tmp_path))]) == 1
-    assert capsys.readouterr().err == "tadu show: no item nope\n"
+    assert capsys.readouterr().err == "tadu show: nope: no such item\n"
 
 
 def test_duplicate_keys_show_first(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

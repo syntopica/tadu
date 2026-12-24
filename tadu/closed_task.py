@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.closed_task_refusal import closed_task_refusal
 from tadu.decided_keys import decided_keys
 from tadu.refuse_close_options import refuse_close_options
 from tadu.resolve_task_ids import resolve_task_ids
@@ -27,8 +28,7 @@ def closed_task(
     --superseded-by as cancelled with that link and a resolution naming the task kept.
     """
     if task_str(task, "state") not in OPEN_TASK_STATES:
-        msg = f"{task['id']} is already {task['state']}; tadu reopen brings it back"
-        raise TaskCommandError(msg)
+        raise TaskCommandError(closed_task_refusal(todo, task))
     refuse_close_options(args)
     closed = {**task, "closed": day.isoformat()}
     for link, said in (("duplicate_of", "Duplicate of"), ("superseded_by", "Superseded by")):

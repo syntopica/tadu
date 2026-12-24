@@ -2,12 +2,12 @@
 
 from __future__ import annotations
 
-import os
 import uuid
 from typing import TYPE_CHECKING
 
 from tadu.list_values import list_values
 from tadu.resolve_task_ids import resolve_task_ids
+from tadu.task_creator import task_creator
 from tadu.task_defaults import UNKNOWN_CATEGORY, UNKNOWN_PRIORITY, UNKNOWN_TYPE
 from tadu.task_format_version import TASK_FORMAT_VERSION
 from tadu.unique_in_order import unique_in_order
@@ -43,7 +43,7 @@ def new_task(args: argparse.Namespace, today: date, todo: Path) -> dict[str, obj
         "labels": unique_in_order(list_values(args.labels)),
         "milestone": args.milestone,
         "created": today.isoformat(),
-        "created_by": args.created_by or os.environ.get("TADU_ACTOR"),
+        "created_by": task_creator(args.created_by),
         "due": args.due,
         "defer_until": args.defer_until or args.not_before,
         "check_on": args.check_on,

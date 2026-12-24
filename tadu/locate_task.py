@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.read_named_task import read_named_task
+from tadu.short_task_id import short_task_id
 from tadu.task_command_error import TaskCommandError
 from tadu.task_paths import task_paths
 from tadu.todo_layout import CLOSED_DIR
@@ -31,5 +32,6 @@ def locate_task(todo: Path, key: str, *, open_when_split: bool = False) -> TaskF
         return file
     advice = two_copies_advice(file, read_named_task(others[0]), todo)
     where = ", ".join(path.relative_to(todo).as_posix() for path in (first, *others))
-    msg = f"{first.stem}: {advice or f'ambiguous: {where}'}"  # path-name: the stem is the task id
+    name = short_task_id(todo, first.stem)  # path-name: the file stem is the task id
+    msg = f"{name}: {advice or f'in several files: {where}; keep one'}"
     raise TaskCommandError(msg)

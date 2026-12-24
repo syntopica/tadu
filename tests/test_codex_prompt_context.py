@@ -12,7 +12,7 @@ def test_finds_a_backlog_above_the_current_directory(tmp_path: Path) -> None:
     nested.mkdir()
     context = codex_prompt_context({"cwd": str(nested), "prompt": "review pending tasks"})
     assert context is not None
-    assert "Open: 1 items." in context
+    assert "Open: 1 item." in context
 
 
 def test_unreadable_tasks_are_not_reported_as_a_complete_inventory(tmp_path: Path) -> None:

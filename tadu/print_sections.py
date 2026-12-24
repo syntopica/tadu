@@ -13,8 +13,11 @@ if TYPE_CHECKING:
     from tadu.card import Card
 
 
-def print_sections(found: list[tuple[str, Card]], *, as_json: bool) -> None:
-    """Sections in their fixed order, cards in the order given; JSON adds a `section` key."""
+def print_sections(found: list[tuple[str, Card]], keys: dict[str, str], *, as_json: bool) -> None:
+    """Sections in their fixed order, cards in the order given; JSON adds a `section` key.
+
+    `keys` gives the short form of each card's key (see short_keys).
+    """
     first = True
     for section, title in SECTION_TITLES.items():
         cards = [card for name, card in found if name == section]
@@ -27,4 +30,4 @@ def print_sections(found: list[tuple[str, Card]], *, as_json: bool) -> None:
         print(("" if first else "\n") + title)
         first = False
         for card in cards:
-            print(format_card_line(card))
+            print(format_card_line(card, keys[card.item.key]))

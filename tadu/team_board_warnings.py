@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.behind_a_proxy import behind_a_proxy
+from tadu.counted import counted
 from tadu.github_repository import github_repository
 from tadu.load_workspace import load_workspace
 from tadu.loopback_hosts import LOOPBACK_HOSTS
@@ -43,7 +44,7 @@ def team_board_warnings(
         warnings.append(github.sessions.problem)
     if github.sessions.shortened:
         warnings.append(
-            f"{github.sessions.shortened} saved session(s) had longer to last than "
+            f"{counted(github.sessions.shortened, 'saved session')} had longer to last than "
             "--idle-timeout and ended; they sign in again"
         )
     if args.allow != "read":

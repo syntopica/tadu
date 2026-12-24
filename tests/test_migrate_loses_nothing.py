@@ -109,8 +109,8 @@ def test_loose_text_in_todo_md_becomes_pending_tasks_and_is_listed(
     assert main(["migrate", str(tmp_path)]) == 0
     assert capsys.readouterr().out.splitlines()[1:5] == [
         (
-            "tadu migrate: 3 block(s) of TODO.md outside its items become pending tasks to "
-            "triage, each holding its text whole in its notes:"
+            "tadu migrate: outside its items, TODO.md holds 3 blocks of text; each becomes a "
+            "pending task to triage with the text whole in its notes:"
         ),
         "  TODO.md:7: ### A subsection",
         "  TODO.md:12: Trailing prose after the item, at top level.",
@@ -126,7 +126,7 @@ def test_a_long_report_is_cut(tmp_path: Path, capsys: pytest.CaptureFixture[str]
     (tmp_path / "TODO.md").write_text(f"# TODO\n\n## Area\n\n- [ ] One.\n\n{lines}")
     assert main(["migrate", str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "25 block(s) of TODO.md outside its items" in out
+    assert "outside its items, TODO.md holds 25 blocks of text" in out
     assert "  ... and 5 more\n" in out
 
 
@@ -138,8 +138,8 @@ def test_the_log_blocks_that_become_closed_tasks_are_listed_first(
     assert main(["migrate", str(tmp_path)]) == 0
     assert capsys.readouterr().out.splitlines()[1:5] == [
         (
-            "tadu migrate: 3 block(s) of TODO_LOG.md outside its dated entries become closed "
-            "tasks, each holding its text whole in its notes:"
+            "tadu migrate: outside its dated entries, TODO_LOG.md holds 3 blocks of text; each "
+            "becomes a closed task with the text whole in its notes:"
         ),
         "  TODO_LOG.md:11: ### 2025-05 Legacy migration of the billing module",
         "  TODO_LOG.md:20: A loose note after the entry.",
@@ -147,7 +147,7 @@ def test_the_log_blocks_that_become_closed_tasks_are_listed_first(
     ]
     (tmp_path / "TODO_LOG.md").write_text("# TODO Log\n")
     assert main(["migrate", str(tmp_path)]) == 0
-    assert "block(s) of TODO_LOG.md" not in capsys.readouterr().out
+    assert "outside its dated entries" not in capsys.readouterr().out
 
 
 def test_the_headers_are_kept_in_tadu_json(

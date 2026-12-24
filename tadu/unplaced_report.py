@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.counted import counted
 from tadu.log_runs import log_runs
 from tadu.read_text_exact import read_text_exact
 
@@ -20,8 +21,8 @@ def unplaced_report(root: Path) -> str:
         return ""
     found = [f"  TODO.md:{first + 1}: {lines[0].strip()}" for first, lines, _ in runs]
     head = (
-        f"tadu migrate: {len(runs)} block(s) of TODO.md outside its items become pending "
-        "tasks to triage, each holding its text whole in its notes:"
+        f"tadu migrate: outside its items, TODO.md holds {counted(len(runs), 'block')} of text; "
+        "each becomes a pending task to triage with the text whole in its notes:"
     )
     more = [f"  ... and {len(found) - SHOWN} more"] if len(found) > SHOWN else []
     return "".join(f"{line}\n" for line in (head, *found[:SHOWN], *more))

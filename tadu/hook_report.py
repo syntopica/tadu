@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.counted import counted
 from tadu.format_finding import format_finding
 from tadu.root_findings import root_findings
 
@@ -19,7 +20,7 @@ def hook_report(root: Path, limit: int) -> str | None:
     lines = [format_finding(finding, as_json=False) for finding in errors[:limit]]
     more = [f"... and {len(errors) - limit} more"] if len(errors) > limit else []
     head = (
-        f"tadu doctor {root} reports {len(errors)} error(s) after this change. If the paired "
+        f"tadu doctor {root} reports {counted(len(errors), 'error')} after this change. If the paired "
         "backlog edit is still to come, recheck after it; otherwise fix them "
         "before committing (`tadu close` moves an item and writes its log entry):"
     )

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.read_named_task import read_named_task
+from tadu.short_task_id import short_task_id
 from tadu.stopped_reopen_reason import stopped_reopen_reason
 from tadu.task_command_error import TaskCommandError
 from tadu.todo_layout import CLOSED_DIR, OPEN_DIR
@@ -30,6 +31,6 @@ def closed_copy(todo: Path, opened: TaskFile) -> TaskFile | None:
     closed = read_named_task(path)
     if stopped_reopen_reason(opened.task, closed.task) is not None:
         # path-name: the file stem is the task id
-        msg = f"{path.stem}: {two_copies_advice(opened, closed, todo)}"
+        msg = f"{short_task_id(todo, path.stem)}: {two_copies_advice(opened, closed, todo)}"
         raise TaskCommandError(msg)
     return closed

@@ -11,6 +11,7 @@ from tadu.reopen_report import reopen_report
 from tadu.reopen_source import reopen_source
 from tadu.reopened_task import reopened_task
 from tadu.save_task import save_task
+from tadu.short_task_id import short_task_id
 from tadu.task_backlog_dir import task_backlog_dir
 from tadu.task_command_error import TaskCommandError
 
@@ -40,6 +41,7 @@ def run_reopen(args: argparse.Namespace, today: date) -> int:
         todo = task_backlog_dir(args.path)
         closed, opened = reopen_source(todo, args.id, reason)
         task = opened.task if opened else reopened_task(closed.task, reason, today.isoformat())
+        name = short_task_id(todo, str(task["id"]))
         where = save_task(todo, task, closed, write=args.write)
         report = reopen_report(todo, task)
     except TaskCommandError as error:
@@ -48,7 +50,7 @@ def run_reopen(args: argparse.Namespace, today: date) -> int:
     verb = "reopened" if args.write else "would reopen"
     if opened:
         verb = f"{'finished' if args.write else 'would finish'} the stopped reopen of"
-    print("\n".join((f"tadu reopen: {verb} {closed.path.stem} as pending -> {where}", *report)))
+    print("\n".join((f"tadu reopen: {verb} {name} as pending -> {where}", *report)))
     if not args.write:
         print("(dry run: add --write)")
     return 0

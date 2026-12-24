@@ -38,11 +38,14 @@ def run_task_change(command: str, args: argparse.Namespace, changes: list[str], 
             for key in {*before, *after}
             if (key in before, before.get(key)) != (key in after, after.get(key))
         )
-        where = save_task(todo, task, old, write=args.write)
+        where = save_task(todo, task, old, write=args.write and bool(changed))
     except TaskCommandError as error:
         print(f"tadu {command}: {error}", file=sys.stderr)
         return 2
+    if not changed:
+        print(f"tadu {command}: {where}: nothing to change")
+        return 0
     verb = "wrote" if args.write else "would write"
     note = "" if args.write else " (dry run: add --write)"
-    print(f"tadu {command}: {verb} {where}: {', '.join(changed) or 'no change'}{note}")
+    print(f"tadu {command}: {verb} {where}: {', '.join(changed)}{note}")
     return 0

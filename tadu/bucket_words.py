@@ -12,6 +12,6 @@ BUCKET_WORDS = {
     "parent": "under a deferred parent",
     "kept": "kept for later",
     "idle": "waiting with no follow-up due",
-    "date": "not before a later date",
+    "date": "deferred to a later day",
     "others": "assigned to others",
 }

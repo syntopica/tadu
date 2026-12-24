@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.short_task_id import short_task_id
 from tadu.stopped_reopen_reason import stopped_reopen_reason
 from tadu.todo_layout import CLOSED_DIR, OPEN_DIR
 
@@ -17,7 +18,7 @@ def two_copies_advice(opened: TaskFile, closed: TaskFile, todo: Path) -> str | N
     """Which stopped command leaves these two files, and how to finish it; None when none does."""
     if opened.path.parent != todo / OPEN_DIR:
         return None
-    task_id = closed.path.stem  # path-name: the file stem is the task id
+    task_id = short_task_id(todo, closed.path.stem)  # path-name: the file stem is the task id
     if stopped_reopen_reason(opened.task, closed.task) is not None:
         folder = closed.path.parent.relative_to(todo).as_posix()
         return (

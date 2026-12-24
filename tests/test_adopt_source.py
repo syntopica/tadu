@@ -50,7 +50,7 @@ def test_a_task_that_cannot_be_linked(tmp_path: Path, capsys: pytest.CaptureFixt
     work = source_workspace(tmp_path, {"a": ITEM})
     work.push_task("shop", sample_task(1, "done"))
     (work.repositories["shop"] / "todo" / "open").mkdir(exist_ok=True)
-    for task, said in ((sample_id(1), "is closed"), (sample_id(9), "no such task")):
+    for task, said in ((sample_id(1), "is done"), (sample_id(9), "no such task")):
         assert said in refused(work, adopt_argv(work, task=task), capsys)
     stray = work.repositories["shop"] / "todo" / "open" / f"{sample_id(2)}.json"
     stray.write_text(canonical_task_text(sample_task(2, "done")))

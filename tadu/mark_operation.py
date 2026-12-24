@@ -17,7 +17,9 @@ MARK_OPERATION = Operation(
     (
         ITEM_ID,
         ITEM_MATCH,
-        Param("state", "choice", "new state", tuple(MARK_STATES)),
+        Param(
+            "state", "choice", "new state (open is the older name of pending)", tuple(MARK_STATES)
+        ),
         Param("kind", "choice", "set the kind (TODO.md: Kind:)", KINDS),
         Param("priority", "choice", "set the priority", PRIORITIES),
         Param(
@@ -53,6 +55,6 @@ MARK_OPERATION = Operation(
     ),
     access="write",
     describe="Set one open item's state: `blocked` with a note naming the blocker (for a "
-    "task under todo/ that waits on another item, `set` its `blocked_by` instead), `open` once it is unblocked, or `in_progress`. Also sets or "
+    "task under todo/ that waits on another item, `set` its `blocked_by` instead), `pending` once it is unblocked, or `in_progress`. Also sets or "
     "changes its fields, such as priority or assignees, without editing the files.",
 )

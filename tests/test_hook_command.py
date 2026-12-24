@@ -39,4 +39,4 @@ def test_cli_dispatches_the_codex_adapter(
     payload = f'{{"cwd": "{tmp_path}", "prompt": "revisa las tareas pendientes"}}'
     stdin(monkeypatch, payload.encode())
     assert main(["hook", "codex"]) == 0
-    assert "Open: 1 items." in capsys.readouterr().out
+    assert "Open: 1 item." in capsys.readouterr().out

@@ -8,7 +8,7 @@ from tadu.finding import Finding
 from tadu.relative_posix import relative_posix
 from tadu.task_states import OPEN_TASK_STATES
 from tadu.task_str import task_str
-from tadu.todo_layout import ARCHIVE_DIR, OPEN_DIR
+from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR, TODO_DIR
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -17,19 +17,19 @@ if TYPE_CHECKING:
 
 
 def task_location_finding(file: TaskFile, todo: Path) -> Finding | None:
-    """A J006 error for a task outside the folder its state calls for; None when it is in place.
+    """A J006 error for a task outside the folders its state allows; None when it is in place.
 
-    An open task belongs in open/; a closed one in closed/, or in archive/ under the year (or
-    year and month) of its closed date.
+    An open task belongs directly in open/; a closed one in closed/, or in archive/ under the
+    year (or year and month) of its closed date.
     """
     state = task_str(file.task, "state")
-    parts = tuple(relative_posix(file.path, todo).split("/"))
+    folder = "/".join(relative_posix(file.path, todo).split("/")[:-1])
     closed = task_str(file.task, "closed") or ""
-    message = None
-    if state in OPEN_TASK_STATES and parts[0] != OPEN_DIR:
-        message = f"{state} task outside {OPEN_DIR}/"
-    elif state not in OPEN_TASK_STATES and parts[0] == OPEN_DIR:
-        message = f"{state} task still in {OPEN_DIR}/"
-    elif parts[0] == ARCHIVE_DIR and parts[1:-1] not in ((closed[:4],), (closed[:4], closed[5:7])):
-        message = f"archived under {'/'.join(parts[1:-1])} but closed {closed}"
-    return None if message is None else Finding("J006", "error", str(file.path), 0, message)
+    year = f"{ARCHIVE_DIR}/{closed[:4]}"
+    is_open = state in OPEN_TASK_STATES
+    allowed = [OPEN_DIR] if is_open else [CLOSED_DIR, year, f"{year}/{closed[5:7]}"]
+    if folder in allowed:
+        return None
+    places = " or ".join(f"{place}/" for place in allowed[:2])
+    message = f"{state} task in {folder or TODO_DIR}/; it belongs in {places}"
+    return Finding("J006", "error", str(file.path), 0, message)

@@ -5,7 +5,10 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.claim_refusal import claim_refusal
+from tadu.closed_task_refusal import closed_task_refusal
+from tadu.short_task_id import short_task_id
 from tadu.task_command_error import TaskCommandError
+from tadu.task_states import OPEN_TASK_STATES
 from tadu.task_strings import task_strings
 
 if TYPE_CHECKING:
@@ -24,9 +27,13 @@ def claimed_task(
     TaskCommandError when it may not be claimed; --force only overrides someone else's claim,
     never a blocked, deferred or closed task. With --force the claimer replaces the assignees.
     """
+    if old.task.get("state") not in OPEN_TASK_STATES:
+        raise TaskCommandError(closed_task_refusal(todo, old.task))
     refusal = claim_refusal(todo, old.task, args, today)
     if refusal:
-        msg = f"{old.path.stem}: {refusal}"
+        msg = (
+            f"{short_task_id(todo, old.path.stem)}: {refusal}"  # path-name: the stem is the task id
+        )
         raise TaskCommandError(msg)
     current = task_strings(old.task, "assignees")
     # keys: dict.fromkeys only removes duplicate person ids from a list

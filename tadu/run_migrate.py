@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.canonical_task_text import canonical_task_text
+from tadu.counted import counted
 from tadu.format_1_header import format_1_header
 from tadu.fresh_todo_config_text import fresh_todo_config_text
 from tadu.leftover_patterns import MIGRATION_STAGING
@@ -43,10 +44,10 @@ def run_migrate(args: argparse.Namespace) -> int:
         return 2
     tasks, categories = migration_tasks(root)
     opened = sum(1 for task in tasks if task["state"] in OPEN_TASK_STATES)
+    closed = counted(len(tasks) - opened, "closed task")
+    named = counted(len(categories), "category", "categories")
     verb = "wrote" if args.write else "would write"
-    print(
-        f"tadu migrate: {verb} {opened} open and {len(tasks) - opened} closed tasks, {len(categories)} categories"
-    )
+    print(f"tadu migrate: {verb} {opened} open and {closed}, {named}")
     print(unplaced_report(root), end="")
     print(legacy_report(root), end="")
     for task in tasks:

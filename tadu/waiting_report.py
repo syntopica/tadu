@@ -5,9 +5,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.load_task_files import load_task_files
+from tadu.short_task_ids import short_task_ids
 from tadu.task_str import task_str
 from tadu.task_strings import task_strings
 from tadu.todo_layout import OPEN_DIR
+from tadu.waiting_outcome import waiting_outcome
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -21,25 +23,12 @@ def waiting_report(todo: Path, closed: dict[str, object]) -> tuple[str, ...]:
     files, _ = load_task_files(todo, (OPEN_DIR,))
     own = task_str(closed, "id")
     open_ids = {task_str(file.task, "id") for file in files} - {own}
+    waiting = [file for file in files if own in task_strings(file.task, "blocked_by")]
+    short = short_task_ids(todo) if waiting else {}
     lines: list[str] = []
-    for file in files:
-        task = file.task
-        if own not in task_strings(task, "blocked_by"):
-            continue
-        name = f"{file.path.stem} {task_str(task, 'title')!r}"
-        still = [target for target in task_strings(task, "blocked_by") if target in open_ids]
-        if closed.get("state") == "cancelled":
-            kept = task_str(closed, "duplicate_of") or task_str(closed, "superseded_by")
-            hint = f" (block on {kept} instead?)" if kept else ""
-            lines.append(
-                f"  {name} waited on this task, which is cancelled, not done: review it{hint}"
-            )
-        elif still:
-            lines.append(f"  {name} still waits on {', '.join(still)}")
-        elif task_str(task, "blocker"):
-            lines.append(
-                f"  {name}: no task blocks it any more, but it is still blocked by: {task_str(task, 'blocker')}"
-            )
-        else:
-            lines.append(f"  {name}: nothing blocks it now; decide whether it moves to pending")
+    for file in waiting:
+        still = [t for t in task_strings(file.task, "blocked_by") if t in open_ids]
+        name = short[file.path.stem]  # path-name: the file stem is the task id
+        after = waiting_outcome(file.task, closed, still, short)
+        lines.append(f"  {name} {task_str(file.task, 'title')!r}{after}")
     return tuple(lines)

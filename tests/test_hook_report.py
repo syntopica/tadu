@@ -13,7 +13,7 @@ def test_clean_backlog_is_silent(tmp_path: Path) -> None:
 def test_errors_are_listed_and_capped(tmp_path: Path) -> None:
     (tmp_path / "TODO.md").write_text("- [x] a\n- [x] b\n- [x] c\n")
     report = str(hook_report(tmp_path, 2))
-    assert "reports 3 error(s)" in report
+    assert "reports 3 errors" in report
     assert "T003" in report
     assert report.endswith("... and 1 more")
 

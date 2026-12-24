@@ -17,5 +17,5 @@ def task_add_refusal(args: argparse.Namespace) -> str | None:
     if args.no_id:
         return "--no-id: every task of a task backlog has an id"
     if args.not_before and args.defer_until and args.not_before != args.defer_until:
-        return "--not-before and --defer-until are the same day here; give one"
+        return "--not-before and --defer-until set the same key and differ; give one"
     return None

@@ -215,7 +215,7 @@ a cycle.
 | `tadu migrate` | converts `TODO.md`, `TODO_LOG.md` and the log's archived years (`docs/todo-log/YYYY.md`) into task files, then removes them (git keeps their history); run beside a task backlog with them still there, it completes the migration and removes them; `--recover` brings back, from that history, what an older tadu's migrate lost |
 | `tadu add --title T --category C --type Y --priority P` | shows similar open and closed tasks first, then writes `open/<id>.json` with `created` and, when `--created-by` or `$TADU_ACTOR` names the actor, `created_by`; `--kind K` and `--check-on D` set `kind` and `check_on`, `--not-before D` sets `defer_until`, and an option the task cannot hold is refused |
 | `tadu set ID key=value ...` | changes fields; `key+=v` and `key-=v` for lists, `key=` to remove; moving to `in_progress` sets `started` once |
-| `tadu mark (--id ID \| --match TEXT) ...` | changes an open task as `set` does, with the options format 1 has; `--state open` is `pending`, and `--state blocked` takes `--note` as the `blocker` |
+| `tadu mark (--id ID \| --match TEXT) ...` | changes an open task as `set` does, with the options format 1 has; `--state open` is an older name of `pending`, and `--state blocked` takes `--note` as the `blocker` |
 | `tadu claim ID --as WHO` | sets the assignee, `in_progress` and `started` at once; refused for a blocked, deferred or closed task, or one someone else has in progress (`--force` takes it over) |
 | `tadu close --id ID --evidence E` | appends `closed`, `result` (default: the title) and `evidence`, moves the file to `closed/`, reports the tasks that waited on it; `--resolution R`, `--duplicate-of ID` or `--superseded-by ID` cancel instead. Run again on a task a stopped close left in `open/` and `closed/`, it finishes that close: the closed file is kept and gains only new evidence. `--decided ANSWER` closes a task of kind `decision` as done: the answer is its `result` |
 | `tadu reopen ID --reason WHY` | brings a done or cancelled task back to `open/` as `pending`; its `closed`, `result`, `evidence`, `resolution`, `superseded_by` and `duplicate_of` move to the end of its `notes`, after the day and the reason. Run again on a task a stopped reopen left in two folders, it finishes that reopen |
@@ -264,7 +264,7 @@ TODO and log checks do not apply.
 | J011 | warning | an unknown key (kept; probably a typo) |
 | J012 | error | a relation points to a task that does not exist |
 | J013 | error | a `blocked_by` cycle |
-| J014 | warning | blocked, but every `blocked_by` task is closed and no `blocker` is set |
+| J014 | warning | blocked, but no `blocked_by` task is open any more and no `blocker` is set |
 | J015 | warning | pending or in progress while a `blocked_by` task is still open |
 | J016 | warning | a `blocked_by` task was cancelled (block on its replacement when it has one) |
 | J017 | warning | a line looks like a secret (private key, cloud or API key, token, password in a URL, credential assignment); the value is never shown |

@@ -12,6 +12,7 @@ from tadu.format_card_line import format_card_line
 from tadu.next_cards import next_cards
 from tadu.next_summary import next_summary
 from tadu.print_problems import print_problems
+from tadu.short_keys import short_keys
 from tadu.workspace_error import WorkspaceError
 
 if TYPE_CHECKING:
@@ -27,9 +28,12 @@ def run_next(args: argparse.Namespace, today: date) -> int:
         print(f"tadu next: {error}", file=sys.stderr)
         return 2
     chosen = next_cards(cards, person, today)
+    keys = short_keys(tuple(card.item.key for card in cards))
     for card in chosen:
         print(
-            json.dumps(card_json(card), ensure_ascii=False) if args.json else format_card_line(card)
+            json.dumps(card_json(card), ensure_ascii=False)
+            if args.json
+            else format_card_line(card, keys[card.item.key])
         )
     summary = next_summary(cards, chosen, person, today)
     if summary:

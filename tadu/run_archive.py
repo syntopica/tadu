@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from tadu.apply_archive_moves import apply_archive_moves
 from tadu.archive_moves import archive_moves
 from tadu.archive_policy_problems import archive_policy_problems
+from tadu.counted import counted
 from tadu.read_todo_config import read_todo_config
 from tadu.task_backlog_dir import task_backlog_dir
 from tadu.task_command_error import TaskCommandError
@@ -42,7 +43,10 @@ def run_archive(args: argparse.Namespace, today: date) -> int:
     moves = archive_moves(valid_task_files(todo), todo, policy, today)
     for source, target in moves:
         print(f"{source.relative_to(todo).as_posix()} -> {target.relative_to(todo).as_posix()}")
-    print(f"tadu archive: {len(moves)} move(s)" + ("" if args.write else " (dry run: add --write)"))
+    print(
+        f"tadu archive: {counted(len(moves), 'move')}"
+        + ("" if args.write else " (dry run: add --write)")
+    )
     if args.write:
         apply_archive_moves(todo, moves)
     return 0

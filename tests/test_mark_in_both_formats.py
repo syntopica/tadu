@@ -63,7 +63,7 @@ def test_mark_refuses_what_a_task_cannot_take(
     root = task_backlog(tmp_path, [sample_task(1), sample_task(2, "done")])
     done = sample_id(2)
     assert main(["mark", str(root), "--id", done, "--priority", "high"]) == 2
-    assert f"tadu mark: {done} is closed" in capsys.readouterr().err
+    assert f"tadu mark: {done[:10]} is done; tadu reopen" in capsys.readouterr().err
 
 
 def test_todo_md_items_by_their_key(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

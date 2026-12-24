@@ -45,7 +45,7 @@ def test_a_task_backlog(tmp_path: Path, capsys: Capture) -> None:
     assert "free" in out
     assert (
         "1 to decide, 1 waiting on another task, 3 under a deferred parent, 1 kept for later, "
-        "1 waiting with no follow-up due, 1 not before a later date (`tadu inbox`" in err
+        "1 waiting with no follow-up due, 1 deferred to a later day (`tadu inbox`" in err
     )
 
 

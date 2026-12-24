@@ -37,7 +37,7 @@ def test_kind_check_on_and_the_format_1_spellings_are_kept(
         (["--no-id"], "a task backlog takes no --no-id"),
         (
             ["--not-before", "2026-01-01", "--defer-until", "2026-02-01"],
-            "--not-before and --defer-until are the same day here; give one",
+            "--not-before and --defer-until set the same key and differ; give one",
         ),
         (["--check-on", "tomorrow"], "refused, the task would be invalid: check_on must be a"),
     ],

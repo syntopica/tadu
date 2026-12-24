@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.add_command import add_command
@@ -25,7 +26,11 @@ def dispatch_add(args: argparse.Namespace, today: date) -> int:
     written under the backlog's lock.
     """
     format_ = backlog_format(args.path)
-    refusal = format_refusal(OPERATIONS["add"], args, format_)
+    refusal = (
+        format_refusal(OPERATIONS["add"], args, format_)
+        if Path(args.path).is_dir()
+        else f"{args.path}: not a directory"
+    )
     if refusal is not None:
         print(f"tadu add: {refusal}", file=sys.stderr)
         return 2

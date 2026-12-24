@@ -96,9 +96,24 @@
   pattern that can match another task.
 - The MCP instructions and docs/agents.md tell an agent to add a decision to the `blocked_by` of the
   task it holds up, as the rule block and `prime` do, so that closing the decision reports the task.
+- `tadu set ID "related-=<id>"` removes the id of a task that no longer exists, which `doctor` reports
+  as J012 and which no command could take out.
+- `tadu add` on a path that is not a directory says so, whatever its options. Before, an option only a
+  task backlog takes was refused as if the missing path held a `TODO.md`.
+- `tadu set` with nothing to change says `nothing to change` and leaves the file alone.
+- `doctor` no longer asks to block a task on a `blocked_by` task that does not exist (J015 beside
+  J012), and J006 for a year with mixed folders names the missing archive policy when there is none.
 
 ### Changed
 
+- `next`, `inbox`, `urgent`, `prime` and the messages of `set`, `mark`, `claim`, `close` and `reopen`
+  print the shortest unique prefix of a task id (10 characters or more), as `list` and
+  `ready` already did; every command takes it back. `--json` and file paths keep the full id.
+- Refusals and findings name the next step: `claim`, `set`, `mark` and `close` on a closed task give the
+  `tadu reopen` command, the report of `close` gives the `tadu set` command that unblocks a task,
+  `set` in a `TODO.md` repository names `tadu mark`, and a bad `$TADU_ACTOR` is named. Counts agree
+  with their noun (`1 file`, not `1 file(s)`). Scripts that match the old wording need a look.
+- `tadu mark --state` takes `pending`, the word the task files use; `open` stays as its older name.
 - `tadu mark --kind` and `--check-on` also work on a task backlog, which refused them.
 - `tadu close` refuses `--result` with `--resolution`, `--duplicate-of` or `--superseded-by` in
   format 2, where it dropped the text without a word: a cancelled task has no result.

@@ -33,8 +33,11 @@ def test_claims_an_item_in_progress(tmp_path: Path, capsys: pytest.CaptureFixtur
 @pytest.mark.parametrize(
     ("item", "reason"),
     [
-        (("!", ""), "it is blocked"),
-        ((" ", "\n  Not before: 2999-01-01\n"), "it is deferred until 2999-01-01"),
+        (("!", ""), "it is blocked; mark it pending once that is solved"),
+        (
+            (" ", "\n  Not before: 2999-01-01\n"),
+            "it is deferred until 2999-01-01; change that day to start it now",
+        ),
         (("~", "\n  Assignees: bo\n"), "it is in progress by bo (use --force to take it over)"),
     ],
 )

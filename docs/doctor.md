@@ -328,7 +328,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | J003 | error | a task is invalid (missing key, bad value, or a rule of its state) |
 | J004 | warning | a task file is not in canonical form; `tadu fmt` rewrites it |
 | J005 | error | a task file's name differs from its id |
-| J006 | error | a task is in the wrong folder for its state, or its archive year or month is wrong |
+| J006 | error | a task is in the wrong folder for its state, or its archive year or month is wrong (the message names the right one) |
 | J007 | error | two task files have the same id; in `open/` and `closed/`, a close or a reopen stopped halfway: the message says which to run again |
 | J008 | warning | a category is not declared in `tadu.json` |
 | J009 | warning | a type is not declared in `tadu.json` |

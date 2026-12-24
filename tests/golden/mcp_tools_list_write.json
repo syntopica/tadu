@@ -760,7 +760,7 @@
           "openWorldHint": false,
           "readOnlyHint": false
         },
-        "description": "Set one open item's state: `blocked` with a note naming the blocker (for a task under todo/ that waits on another item, `set` its `blocked_by` instead), `open` once it is unblocked, or `in_progress`. Also sets or changes its fields, such as priority or assignees, without editing the files.",
+        "description": "Set one open item's state: `blocked` with a note naming the blocker (for a task under todo/ that waits on another item, `set` its `blocked_by` instead), `pending` once it is unblocked, or `in_progress`. Also sets or changes its fields, such as priority or assignees, without editing the files.",
         "inputSchema": {
           "additionalProperties": false,
           "properties": {
@@ -844,11 +844,12 @@
               "type": "string"
             },
             "state": {
-              "description": "new state",
+              "description": "new state (open is the older name of pending)",
               "enum": [
-                "open",
+                "pending",
                 "in_progress",
-                "blocked"
+                "blocked",
+                "open"
               ],
               "type": "string"
             }

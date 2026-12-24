@@ -55,7 +55,7 @@ def test_a_migration_this_tadu_stopped_only_loses_its_files(
         shutil.copy(FIXTURE / name, tmp_path / name)
     capsys.readouterr()
     assert main(["migrate", str(tmp_path), "--write"]) == 0
-    assert "make 0 change(s)" in capsys.readouterr().out
+    assert "make 0 changes" in capsys.readouterr().out
     assert {path: path.read_text() for path in (tmp_path / "todo").rglob("*.json")} == before
     assert not (tmp_path / "TODO.md").exists()
 

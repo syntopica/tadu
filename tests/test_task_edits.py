@@ -131,7 +131,7 @@ def test_set(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
         ("priority", "write key=value, key+=value, key-=value or key="),
         ("started=2026-01-01", "started: set by tadu itself"),
         ("colour=red", "colour: not a task key"),
-        ("state=done", "state: use tadu close to close a task"),
+        ("state=done", "state: set cannot close a task; use tadu close --id ID"),
         ("priority+=high", "priority is not a list: use priority=value"),
         (
             "state=blocked",
@@ -155,7 +155,7 @@ def test_set_refuses_an_ambiguous_prefix(
     root = task_backlog(tmp_path, twins)
     assert main(["set", "t-abcdef12", "priority=high", "--root", str(root)]) == 2
     assert (
-        "t-abcdef12: ambiguous: t-abcdef12-0000-4000-8000-000000000001, t-abcdef12"
+        "t-abcdef12: matches several tasks: t-abcdef12-0000-4000-8000-000000000001, t-abcdef12"
         in capsys.readouterr().err
     )
 
@@ -201,9 +201,9 @@ def test_claim(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
         (2, "it is blocked: Vendor."),
         (3, "it is in progress by bob (use --force to take it over)"),
         (4, "it is deferred until 2999-01-01"),
-        (5, "it is done"),
-        (6, f"it is blocked: {sample_id(1)}"),
-        (7, "it is blocked: t-0000dead"),
+        (5, "t-00000005 is done; tadu reopen t-00000005"),
+        (6, "it waits on t-00000001, not closed yet"),
+        (7, "t-0000dead"),
     ):
         assert main(["claim", sample_id(number), "--as", "ana", "--root", root]) == 2
         assert reason in capsys.readouterr().err

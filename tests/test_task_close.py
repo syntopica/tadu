@@ -42,13 +42,15 @@ def test_close_as_done_reports_waiting_tasks_and_changes_none(
         == 0
     )
     lines = capsys.readouterr().out.splitlines()
-    assert lines[-5].startswith(f"tadu close: closed {sample_id(1)} as done -> todo/closed/")
-    assert lines[-4].endswith("nothing blocks it now; decide whether it moves to pending")
-    assert lines[-3].endswith(f"still waits on {sample_id(4)}")
+    assert lines[-5].startswith("tadu close: closed t-00000001 as done -> todo/closed/")
+    assert lines[-4].endswith(
+        ": nothing blocks it now; if it can start, run tadu set t-00000002 state=pending --write"
+    )
+    assert lines[-3].endswith("still waits on t-00000004")
     assert lines[-2].endswith(
         "no task blocks it any more, but it is still blocked by: Vendor sandbox."
     )
-    assert lines[-1].endswith("nothing blocks it now; decide whether it moves to pending")
+    assert lines[-1].endswith("nothing blocks it now")
     closed = read(root, "closed", 1)
     assert (closed["state"], closed["closed"], closed["result"]) == (
         "done",
@@ -84,7 +86,7 @@ def test_close_by_match_as_cancelled_or_duplicate(
         main(["close", str(root), "--id", sample_id(1), "--duplicate-of", "t-00000004", "--write"])
         == 0
     )
-    assert f"(block on {sample_id(4)} instead?)" in capsys.readouterr().out
+    assert "(block on t-00000004 instead?)" in capsys.readouterr().out
     duplicate = read(root, "closed", 1)
     assert (duplicate["duplicate_of"], duplicate["resolution"]) == (
         sample_id(4),
@@ -108,7 +110,7 @@ def test_close_refusals(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     main(["close", str(root), "--id", sample_id(1), "--evidence", "e", "--write"])
     capsys.readouterr()
     assert main(["close", str(root), "--id", sample_id(1), "--evidence", "e"]) == 2
-    assert "is already done" in capsys.readouterr().err
+    assert "t-00000001 is done; tadu reopen t-00000001" in capsys.readouterr().err
 
 
 def test_a_v1_backlog_rejects_the_v2_options(
@@ -126,7 +128,7 @@ def test_close_as_superseded_names_the_replacement(
     root = backlog(tmp_path)
     args = ["close", str(root), "--id", sample_id(1), "--superseded-by", "t-00000004", "--write"]
     assert main(args) == 0
-    assert f"(block on {sample_id(4)} instead?)" in capsys.readouterr().out
+    assert "(block on t-00000004 instead?)" in capsys.readouterr().out
     replaced = read(root, "closed", 1)
     assert (replaced["state"], replaced["superseded_by"], replaced["resolution"]) == (
         "cancelled",

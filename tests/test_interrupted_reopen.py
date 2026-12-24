@@ -12,6 +12,7 @@ from tadu.cli import main
 from tadu.reopened_task import reopened_task
 
 ID = sample_id(1)
+SHORT = ID[:10]
 DONE = sample_task(1, "done")
 WHY = "Not done yet."
 
@@ -30,7 +31,7 @@ def test_every_command_names_the_reopen_and_running_it_again_finishes(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], folder: str
 ) -> None:
     again = stopped(tmp_path, folder)
-    advice = f"run tadu reopen {ID} again to finish it"
+    advice = f"run tadu reopen {SHORT} again to finish it"
     assert main(["doctor", str(tmp_path)]) == 1
     assert advice in capsys.readouterr().out
     for command in (
@@ -55,19 +56,22 @@ def test_a_copy_changed_since_is_not_taken_for_a_stopped_reopen(
 ) -> None:
     again = stopped(tmp_path, priority="high")
     assert main([*again, WHY, "--write"]) == 2
-    assert f"run tadu close --id {ID} again" in capsys.readouterr().err
+    assert f"run tadu close --id {SHORT} again" in capsys.readouterr().err
     assert (tmp_path / "todo" / "closed" / f"{ID}.json").exists()
 
 
-def test_an_archived_copy_no_stopped_command_explains_is_ambiguous(
+def test_an_archived_copy_no_stopped_command_explains_is_refused(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     again = stopped(tmp_path, "archive/2026", priority="high")
     assert main([*again, WHY, "--write"]) == 2
-    assert f"ambiguous: open/{ID}.json, archive/2026/{ID}.json" in capsys.readouterr().err
+    assert (
+        f"{SHORT}: in several files: open/{ID}.json, archive/2026/{ID}.json; keep one"
+        in capsys.readouterr().err
+    )
 
 
-def test_a_task_in_two_closed_folders_is_ambiguous(
+def test_a_task_in_two_closed_folders_is_refused(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     again = stopped(tmp_path)
@@ -76,4 +80,4 @@ def test_a_task_in_two_closed_folders_is_ambiguous(
     twin.parent.mkdir()
     twin.write_text(canonical_task_text({**DONE, "state": "pending"}))
     assert main([*again, WHY, "--write"]) == 2
-    assert "ambiguous: closed/" in capsys.readouterr().err
+    assert f"{SHORT}: in several files: closed/" in capsys.readouterr().err

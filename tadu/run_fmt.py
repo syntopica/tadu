@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING
 from tadu.backlog_unchanged import backlog_unchanged
 from tadu.canonical_task_text import canonical_task_text
 from tadu.checkout_top import checkout_top
+from tadu.counted import counted
 from tadu.fact_write_error import FactWriteError
 from tadu.find_fact_manifests import find_fact_manifests
 from tadu.fmt_fact_files import fmt_fact_files
@@ -55,7 +56,7 @@ def run_fmt(args: argparse.Namespace) -> int:
     count = len(changed) + len(facts)
     verb = "rewrote" if args.write else "would rewrite"
     print(
-        f"tadu fmt: {verb} {count} file(s)"
+        f"tadu fmt: {verb} {counted(count, 'file')}"
         + ("" if args.write or not count else " (dry run: add --write)")
     )
     return 0

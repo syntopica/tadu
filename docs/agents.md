@@ -119,7 +119,7 @@ the `blocked_by` of the task it holds up (`tadu set ID "blocked_by+=<decision id
 goes on with the next task. `tadu inbox` shows the decision when the person is back.
 `tadu close --id ID --decided "<answer>" --write` closes it as done, with the answer as its result,
 and lists the tasks that waited on it. A `TODO.md` item has no `blocked_by`: there the agent blocks
-the item with `tadu mark --state blocked --note` naming the decision, and `tadu mark --state open`
+the item with `tadu mark --state blocked --note` naming the decision, and `tadu mark --state pending`
 unblocks it. A task closed by mistake comes back with `tadu reopen ID --reason "<why>" --write`.
 
 ## Facts and conclusions

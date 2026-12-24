@@ -524,7 +524,7 @@ shop:TODO.md:26 [blocked] high **Shipping:** Switch to live carrier rates.
   `to chase` and `to check` count what `inbox` lists; a `later` item whose day has not come is `kept
   for later`, a `waiting` one is `waiting with no follow-up due`, and a blocked item whose
   `Check on:` day has come is `blocked with a check due`. `waiting on another task` has an open
-  `blocked_by` task, `under a deferred parent` waits with its parent, and `not before a later date`
+  `blocked_by` task, `under a deferred parent` waits with its parent, and `deferred to a later day`
   has a day ahead.
 
 ## ready
@@ -650,7 +650,7 @@ Set one open item's state or fields, in either format.
 ```bash
 tadu mark --match "over 10,000 EUR" --state blocked \
   --note 'Blocked on the decision "Raise the acquirer limit or split large charges".' --write
-tadu mark --match "over 10,000 EUR" --state open --note "Decided: split charges above 10,000 EUR." --write
+tadu mark --match "over 10,000 EUR" --state pending --note "Decided: split charges above 10,000 EUR." --write
 tadu mark --id t-8c41d2e7 --kind decision --priority high --write
 ```
 
@@ -658,8 +658,8 @@ tadu mark --id t-8c41d2e7 --kind decision --priority high --write
   more will do), or the `k-` key `list --json` gives over the same repositories. `--match TEXT`
   picks the one open item whose first line (a task's title) contains it instead. No match or
   more than one exits `2` and lists the candidates.
-- `--state` is `blocked` (`[!]`), `open` (`[ ]`) or `in_progress` (`[~]`); it is optional when a
-  field is given. `--note` adds a paragraph at the end of the item, and blocking needs one, since
+- `--state` is `blocked` (`[!]`), `pending` (`[ ]`; `open` is its older name and still works) or
+  `in_progress` (`[~]`); it is optional when a field is given. `--note` adds a paragraph at the end of the item, and blocking needs one, since
   a blocked item names its blocker.
 - `--kind`, `--priority`, `--assignees`, `--due`, `--check-on`, `--not-before`, `--labels`,
   `--queue` and `--estimate` set fields, checked as `add` checks them. An existing field line is
@@ -667,8 +667,7 @@ tadu mark --id t-8c41d2e7 --kind decision --priority high --write
   cleared this way.
 - It prints the diff, writes only with `--write`, and has the same checks, lock and refusals as
   `add`.
-- On a task backlog the mark becomes [`set`](#set) changes of the open task: `open` is
-  `pending`, `blocked` takes the note as its `blocker` and leaving blocked drops it, another note
+- On a task backlog the mark becomes [`set`](#set) changes of the open task: `blocked` takes the note as its `blocker` and leaving blocked drops it, another note
   is added to the notes, and `--not-before` sets `defer_until`. `--kind` and `--check-on` set the
   `kind` and `check_on` keys; use `set` for the task's other keys, such as its type.
 
@@ -736,8 +735,8 @@ runs `doctor` and exits with its status.
 
 **Format 2.** `close` appends `closed`, `result` and `evidence` (or `resolution`) and moves the
 file to `closed/`. Closing only adds lines, so it merges with edits made on other branches. It
-reports each task that waited on the closed one and changes none of them: decide whether each
-moves to pending.
+reports each task that waited on the closed one and changes none of them: when nothing else blocks
+a blocked one, the line ends with the `tadu set` command that moves it to pending.
 
 A decision somebody made is done, not dropped: close it with `--decided` and the answer, or with
 `--evidence` and `--result` when the decision is recorded somewhere else, such as a commit.
@@ -793,12 +792,17 @@ tadu set t-8c41d2e7 due=2026-11-20 "labels+=webhooks" --write
 ```
 
 `key=value` sets a key, `key+=v` and `key-=v` add to and remove from a list, `key=` removes the
-key. Moving to `in_progress` sets `started` once. `set` never changes `tadu`, `id`, `started` or
+key. A relation can lose the id of a task that no longer exists (`J012`), but never gain one. A change
+that leaves the task as it was says so and does not write the file. Moving to `in_progress` sets `started` once. `set` never changes `tadu`, `id`, `started` or
 `closed`, and neither closes a task nor reopens one: that is `close`, so a closed task always has its
 proof, and [`reopen`](#reopen). The other keys of a closed or archived task can be corrected with it,
 `result` and `evidence` included, as long as the task stays a valid closed one.
 `--root DIR` names the repository (default `.`), or `--workspace` and `--repository`. In
 `TODO.md` use [`mark`](#mark), which sets the fields an item has.
+
+A task id may be given as any unique prefix of 10 characters or more, and that is how the
+reading commands and the messages of the commands that change tasks print it. `--json` and file paths
+give the full id.
 
 ## claim
 

@@ -5,8 +5,9 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.list_parent_error import ListParentError
-from tadu.short_keys import MIN_LENGTH
+from tadu.several_match import several_match
 from tadu.task_id_pattern import TASK_ID_PATTERN
+from tadu.task_key_problem import task_key_problem
 
 if TYPE_CHECKING:
     from tadu.card import Card
@@ -23,8 +24,9 @@ def resolve_parent(cards: tuple[Card, ...], key: str) -> tuple[str | None, str]:
     repository = label if qualified else None
     if TASK_ID_PATTERN.match(task_id):
         return repository, task_id
-    if not task_id.startswith("t-") or len(task_id) < MIN_LENGTH:
-        msg = f"--parent {key}: give a task id, or at least its first {MIN_LENGTH} characters"
+    problem = task_key_problem(task_id)
+    if problem:
+        msg = f"--parent {key}: {problem}"
         raise ListParentError(msg)
     known = {
         found
@@ -40,5 +42,5 @@ def resolve_parent(cards: tuple[Card, ...], key: str) -> tuple[str | None, str]:
         return repository, known.pop()
     msg = f"--parent {key}: no such task"
     if known:
-        msg = f"--parent {key} is ambiguous: {', '.join(sorted(known))}"
+        msg = f"--parent {key}: {several_match(sorted(known), 'tasks')}"
     raise ListParentError(msg)

@@ -146,6 +146,7 @@ ignore = [
 "tadu/read_arguments.py" = ["T201"]
 "tadu/dispatch_add.py" = ["T201"]
 "tadu/run_claim.py" = ["T201"]
+"tadu/run_set.py" = ["T201"]
 "tadu/run_task_close.py" = ["T201"]
 "tadu/run_reopen.py" = ["T201"]
 "tadu/run_archive.py" = ["T201"]

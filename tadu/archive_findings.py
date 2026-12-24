@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.archive_moves import archive_moves
 from tadu.archive_policy_problems import archive_policy_problems
+from tadu.counted import counted
 from tadu.finding import Finding
 from tadu.relative_posix import relative_posix
 from tadu.todo_layout import ARCHIVE_DIR, TODO_CONFIG
@@ -32,13 +33,16 @@ def archive_findings(
         if parts[0] == ARCHIVE_DIR and len(parts) > 2:  # noqa: PLR2004 - archive/YYYY/<file>
             layouts.setdefault(parts[1], set()).add(len(parts))
     archive = str(todo / ARCHIVE_DIR)
+    remedy = "run tadu archive --write"
+    if "archive" not in config:
+        remedy = "set an archive policy in tadu.json, then " + remedy
     findings = [
         Finding(
             "J006",
             "error",
             f"{archive}/{year}",
             0,
-            "mixes YYYY/ and YYYY/MM/ folders; run tadu archive --write",
+            f"mixes YYYY/ and YYYY/MM/ folders; {remedy}",
         )
         for year, depths in sorted(layouts.items())
         if len(depths) > 1
@@ -50,7 +54,8 @@ def archive_findings(
     if isinstance(policy, dict) and not archive_policy_problems(policy):
         due = len(archive_moves(files, todo, policy, today))
         message = (
-            f"{due} task file(s) are due to move under the archive policy; run tadu archive --write"
+            f"{counted(due, 'closed task')} due to move under the archive policy; "
+            "run tadu archive --write"
         )
         findings += [Finding("C006", "warning", str(todo / TODO_CONFIG), 0, message)] if due else []
     return tuple(findings)

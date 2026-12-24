@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import TYPE_CHECKING
 
-from tadu.task_place_problem import task_place_problem
+from tadu.task_location_finding import task_location_finding
 from tadu.task_problems import task_problems
 
 if TYPE_CHECKING:
@@ -23,4 +24,6 @@ def remote_task_problem(file: TaskFile, linked: LinkedTask) -> str | None:
         return "the id does not match the file name"
     links = task.get("links")
     marked = linked.mark is None or (isinstance(links, list) and linked.mark in links)
-    return task_place_problem(file) or (None if marked else "it does not carry the link's mark")
+    misplaced = task_location_finding(file, Path())
+    place = misplaced.message if misplaced else None
+    return place or (None if marked else "it does not carry the link's mark")

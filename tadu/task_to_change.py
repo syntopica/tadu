@@ -4,8 +4,10 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.closed_task_refusal import closed_task_refusal
 from tadu.load_task_files import load_task_files
 from tadu.locate_task import locate_task
+from tadu.short_task_ids import short_task_ids
 from tadu.task_command_error import TaskCommandError
 from tadu.task_str import task_str
 from tadu.todo_layout import OPEN_DIR
@@ -32,8 +34,7 @@ def task_to_change(
         found = locate_task(todo, args.id, open_when_split=finishing)
         # path-name: open/ is the directory of a backlog's open tasks; the backlog found it there.
         if open_only and found.path.parent.name != OPEN_DIR:
-            msg = f"{found.path.stem} is closed"
-            raise TaskCommandError(msg)
+            raise TaskCommandError(closed_task_refusal(todo, found.task))
         return found
     if not match:
         msg = "give --id, or --match with text from the task's title"
@@ -42,6 +43,11 @@ def task_to_change(
     candidates = [file for file in files if match in (task_str(file.task, "title") or "")]
     if len(candidates) == 1:
         return candidates[0]
-    names = ", ".join(f"{file.path.stem} {task_str(file.task, 'title')!r}" for file in candidates)
+    short = short_task_ids(todo) if candidates else {}
+    names = ", ".join(
+        # path-name: the file stem is the task id
+        f"{short[file.path.stem]} {task_str(file.task, 'title')!r}"
+        for file in candidates
+    )
     msg = f"{len(candidates)} open tasks match {match!r}" + (f": {names}" if names else "")
     raise TaskCommandError(msg)

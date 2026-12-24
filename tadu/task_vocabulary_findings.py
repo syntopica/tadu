@@ -49,6 +49,6 @@ def task_vocabulary_findings(
             findings.append(Finding("J018", "warning", path, 0, message))
     unknown_keys = [k for k in task if k not in TASK_KEY_ORDER and not k.startswith("x-")]
     if unknown_keys:
-        message = f"unknown key(s) {', '.join(unknown_keys)}; kept, but check for a typo"
+        message = f"unknown {'key' if len(unknown_keys) == 1 else 'keys'} {', '.join(unknown_keys)}; kept, but check for a typo"
         findings.append(Finding("J011", "warning", path, 0, message))
     return tuple(findings)

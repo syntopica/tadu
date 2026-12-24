@@ -20,7 +20,7 @@ def test_prime_briefs_an_agent_on_a_task_backlog(
     lines = capsys.readouterr().out.splitlines()
     assert lines[0] == "Open: 2 items."
     assert lines[1] == "Next for an agent (1, `tadu next`):"
-    assert lines[2].startswith("  shop:t-00000001-")
+    assert lines[2].startswith("  shop:t-00000001 ")
     assert "Waiting on a person: 1 (`tadu inbox`)." in lines
     assert any("tadu claim ID --as agent:<name> --write" in line for line in lines)
     assert not any("TODO.md" in line for line in lines)
@@ -32,7 +32,7 @@ def test_prime_names_the_markdown_commands_for_a_todo_file(
     (tmp_path / "TODO.md").write_text("# TODO\n\n- [ ] Fix the login\n", encoding="utf-8")
     assert main(["prime", str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "Open: 1 items." in out
+    assert "Open: 1 item." in out
     assert '`tadu close --match "<text>"' in out
     assert "tadu claim" not in out
 

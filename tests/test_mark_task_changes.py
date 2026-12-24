@@ -1,3 +1,5 @@
+import pytest
+
 from tadu.mark_task_changes import mark_task_changes
 
 
@@ -18,3 +20,8 @@ def test_states_notes_and_fields_become_task_changes() -> None:
         "defer_until=2026-12-01",
         "estimate=30",
     ]
+
+
+@pytest.mark.parametrize("name", ["pending", "open"])
+def test_open_is_the_older_name_of_pending(name: str) -> None:
+    assert mark_task_changes(name, None, ()) == ["state=pending", "blocker="]

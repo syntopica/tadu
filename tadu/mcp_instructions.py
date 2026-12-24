@@ -6,8 +6,8 @@ MCP_INSTRUCTIONS = """\
 tadu keeps this project's backlog: open work in TODO.md and closed work in TODO_LOG.md, or
 (format 2) one JSON file per task under todo/. An item may have a kind: task (work you can
 do), decision (a choice a person must make), waiting (someone else owes something) or later
-(not now). Due is its deadline, Check on the day to look at it again, Not before the day
-before which it cannot start. An item without a kind is unclassified; do not guess one.
+(not now). Due is its deadline, Check on the day to look at it again, Not before the first
+day it can start. An item without a kind is unclassified; do not guess one.
 
 - When you start working on this backlog, call `prime` for a short briefing.
 - For a pending-work review, use the supplied Tadu snapshot or call `prime` once.
@@ -26,7 +26,7 @@ before which it cannot start. An item without a kind is unclassified; do not gue
   decide, `close` the decision: under todo/ with their answer as `decided`, in TODO.md with
   the answer as `result` and who decided, where or when, as `evidence`; never with
   `resolution`, which records it as dropped. Under todo/, `close` then lists each task that
-  waited on it. `mark` a task `open` again when it was marked `blocked`.
+  waited on it. `mark` a task `pending` again when it was marked `blocked`.
 - When a task under todo/ was closed by mistake, `reopen` it with the reason.
 - When you start a task, `claim` it; when it is done and verified, call `close` with its
   evidence.

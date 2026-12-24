@@ -21,7 +21,7 @@ def test_sections_for_the_person(tmp_path: Path, capsys: pytest.CaptureFixture[s
         "Blocked: tasks that cannot go on\n"
         "shop:TODO.md:21 [blocked] - Go live.\n"
     )
-    assert err == "tadu inbox: `tadu next` lists 2 task(s) an agent can do alone\n"
+    assert err == "tadu inbox: `tadu next` lists 2 tasks an agent can do alone\n"
 
 
 def test_workspace_me_and_json_sections(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

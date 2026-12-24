@@ -33,10 +33,10 @@ def test_finishing_keeps_the_record_and_adds_new_evidence(
 ) -> None:
     root = stopped(tmp_path, sample_task(1, "done"), sample_task(1))
     assert main(["close", str(root), "--id", ID, "--evidence", "CI green"]) == 0
-    assert f"would finish the stopped close of {ID} as done" in capsys.readouterr().out
+    assert f"would finish the stopped close of {ID[:10]} as done" in capsys.readouterr().out
     assert (root / "todo" / "open" / f"{ID}.json").exists()
     assert close(root, "--evidence", "CI green") == 0
-    assert f"finished the stopped close of {ID} as done" in capsys.readouterr().out
+    assert f"finished the stopped close of {ID[:10]} as done" in capsys.readouterr().out
     assert not (root / "todo" / "open" / f"{ID}.json").exists()
     task = closed(root)
     assert (task["closed"], task["result"]) == ("2026-11-01", "Done.")
@@ -151,8 +151,8 @@ def test_other_commands_say_how_to_finish_instead_of_ambiguous(
     root = stopped(tmp_path, sample_task(1, "done"), sample_task(1))
     assert main(["set", ID, "priority=high", "--root", str(root), "--write"]) == 2
     assert capsys.readouterr().err == (
-        f"tadu set: {ID}: a close that stopped halfway leaves the task in open/ and closed/: "
-        f"run tadu close --id {ID} again to finish it\n"
+        f"tadu set: {ID[:10]}: a close that stopped halfway leaves the task in open/ and closed/: "
+        f"run tadu close --id {ID[:10]} again to finish it\n"
     )
 
 

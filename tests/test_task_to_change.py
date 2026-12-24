@@ -15,5 +15,5 @@ def test_an_id_or_a_title_match_is_needed(tmp_path: Path) -> None:
         task_to_change(todo, argparse.Namespace(id=None), open_only=False)
     done = argparse.Namespace(id=sample_id(2))
     assert task_to_change(todo, done, open_only=False).task["state"] == "done"
-    with pytest.raises(TaskCommandError, match="is closed"):
+    with pytest.raises(TaskCommandError, match="is done; tadu reopen"):
         task_to_change(todo, done, open_only=True)

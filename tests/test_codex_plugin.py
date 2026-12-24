@@ -46,6 +46,6 @@ def test_relocated_plugin_routes_the_original_request(tmp_path: Path, prompt: st
         timeout=10,
     )
     context = json.loads(result.stdout)["hookSpecificOutput"]["additionalContext"]
-    assert "Open: 1 items." in context
+    assert "Open: 1 item." in context
     assert "Fix the login" in context
     assert "tadu-review" in context

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.counted import counted
 from tadu.log_runs import log_runs
 from tadu.v1_texts import v1_texts
 
@@ -29,8 +30,8 @@ def legacy_report(root: Path) -> str:
     found = [f"  {name}:{first + 1}: {lines[0].strip()}" for name, first, lines in runs]
     names = ", ".join(sorted({name for name, _, _ in runs}))
     head = (
-        f"tadu migrate: {len(runs)} block(s) of {names} outside its dated entries become "
-        "closed tasks, each holding its text whole in its notes:"
+        f"tadu migrate: outside its dated entries, {names} holds {counted(len(runs), 'block')} of "
+        "text; each becomes a closed task with the text whole in its notes:"
     )
     more = [f"  ... and {len(found) - SHOWN} more"] if len(found) > SHOWN else []
     return "".join(f"{line}\n" for line in (head, *found[:SHOWN], *more))

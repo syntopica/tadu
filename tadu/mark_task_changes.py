@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-STATES = {"open": "pending", "in_progress": "in_progress", "blocked": "blocked"}
+STATES = {
+    "pending": "pending",
+    "open": "pending",
+    "in_progress": "in_progress",
+    "blocked": "blocked",
+}
 KEYS = {
     "Kind": "kind",
     "Priority": "priority",

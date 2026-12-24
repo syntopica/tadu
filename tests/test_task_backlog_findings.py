@@ -87,6 +87,10 @@ def test_archive_layouts(tmp_path: Path) -> None:
             json.dumps(sample_task(number, "done"), indent=2) + "\n"
         )
     assert codes(root) == ["C006", "J006"]
+    task_backlog(tmp_path, [])
+    messages = [f.message for f in task_backlog_findings(root, TODAY) if f.code == "J006"]
+    remedy = "set an archive policy in tadu.json, then run tadu archive --write"
+    assert messages == [f"mixes YYYY/ and YYYY/MM/ folders; {remedy}"]
 
 
 def test_vocabulary_findings(tmp_path: Path) -> None:
@@ -116,7 +120,7 @@ def test_vocabulary_findings(tmp_path: Path) -> None:
         "J018",
         "in progress for 15 days (started 2026-11-01): finish, hand over or block it",
     ) in found
-    assert ("J011", "unknown key(s) prority; kept, but check for a typo") in found
+    assert ("J011", "unknown key prority; kept, but check for a typo") in found
     assert len(found) == 6
 
 
@@ -174,7 +178,7 @@ def test_a_task_both_open_and_closed_is_a_close_that_stopped(tmp_path: Path) -> 
             str(todo / "closed" / f"{sample_id(1)}.json"),
             (
                 f"id also used by {todo / 'open' / (sample_id(1) + '.json')}; a close that stopped "
-                f"halfway leaves the task in open/ and closed/: run tadu close --id {sample_id(1)} "
+                f"halfway leaves the task in open/ and closed/: run tadu close --id t-00000001 "
                 "again to finish it"
             ),
         ),
@@ -208,7 +212,7 @@ def test_tasks_due_under_the_archive_policy_are_a_warning(
     assert found == [
         (
             "warning",
-            "2 task file(s) are due to move under the archive policy; run tadu archive --write",
+            "2 closed tasks due to move under the archive policy; run tadu archive --write",
         )
     ]
     assert main(["archive", str(root), "--write"]) == 0

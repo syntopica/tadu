@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.locate_task import locate_task
 from tadu.read_named_task import read_named_task
+from tadu.short_task_id import short_task_id
 from tadu.stopped_reopen_reason import stopped_reopen_reason
 from tadu.task_command_error import TaskCommandError
 from tadu.task_paths import task_paths
@@ -28,10 +29,12 @@ def reopen_source(todo: Path, key: str, reason: str) -> tuple[TaskFile, TaskFile
             return closed, opened
         if given is not None:
             # path-name: the file stem is the task id
-            msg = f"{closed.path.stem}: half reopened for the reason {given!r}; give that reason"
+            name = short_task_id(todo, closed.path.stem)
+            msg = f"{name}: half reopened for the reason {given!r}; give that reason"
             raise TaskCommandError(msg)
     file = locate_task(todo, key)
     if file.task.get("state") in OPEN_TASK_STATES:
-        msg = f"{file.path.stem} is {file.task['state']}, not closed"
+        # path-name: the file stem is the task id
+        msg = f"{short_task_id(todo, file.path.stem)} is {file.task['state']}, not closed"
         raise TaskCommandError(msg)
     return file, None
