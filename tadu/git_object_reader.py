@@ -13,7 +13,6 @@ from tadu.history_error import HistoryError
 
 if TYPE_CHECKING:
     from pathlib import Path
-    from types import TracebackType
 
 _HEADER_FIELDS = 3
 
@@ -44,12 +43,7 @@ class GitObjectReader:
         """The reader itself."""
         return self
 
-    def __exit__(
-        self,
-        kind: type[BaseException] | None,
-        error: BaseException | None,
-        trace: TracebackType | None,
-    ) -> None:
+    def __exit__(self, *raised: object) -> None:
         """Stop git."""
         self._stop()
 
