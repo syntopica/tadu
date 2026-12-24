@@ -1,6 +1,7 @@
 import functools
 import itertools
 import os
+import re
 from collections.abc import Callable, Iterator
 from contextlib import AbstractContextManager
 from http.server import ThreadingHTTPServer
@@ -24,9 +25,17 @@ from team_workspace import team_workspace
 if TYPE_CHECKING:
     from playwright.sync_api import Browser, BrowserContext
 
-# git gives its hooks GIT_INDEX_FILE and the like: inherited, the tests' own git commands would
-# write that repository. Dropped at import, before any fixture runs git.
-for name in [name for name in os.environ if name.startswith("GIT_")]:
+# The variables a test run keeps. Git's own are not among them: git gives its hooks GIT_INDEX_FILE
+# and the like, and with those the tests' git commands would write that repository. The rest of a
+# shell's or CI runner's hundred variables only cost time: each program a test starts copies all.
+KEPT = re.compile(
+    r"PATH|HOME|TMPDIR|LANG|USER|LOGNAME|SHELL|TERM|COLUMNS|CI|VIRTUAL_ENV|CHROME_PATH|\w+_PROXY"
+    r"|(TADU|PYTHON|PYTEST|COV|COVERAGE|HYPOTHESIS|CODEALITY|PLAYWRIGHT|CODEX|NODE|LC|LD|DYLD|SSL)"
+    r"\w*",
+    re.IGNORECASE,
+)
+# Dropped at import, before any fixture starts a program.
+for name in [name for name in os.environ if not KEPT.fullmatch(name)]:
     del os.environ[name]
 
 

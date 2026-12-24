@@ -21,3 +21,18 @@ def test_an_outer_gits_index_is_not_written(tmp_path: Path) -> None:
         check=True,
     )
     assert not outer.exists()
+
+
+def test_only_the_variables_a_run_needs_are_kept() -> None:
+    script = "import conftest, os; print(*os.environ)"
+    done = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", script],
+        cwd=Path(__file__).parent,
+        env={**os.environ, "INVENTED_TOKEN": "x", "TADU_TODAY": "2026-11-16"},
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    kept = done.stdout.split()
+    assert {"PATH", "HOME", "TADU_TODAY"} <= set(kept)
+    assert "INVENTED_TOKEN" not in kept
