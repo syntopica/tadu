@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.closed_task import closed_task
+from tadu.held_strings import held_strings
 from tadu.task_close_conflict import task_close_conflict
 from tadu.task_command_error import TaskCommandError
 from tadu.task_field_kinds import TASK_CLOSING_KEYS
@@ -57,7 +58,7 @@ def finished_task(
     if conflict is not None:
         msg = f"already closed in {where} by a close that stopped halfway, {conflict} to finish it"
         raise TaskCommandError(msg)
-    evidence = list(task_strings(record, "evidence"))
+    evidence = list(held_strings(record, "evidence"))
     evidence += [item for item in task_strings(wanted, "evidence") if item not in evidence]
     finished = {**record, "evidence": evidence} if evidence else dict(record)
     given = args.decided or args.result

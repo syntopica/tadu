@@ -11,6 +11,7 @@ from tadu.leftover_patterns import REPOSITORY_TEMPORARY
 from tadu.plan_completion import plan_completion
 from tadu.print_completion import print_completion
 from tadu.remove_stale_temporaries import remove_stale_temporaries
+from tadu.task_command_error import TaskCommandError
 from tadu.task_file_error import TaskFileError
 from tadu.todo_layout import CLOSED_DIR, OPEN_DIR, TODO_CONFIG, TODO_DIR
 from tadu.unreadable_file_error import UnreadableFileError
@@ -38,8 +39,15 @@ def complete_migration(
             file=sys.stderr,
         )
         return 2
+    except TaskCommandError as error:
+        print(f"tadu migrate: {error}", file=sys.stderr)
+        return 2
     print_completion(plan, root, source)
-    removed = tuple(root / name for name in texts) if remove and not plan.refused else ()
+    removed = (
+        tuple((root / name, text) for name, text in texts.items())
+        if remove and not plan.refused
+        else ()
+    )
     verb = "" if write else "would "
     changes = len(plan.created) + len(plan.renamed) + len(plan.rewritten) + bool(plan.config)
     print(

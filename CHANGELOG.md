@@ -67,6 +67,20 @@
 
 ### Fixed
 
+- Closing a task adds to the evidence it holds. It replaced it without a message.
+- `tadu close` no longer takes a `TODO.md` item for one already logged because both have the same
+  `ID:`. The second item was removed and logged nowhere; now it is refused with both named.
+- `tadu close` refuses to put an entry into a code fence `TODO_LOG.md` leaves open, where no command
+  would read it.
+- `tadu set KEY+=`, `close` and `reopen` refuse a list field that holds something else, such as
+  text, instead of dropping it.
+- `tadu migrate` keeps a `TODO.md` or `TODO_LOG.md` edited while it ran, and exits 2. It removed the
+  file with the edit. It also keeps the leading dot of the paths in `Files:`, and names a task file
+  it cannot read when it completes a migration.
+- Commands that change a file that is a symbolic link change the file it leads to. They replaced
+  the link with a copy.
+- `add`, `mark` and `close` name a `TODO_LOG.md` that is not UTF-8 instead of stopping with a
+  traceback.
 - In a `TODO.md` backlog, `close --id`, `mark --id` and `claim` find the item once they hold the
   lock. Two agents closing at the same moment could close, mark or claim another item than the one
   named.

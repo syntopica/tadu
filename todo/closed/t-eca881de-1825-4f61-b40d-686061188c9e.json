@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-eca881de-1825-4f61-b40d-686061188c9e",
   "title": "tadu migrate drops the leading dot of the paths in Files:",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "Files: .github/workflows/ci.yml, .env.example, ../shared/util.py. migrates to those three paths unchanged but for the closing full stop."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu migrate drops the leading dot of the paths in Files:",
+  "evidence": [
+    "tadu/v1_task.py; tests/test_v1_task.py::test_the_paths_of_files_keep_their_leading_dots"
   ]
 }

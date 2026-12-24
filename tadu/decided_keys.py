@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from tadu.held_strings import held_strings
 from tadu.task_command_error import TaskCommandError
 
 
@@ -14,4 +15,5 @@ def decided_keys(task: dict[str, object], answer: str, result: str | None) -> di
     if result:
         msg = "--decided is the result already: leave --result out"
         raise TaskCommandError(msg)
-    return {"state": "done", "result": answer, "evidence": ["Decided; the answer is the result."]}
+    evidence = [*held_strings(task, "evidence"), "Decided; the answer is the result."]
+    return {"state": "done", "result": answer, "evidence": evidence}

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0629456f-ad76-4aa2-b56a-65183e8e843e",
   "title": "tadu close logs an item inside a code fence TODO_LOG.md left open, so it disappears",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "close exits 2 naming the open fence of TODO_LOG.md and writes nothing, as add does for TODO.md."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu close logs an item inside a code fence TODO_LOG.md left open, so it disappears",
+  "evidence": [
+    "tadu/close_item.py; tests/test_changes_keep_what_was_held.py::test_a_close_into_a_fence_the_log_leaves_open_is_refused"
   ]
 }

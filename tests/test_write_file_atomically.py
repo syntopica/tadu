@@ -37,3 +37,13 @@ def test_failed_replace_leaves_the_original_and_no_temp_file(
         write_file_atomically(path, "new")
     assert path.read_text() == "original"
     assert [entry.name for entry in tmp_path.iterdir()] == ["a.md"]
+
+
+def test_a_link_stays_and_the_file_it_leads_to_is_replaced(tmp_path: Path) -> None:
+    (tmp_path / "shared").mkdir()
+    real, link = tmp_path / "shared/TODO.md", tmp_path / "TODO.md"
+    real.write_text("old")
+    link.symlink_to(real)
+    write_file_atomically(link, "new")
+    assert link.is_symlink()
+    assert real.read_text() == "new"

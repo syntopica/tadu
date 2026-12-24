@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from tadu.close_refusal import close_refusal
 from tadu.introduced_errors import introduced_errors
 from tadu.marked_lines import marked_lines
-from tadu.read_text_exact import read_text_exact
+from tadu.read_log_text import read_log_text
 from tadu.read_todo_text import read_todo_text
 from tadu.select_item import select_item
 from tadu.set_field_lines import set_field_lines
@@ -24,14 +24,13 @@ def plan_mark(root: Path, match: str | int, request: MarkRequest) -> tuple[str, 
     """(text read, new text, 1-based item line), or None after reporting a refusal."""
     path = root / "TODO.md"
     before = read_todo_text(path)
-    if before is None:
+    log_text = None if before is None else read_log_text(root / "TODO_LOG.md")
+    if before is None or log_text is None:
         return None
     lines, newline = split_text_lines(before)
     first = select_item(lines, match, str(path))
     if first is None:
         return None
-    log = root / "TODO_LOG.md"
-    log_text = read_text_exact(log) if log.is_file() else ""
     changed = lines
     for name, value in request.fields:
         changed = set_field_lines(changed, first, name, value)

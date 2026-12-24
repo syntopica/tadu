@@ -13,7 +13,7 @@ if TYPE_CHECKING:
     from tadu.completion_plan import CompletionPlan
 
 
-def apply_completion(plan: CompletionPlan, removed: tuple[Path, ...]) -> bool:
+def apply_completion(plan: CompletionPlan, removed: tuple[tuple[Path, str], ...]) -> bool:
     """Write the plan (write_completion); False after reporting what stopped it."""
     try:
         return write_completion(plan, removed)

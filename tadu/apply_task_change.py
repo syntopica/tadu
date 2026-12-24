@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from typing import TYPE_CHECKING
 
+from tadu.held_strings import held_strings
 from tadu.held_task_ids import held_task_ids
 from tadu.is_short_number import is_short_number
 from tadu.resolve_task_ids import resolve_task_ids
@@ -16,7 +17,6 @@ from tadu.task_field_kinds import (
     TASK_LINE_KEYS,
     TASK_LIST_KEYS,
 )
-from tadu.task_strings import task_strings
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -50,7 +50,7 @@ def apply_task_change(task: dict[str, object], change: str, todo: Path) -> dict[
             key: int(single) if key == "estimate" and is_short_number(single) else single,
         }
     parts = [value] if key in TASK_LINE_KEYS else [p.strip() for p in value.split(",") if p.strip()]
-    current = list(task_strings(task, key))
+    current = [] if operation == "=" else list(held_strings(task, key))
     held = current if operation == "-=" else []
     items = held_task_ids(todo, parts, held) if key in TASK_ID_LIST_KEYS else parts
     if operation == "+=":

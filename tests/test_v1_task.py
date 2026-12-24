@@ -32,3 +32,9 @@ def test_a_section_the_category_hides_stays_in_the_notes() -> None:
     assert notes("- [ ] **Bugs:** Fix it", "Launch week") == ["Section: Launch week"]
     assert notes("- [ ] **Bugs:** Fix it", "bugs") == []
     assert notes("- [ ] Fix it", "Launch week") == []
+
+
+def test_the_paths_of_files_keep_their_leading_dots() -> None:
+    line = "  - Files: .github/workflows/ci.yml, `.env.example`, ../shared/util.py."
+    task = v1_task(("- [x] 2026-11-02 — Ship it", line), None, "TODO_LOG.md:1")[0]
+    assert task["files"] == [".github/workflows/ci.yml", ".env.example", "../shared/util.py"]

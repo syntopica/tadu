@@ -17,7 +17,7 @@ def backlog_unchanged(*files: tuple[Path, str]) -> bool:
     try:
         changed = any(read_text_exact(path) != before for path, before in files)
     except UnreadableFileError as error:
-        print(f"{error.path}: {error}; nothing written", file=sys.stderr)
+        print(f"{error.path}: {error.reason}; nothing written", file=sys.stderr)
         return False
     if changed:
         names = ", ".join(str(path) for path, _ in files)

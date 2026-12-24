@@ -214,6 +214,8 @@ tadu migrate --write    # write todo/, then remove the converted files (git keep
   (`todo/ already exists; move it away first`). A backlog with an item a stopped close left both open and closed
   (`T005`) is refused until that close is finished, or the task would be migrated twice.
 
+A file edited while it is converted is kept and `migrate` exits `2`: run it again to bring the edit in.
+
 Run `tadu sync . --write` afterwards to update the agent rules.
 
 ### Completing a migration
@@ -229,8 +231,9 @@ stopped, by this tadu or an older one; files edited or added since; a file writt
 - a `Kind:`, `Check on:` or `Not before:` line an older migrate left in the notes becomes its key,
   tasks take back the IDs an older migrate lost, and the headers are added to `tadu.json`;
 - text of `TODO.md` outside its items becomes pending tasks to triage, as in a first migration, and
-  a task file a newer tadu wrote is left as it is, keeping the Markdown files; a completion that stops is finished by
-  running it again.
+  a task file a newer tadu wrote is left as it is, keeping the Markdown files; a completion that
+  stops is finished by running it again;
+- a task file that cannot be read stops it before anything is written, as the item may be in it.
 
 ### Recovering what an older migrate lost
 
@@ -734,7 +737,7 @@ runs `doctor` and exits with its status.
 - No match, or more than one, exits `2` and lists the candidates with their line numbers. Blank or
   multi-line values exit `2`. Each file keeps its own line endings; a file mixing CRLF and LF, or
   holding a bare CR or a Unicode line separator, is refused, and so is an item whose indentation
-  leaves a code fence open.
+  leaves a code fence open, or a log that leaves one open where the entry would go.
 - A close whose result would give `doctor` an error the files did not already have is refused
   before anything is written. An item that was the last one leaves `TODO.md` with its legend.
 - `TODO_LOG.md` is written first, then `TODO.md`, each atomically, under an exclusive lock on the
@@ -748,10 +751,11 @@ runs `doctor` and exits with its status.
   since, goes in before its proof. Run on another day than the entry's, it adds that day as
   `Close run again: YYYY-MM-DD`, as the entry keeps its own. A close asking for another state, or
   another `Result:` or `Resolution:` than the entry has, is refused and names what is recorded, so
-  nothing is replaced. Items without an `ID:` cannot be matched and are closed as usual.
+  nothing is replaced; so is an item with the `ID:` of an entry about something else. Items without
+  an `ID:` cannot be matched and are closed as usual.
 
 **Format 2.** `close` appends `closed`, `result` and `evidence` (or `resolution`) and moves the
-file to `closed/`. Closing only adds lines, so it merges with edits made on other branches. It
+file to `closed/`. Evidence the task already holds stays, before the new line. Closing only adds lines, so it merges with edits made on other branches. It
 reports each task that waited on the closed one and changes none of them: when nothing else blocks
 a blocked one, the line ends with the `tadu set` command that moves it to pending.
 

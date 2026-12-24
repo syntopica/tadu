@@ -32,14 +32,16 @@ def plan_close(
         split_text_lines(log_text),
     )
     entry = logged_entry(todo, log, first)
-    if entry is None:
-        new_todo, new_log = close_item(todo, log, first, closing)
-    else:
-        finished = finish_close((todo, log), first, entry, closing)
-        if isinstance(finished, str):
-            print(f"{root / 'TODO.md'}:{first + 1}: {finished}", file=sys.stderr)
-            return None
-        new_todo, new_log = finished
+    moved = (
+        close_item(todo, log, first, closing)
+        if entry is None
+        else finish_close((todo, log), first, entry, closing)
+    )
+    if isinstance(moved, str):
+        print(f"{root / 'TODO.md'}:{first + 1}: {moved}", file=sys.stderr)
+        return None
+    new_todo, new_log = moved
+    if entry is not None:
         print(
             f"{root / 'TODO.md'}:{first + 1}: already logged at TODO_LOG.md:{entry.line} by a "
             "close that stopped halfway; finishing it"

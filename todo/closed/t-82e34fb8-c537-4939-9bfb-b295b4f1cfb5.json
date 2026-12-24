@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-82e34fb8-c537-4939-9bfb-b295b4f1cfb5",
   "title": "add and close stop with a traceback when TODO_LOG.md is not UTF-8",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "add and close exit 2 with one line naming TODO_LOG.md, as they do for TODO.md."
+  ],
+  "closed": "2026-12-24",
+  "result": "add and close stop with a traceback when TODO_LOG.md is not UTF-8",
+  "evidence": [
+    "tadu/read_log_text.py, tadu/read_backlog.py; tests/test_changes_keep_what_was_held.py::test_a_log_that_is_not_text_is_named"
   ]
 }

@@ -10,6 +10,7 @@ from tadu.completion_plan import CompletionPlan
 from tadu.format_1_header import format_1_header
 from tadu.header_config_change import header_config_change
 from tadu.load_task_files import load_task_files
+from tadu.task_command_error import TaskCommandError
 from tadu.task_location import task_location
 from tadu.task_str import task_str
 from tadu.todo_layout import TASK_SUFFIX
@@ -24,11 +25,15 @@ def plan_completion(todo: Path, texts: dict[str, str], *, everything: bool) -> C
     """The file changes completed_tasks asks for, and the headers for tadu.json.
 
     `texts` are TODO.md and TODO_LOG.md; `everything` when they are still in the repository.
-    A file a newer tadu wrote is never rewritten.
+    A file a newer tadu wrote is never rewritten. TaskCommandError names the task files that
+    cannot be read: what they hold would be brought in again.
     """
-    current, stale, refused = completed_tasks(
-        load_task_files(todo)[0], texts, everything=everything
-    )
+    files, unreadable = load_task_files(todo)
+    if unreadable:
+        named = "; ".join(f"{path}: {reason}" for path, reason in unreadable)
+        msg = f"{named}; fix it first, as it may hold a task being brought in"
+        raise TaskCommandError(msg)
+    current, stale, refused = completed_tasks(files, texts, everything=everything)
     created: list[tuple[Path, str]] = []
     renamed: list[tuple[TaskFile, Path, str | None]] = [*stale]
     rewritten: list[tuple[TaskFile, str]] = []

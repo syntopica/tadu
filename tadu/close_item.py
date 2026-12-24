@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.ends_inside_fence import ends_inside_fence
 from tadu.fenced_lines import fenced_lines
 from tadu.insert_block import insert_block
 from tadu.item_category import item_category
@@ -21,8 +22,11 @@ if TYPE_CHECKING:
 
 def close_item(
     todo: list[str], log: list[str], first: int, closing: Closing
-) -> tuple[list[str], list[str]]:
-    """The backlog without the item at `first` and the log with its entry in place."""
+) -> tuple[list[str], list[str]] | str:
+    """The backlog without the item at `first` and the log with its entry in place.
+
+    Why not, when the entry would land in a code fence the log leaves open: nothing would read it.
+    """
     end = item_span_end(todo, first)
     section = item_category(markdown_headings(todo, fenced_lines(todo)), first, 2)
     entry = render_log_entry(todo[first:end], closing, section)
@@ -30,4 +34,6 @@ def close_item(
     view = LogView(log, fenced, markdown_headings(log, fenced))
     newest_first = log_is_newest_first(log, fenced)
     index, headings = place_log_entry(view, closing.day, newest_first=newest_first)
+    if ends_inside_fence(log[:index]):
+        return "TODO_LOG.md leaves a code fence open above the place of the entry; close it first"
     return remove_lines(todo, first, end), insert_block(log, index, headings + entry)

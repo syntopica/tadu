@@ -87,7 +87,7 @@ def v1_task(
         **closing,
         **keys,
         "files": unique_in_order(
-            f.strip(" `.") for f in ", ".join(bullets.get("Files", [])).split(",")
+            f.lstrip(" `").rstrip(" `.") for f in ", ".join(bullets.get("Files", [])).split(",")
         ),
     }
     return task, shown

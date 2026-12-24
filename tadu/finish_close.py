@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.entry_text import entry_text
 from tadu.fenced_lines import fenced_lines
 from tadu.item_category import item_category
 from tadu.item_span_end import item_span_end
@@ -39,7 +40,13 @@ def finish_close(
     todo, log = lines
     end = item_span_end(todo, first)
     section = item_category(markdown_headings(todo, fenced_lines(todo)), first, 2)
-    wanted = render_log_entry(todo[first:end], closing, section)[1:]
+    head, *wanted = render_log_entry(todo[first:end], closing, section)
+    if entry_text(head) != entry_text(log[entry.line - 1]):
+        return (
+            f"has the ID of another closed item, {entry_text(log[entry.line - 1])!r} at "
+            f"TODO_LOG.md:{entry.line}; remove the `ID:` line of the open item if they are two "
+            "pieces of work, or give that text with --title if they are one"
+        )
     if entry.day is not None and entry.day != closing.day:
         wanted.append(f"{AGAIN}{closing.day.isoformat()}")
     recorded = log[entry.line : entry.end_line]

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.closed_task_refusal import closed_task_refusal
 from tadu.decided_keys import decided_keys
+from tadu.held_strings import held_strings
 from tadu.refuse_close_options import refuse_close_options
 from tadu.resolve_task_ids import resolve_task_ids
 from tadu.task_command_error import TaskCommandError
@@ -41,4 +42,5 @@ def closed_task(
     if args.decided:
         return {**closed, **decided_keys(task, args.decided, args.result)}
     result = args.result or task_str(task, "title")
-    return {**closed, "state": "done", "result": result, "evidence": [args.evidence]}
+    evidence = [*held_strings(task, "evidence"), args.evidence]
+    return {**closed, "state": "done", "result": result, "evidence": evidence}

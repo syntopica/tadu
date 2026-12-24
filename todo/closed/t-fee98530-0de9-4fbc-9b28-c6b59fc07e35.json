@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-fee98530-0de9-4fbc-9b28-c6b59fc07e35",
   "title": "tadu close drops the evidence an open task already holds",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "Closing a task whose evidence has lines keeps them and adds the new one, with --evidence and with --decided; the reopened and stopped-close paths stay as they are."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu close drops the evidence an open task already holds",
+  "evidence": [
+    "tadu/closed_task.py, tadu/decided_keys.py; tests/test_changes_keep_what_was_held.py::test_a_close_adds_to_the_evidence_a_task_holds"
   ]
 }

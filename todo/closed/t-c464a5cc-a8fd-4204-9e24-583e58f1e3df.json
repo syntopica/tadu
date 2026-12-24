@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c464a5cc-a8fd-4204-9e24-583e58f1e3df",
   "title": "Closing a second TODO.md item that shares an ID removes it and logs nothing",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "Closing an open item whose text differs from the logged entry with the same ID is refused with both lines named, and TODO.md keeps the item."
+  ],
+  "closed": "2026-12-24",
+  "result": "Closing a second TODO.md item that shares an ID removes it and logs nothing",
+  "evidence": [
+    "tadu/finish_close.py; tests/test_changes_keep_what_was_held.py::test_an_item_with_the_id_of_another_closed_one_is_not_taken_for_it"
   ]
 }

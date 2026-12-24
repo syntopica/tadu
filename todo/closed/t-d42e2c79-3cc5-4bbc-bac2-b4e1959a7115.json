@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d42e2c79-3cc5-4bbc-bac2-b4e1959a7115",
   "title": "Completing a migration with an unreadable task file asks for a rerun that never works",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "migrate exits 2 naming the task file that cannot be read."
+  ],
+  "closed": "2026-12-24",
+  "result": "Completing a migration with an unreadable task file asks for a rerun that never works",
+  "evidence": [
+    "tadu/plan_completion.py; tests/test_changes_keep_what_was_held.py::test_a_completion_names_the_task_file_it_cannot_read"
   ]
 }

@@ -21,7 +21,7 @@ def read_todo_text(path: Path) -> str | None:
     try:
         text = read_text_exact(path)
     except UnreadableFileError as error:
-        print(f"{path}: {error}; nothing written", file=sys.stderr)
+        print(f"{path}: {error.reason}; nothing written", file=sys.stderr)
         return None
     if has_irregular_newlines(text):
         print(f"{path}: irregular line endings; normalise the file first", file=sys.stderr)
