@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-fce63ab2-e9a4-4a91-95eb-8425f0fb55cf",
+  "title": "A window of days that leaves the calendar stops a command with a traceback",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "tadu list . --done-days 999999, --due-within 99999999, urgent --days 99999999999999, changes --until 0001-01-05 and an archive policy of after_days 999999 (which also stops doctor) end in OverflowError."
+  ],
+  "done_when": [
+    "Such a window reaches to the first or last day there is; tests cover each command."
+  ]
+}

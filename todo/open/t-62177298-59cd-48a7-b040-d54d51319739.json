@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-62177298-59cd-48a7-b040-d54d51319739",
+  "title": "tadu archive replaces another copy of the task it moves",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "With todo/closed/ID.json and a different todo/archive/2026/ID.json (doctor's J007, as after a merge), tadu archive --write moves the closed file over the archived one: tadu/apply_archive_moves.py calls Path.replace, and the other copy's evidence is lost without a word. A closed copy whose open one a stopped close left is moved too, so the close can no longer be finished."
+  ],
+  "done_when": [
+    "A task with several files is left where it is and named, and tests cover each place its copy can be."
+  ]
+}

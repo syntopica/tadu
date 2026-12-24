@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-4a7352a2-7b6a-482b-8d50-4249fcb9896c",
+  "title": "Text that is not valid Unicode stops commands with a traceback",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "A task file with the JSON escape \\\\ud800 stops list, set and fmt, and doctor says nothing about it; tadu add --title with a byte that is not UTF-8 raises UnicodeEncodeError, and so does an estimate of more than 4300 digits in tadu set (ValueError)."
+  ],
+  "done_when": [
+    "Such a file is J001 and such an argument is refused, exit 2; tested."
+  ]
+}

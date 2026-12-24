@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-31facec3-a59a-4008-9bf0-7ea4c8c5c129",
+  "title": "A key given twice in a task file is dropped without a word",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "JSON keeps the last of two equal keys, so a task file whose merge kept both sides of a conflict (two notes arrays) loses the first one at the next tadu set, close or fmt, and doctor only says J004 not in canonical form, run tadu fmt."
+  ],
+  "done_when": [
+    "The file is J001 and no command rewrites it; tested."
+  ]
+}

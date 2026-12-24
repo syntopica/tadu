@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-66cc3df5-66cd-41a4-a02c-057223ffbb9f",
+  "title": "One broken link in todo/open stops every command that reads the backlog",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "tadu/scan_task_folder.py calls stat on each entry: a link to nothing, or a file another tadu process moved after the folder was listed, raises FileNotFoundError in list, doctor, board and mcp."
+  ],
+  "done_when": [
+    "A vanished file is skipped and a broken link is doctor's J001; tested."
+  ]
+}
