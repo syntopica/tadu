@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-914f3220-3f3d-47a5-b749-79e21a7cdd9d",
   "title": "Output that is not UTF-8 stops commands on a character it cannot hold",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "With PYTHONIOENCODING=cp1252, as a Windows pipe has, `tadu list` and `tadu mcp` stop on a title such as \"Buy 日本 tea\": UnicodeEncodeError in tadu/escaped_stream.py and in the write of tadu/run_mcp.py. tadu mcp reads UTF-8 but writes in the encoding of its output."
   ],

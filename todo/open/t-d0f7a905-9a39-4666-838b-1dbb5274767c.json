@@ -2,12 +2,16 @@
   "tadu": 2,
   "id": "t-d0f7a905-9a39-4666-838b-1dbb5274767c",
   "title": "A submodule under source-links stops tadu settle",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "tadu/invalid_link_sources.py reads every invalid entry as a blob. For a gitlink (mode 160000) git has no object, so GitObjectReader.read tries to fetch it and raises HistoryError, and nothing is settled."
   ],
