@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-c886d860-fe95-4107-8644-c1f81a51c4a7",
+  "title": "Refuse tadu sync when the instruction file ends inside an open code fence",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/run_sync.py appends the rule block after whatever the file ends with. When a code fence is still open there, the block lands inside it, where find_rule_markers does not count its markers.",
+    "Reproduced: AGENTS.md holding '# Rules', an opening bash fence and 'make test' with no closing fence. sync --write exits 0; the next sync says 'malformed tadu:rule markers; fix by hand' and doctor reports R005, an error the command itself made. add refuses the same state (ends_inside_fence in tadu/plan_add.py).",
+    "Next step: check for an open fence in run_sync before appending."
+  ],
+  "done_when": [
+    "sync exits 2 naming the open fence and writes nothing, as add does."
+  ]
+}

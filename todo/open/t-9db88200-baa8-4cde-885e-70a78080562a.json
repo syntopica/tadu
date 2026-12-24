@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-9db88200-baa8-4cde-885e-70a78080562a",
+  "title": "Report a task file with half an emoji instead of crashing every command that prints it",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "JSON may hold a lone surrogate as an escape (\"title\": \"arrow \\ud83d\"); a program that cuts a title in the middle of an emoji writes exactly that. tadu/parse_strict_json.py accepts it, and docs/audits/spec-conformance-2026-12-08.md left it as not exercised.",
+    "Reproduced with one such file in todo/open: list, list --json, next, prime, ready and similar print a traceback (UnicodeEncodeError) and exit 1 for the whole repository; doctor only gives J004 'run tadu fmt', and fmt --write raises the same traceback.",
+    "Next step: refuse a string with a surrogate in parse_strict_json (J001 names the file), as provider_answer and source_link_data already refuse one, and add a case to its test."
+  ],
+  "done_when": [
+    "doctor reports the file as an error with its path, list, next, prime, ready and similar work on the rest of the backlog, and fmt --write does not raise."
+  ]
+}

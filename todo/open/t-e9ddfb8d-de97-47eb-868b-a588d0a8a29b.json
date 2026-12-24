@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-e9ddfb8d-de97-47eb-868b-a588d0a8a29b",
+  "title": "Keep the MCP server running when its answer holds text the output cannot encode",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/run_mcp.py:33 writes json.dumps(reply, ensure_ascii=False) (tadu/mcp_serve.py) to sys.stdout, so text its encoding cannot hold raises UnicodeEncodeError and ends the server: the agent loses every tadu tool until it is restarted.",
+    "Reproduced: tools/call show with id \"bad \\ud83d emoji\" (half an emoji, which JSON allows) is echoed in 'no item ...' and the process ends with a traceback; a request whose id is \"\\ud83d\" does the same. With PYTHONIOENCODING=cp1252, as a pipe on Windows has, list of a title with an arrow ends it too, although stdin is read as UTF-8 on purpose.",
+    "Next step: write the reply with ensure_ascii=True (one line in mcp_serve), which covers both, and add the two messages to tests/test_run_mcp.py."
+  ],
+  "done_when": [
+    "A tools/call whose answer holds a lone surrogate, and any answer with stdout in cp1252, are answered and the next message is too."
+  ]
+}
