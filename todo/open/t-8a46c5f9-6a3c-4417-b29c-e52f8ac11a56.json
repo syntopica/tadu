@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-8a46c5f9-6a3c-4417-b29c-e52f8ac11a56",
   "title": "Report C001 for a todo/ folder without tadu.json",
-  "state": "pending",
+  "state": "in_progress",
   "category": "format",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "doctor_checks_for runs the format 2 checks only when todo/tadu.json exists, so C001 is unreachable and todo/open/*.json without a config is never examined. Smallest next step: report C001 when todo/ holds open/, closed/ or archive/ without tadu.json, or drop C001 from spec and docs.",
     "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding A-06."
