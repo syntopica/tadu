@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-0629456f-ad76-4aa2-b56a-65183e8e843e",
+  "title": "tadu close logs an item inside a code fence TODO_LOG.md left open, so it disappears",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/close_refusal.py checks the item's fence but not the log's. Reproduced with a TODO_LOG.md whose last lines are an unclosed fence: close --write exits 0, the item leaves TODO.md, its entry lands after the open fence, and list --history and doctor no longer see it.",
+    "Next step: refuse in close_refusal when the place the entry goes to is inside a fence (fenced_lines)."
+  ],
+  "done_when": [
+    "close exits 2 naming the open fence of TODO_LOG.md and writes nothing, as add does for TODO.md."
+  ]
+}

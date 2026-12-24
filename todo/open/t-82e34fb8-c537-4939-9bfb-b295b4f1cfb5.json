@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-82e34fb8-c537-4939-9bfb-b295b4f1cfb5",
+  "title": "add and close stop with a traceback when TODO_LOG.md is not UTF-8",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/plan_add.py and tadu/read_backlog.py read the log without catching UnreadableFileError. Reproduced with a stray 0xFF byte in TODO_LOG.md; nothing is written.",
+    "Next step: catch it where TODO.md's error is caught."
+  ],
+  "done_when": [
+    "add and close exit 2 with one line naming TODO_LOG.md, as they do for TODO.md."
+  ]
+}

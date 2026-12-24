@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-36464435-988a-4281-a8c4-10b98e999677",
+  "title": "A signed-in person's Next, Inbox and Urgent answer for the board operator's me",
+  "state": "pending",
+  "category": "board",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/attention_scope.py takes local.me, the me of the machine's local file; tadu/signed_in_call.py narrows the repositories (VISIBLE_REPOSITORIES) but not me, while the cards do it (tadu/signed_in_view.py). Reproduced with the team test workspace (me = bo, signed in as ana): inbox says 'nothing waits on bo', and next counts ana's own item as 'assigned to others'.",
+    "docs/team-board.md says the person who signs in with a login is me. The browser's Next and Inbox views use these calls.",
+    "Next step: carry the signed-in person in a context variable beside VISIBLE_REPOSITORIES and read it where the local file is loaded."
+  ],
+  "done_when": [
+    "On a board with --auth github, next, inbox and urgent called without person use the person whose github is the signed-in login, or nobody when there is none, and never name the operator."
+  ]
+}

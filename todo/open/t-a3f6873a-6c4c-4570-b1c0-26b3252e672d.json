@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-a3f6873a-6c4c-4570-b1c0-26b3252e672d",
+  "title": "An issue proposed from the team board can publish lines that were never pushed",
+  "state": "pending",
+  "category": "board",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/propose_changes.py opens the issue without base_moved, which only tadu/create_commit.py calls. Reproduced with the fake GitHub: the server's TODO.md has one local line that GitHub does not; add by a reader answers 200 and the issue's diff shows that line as context.",
+    "docs/team-board.md says a checkout with local edits refuses every proposal before anything is created.",
+    "Next step: compare remote_blobs of the target branch's tree in the issue path too."
+  ],
+  "done_when": [
+    "A proposal by somebody who may not push gets the same 409 as a pull request when the backlog files on GitHub differ from the checkout, and no issue is created."
+  ]
+}

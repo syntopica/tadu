@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-13685e4d-cb2a-45bb-a489-de500df2b3a6",
+  "title": "tadu migrate removes a TODO.md that was edited while it ran",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/run_migrate.py unlinks the converted files without comparing them with what it read, and tadu/write_completion.py does too. Reproduced by adding an item to TODO.md during the os.sync call: exit 0, and the item is in no file. With thousands of tasks that window lasts seconds, and an editor does not take tadu's lock.",
+    "Next step: compare each file with the text read before removing it, as write_if_unchanged does for every other write."
+  ],
+  "done_when": [
+    "A TODO.md or TODO_LOG.md that no longer holds the text the tasks were made from is kept, and the command says so and exits 2; the completion of a migration does the same."
+  ]
+}

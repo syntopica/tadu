@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-c14dead5-aefa-406a-9acf-3505f25b5694",
+  "title": "tadu mark on a task backlog does not take the backlog lock",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "mark is not in LOCKED_COMMANDS and tadu/run_task_mark.py calls run_task_change without with_backlog_lock. Reproduced: with the lock of the root held by another process, mark --id ID --priority low --write wrote the task at once while reopen waited.",
+    "Next step: run the task backlog path of mark under with_backlog_lock, as close_command does."
+  ],
+  "done_when": [
+    "mark waits while another command holds the lock of a task backlog, as set, claim and close do."
+  ]
+}

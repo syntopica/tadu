@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-0b05fe46-8e6e-4f57-aeda-5a4b6b0a9186",
+  "title": "A team board commit whose answer is lost is reported as if nothing was written",
+  "state": "pending",
+  "category": "board",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/propose_direct.py treats status 0 as a refusal and falls back to a pull request, which finds the board's own commit and answers 409 'the repository changed ... try again'; following it adds the item twice. tadu/merge_pull_request.py says 'GitHub would not merge it now' for the same loss. Reproduced by applying the PATCH on the fake GitHub and dropping its answer.",
+    "Next step: on status 0 from the PATCH or the PUT, read the branch or the pull request back, or say the result is unknown."
+  ],
+  "done_when": [
+    "When GitHub gives no answer to the request that moves the branch or merges the pull request, the person is told that the change may be in and to look before trying again."
+  ]
+}

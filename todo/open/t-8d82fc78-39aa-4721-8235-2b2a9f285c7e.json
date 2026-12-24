@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-8d82fc78-39aa-4721-8235-2b2a9f285c7e",
+  "title": "adopt and release cannot publish when the push prints more than 1 MiB, and do not say why",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/run_remote_git.py uses run_program with its default limit of 1 MiB, meant for providers, so git is killed in the middle of the push; the answer is 'git push to origin failed' with advice about permissions, on every run. Reproduced with a pre-push hook writing 1.2 MB.",
+    "Next step: pass a much larger limit for git, and show ProgramError's own text."
+  ],
+  "done_when": [
+    "A push whose hook prints 1.2 MB and exits 0 is published, or the message names the output limit."
+  ]
+}

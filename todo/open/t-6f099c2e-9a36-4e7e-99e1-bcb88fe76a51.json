@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-6f099c2e-9a36-4e7e-99e1-bcb88fe76a51",
+  "title": "tadu set key+= replaces a list field that holds plain text",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/apply_task_change.py starts from task_strings(task, key), which is empty for a value that is not a list. Reproduced: a task with \"notes\": \"Long hand-written context.\" and tadu set ID 'notes+=next step' --write leaves notes as [\"next step\"], and doctor's error about the field goes away with the text.",
+    "tadu/reopened_task.py reads notes the same way, and items of a list that are not text are dropped too.",
+    "Next step: refuse in task_change_refusal when the held value is not a list of strings."
+  ],
+  "done_when": [
+    "set with += or -= and reopen exit 2 naming the field when it does not hold a list of text, and the file is unchanged."
+  ]
+}

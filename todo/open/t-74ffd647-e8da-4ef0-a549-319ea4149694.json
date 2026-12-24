@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-74ffd647-e8da-4ef0-a549-319ea4149694",
+  "title": "Finishing a stopped close drops blank and repeated lines of the text the item gained",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/finish_close.py adds only the lines that are not blank and not already in the entry. Reproduced: the entry has a fenced block; the item gains a paragraph and another fenced block; the log gets its text without the fences and blank lines.",
+    "Next step: add the gained text as whole blocks from a diff against the entry."
+  ],
+  "done_when": [
+    "An item that gained a paragraph and a second fenced block since the stopped close gets both, whole, in its entry."
+  ]
+}

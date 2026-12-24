@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-eca881de-1825-4f61-b40d-686061188c9e",
+  "title": "tadu migrate drops the leading dot of the paths in Files:",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/v1_task.py strips the characters space, backtick and full stop from both ends of each path. Reproduced: the task gets github/workflows/ci.yml, env.example and /shared/util.py, and TODO_LOG.md is removed after it, so the right paths are only in git.",
+    "Next step: strip the full stop from the right end only, and add a case to tests/test_v1_task.py."
+  ],
+  "done_when": [
+    "Files: .github/workflows/ci.yml, .env.example, ../shared/util.py. migrates to those three paths unchanged but for the closing full stop."
+  ]
+}

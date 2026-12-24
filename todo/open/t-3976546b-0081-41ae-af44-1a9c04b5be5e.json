@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-3976546b-0081-41ae-af44-1a9c04b5be5e",
+  "title": "close --date with an older year puts that year above the newer ones in a newest-first log",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/place_new_year.py and the month case of tadu/place_in_year.py insert before the first dated heading whatever its date. Reproduced with --date 2025-03-01: the log starts with 2025 and 2026 follows.",
+    "Next step: insert before the first heading that is older than the new one, else at the end."
+  ],
+  "done_when": [
+    "In a newest-first log with 2026, closing on a day of 2025 adds the 2025 section after 2026; an older month goes after the newer months."
+  ]
+}

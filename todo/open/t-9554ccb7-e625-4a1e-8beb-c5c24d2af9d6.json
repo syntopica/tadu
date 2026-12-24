@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-9554ccb7-e625-4a1e-8beb-c5c24d2af9d6",
+  "title": "adopt and release push unsigned commits when commit.gpgSign is set",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/link_commit.py uses git commit-tree, which ignores commit.gpgSign unless given -S. Reproduced: gpg.program is never called and the pushed commit has no signature, so a branch that requires signed commits refuses every link.",
+    "Next step: add -S when git config --type=bool commit.gpgSign says true."
+  ],
+  "done_when": [
+    "With commit.gpgSign true the link commit is signed with the user's key, or the docs say that link commits are not signed."
+  ]
+}

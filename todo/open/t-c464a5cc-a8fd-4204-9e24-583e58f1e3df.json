@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-c464a5cc-a8fd-4204-9e24-583e58f1e3df",
+  "title": "Closing a second TODO.md item that shares an ID removes it and logs nothing",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:reviewer",
+  "notes": [
+    "tadu/logged_entry.py matches by ID only, so tadu/plan_close.py takes a different item with a copied ID (doctor only warns, F002) for a close that stopped halfway. Reproduced: items 'Ship the importer' and 'Write the importer docs' with one ID; close the first, then the second with the same evidence: 'already logged ... finishing it', and the text of the second is in neither file.",
+    "Next step: in finish_close, refuse when the item's title without its category prefix is not the entry's and --title does not explain it."
+  ],
+  "done_when": [
+    "Closing an open item whose text differs from the logged entry with the same ID is refused with both lines named, and TODO.md keeps the item."
+  ]
+}
