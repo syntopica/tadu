@@ -8,13 +8,14 @@ from tadu.dispatch import dispatch
 from tadu.escape_controls import escape_controls
 from tadu.newer_format_error import NewerFormatError
 from tadu.read_arguments import read_arguments
+from tadu.unreadable_file_error import UnreadableFileError
 
 
 def main(argv: list[str] | None = None) -> int:
     """Parse the command line and dispatch to one command, importing only what it runs.
 
     Options the command line leaves out come from config files; one that cannot be used
-    stops the command, exit 2, as does a backlog written in a newer format (the hook
+    stops the command, exit 2, as does a backlog written in a newer format or one that cannot be read (the hook
     still exits 0, so it never blocks a tool call).
     """
     try:
@@ -26,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(message, file=sys.stderr)
         return 2
-    except NewerFormatError as error:
+    except (NewerFormatError, UnreadableFileError) as error:
         print(f"tadu: {escape_controls(str(error))}", file=sys.stderr)
         return 0 if (sys.argv[1:] if argv is None else argv)[:1] == ["hook"] else 2
 

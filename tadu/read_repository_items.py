@@ -24,9 +24,9 @@ def read_repository_items(
     """Open items then recent log items, or a ScanProblem when unreadable."""
     if not root.is_dir():
         return ScanProblem(repository, f"checkout {root} is not a directory")
-    if is_task_backlog(root / backlog):
-        return read_task_items(root, backlog, cutoff)
     try:
+        if is_task_backlog(root / backlog):
+            return read_task_items(root, backlog, cutoff)
         opened = read_open_items(root, backlog, repository)
         closed = (
             () if cutoff == date.max else read_recent_log_items(root, backlog, repository, cutoff)

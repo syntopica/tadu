@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-78ed6013-9464-4664-9580-7a22b8007083",
   "title": "doctor reports T003 on an example inside a code fence of TODO.md",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "T003 ignores lines inside a code fence"
+  ],
+  "closed": "2026-12-24",
+  "result": "doctor reports T003 on an example inside a code fence of TODO.md",
+  "evidence": [
+    "tadu/check_todo_file.py; tests/test_doctor_sees_everything.py::test_a_closed_item_in_a_code_fence_is_an_example"
   ]
 }

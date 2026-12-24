@@ -21,7 +21,8 @@ TODO_LOG.md:3: warning L002 entry has no Evidence: line
 AGENTS.md:0: error R003 no TODO maintenance rule
 ```
 
-Each finding is one line, `path:line: severity CODE message`; line `0` means the whole file. A
+Each finding is one line, `path:line: severity CODE message`; line `0` means the whole file. A line
+end inside a name or a value prints as `\u000a`. A
 clean repository prints nothing.
 
 - Exit status `0` when there are no errors (warnings alone still exit `0`), `1` when at least one
@@ -305,7 +306,8 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
-| E001 | error | a file could not be read (not valid UTF-8, or an I/O error) |
+| E001 | error | a file or a task folder could not be read (not valid UTF-8, or an I/O error) |
+| E002 | error | git refuses or cannot read the checkout, so its facts were not checked; the message is git's own (a checkout owned by another user, a damaged index) |
 | I001 | warning | a temporary file, or the `.todo.migrating/` folder, of a tadu write that stopped halfway |
 
 ### Task backlog configuration (C)
@@ -318,6 +320,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `todo/` and removes it |
 | C005 | warning | an earlier `tadu migrate --recover` did not finish, because it stopped or refused something; run it again |
 | C006 | warning | closed tasks are due to move under the archive policy; `tadu archive --write` moves them |
+| C007 | error | the backlog is written in a format newer than this tadu reads: upgrade tadu. With one root the command stops and exits `2` instead |
 
 ### Task files (J)
 
@@ -328,7 +331,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | J003 | error | a task is invalid (missing key, bad value, or a rule of its state) |
 | J004 | warning | a task file is not in canonical form; `tadu fmt` rewrites it |
 | J005 | error | a task file's name differs from its id; commands refuse to change it, as they would write over the file of that id |
-| J006 | error | a task is in the wrong folder for its state, or its archive year or month is wrong (the message names the right one) |
+| J006 | error | a task file is outside `open/`, `closed/` and `archive/`, where no command reads it, a task is in the wrong folder for its state, or its archive year or month is wrong (the message names the right one) |
 | J007 | error | two task files have the same id; in `open/` and `closed/`, a close or a reopen stopped halfway: the message says which to run again |
 | J008 | warning | a category is not declared in `tadu.json` |
 | J009 | warning | a type is not declared in `tadu.json` |

@@ -9,6 +9,7 @@ from tadu.cached_folder_items import cached_folder_items
 from tadu.task_item_order import task_item_order
 from tadu.task_states import OPEN_TASK_STATES
 from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR, TODO_DIR
+from tadu.unreadable_file_error import UnreadableFileError
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -21,13 +22,17 @@ def read_task_items(root: Path, backlog: str, cutoff: date) -> tuple[BacklogItem
 
     A cutoff of date.max asks for open tasks only, and closed/ is not read at all. Archive years
     before the cutoff are not read, and closed tasks outside the window are dropped before they
-    become items. Unreadable files are skipped here; doctor reports them. Unchanged files come
+    become items. Unreadable files are skipped here; doctor reports them. A
+    folder that cannot be listed is an UnreadableFileError. Unchanged files come
     from the item cache (see cached_folder_items).
     """
     todo = root / backlog / TODO_DIR
     archive = todo / ARCHIVE_DIR
-    # path-name: year folders inside one archive, unique within it
-    years = sorted(p.name for p in archive.iterdir() if p.is_dir()) if archive.is_dir() else []
+    try:
+        # path-name: year folders inside one archive, unique within it
+        years = sorted(p.name for p in archive.iterdir() if p.is_dir()) if archive.is_dir() else []
+    except OSError as error:
+        raise UnreadableFileError(archive, error.strerror or str(error)) from error
     recent = [year for year in years if not year.isdecimal() or int(year) >= cutoff.year]
     closed = (
         () if cutoff == date.max else (CLOSED_DIR, *(f"{ARCHIVE_DIR}/{year}" for year in recent))

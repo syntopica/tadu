@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.closed_item_pattern import CLOSED_ITEM_PATTERN
+from tadu.fenced_lines import fenced_lines
 from tadu.finding import Finding
 from tadu.has_state_legend import has_state_legend
 from tadu.read_text_exact import read_text_exact
@@ -27,8 +28,10 @@ def check_todo_file(root: Path) -> tuple[Finding, ...]:
     findings: list[Finding] = []
     if not has_state_legend(text):
         findings.append(Finding("T002", "warning", str(path), 1, "no state legend"))
-    for number, line in enumerate(text.splitlines(), start=1):
-        if CLOSED_ITEM_PATTERN.match(line):
+    lines = text.splitlines()
+    # an example in a code fence is text, as it is to every command
+    for number, (line, fenced) in enumerate(zip(lines, fenced_lines(lines), strict=True), 1):
+        if not fenced and CLOSED_ITEM_PATTERN.match(line):
             findings.append(
                 Finding(
                     "T003",

@@ -9,6 +9,7 @@ from tadu.checked_task_files import checked_task_files
 from tadu.is_valid_task_file import is_valid_task_file
 from tadu.migration_state_findings import migration_state_findings
 from tadu.same_id_finding import same_id_finding
+from tadu.stray_task_findings import stray_task_findings
 from tadu.task_contradiction_findings import task_contradiction_findings
 from tadu.task_location_finding import task_location_finding
 from tadu.task_set_findings import task_set_findings
@@ -30,6 +31,7 @@ def task_backlog_findings(root: Path, today: date) -> tuple[Finding, ...]:
     todo = root / TODO_DIR
     config_findings, config = todo_config_findings(todo)
     findings = list(config_findings)
+    findings += stray_task_findings(todo)
     by_id: dict[str, TaskFile] = {}
     valid: list[TaskFile] = []
     for file, own in checked_task_files(todo):

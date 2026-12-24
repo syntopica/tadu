@@ -19,11 +19,16 @@ if TYPE_CHECKING:
 def load_task_files(
     todo: Path, folders: tuple[str, ...] = (OPEN_DIR, CLOSED_DIR, ARCHIVE_DIR)
 ) -> tuple[tuple[TaskFile, ...], tuple[tuple[Path, str], ...]]:
-    """Task files from the folders asked for, in path order, and (path, reason) per unreadable one."""
+    """Task files in path order, and (path, reason) per file or folder that cannot be read."""
     files: list[TaskFile] = []
     problems: list[tuple[Path, str]] = []
     for folder in folders:
-        for path in task_file_paths(todo / folder):
+        try:
+            paths = task_file_paths(todo / folder)
+        except UnreadableFileError as error:
+            problems.append((error.path, error.reason))
+            continue
+        for path in paths:
             try:
                 files.append(read_task_file(path))
             except (TaskFileError, UnreadableFileError) as error:

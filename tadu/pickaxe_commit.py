@@ -13,7 +13,16 @@ if TYPE_CHECKING:
 
     from tadu.git_commit import GitCommit
 
-OPTIONS = ("-m", "-n1", "-z", "--no-renames", "--ignore-missing", "--stdin", "--no-color")
+OPTIONS = (
+    "-m",
+    "-n1",
+    "-z",
+    "--no-renames",
+    "--ignore-missing",
+    "--stdin",
+    "--no-color",
+    "--no-textconv",
+)
 
 
 def pickaxe_commit(

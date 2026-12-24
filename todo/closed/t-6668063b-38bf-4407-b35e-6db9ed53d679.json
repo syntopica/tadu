@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-6668063b-38bf-4407-b35e-6db9ed53d679",
   "title": "show --history prints nothing for a multi-line item of a TODO.md kept with CRLF",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "the history of a multi-line item is the same with CRLF and with LF"
+  ],
+  "closed": "2026-12-24",
+  "result": "show --history prints nothing for a multi-line item of a TODO.md kept with CRLF",
+  "evidence": [
+    "tadu/follow_lead.py; tests/test_history_whatever_git_is_told.py::test_a_multi_line_item"
   ]
 }

@@ -8,6 +8,7 @@ import subprocess
 from typing import TYPE_CHECKING
 
 from tadu.history_error import HistoryError
+from tadu.without_git_location import without_git_location
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -37,7 +38,7 @@ def git_process(
     pipe, argv = subprocess.PIPE, (git, *args)
     # argv is git's absolute path and fixed options; data is on stdin or attached to its option
     # LC_ALL=C: the messages tadu shows and tests are git's English ones, whatever the locale
-    added = {**os.environ, **(env or {}), "LC_ALL": "C"}
+    added = {**without_git_location(os.environ), **(env or {}), "LC_ALL": "C"}
     try:
         return subprocess.Popen(argv, cwd=root, stdin=pipe, stdout=pipe, stderr=errors, env=added)  # noqa: S603
     except OSError as error:

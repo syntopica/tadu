@@ -67,6 +67,20 @@
 
 ### Fixed
 
+- `tadu doctor` reports a checkout git refuses to read (`E002`), such as one owned by another user in
+  a CI container. Its facts went unchecked with exit status 0.
+- `tadu doctor` reports a task file outside `open/`, `closed/` and `archive/` (`J006`), a task folder
+  it cannot list (`E001`), and a lost `todo/tadu.json` in a repository with facts (`C001`). It also
+  checks the other repositories when one is in a newer format (`C007`), takes a closed item inside a
+  code fence of `TODO.md` for text, and prints every finding on one line, whatever a key holds.
+- `tadu list` and the other reading commands say that a task folder cannot be read instead of leaving
+  its tasks out.
+- `tadu show --history` follows a task reopened from the archive, a multi-line item of a file with
+  CRLF line ends, and a `TODO.md` with a textconv diff driver.
+- `tadu changes` gives every change for a first day before 1970, and the same answer with git's
+  `diff.relative` on.
+- tadu reads the repository of the folder it is given when `GIT_DIR` and the like point elsewhere, as
+  in a git hook.
 - Closing a task adds to the evidence it holds. It replaced it without a message.
 - `tadu close` no longer takes a `TODO.md` item for one already logged because both have the same
   `ID:`. The second item was removed and logged nowhere; now it is refused with both named.

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-3681bfc7-6b34-4820-a2ae-f88eab718f6b",
   "title": "doctor says nothing about a lost todo/tadu.json when the repository has a fact collection",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "C001 is reported in that repository as in one without facts"
+  ],
+  "closed": "2026-12-24",
+  "result": "doctor says nothing about a lost todo/tadu.json when the repository has a fact collection",
+  "evidence": [
+    "tadu/task_checks_apply.py; tests/test_doctor_sees_everything.py::test_a_lost_configuration_is_reported_beside_facts"
   ]
 }

@@ -6,10 +6,12 @@ from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
 from tadu.blob_reader import BlobReader
+from tadu.closed_days import closed_days
 from tadu.git_log_commits import git_log_commits
 from tadu.history_event import HistoryEvent
 from tadu.history_source import HistorySource
 from tadu.migration_history import migration_history
+from tadu.task_object import task_object
 from tadu.task_places import task_places
 from tadu.task_todo_folder import task_todo_folder
 from tadu.task_version_item import task_version_item
@@ -33,12 +35,13 @@ def task_history(
     `file`. A task that `tadu migrate` created goes on with its Markdown item's history (see
     migration_history).
     """
-    places = task_places(item.path, item.day)
+    text = working_text(root / item.path)
+    places = task_places(item.path, closed_days(task_object(text) or {}))
     with BlobReader(root) as blobs:
         commits = git_log_commits(root, tuple(HistorySource.pathspec(place) for place in places))
         versions = [(commit, *task_versions(commit, prefix, blobs)) for commit in commits]
         head = next((after for _, _, after in versions if after), None)
-        working = (item.path, working_text(root / item.path))
+        working = (item.path, text)
         found: list[tuple[GitCommit | None, Version, tuple[str, str]]] = []
         found += [(None, head, working)] if working != head else []
         found += [

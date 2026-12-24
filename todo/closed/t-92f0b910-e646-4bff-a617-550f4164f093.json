@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-92f0b910-e646-4bff-a617-550f4164f093",
   "title": "A task file left outside open, closed and archive disappears and doctor says nothing",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "doctor reports J006 for a t-*.json file in todo/ or in a folder tadu does not know"
+  ],
+  "closed": "2026-12-24",
+  "result": "A task file left outside open, closed and archive disappears and doctor says nothing",
+  "evidence": [
+    "tadu/stray_task_findings.py; tests/test_doctor_sees_everything.py::test_task_files_no_command_reads_are_named"
   ]
 }

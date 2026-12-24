@@ -31,6 +31,10 @@ def follow_lead(
     searchable = len(lead.text.encode()) <= MAX_SEARCH_BYTES
     spec = (source.pathspec(lead.path),)
     commit = pickaxe_commit(source.root, lead.text, lead.tips, spec) if searchable else None
+    if searchable and commit is None and "\n" in lead.text:
+        # the lines were joined with line feeds; the file may keep them with CRLF
+        crlf = lead.text.replace("\n", "\r\n")
+        commit = pickaxe_commit(source.root, crlf, lead.tips, spec)
     if searchable and commit is None:
         return None, ()
     if commit is None or not holds_item_text(

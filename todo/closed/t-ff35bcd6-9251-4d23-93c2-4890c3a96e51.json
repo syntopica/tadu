@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ff35bcd6-9251-4d23-93c2-4890c3a96e51",
   "title": "tadu changes --since 1970-01-01 says nothing changed",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "a first day before 1971 gives every change"
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu changes --since 1970-01-01 says nothing changed",
+  "evidence": [
+    "tadu/git_log_commits.py; tests/test_history_whatever_git_is_told.py::test_changes_since_the_beginning"
   ]
 }

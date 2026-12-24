@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-88a881e7-e6df-428c-9cce-34ee38b338b2",
   "title": "doctor passes when a task folder cannot be read",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "doctor reports E001 and exits 1 for a todo/open, closed or archive folder it cannot list"
+  ],
+  "closed": "2026-12-24",
+  "result": "doctor passes when a task folder cannot be read",
+  "evidence": [
+    "tadu/scan_task_folder.py, tadu/raise_unless_missing.py; tests/test_doctor_sees_everything.py::test_a_task_folder_that_cannot_be_listed_is_an_error"
   ]
 }

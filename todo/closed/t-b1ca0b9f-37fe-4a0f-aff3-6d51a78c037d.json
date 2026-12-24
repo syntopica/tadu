@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b1ca0b9f-37fe-4a0f-aff3-6d51a78c037d",
   "title": "doctor passes when git refuses the checkout, without checking its facts",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "doctor on a checkout git refuses or cannot read ends with an error that names git's message"
+  ],
+  "closed": "2026-12-24",
+  "result": "doctor passes when git refuses the checkout, without checking its facts",
+  "evidence": [
+    "tadu/git_refusal.py; tests/test_doctor_sees_everything.py::test_a_checkout_git_refuses_is_an_error"
   ]
 }
