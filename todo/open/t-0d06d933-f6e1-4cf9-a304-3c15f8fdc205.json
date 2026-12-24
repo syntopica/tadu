@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-0d06d933-f6e1-4cf9-a304-3c15f8fdc205",
+  "title": "Two agents closing at once in a TODO.md backlog close the wrong item",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "`tadu close --id`, `mark --id` and `claim` turn the id into a line of TODO.md before they take the lock of the backlog (tadu/item_match.py, tadu/markdown_claim.py), and change whatever item is on that line once they hold it. When another close removed an earlier item meanwhile, a different item is closed, marked or claimed, with exit 0. With 40 items closed by 6 processes, 4 stayed open and others were closed in their place."
+  ],
+  "done_when": [
+    "The id is resolved under the lock, so the item changed is always the one named."
+  ]
+}
