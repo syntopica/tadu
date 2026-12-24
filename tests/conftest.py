@@ -2,7 +2,7 @@ import functools
 import itertools
 import os
 import re
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Generator, Iterator
 from contextlib import AbstractContextManager
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -13,6 +13,7 @@ from board_clock import BoardClock
 from board_run import RunningBoard, refuse_to_serve, running_board
 from board_server import BoardServer
 from browser import chromium
+from coverage_paused import coverage_paused
 from fact_history_repo import HistoryRepo, fact_history_repo
 from fake_github import FakeGithub, fake_github
 from fake_github_web import fake_github_web
@@ -43,6 +44,12 @@ def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
         "--update-golden", action="store_true", help="rewrite tests/golden instead of comparing"
     )
+
+
+@pytest.hookimpl(wrapper=True)
+def pytest_collection() -> Generator[None, object, object]:
+    with coverage_paused():
+        return (yield)
 
 
 @pytest.fixture
