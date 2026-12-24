@@ -10,8 +10,8 @@ from tadu.task_extras import TaskExtras
 TODAY = date(2026, 11, 22)
 
 
-def card(key: str, **extras: object) -> Card:
-    made = make_card(key)
+def card(key: str, not_before: date | None = None, **extras: object) -> Card:
+    made = make_card(key, not_before=not_before)
     return replace(made, item=replace(made.item, extras=TaskExtras(**extras)))  # type: ignore[arg-type]
 
 
@@ -21,7 +21,7 @@ def keys(cards: tuple[Card, ...]) -> list[str]:
 
 def test_children_of_a_deferred_parent_wait_with_it_at_any_depth() -> None:
     cards = (
-        card("parent", defer_until=TODAY + timedelta(days=3)),
+        card("parent", not_before=TODAY + timedelta(days=3)),
         card("child", relations=(("parent", "parent"),)),
         card("grandchild", relations=(("parent", "child"),)),
         card("free"),
@@ -35,7 +35,7 @@ def test_children_of_a_deferred_parent_wait_with_it_at_any_depth() -> None:
 
 
 def test_children_of_a_parent_whose_day_has_come_are_ready() -> None:
-    cards = (card("parent", defer_until=TODAY), card("child", relations=(("parent", "parent"),)))
+    cards = (card("parent", not_before=TODAY), card("child", relations=(("parent", "parent"),)))
     assert keys(ready_cards(cards, TODAY)) == ["child", "parent"]
 
 

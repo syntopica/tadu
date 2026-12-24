@@ -167,10 +167,15 @@ one file and cannot drift out of sync.
 | `superseded_by` | replaced by (cancelled) | replaces |
 | `duplicate_of` | the same work (cancelled) | duplicates |
 
-`tadu ready` lists open tasks that no open `blocked_by` task and no future `defer_until` holds
-back, and leaves out the children, at any depth, of a `parent` with a future `defer_until` or of
-kind `later` (`--with-deferred-children` lists them). Closing a task reports each task that waited on it and changes none of them: the agent
-decides whether a freed task moves to `pending`. Until it does, doctor lists it (J014).
+`tadu ready` lists what can start now, whoever acts on it: `pending` and `in_progress` tasks that no
+open `blocked_by` task and no future `defer_until` holds back. It leaves out tasks of kind `waiting`
+(someone else acts) and `later` (not now), and the children, at any depth, of a `parent` with a
+future `defer_until` or of kind `later` (`--with-deferred-children` lists them). `tadu next` lists
+what an agent can take alone: the same tasks without those of kind `decision` and those assigned only
+to others. In a `TODO.md` backlog both follow the same rules with `Not before:` and `Kind:`.
+
+Closing a task reports each task that waited on it and changes none of them: the agent decides
+whether a freed task moves to `pending`. Until it does, doctor lists it (J014).
 
 ## Label conventions
 

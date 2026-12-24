@@ -70,9 +70,18 @@
 - `tadu fmt --write` could overwrite a fact, finding or check saved while it ran: it read each file
   twice and compared the second text. It now compares the text it parsed, and holds the collection's
   lock. `finding set`, `finding review` and `check set` had the same double read.
+- The MCP instructions and docs/agents.md tell an agent to add a decision to the `blocked_by` of the
+  task it holds up, as the rule block and `prime` do, so that closing the decision reports the task.
 
 ### Changed
 
+- `tadu next` (and `prime` and `inbox`, which count its tasks) leaves out a task with an open
+  `blocked_by` task and the children of a deferred parent, as `ready` does. `tadu ready` leaves out
+  `waiting` and `later` items, and in a `TODO.md` backlog items whose `Not before:` day is ahead.
+- The line `tadu next` prints on standard error counts `later` and `waiting` items whose day has not
+  come as `kept for later` and `waiting with no follow-up due`, so `to check` and `to chase` agree
+  with `inbox`, and it names `tadu list --open` when the inbox is empty. Standard output and
+  `--json` keep their form.
 - `tadu fact list --dir DIR` lists only the collection in `DIR` when `DIR` is one. Before, `--dir`
   only located the checkout and every collection was listed; pass any other directory of the
   checkout, such as its root, to list them all.

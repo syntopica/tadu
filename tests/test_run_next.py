@@ -66,5 +66,5 @@ def test_an_item_not_started_yet_is_counted_apart(
     assert out == ""
     assert err == (
         "tadu next: nothing an agent can do alone; not for an agent alone: 1 not before a "
-        "later date (`tadu inbox` lists what waits on a person now)\n"
+        "later date (`tadu list --open` lists them)\n"
     )

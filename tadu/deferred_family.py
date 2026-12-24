@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.is_deferred import is_deferred
+
 if TYPE_CHECKING:
     from datetime import date
 
@@ -26,8 +28,7 @@ def deferred_family(cards: tuple[Card, ...], today: date) -> frozenset[str]:
     held = {
         card.item.key
         for card in cards
-        if card.item.fields.kind == "later"
-        or (card.item.extras.defer_until is not None and card.item.extras.defer_until > today)
+        if card.item.fields.kind == "later" or is_deferred(card, today)
     }
     below: set[str] = set()
     for key in parent_of:

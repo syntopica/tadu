@@ -481,7 +481,7 @@ others.
 
 | Request | Command | Lists |
 | ------- | ------- | ----- |
-| "Work alone, I'll be away" | `tadu next` | tasks and unclassified items that are not blocked, not before their `Not before:` day and not assigned only to someone else |
+| "Work alone, I'll be away" | `tadu next` | the tasks and unclassified items [`ready`](#ready) lists, except those assigned only to someone else |
 | "What's waiting for me?", "I'm here" | `tadu inbox` | decisions, `waiting` and `later` items whose `Check on:` day or `Due:` deadline has come, any other item whose `Check on:` day has come, and the person's blocked tasks |
 | "What's urgent?" | `tadu urgent` | items of urgent or high priority, and items whose `Due:` or `Check on:` is tomorrow or earlier (`--days N` widens the window) |
 
@@ -512,12 +512,19 @@ shop:TODO.md:26 [blocked] high **Shipping:** Switch to live carrier rates.
   the inbox has no blocked tasks, since nobody is named on them.
 - What waits on others is `tadu list --kind waiting`; what to check is the inbox's Check section,
   or `tadu list --check-before DAY`.
+- The line `next` prints on standard error counts each open item it does not list once. `to decide`,
+  `to chase` and `to check` count what `inbox` lists; a `later` item whose day has not come is `kept
+  for later`, a `waiting` one is `waiting with no follow-up due`, and a blocked item whose
+  `Check on:` day has come is `blocked with a check due`. `waiting on another task` has an open
+  `blocked_by` task, `under a deferred parent` waits with its parent, and `not before a later date`
+  has a day ahead.
 
 ## ready
 
-Print the open items nothing holds back, most urgent first: pending and in-progress items with no
-open `blocked_by` task and no future `defer_until` (format 2). A task whose `parent` is deferred,
-by a future `defer_until` or by kind `later`, waits with it at any depth;
+Print the open items that can start now, whoever acts on them, most urgent first: pending and
+in-progress items with no open `blocked_by` task and no `defer_until` (`TODO.md`: `Not before:`)
+ahead, except `waiting` and `later` ones. A task whose `parent` is deferred, by a future
+`defer_until` or by kind `later`, waits with it at any depth;
 `--with-deferred-children` lists those children anyway. Takes repository paths or
 `--workspace`, `--json`, `--limit` and `--offset`.
 

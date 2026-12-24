@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.card_section import card_section
+from tadu.check_is_due import check_is_due
 from tadu.held_by import held_by
 from tadu.is_deferred import is_deferred
 from tadu.open_cards import open_cards
@@ -29,12 +30,11 @@ def inbox_cards(cards: tuple[Card, ...], person: str | None, today: date) -> lis
         fields, section = card.item.fields, card_section(card)
         if not held_by(card, person) or is_deferred(card, today):
             continue
-        checked = fields.check_on is not None and fields.check_on <= today
-        overdue = fields.due is not None and fields.due <= today
+        due = check_is_due(card, today)
         mine = person is not None and person in fields.assignees
-        if section == "decide" or (section in ("chase", "check") and (checked or overdue)):
+        if section == "decide" or (section in ("chase", "check") and due):
             found.append((section, card))
-        elif section in ("do", "blocked") and checked:
+        elif section in ("do", "blocked") and due:
             found.append(("check", card))
         elif section == "blocked" and mine:
             found.append((section, card))

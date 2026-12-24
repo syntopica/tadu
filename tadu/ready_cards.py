@@ -1,11 +1,11 @@
-"""The open cards nothing blocks or defers."""
+"""The open cards that can start now."""
 
 from __future__ import annotations
 
 from datetime import date
 from typing import TYPE_CHECKING
 
-from tadu.deferred_family import deferred_family
+from tadu.hold_reasons import hold_reasons
 from tadu.priority_rank import priority_rank
 
 if TYPE_CHECKING:
@@ -15,23 +15,20 @@ if TYPE_CHECKING:
 def ready_cards(
     cards: tuple[Card, ...], today: date, *, with_deferred_children: bool = False
 ) -> tuple[Card, ...]:
-    """Pending and in-progress cards with no open blocked_by task and no future defer_until.
+    """Pending and in-progress cards nothing holds back, whoever acts on them.
 
-    Most urgent first, then nearest due date, then title. A blocked_by target that is not among
-    the cards (closed long ago, or missing) does not block. The children of a deferred parent are
-    left out unless `with_deferred_children`.
+    Most urgent first, then nearest due date, then title. A waiting item (someone else acts) and a
+    later one (not now) cannot start. The children of a deferred parent are left out unless
+    `with_deferred_children`.
     """
-    held_back = frozenset() if with_deferred_children else deferred_family(cards, today)
-    open_keys = {card.item.key for card in cards if card.item.state in " ~!"}
+    held = hold_reasons(cards, today)
+    allowed = {None, "parent"} if with_deferred_children else {None}
     kept = [
         card
         for card in cards
         if card.item.state in " ~"
-        and card.item.key not in held_back
-        and not any(
-            kind == "blocked_by" and key in open_keys for kind, key in card.item.extras.relations
-        )
-        and (card.item.extras.defer_until is None or card.item.extras.defer_until <= today)
+        and card.item.fields.kind not in ("waiting", "later")
+        and held.get(id(card)) in allowed
     ]
     return tuple(
         sorted(
