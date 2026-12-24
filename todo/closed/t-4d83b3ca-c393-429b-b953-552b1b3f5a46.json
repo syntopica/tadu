@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4d83b3ca-c393-429b-b953-552b1b3f5a46",
   "title": "Make claim --force check a reason code instead of message text",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "claim --force on a blocked task is refused whatever its blocker says, covered by a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "Make claim --force check a reason code instead of message text",
+  "evidence": [
+    "Full gate on commit a052f6a (main): all static checks 0, 3970 passed, 37 skipped."
   ]
 }

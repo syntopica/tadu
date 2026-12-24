@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-24107b71-5e73-4f55-b7bf-06381e17f29a",
   "title": "Refuse an invalid archive policy in tadu archive and share the count with C006",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "archive refuses a policy doctor rejects, and its move count equals C006, covered by tests"
+  ],
+  "closed": "2026-12-24",
+  "result": "Refuse an invalid archive policy in tadu archive and share the count with C006",
+  "evidence": [
+    "Full gate on commit a052f6a (main): all static checks 0, 3970 passed, 37 skipped."
   ]
 }

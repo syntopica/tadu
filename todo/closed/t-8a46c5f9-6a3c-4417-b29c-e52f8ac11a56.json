@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8a46c5f9-6a3c-4417-b29c-e52f8ac11a56",
   "title": "Report C001 for a todo/ folder without tadu.json",
-  "state": "in_progress",
+  "state": "done",
   "category": "format",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "doctor reports C001 for todo/open/<id>.json without todo/tadu.json, covered by a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "Report C001 for a todo/ folder without tadu.json",
+  "evidence": [
+    "Full gate on commit a052f6a (main): all static checks 0, 3970 passed, 37 skipped."
   ]
 }
