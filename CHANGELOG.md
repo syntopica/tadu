@@ -67,6 +67,18 @@
 
 ### Fixed
 
+- On the board, two items with the same ID in two repositories are told apart: a click, a drag,
+  a key or the detail acts on the card it was used on.
+- On the board, a change refused after its dialog was dismissed with Esc says so in a notice.
+- On the board view, a redraw (a reload, a click on a card) leaves every column scrolled where it
+  was.
+- In the board's search box, `is:mine` stays as text when nobody is `me`.
+- On a board with `--auth github`, `next`, `inbox` and `urgent` answer for the signed-in person,
+  or for nobody in particular, and never for the operator's `me`.
+- A team board opens no issue when the checkout differs from GitHub (409, as for a pull request),
+  so an issue never shows lines that were not pushed.
+- A team board that gets no answer from GitHub to a commit or a merge looks whether it was made,
+  and otherwise says that it may have been, instead of proposing the change again.
 - `tadu close --title` keeps the item's own category and replaces the whole title, not only its first
   line.
 - `tadu close --date` with an older day puts a new year or month after the newer ones in a log that

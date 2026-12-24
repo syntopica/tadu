@@ -1,6 +1,8 @@
+import { cardRef } from "./card-ref.js";
 import { changeFieldInput } from "./change-field-input.js";
 import { el } from "./el.js";
 import { fieldFits } from "./field-fits.js";
+import { findCard } from "./find-card.js";
 import { icon } from "./icon.js";
 import { inlineTitle } from "./inline-title.js";
 import { openDetail } from "./open-detail.js";
@@ -80,7 +82,10 @@ export function renderChange(store) {
       const button = el("button", "link-button");
       button.type = "button";
       button.append(inlineTitle(item.title), ` (${item.repository})`);
-      button.addEventListener("click", () => openDetail(item.key));
+      button.addEventListener("click", () => {
+        const card = findCard(store.byKey, item.repository, item.key);
+        openDetail(card === undefined ? item.key : cardRef(card));
+      });
       return button;
     }),
   );

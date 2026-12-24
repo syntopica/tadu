@@ -1,4 +1,5 @@
 import { avatar } from "./avatar.js";
+import { cardRef } from "./card-ref.js";
 import { el } from "./el.js";
 import { icon } from "./icon.js";
 import { inlineTitle } from "./inline-title.js";
@@ -16,7 +17,7 @@ import { statePill } from "./state-pill.js";
 export function listRow(card, selected, me, shown) {
   const row = el("button", `row state-${card.column}`);
   row.type = "button";
-  row.dataset.key = card.key;
+  row.dataset.key = cardRef(card);
   row.classList.toggle("selected", selected);
   const owner = placeLabel(card);
   const place = owner === "" ? card.repository : `${owner} › ${card.repository}`;

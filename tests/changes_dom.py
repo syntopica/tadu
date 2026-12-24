@@ -12,7 +12,7 @@ const { store } = await load("store.js");
 Object.assign(store, {
   payload: { generated_at: "g1", today: "2026-11-25" },
   index: { projects: new Map(), orgNames: new Map() },
-  byKey: new Map(ON_BOARD.map((key) => [key, {}])),
+  byKey: new Map(ON_BOARD.map((key) => [key, { key }])),
 });
 const content = document.createElement("div");
 """

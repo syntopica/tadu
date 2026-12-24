@@ -1,4 +1,5 @@
 import json
+import re
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -37,3 +38,26 @@ def test_a_workspace_that_does_not_load_names_nothing(tmp_path: Path, github: Fa
     assert response.status == 500
     assert b"ghost" not in response.body
     assert b"/secret" not in response.body
+
+
+def test_me_is_the_signed_in_person_and_never_the_operator(tmp_path: Path) -> None:
+    readable = {"Ana-Dev": {"acme/shop"}, "stranger": {"acme/shop"}}
+    with (
+        fake_github(readable) as github,
+        serve_team_board(team_workspace(tmp_path), github) as board,
+    ):
+        answers = {
+            (login, name): post(
+                board,
+                f"/api/op/{name}",
+                b"{}",
+                Cookie=cookie,
+                **{"X-Tadu-Token": ""},
+            ).body.decode()
+            for login in ("Ana-Dev", "stranger")
+            for cookie in [sign_in_as(board, login)]
+            for name in ("next", "inbox", "urgent")
+        }
+    assert "shop item." in answers["Ana-Dev", "next"]
+    assert "waits on ana" in answers["Ana-Dev", "inbox"]
+    assert not [key for key, body in answers.items() if "bo" in re.findall(r"[a-z]+", body)]

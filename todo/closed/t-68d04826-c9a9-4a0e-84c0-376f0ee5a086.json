@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-68d04826-c9a9-4a0e-84c0-376f0ee5a086",
   "title": "The board opens and changes another repository's item when two items share an ID",
-  "state": "in_progress",
+  "state": "done",
   "category": "board",
   "type": "bug",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "a click, a drag and a key act on the card they were used on, whatever ID another repository holds"
+  ],
+  "closed": "2026-12-24",
+  "result": "The board opens and changes another repository's item when two items share an ID",
+  "evidence": [
+    "tadu/board/card-ref.js, cards-by-key.js, find-card.js; tests/test_board_drag_js.py::test_cards_of_two_repositories_with_one_id_stay_apart"
   ]
 }

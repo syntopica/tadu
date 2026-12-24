@@ -8,6 +8,7 @@ from urllib.parse import quote
 from tadu.github_call import github_call
 from tadu.github_send import github_send
 from tadu.proposal_reply import proposal_reply
+from tadu.sent_reply import sent_reply
 
 
 @dataclass(frozen=True)
@@ -28,15 +29,15 @@ class RepositoryApi:
 
     def post(self, path: str, body: dict[str, object]) -> dict[str, object]:
         """The JSON object a POST of `body` answers."""
-        return proposal_reply(github_send(self.url(path), self.token, body))
+        return sent_reply(github_send(self.url(path), self.token, body))
 
     def put(self, path: str, body: dict[str, object]) -> dict[str, object]:
         """The JSON object a PUT of `body` answers."""
-        return proposal_reply(github_send(self.url(path), self.token, body, "PUT"))
+        return sent_reply(github_send(self.url(path), self.token, body, "PUT"))
 
     def patch(self, path: str, body: dict[str, object]) -> dict[str, object]:
         """The JSON object a PATCH of `body` answers."""
-        return proposal_reply(github_send(self.url(path), self.token, body, "PATCH"))
+        return sent_reply(github_send(self.url(path), self.token, body, "PATCH"))
 
     def url(self, path: str) -> str:
         """The address of `path` in the repository."""

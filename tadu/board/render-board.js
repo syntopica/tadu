@@ -1,6 +1,7 @@
 import { boardCard } from "./board-card.js";
 import { BOARD_COLUMN_CAP } from "./board-column-cap.js";
 import { boardColumns } from "./board-columns.js";
+import { cardRef } from "./card-ref.js";
 import { columnCounts } from "./column-counts.js";
 import { columnTitle } from "./column-title.js";
 import { columnView } from "./column-view.js";
@@ -9,6 +10,7 @@ import { dropColumn } from "./drop-column.js";
 import { el } from "./el.js";
 import { formatCount } from "./format-count.js";
 import { icon } from "./icon.js";
+import { replaceBoard } from "./replace-board.js";
 import { setView } from "./set-view.js";
 import { shownBadges } from "./shown-badges.js";
 import { showsEmptyColumns } from "./shows-empty-columns.js";
@@ -38,6 +40,7 @@ export function renderBoard(store, sets, content) {
   for (const column of columns) {
     const cards = sets.shown.filter((card) => card.column === column);
     const node = el("section", `column state-${column}`);
+    node.dataset.column = column;
     node.setAttribute("aria-label", columnTitle(column, store.payload.done_days));
     const head = el("header", "column-head");
     head.append(
@@ -46,10 +49,10 @@ export function renderBoard(store, sets, content) {
     );
     const list = el("div", "column-cards");
     for (const card of cards.slice(0, BOARD_COLUMN_CAP)) {
-      const node = boardCard(card, store.selected === card.key, shown);
+      const node = boardCard(card, store.selected === cardRef(card), shown);
       dragCard(node, card, store);
       list.append(node);
-      keys.push(card.key);
+      keys.push(cardRef(card));
     }
     if (cards.length === 0) {
       list.append(el("p", "empty", "Nothing here."));
@@ -72,5 +75,5 @@ export function renderBoard(store, sets, content) {
     board.append(node);
   }
   store.navKeys = keys;
-  content.replaceChildren(board);
+  replaceBoard(content, board, JSON.stringify([store.places, store.filters, store.text]));
 }

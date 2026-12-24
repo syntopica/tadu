@@ -1,3 +1,4 @@
+import { cardRef } from "./card-ref.js";
 import { el } from "./el.js";
 import { groupCards } from "./group-cards.js";
 import { isPhone } from "./is-phone.js";
@@ -30,7 +31,7 @@ export function renderList(store, sets, content) {
   spacer.style.setProperty("--list-height", `${offsets[offsets.length - 1]}px`);
   content.replaceChildren(spacer);
   store.navKeys = [
-    ...new Set(rows.filter((row) => row.kind === "card").map((row) => row.card.key)),
+    ...new Set(rows.filter((row) => row.kind === "card").map((row) => cardRef(row.card))),
   ];
   store.list = { rows, offsets, spacer, start: -1, end: -1, dirty: true };
   renderListWindow(store, store.list);

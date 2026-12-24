@@ -5,6 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 from tadu.backlog_candidates import backlog_candidates
+from tadu.branch_holds import branch_holds
 from tadu.default_head import default_head
 from tadu.file_change import FileChange
 from tadu.github_reply import GithubReply
@@ -12,9 +13,12 @@ from tadu.proposal_error import ProposalError
 from tadu.proposal_field import proposal_field
 from tadu.proposal_reply import proposal_reply
 from tadu.remote_blobs import remote_blobs
+from tadu.sent_reply import sent_reply
 from tadu.signed_out_error import SignedOutError
 from tadu.stray_files import stray_files
 from tadu.tree_entries import tree_entries
+from tadu.unanswered_error import UnansweredError
+from tadu.was_merged import was_merged
 
 
 class Api(SimpleNamespace):
@@ -101,3 +105,18 @@ def test_stray_files_lists_what_is_not_known(tmp_path: Path) -> None:
     (tmp_path / "TODO.md").write_text("")
     (tmp_path / ".x.tmp").write_text("")
     assert stray_files(tmp_path, {"TODO.md": b""}) == [".x.tmp"]
+
+
+@pytest.mark.parametrize("status", [0, 502])
+def test_a_change_without_an_answer_may_have_been_made(status: int) -> None:
+    with pytest.raises(UnansweredError, match="may have been made"):
+        sent_reply(GithubReply(status))
+
+
+def test_what_was_sent_is_read_back_only_when_github_says() -> None:
+    class Down(SimpleNamespace):
+        def get(self, path: str) -> dict[str, object]:
+            raise ProposalError(path)
+
+    assert not branch_holds(Down(), "main", "c1")  # type: ignore[arg-type]
+    assert not was_merged(Down(), 3)  # type: ignore[arg-type]

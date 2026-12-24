@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-6670163b-b0d3-45e9-bd9b-98ef868e347c",
   "title": "A refused change on the board is lost when Esc is pressed before the answer",
-  "state": "in_progress",
+  "state": "done",
   "category": "board",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "a refusal that arrives after the change was dismissed is still shown"
+  ],
+  "closed": "2026-12-24",
+  "result": "A refused change on the board is lost when Esc is pressed before the answer",
+  "evidence": [
+    "tadu/board/run-change.js; tests/test_board_change_dialog_js.py::test_a_refusal_after_the_change_was_dismissed_is_a_notice"
   ]
 }

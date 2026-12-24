@@ -177,7 +177,7 @@ its blocked count the Blocked view of them.
   as soon as a word is complete: `assignee:ana`, `priority:urgent,high`, `-label:security`
   (*is not*), `assignee:none` (*is empty*), `state:in-progress` (or `column:`, as `list
   --column` names it), `due:overdue`, `due:2026-12-01` or `due-before:2026-12-01` (due before
-  that day), `is:mine`, `is:overdue`, `is:unassigned`, `is:waiting`. A word that names nothing
+  that day), `is:mine` (when the board has a `me`), `is:overdue`, `is:unassigned`, `is:waiting`. A word that names nothing
   stays in the search. Overdue, here as in the Filter menu, is an open item due before today.
 - Display holds what is not a filter: the grouping, the order, how many days of closed items
   the page reads (Done from the last), whether the board shows its empty columns and whether

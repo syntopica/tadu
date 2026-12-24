@@ -57,9 +57,16 @@ class FakeHandler(BaseHTTPRequestHandler):
             self.reply(401, {"message": "Bad credentials"})
         elif found is not None:
             repository, tail = found
-            self.reply(
-                *self.github.git.change(repository, login, f"{method} {tail}", json.loads(raw))
+            git = self.github.git
+            answer = (
+                git.change(repository, login, f"{method} {tail}", json.loads(raw))
+                if git.lost.get(method, True)
+                else (0, {})
             )
+            if method in git.lost:
+                self.close_connection = True
+            else:
+                self.reply(*answer)
 
     def do_POST(self) -> None:
         github = self.github
@@ -197,6 +204,9 @@ class FakeHandler(BaseHTTPRequestHandler):
             self.reply(200, body if login != "nobody" else [])
         elif path == "/api/user/repos":
             self.list_page(login, query)
+        elif "/pulls/" in path:
+            tail = path[path.index("/pulls/") + 1 :]
+            self.reply(200, {"merged": tail in self.github.git.merged})
         elif "/git/" in path:
             found = self.repository_part(login, path.removeprefix("/api/repos/"))
             if found is not None:

@@ -420,7 +420,7 @@ proposals = "merge"   # "pr" (default), "merge" or "direct"
 - `merge`: the same pull request, merged (squashed) at once with the person's token. If GitHub refuses the merge (a required review or check), the pull request stays open for review and the answer says so.
 - `direct`: one commit on the default branch, made with the person's token and moved forward only (never forced). If GitHub refuses it (a protected branch), a pull request is opened instead and the answer says so.
 
-Someone who may not push always gets an issue, in every mode, and GitHub's own rules (branch protection, required reviews) still bind the person. The answer starts with `merged: <url>`, `committed: <url>` or `proposed: <url>`. The card changes once the server's checkout is pulled, so in these two modes keep the checkouts very current: until then the next change to that repository answers 409 (the checkout no longer matches the default branch).
+Someone who may not push always gets an issue, in every mode, and GitHub's own rules (branch protection, required reviews) still bind the person. The answer starts with `merged: <url>`, `committed: <url>` or `proposed: <url>`. When GitHub does not answer the request that commits or merges, the board looks whether it was made; if that cannot be told either, the answer says that the change may have been made, and to look at the repository before trying again. The card changes once the server's checkout is pulled, so in these two modes keep the checkouts very current: until then the next change to that repository answers 409 (the checkout no longer matches the default branch).
 
 ### Several branches
 

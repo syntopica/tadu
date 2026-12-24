@@ -103,3 +103,21 @@ def test_words_read_as_filters_only_when_complete_and_known() -> None:
         *("in_progress", "urgent", "unclassified", "week", None, "ana"),
         *("v2-launch", "api", None, "billing"),
     ]
+
+
+def test_is_mine_stays_as_text_when_nobody_is_me() -> None:
+    script = """
+    const { applyTypedFilters } = await load("apply-typed-filters.js");
+    const { DEFAULT_FILTERS } = await load("default-filters.js");
+    const typed = (me, text) => {
+      const store = { payload: { me }, cards: CARDS, filters: { ...DEFAULT_FILTERS }, text: "" };
+      const input = { value: text };
+      return [applyTypedFilters(store, input, true), input.value, store.filters.rules];
+    };
+    out([typed(null, "is:mine"), typed(null, "is:mine priority:low"), typed("ana", "is:mine")]);
+    """
+    assert board_js(f"const CARDS = {json.dumps(CARDS)};\n{script}") == [
+        [False, "is:mine", []],
+        [True, "is:mine", [js_rule("priority", "any", "low")]],
+        [True, "", [js_rule("assignee", "any", "ana")]],
+    ]

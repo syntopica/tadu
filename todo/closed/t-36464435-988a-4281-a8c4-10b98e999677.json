@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-36464435-988a-4281-a8c4-10b98e999677",
   "title": "A signed-in person's Next, Inbox and Urgent answer for the board operator's me",
-  "state": "in_progress",
+  "state": "done",
   "category": "board",
   "type": "bug",
   "priority": "normal",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "On a board with --auth github, next, inbox and urgent called without person use the person whose github is the signed-in login, or nobody when there is none, and never name the operator."
+  ],
+  "closed": "2026-12-24",
+  "result": "A signed-in person's Next, Inbox and Urgent answer for the board operator's me",
+  "evidence": [
+    "tadu/signed_in_login.py, tadu/load_local_config.py; tests/test_signed_in_call.py::test_me_is_the_signed_in_person_and_never_the_operator"
   ]
 }

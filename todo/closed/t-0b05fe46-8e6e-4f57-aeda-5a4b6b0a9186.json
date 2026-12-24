@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0b05fe46-8e6e-4f57-aeda-5a4b6b0a9186",
   "title": "A team board commit whose answer is lost is reported as if nothing was written",
-  "state": "in_progress",
+  "state": "done",
   "category": "board",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "When GitHub gives no answer to the request that moves the branch or merges the pull request, the person is told that the change may be in and to look before trying again."
+  ],
+  "closed": "2026-12-24",
+  "result": "A team board commit whose answer is lost is reported as if nothing was written",
+  "evidence": [
+    "tadu/unanswered_error.py, tadu/commit_to_default.py, tadu/merge_pull_request.py; tests/test_board_proposal_modes.py"
   ]
 }

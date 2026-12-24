@@ -1,3 +1,4 @@
+import { cardsByKey } from "./cards-by-key.js";
 import { cleanPlacesList } from "./clean-places-list.js";
 import { cleanPlaces } from "./clean-places.js";
 import { initialPlaces } from "./initial-places.js";
@@ -42,5 +43,5 @@ export function adoptPayload(store, payload) {
   store.payload = payload;
   store.cards = placeCards(payload.cards, index);
   store.texts = new Map(store.cards.map((card) => [card, searchText(card)]));
-  store.byKey = new Map(store.cards.map((card) => [card.key, card]));
+  store.byKey = cardsByKey(store.cards);
 }

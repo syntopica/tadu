@@ -1,4 +1,6 @@
+import { cardRef } from "./card-ref.js";
 import { el } from "./el.js";
+import { findCard } from "./find-card.js";
 import { inPlaces } from "./in-places.js";
 import { listRow } from "./list-row.js";
 
@@ -11,7 +13,7 @@ export function callCardRows(objects, store) {
   const keys = [];
   let section;
   for (const object of objects) {
-    const card = store.byKey.get(object.key);
+    const card = findCard(store.byKey, object.repository, object.key);
     if (card === undefined || !inPlaces(card, store.places)) {
       continue;
     }
@@ -19,8 +21,8 @@ export function callCardRows(objects, store) {
       section = object.section;
       rows.push(el("h2", "call-section", store.payload.sections?.[section] ?? section));
     }
-    rows.push(listRow(card, store.selected === card.key, store.payload.me, { kind: true, priority: true }));
-    keys.push(card.key);
+    rows.push(listRow(card, store.selected === cardRef(card), store.payload.me, { kind: true, priority: true }));
+    keys.push(cardRef(card));
   }
   return { rows, keys };
 }

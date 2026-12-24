@@ -200,3 +200,30 @@ def test_a_change_written_with_doctor_errors_closes_and_an_emptied_field_is_refu
         "change": None,
         "outcomes": ["applied", "warned", "refused", "refused"],
     }
+
+
+def test_a_refusal_after_the_change_was_dismissed_is_a_notice() -> None:
+    shown = run("""
+    const { openChange } = await load("open-change.js");
+    const { runChange } = await load("run-change.js");
+    const dismissed = async (reply, preview) => {
+      openChange(store, SPEC);
+      store.change.values.note = "Vendor.";
+      store.notice = "";
+      responses.push(reply);
+      const running = runChange(store, preview);
+      store.change = null;
+      await running;
+      return [store.change, store.notice];
+    };
+    out([
+      await dismissed(answer("", "tadu mark: already blocked\\n", 2), false),
+      await dismissed([500, { error: "boom" }], false),
+      await dismissed(answer("", "tadu mark: already blocked\\n", 2), true),
+    ]);
+    """)
+    assert shown == [
+        [None, "Block: Fix it: tadu refused the change. tadu mark: already blocked"],
+        [None, "Block: Fix it: The change failed: boom"],
+        [None, ""],
+    ]

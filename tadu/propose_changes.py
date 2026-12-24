@@ -9,6 +9,7 @@ from tadu.proposal_error import ProposalError
 from tadu.proposal_field import proposal_field
 from tadu.propose_as_writer import propose_as_writer
 from tadu.repository_api import RepositoryApi
+from tadu.unmoved_head import unmoved_head
 
 if TYPE_CHECKING:
     from tadu.github_sign_in import GithubSignIn
@@ -33,9 +34,11 @@ def propose_changes(
     api = RepositoryApi(sign_in.api_url, token, name)
     repository = api.get("")
     permissions = repository.get("permissions")
+    default = request.branch or proposal_field(repository, "default_branch")
     if isinstance(permissions, dict) and permissions.get("push") is True:
-        default = request.branch or proposal_field(repository, "default_branch")
         site = proposal_field(repository, "html_url")
         return propose_as_writer(api, default, site, request)
+    # The issue shows the lines around each change: none that GitHub does not hold already.
+    unmoved_head(api, default, request.changes)
     url = open_issue(api, request)
     return f"proposed: {url} (an issue, as you may not push; the card changes once it is done)"

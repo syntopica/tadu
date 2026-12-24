@@ -1,3 +1,4 @@
+import { cardRef } from "./card-ref.js";
 import { el } from "./el.js";
 import { groupRow } from "./group-row.js";
 import { listRow } from "./list-row.js";
@@ -32,7 +33,7 @@ export function renderListWindow(store, list) {
             }
             requestRender();
           })
-        : listRow(row.card, store.selected === row.card.key, me, shown);
+        : listRow(row.card, store.selected === cardRef(row.card), me, shown);
     const item = el("div", "virtual");
     item.setAttribute("role", "listitem");
     item.setAttribute("aria-posinset", String(index + 1));

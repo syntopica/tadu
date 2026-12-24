@@ -5,7 +5,8 @@ import { QUERY_NAMES } from "./query-names.js";
 // "name:none" for "is empty"), "is:overdue", "is:unassigned", "is:mine" or
 // "is:waiting". Only words followed by a space count until `final` (Enter),
 // so a word being typed is not taken half-way. `value(field, typed)` gives
-// a field's value or null; a word it cannot read stays in the text.
+// a field's value or null; a word it cannot read stays in the text, as
+// "is:mine" does when nobody is "me".
 export function parseQuery(text, final, value) {
   const words = text.split(/(\s+)/);
   const found = [];
@@ -13,7 +14,7 @@ export function parseQuery(text, final, value) {
   const is = {
     overdue: { field: "due", op: "any", values: ["overdue"] },
     unassigned: { field: "assignee", op: "empty", values: [] },
-    mine: { field: "assignee", op: "any", values: ["@me"] },
+    mine: value("assignee", "me") === null ? null : { field: "assignee", op: "any", values: ["@me"] },
     waiting: { toggle: "waitingOnMe" },
   };
   words.forEach((word, at) => {

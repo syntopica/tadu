@@ -7,6 +7,8 @@ from typing import TYPE_CHECKING
 from tadu.create_pull import create_pull
 from tadu.proposal_error import ProposalError
 from tadu.proposal_field import proposal_field
+from tadu.unanswered_error import UnansweredError
+from tadu.was_merged import was_merged
 
 if TYPE_CHECKING:
     from tadu.proposal_request import ProposalRequest
@@ -15,16 +17,19 @@ if TYPE_CHECKING:
 
 def merge_pull_request(
     api: RepositoryApi, default: str, request: ProposalRequest
-) -> tuple[str, bool]:
+) -> tuple[str, bool | None]:
     """The address of the pull request, and whether it was merged (squashed) into `default`.
 
     A merge GitHub refuses (a required review, a check, a protected branch) leaves the pull
-    request open for review. The pull request's own errors are raised as create_pull raises them.
+    request open for review. None when GitHub answered neither the merge nor whether it was made. The
+    pull request's own errors are raised as create_pull raises them.
     """
     pull = create_pull(api, default, request)
     number = pull.get("number")
     try:
         api.put(f"/pulls/{number}/merge", {"merge_method": "squash"})
+    except UnansweredError:
+        return proposal_field(pull, "html_url"), was_merged(api, number) or None
     except ProposalError:
         return proposal_field(pull, "html_url"), False
     return proposal_field(pull, "html_url"), True

@@ -1,5 +1,7 @@
 import { capitalize } from "./capitalize.js";
+import { cardRef } from "./card-ref.js";
 import { el } from "./el.js";
+import { findCard } from "./find-card.js";
 import { icon } from "./icon.js";
 import { openDetail } from "./open-detail.js";
 
@@ -21,13 +23,13 @@ export function detailRelations(card, byKey) {
   const list = el("ul", "relation-list");
   for (const [kind, key] of all) {
     const item = el("li");
-    const other = byKey.get(key);
+    const other = findCard(byKey, card.repository, key);
     const target = other
       ? el("button", "link-button", other.title)
       : el("span", "mono muted", key);
     if (other) {
       target.type = "button";
-      target.addEventListener("click", () => openDetail(key));
+      target.addEventListener("click", () => openDetail(cardRef(other)));
     }
     item.append(el("span", "relation-kind", capitalize(kind)), target);
     list.append(item);

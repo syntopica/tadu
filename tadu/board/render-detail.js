@@ -1,3 +1,4 @@
+import { cardRef } from "./card-ref.js";
 import { closeDetail } from "./close-detail.js";
 import { detailActions } from "./detail-actions.js";
 import { detailDescription } from "./detail-description.js";
@@ -30,7 +31,7 @@ export function renderDetail(store) {
   // A reload rebuilds the panel; on the same item the History section keeps its
   // filter, and stays open if it was.
   const history = panel.querySelector("details.history");
-  const sameItem = panel.shownCard?.key === card.key;
+  const sameItem = panel.shownCard !== undefined && cardRef(panel.shownCard) === cardRef(card);
   const keepHistory = sameItem && history?.open === true;
   const historyFilter = sameItem ? history?.historyFilter : undefined;
   panel.shownCard = card;

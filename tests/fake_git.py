@@ -15,7 +15,8 @@ class FakeGit:
 
     `pushers` maps a repository to the logins that may push. `created` records every
     POST of the git data API, pulls and issues as (kind, repository, login, body), so a
-    test can say what was made and, above all, what was not.
+    test can say what was made and, above all, what was not. `lost` maps a method, such as
+    PATCH, to whether the change was made before its answer was lost.
     """
 
     default_branch: str = "main"
@@ -25,6 +26,8 @@ class FakeGit:
     refs: dict[str, dict[str, str]] = field(default_factory=dict)
     blobs: dict[str, bytes] = field(default_factory=dict)
     protected: set[str] = field(default_factory=set)
+    lost: dict[str, bool] = field(default_factory=dict)
+    merged: set[str] = field(default_factory=set)
     created: list[tuple[str, str, str, dict[str, object]]] = field(default_factory=list)
     serial: "itertools.count[int]" = field(default_factory=lambda: itertools.count(1))
 
@@ -83,7 +86,9 @@ class FakeGit:
             return 405, {"message": "Protected branch"}
         if method == "PATCH" and ref in self.refs.get(repository, {}):
             self.refs[repository][ref] = str(body["sha"])
-        elif not (method == "PUT" and tail.startswith("pulls/")):
+        elif method == "PUT" and tail.startswith("pulls/"):
+            self.merged.add(tail.removesuffix("/merge"))
+        else:
             return 404, {"message": "Not Found"}
         return 200, {}
 

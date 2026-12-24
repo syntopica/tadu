@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a3f6873a-6c4c-4570-b1c0-26b3252e672d",
   "title": "An issue proposed from the team board can publish lines that were never pushed",
-  "state": "in_progress",
+  "state": "done",
   "category": "board",
   "type": "bug",
   "priority": "normal",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "A proposal by somebody who may not push gets the same 409 as a pull request when the backlog files on GitHub differ from the checkout, and no issue is created."
+  ],
+  "closed": "2026-12-24",
+  "result": "An issue proposed from the team board can publish lines that were never pushed",
+  "evidence": [
+    "tadu/unmoved_head.py, tadu/propose_changes.py; tests/test_board_proposal_modes.py::test_an_issue_shows_nothing_that_github_does_not_hold"
   ]
 }

@@ -1,4 +1,5 @@
 import { cardBadges } from "./card-badges.js";
+import { cardRef } from "./card-ref.js";
 import { el } from "./el.js";
 import { icon } from "./icon.js";
 import { inlineTitle } from "./inline-title.js";
@@ -19,7 +20,7 @@ export function boardCard(card, selected, shown) {
       node.click();
     }
   });
-  node.dataset.key = card.key;
+  node.dataset.key = cardRef(card);
   node.classList.toggle("selected", selected);
   const title = el("span", "card-title");
   title.title = card.title;

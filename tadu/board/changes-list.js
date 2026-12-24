@@ -1,5 +1,7 @@
+import { cardRef } from "./card-ref.js";
 import { changeFacts } from "./change-facts.js";
 import { el } from "./el.js";
+import { findCard } from "./find-card.js";
 import { inlineTitle } from "./inline-title.js";
 
 // The grouped changes: a heading per kind with its count and who made them,
@@ -16,10 +18,11 @@ export function changesList(groups, byKey) {
     for (const entry of group.entries) {
       const row = el("li", "change-row");
       // The title of an item on the board is a button, so the keyboard reaches it too.
-      const linked = entry.key !== null && byKey.has(entry.key);
+      const card = entry.key === null ? undefined : findCard(byKey, entry.repository, entry.key);
+      const linked = card !== undefined;
       const title = el(linked ? "button" : "span", "change-title");
       if (linked) {
-        row.dataset.key = entry.key;
+        row.dataset.key = cardRef(card);
         title.type = "button";
       }
       const where = `${entry.repository}:${entry.key === null ? entry.path : entry.key.slice(0, 10)}`;

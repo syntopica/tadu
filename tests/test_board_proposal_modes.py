@@ -82,3 +82,42 @@ def test_a_repository_that_moved_creates_nothing(
     assert response.status == 409
     assert "changed since the board last read it" in json.loads(response.body)["error"]
     assert github.git.created == []
+
+
+@pytest.mark.parametrize("made", [True, False])
+def test_a_commit_github_does_not_answer_is_read_back_or_said_to_be_unknown(
+    tmp_path: Path, github: FakeGithub, *, made: bool
+) -> None:
+    github.git.lost["PATCH"] = made
+    with signed_in(tmp_path, github, {"Ana-Dev"}, proposals="direct") as (_, board, ana):
+        seen = propose(board, ana, "mark", MARK)
+    if made:
+        assert str(seen["output"]).startswith("committed: https://github.test/acme/shop/commit/")
+    else:
+        assert seen["code"] == 2
+        assert "may have been made: look at the repository there" in str(seen["errors"])
+    assert "pulls" not in [tail for tail, *_ in github.git.created]
+
+
+@pytest.mark.parametrize(
+    ("made", "said"), [(True, "merged: "), (False, "did not say whether it merged it")]
+)
+def test_a_merge_github_does_not_answer_is_read_back_or_said_to_be_unknown(
+    tmp_path: Path, github: FakeGithub, said: str, *, made: bool
+) -> None:
+    github.git.lost["PUT"] = made
+    with signed_in(tmp_path, github, {"Ana-Dev"}, proposals="merge") as (_, board, ana):
+        seen = propose(board, ana, "mark", MARK)
+    assert said in str(seen["output"])
+    assert "https://github.test/acme/shop/pull/" in str(seen["output"])
+
+
+def test_an_issue_shows_nothing_that_github_does_not_hold(
+    tmp_path: Path, github: FakeGithub
+) -> None:
+    with signed_in(tmp_path, github, set()) as (workspace, board, ana):
+        todo = workspace / "shop" / "TODO.md"
+        todo.write_text(todo.read_text() + "- [ ] a line nobody pushed.\n")
+        response = operate(board, "add", {"title": "Fresh.", "repository": "shop"}, ana)
+    assert response.status == 409
+    assert github.git.created == []

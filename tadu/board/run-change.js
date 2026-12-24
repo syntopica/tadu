@@ -11,7 +11,9 @@ import { requestRender } from "./request-render.js";
 // (and, for a new item, the open items most like it); an applied change
 // closes the dialog (unless another change replaced it meanwhile), says so
 // (and whether doctor then found errors), and reloads the board. A refusal
-// keeps the dialog open with what tadu said. The similar items are a help: when they cannot be read, none show.
+// keeps the dialog open with what tadu said, or is the notice when the dialog
+// was dismissed meanwhile. The similar items are a help: when they cannot be
+// read, none show.
 export async function runChange(store, preview) {
   const change = store.change;
   const missing = change.spec.fields.find(
@@ -60,6 +62,10 @@ export async function runChange(store, preview) {
     change.direct = false;
   } finally {
     change.busy = false;
+    // Dismissed with Esc before the answer came: no dialog is left to say it was refused.
+    if (!preview && change.error !== "" && store.change !== change) {
+      store.notice = `${change.spec.title}: ${change.error} ${change.output}`.trim();
+    }
     requestRender();
   }
 }

@@ -30,7 +30,7 @@ def test_relations_both_ways_open_items_on_the_board() -> None:
       relations: [{ kind: "blocked_by", key: "t-2" }, { kind: "parent", key: "t-gone" }],
       linked_from: [{ kind: "children", key: "t-3" }],
     };
-    const byKey = new Map([["t-2", { title: "Two" }], ["t-3", { title: "Three" }]]);
+    const byKey = new Map([["t-2", { key: "t-2", title: "Two" }], ["t-3", { key: "t-3", title: "Three" }]]);
     const section = detailRelations(card, byKey);
     section.querySelectorAll("button.link-button")[1].click();
     out({

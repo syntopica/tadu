@@ -11,6 +11,7 @@ from tadu.answer_signed_in import answer_signed_in
 from tadu.json_error import json_error
 from tadu.load_workspace import load_workspace
 from tadu.readable_repositories import readable_repositories
+from tadu.signed_in_login import SIGNED_IN_LOGIN
 from tadu.team_call import team_call
 from tadu.visible_repositories import VISIBLE_REPOSITORIES
 from tadu.workspace_error import WorkspaceError
@@ -29,7 +30,8 @@ def signed_in_call(
 
     That cut holds for everything the operation reads, prints or writes, since the workspace
     it loads (see VISIBLE_REPOSITORIES) never holds the others; a repository the person
-    cannot read is as unknown to it as one that does not exist. A change is not written but
+    cannot read is as unknown to it as one that does not exist. `me` is the person too, never
+    the operator (see SIGNED_IN_LOGIN). A change is not written but
     proposed on GitHub as the person (see team_call). Whoever reads none gets 403:
     anyone with a GitHub account can sign in. A workspace that does not load goes to the
     operator on standard error, and the page gets a message that names nothing.
@@ -47,9 +49,11 @@ def signed_in_call(
         if not readable:
             return json_error(HTTPStatus.FORBIDDEN, "no repository you may read")
         cut = VISIBLE_REPOSITORIES.set(readable)
+        person = SIGNED_IN_LOGIN.set(session.login)
         try:
             return team_call(state, sign_in, session, call_request)
         finally:
+            SIGNED_IN_LOGIN.reset(person)
             VISIBLE_REPOSITORIES.reset(cut)
 
     return answer_signed_in(sign_in, cookie, call)
