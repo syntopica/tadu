@@ -66,7 +66,8 @@ or tasks of `todo/closed/` and `todo/archive/`. Cancelled items are hidden unles
 **Output.** Lines for people, `--json` for one JSON object per item (the keys are in the
 [format 1 spec](../spec/todo-format-v1.md#tadu-list---json)). Add `--compact` to omit the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
 its shortest unique id prefix (`t-8c41d2e7`), and any command takes such a prefix of at least 10
-characters; an ambiguous prefix is refused with the candidates listed.
+characters; an ambiguous prefix is refused with the candidates listed. A control character in stored text is
+printed as `\u001b`, in lines and in JSON alike, so a record cannot send a sequence to the terminal.
 
 **Environment.**
 

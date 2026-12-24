@@ -65,6 +65,10 @@
   `--superseded-by` in format 2, as it did in format 1.
 - `tadu set` and `tadu close` refuse a relation to the task itself and a `blocked_by` that closes a
   cycle, which `doctor` would then report as J020 and J013.
+- Every command prints a control character of a stored record as visible text (`\u001b`), so a title,
+  or an answer pasted from a model, cannot send a sequence to the terminal.
+- `doctor` checks the documents and quotes of claimed facts too, as warnings (V008, V009, V010, V019,
+  V020). Before, only `fact check ID` said that a claimed fact quotes what its document does not say.
 - `tadu board` lets 128 connections wait instead of 5, so its page no longer loads slowly or stops
   halfway on a busy machine.
 - `tadu fmt --write` could overwrite a fact, finding or check saved while it ran: it read each file

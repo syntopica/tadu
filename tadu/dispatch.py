@@ -10,6 +10,7 @@ from tadu.file_command_call import file_command_call
 from tadu.lock_when_writing import lock_when_writing
 from tadu.quiet_broken_pipe import quiet_broken_pipe
 from tadu.run_command import run_command
+from tadu.with_escaped_output import with_escaped_output
 from tadu.without_gc import without_gc
 
 if TYPE_CHECKING:
@@ -45,4 +46,4 @@ def dispatch(args: argparse.Namespace, main: Callable[[list[str]], int]) -> int:
 
     if name in SERVER_COMMANDS:  # a server: keep collecting garbage
         return quiet_broken_pipe(command)
-    return without_gc(lambda: quiet_broken_pipe(command))
+    return without_gc(lambda: quiet_broken_pipe(lambda: with_escaped_output(command)))
