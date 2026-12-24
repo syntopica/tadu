@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 
 import pytest
-from changes_repo import ID, changes_repo
+from build_changes_repo import ID
+from changes_repo import changes_repo
 
 from tadu.cli import main
 

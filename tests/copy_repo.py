@@ -11,7 +11,8 @@ def copy_repo(template: Path, directory: Path) -> tuple[Path, Path]:
     bare, clone = directory / "remote.git", directory / "clone"
     shutil.copytree(template / "remote.git", bare)
     shutil.copytree(template / "clone", clone)
-    git(clone, "remote", "set-url", "origin", str(bare))
+    config = clone / ".git" / "config"
+    config.write_text(config.read_text().replace(str(template / "remote.git"), str(bare)))
     # The index holds the template's file identities; without this the next `status` rewrites it.
     git(clone, "update-index", "-q", "--refresh")
     return bare, clone

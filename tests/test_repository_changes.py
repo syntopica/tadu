@@ -2,7 +2,8 @@ from datetime import date
 from pathlib import Path
 
 import pytest
-from changes_repo import ID, OTHER, changes_repo
+from build_changes_repo import ID, OTHER
+from changes_repo import changes_repo
 from git_repo import commit, git_repo
 from sample_task import sample_task
 

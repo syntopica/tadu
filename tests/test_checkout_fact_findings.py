@@ -45,6 +45,18 @@ def test_manifest_stale_evidence_and_file_findings_sorted(repo: Path) -> None:
     assert ("closed", "V009") in codes
 
 
+def test_the_checkout_is_listed_once(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    listed: list[Path] = []
+
+    def listing(top: Path) -> tuple[str, ...]:
+        listed.append(top)
+        return ("facts/tadu-facts.json",)
+
+    monkeypatch.setattr("tadu.find_fact_manifests.list_checkout_files", listing)
+    checkout_fact_findings(repo, TODAY)
+    assert listed == [repo]
+
+
 def test_a_checkout_without_collections_has_none(tmp_path: Path) -> None:
     assert checkout_fact_findings(git_repo(tmp_path), TODAY) == ()
 

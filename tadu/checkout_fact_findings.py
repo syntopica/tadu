@@ -16,9 +16,9 @@ from tadu.fact_history_findings import fact_history_findings
 from tadu.fact_manifest_findings import fact_manifest_findings
 from tadu.fact_stale_findings import fact_stale_findings
 from tadu.find_fact_manifests import find_fact_manifests
+from tadu.load_fact_collections import load_fact_collections
 from tadu.person_rule_findings import person_rule_findings
 from tadu.read_fact_files import read_fact_files
-from tadu.repository_collections import repository_collections
 
 if TYPE_CHECKING:
     from datetime import date
@@ -29,8 +29,9 @@ if TYPE_CHECKING:
 
 def checkout_fact_findings(top: Path, today: date) -> tuple[Finding, ...]:
     """Manifest, file, stale, evidence, record, history and document findings, by path, line, code."""
-    found = list(fact_manifest_findings(top, find_fact_manifests(top)))
-    collections, _ = repository_collections(top)
+    manifests = find_fact_manifests(top)
+    found = list(fact_manifest_findings(top, manifests))
+    collections, _ = load_fact_collections(manifests)
     index = build_fact_index(collections)
     records = build_record_index(index)
     live: dict[str, tuple[str, dict[str, object]]] = {}

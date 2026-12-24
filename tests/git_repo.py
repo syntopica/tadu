@@ -44,5 +44,7 @@ def commit(root: Path, files: dict[str, str], message: str, author: str = "Ana")
     write_files(root, files)
     day = len(git(root, "rev-list", "--all").split()) + 1
     git(root, "add", "-A")
-    git(root, "commit", "-q", "--allow-empty", "-m", message, author=author, day=day)
-    return git(root, "rev-parse", "HEAD").strip()
+    # Without -q git answers "[main <sha>] <message>", which saves asking for the sha apart.
+    whole = ("-c", "core.abbrev=40")
+    said = git(root, *whole, "commit", "--allow-empty", "-m", message, author=author, day=day)
+    return said.split("]", 1)[0].split()[-1]
