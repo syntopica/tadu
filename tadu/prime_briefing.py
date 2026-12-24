@@ -19,8 +19,8 @@ if TYPE_CHECKING:
     from tadu.card import Card
 
 
-def prime_briefing(cards: tuple[Card, ...], person: str | None, today: date) -> str:
-    """Show at most five next tasks and the counts and workflow for this backlog's format."""
+def prime_briefing(cards: tuple[Card, ...], person: str | None, today: date, *, tasks: bool) -> str:
+    """Show at most five next tasks, the counts and the workflow, `tasks` for a task backlog's."""
     chosen = next_cards(cards, person, today)
     keys = short_keys(tuple(card.item.key for card in cards))
     shown = 5
@@ -36,12 +36,7 @@ def prime_briefing(cards: tuple[Card, ...], person: str | None, today: date) -> 
             f"Waiting on a person: {len(inbox_cards(cards, person, today))} (`tadu inbox`).",
             f"Urgent or due by tomorrow: {len(urgent_cards(cards, today, 1))} (`tadu urgent`).",
             "Workflow (every command is a dry run until --write):",
-            *(
-                f"- {line}"
-                for line in prime_workflow(
-                    tasks=any(card.item.path.startswith("todo/") for card in cards)
-                )
-            ),
+            *(f"- {line}" for line in prime_workflow(tasks=tasks)),
         )
     )
     return "\n".join(lines)

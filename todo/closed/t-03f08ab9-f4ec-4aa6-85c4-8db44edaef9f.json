@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-03f08ab9-f4ec-4aa6-85c4-8db44edaef9f",
   "title": "tadu prime gives the TODO.md commands in a task backlog without tasks",
-  "state": "in_progress",
+  "state": "done",
   "category": "agent-ergonomics",
   "type": "bug",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "The workflow follows the format of the backlog, with or without tasks."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu prime gives the TODO.md commands in a task backlog without tasks",
+  "evidence": [
+    "tadu/prime_briefing.py and tadu/run_prime.py; tests/test_prime.py::test_a_task_backlog_without_tasks_gets_the_task_workflow"
   ]
 }

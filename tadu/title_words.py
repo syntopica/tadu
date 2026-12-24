@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from tadu.word_stem import word_stem
 
@@ -43,13 +44,18 @@ STOP_WORDS = frozenset(
 )
 
 
-WORD = re.compile(r"[a-z0-9]+")
+WORD = re.compile(r"[^\W_]+")
 
 
 def title_words(text: str) -> tuple[str, ...]:
-    """Lowercase words without stop words, with a plural or -ing/-ed ending cut (fixes -> fix)."""
+    """Lowercase words without stop words, with a plural or -ing/-ed ending cut (fixes -> fix).
+
+    A word is a run of letters and digits of any script; its accents are dropped, as people often
+    leave them out.
+    """
+    plain = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
     return tuple(
         word_stem(word)
-        for word in WORD.findall(text.lower())
+        for word in WORD.findall(plain.lower())
         if len(word) > 1 and word not in STOP_WORDS  # single letters carry no meaning
     )

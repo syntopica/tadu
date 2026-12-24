@@ -6,6 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from tadu.backlog_prompt import backlog_prompt
+from tadu.is_task_backlog import is_task_backlog
 from tadu.load_cards import load_cards
 from tadu.nearest_backlog_root import nearest_backlog_root
 from tadu.prime_briefing import prime_briefing
@@ -22,7 +23,7 @@ def codex_prompt_context(payload: dict[str, object]) -> str | None:
         return None
     today = datetime.now(UTC).astimezone().date()
     cards, problems, _ = load_cards(Scope((str(root),)), -1, today)
-    briefing = prime_briefing(cards, None, today)
+    briefing = prime_briefing(cards, None, today, tasks=is_task_backlog(root))
     warning = "\nSome backlog files could not be read; run `tadu doctor .`." if problems else ""
     return (
         "Tadu backlog context (read-only snapshot, equivalent to `tadu prime .`).\n"

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-878456c9-dc92-483e-a3d2-33789e59a9ce",
   "title": "tadu similar never matches a title outside the English alphabet",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "Words are letters and digits of any script, and an accent makes no difference."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu similar never matches a title outside the English alphabet",
+  "evidence": [
+    "tadu/title_words.py; tests/test_title_words.py"
   ]
 }

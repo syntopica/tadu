@@ -578,7 +578,8 @@ tadu similar "reject repeated webhook calls"
 ```
 
 Print the open and closed items of all time most like the text, best first, each with the share
-of words they have in common (0 to 1). Run it before adding an item: deciding whether one of them
+of words they have in common (0 to 1). Words are compared without case, accents or English
+endings, in any script that puts spaces between them. Run it before adding an item: deciding whether one of them
 is the same work is the agent's call. `--limit` (default 5) and `--open` narrow it; `--json`
 prints one JSON object per item, the `list` keys and its `overlap`.
 

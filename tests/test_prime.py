@@ -52,3 +52,12 @@ def test_prime_stops_on_a_missing_workspace(
 ) -> None:
     assert main(["prime", "--workspace", str(tmp_path)]) == 2
     assert capsys.readouterr().err.startswith("tadu prime: ")
+
+
+def test_a_task_backlog_without_tasks_gets_the_task_workflow(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["prime", str(task_backlog(tmp_path, []))]) == 0
+    out = capsys.readouterr().out
+    assert "tadu claim ID" in out
+    assert "TODO.md" not in out

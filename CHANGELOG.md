@@ -67,6 +67,10 @@
 
 ### Fixed
 
+- `tadu prime` and the Codex prompt briefing give a task backlog without tasks its own workflow,
+  not the commands of a `TODO.md` one.
+- `tadu similar` finds titles written in any script with spaces between words, and with or without
+  their accents. It read the letters a to z only.
 - `tadu sync` refuses an instruction file that ends inside an open code fence, exit 2. It wrote the
   rule block into the code, where tadu does not see it, and `doctor` then reported it as malformed.
 - `doctor` no longer reports a history index record that holds a line separator such as U+2028.
