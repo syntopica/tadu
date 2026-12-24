@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-c761626e-1a02-4526-be0a-a51b2d8eb22b",
+  "title": "Run the test suite on Python 3.14 and keep it green there",
+  "state": "pending",
+  "category": "ci-portability",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "notes": [
+    "requires-python is >=3.12, so 3.14 users are served, but CI runs 3.12 and 3.13 only. Four tests fail on 3.14: its decoder reads deeper nesting than the 100,000 levels the samples use (tests of provider_answer, parse_source_link, read_source_links and source_link_data), and the lines for nesting that is too deep stay uncovered."
+  ],
+  "done_when": [
+    "The full suite passes with 100% coverage on 3.12, 3.13 and 3.14, and CI runs all three."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "tadu": 2,
+  "id": "t-452363df-4288-4b2f-a395-4b96bb643d0b",
+  "title": "Report a file nested too deeply to decode instead of crashing every command",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "notes": [
+    "One file in todo/ whose JSON is nested very deeply (60,000 levels, about 120 KB) stops list, show, next, prime, ready, fmt, set, claim and doctor with a RecursionError traceback, because json.loads raises RecursionError, which is no ValueError. doctor should report it as J001 and the reading commands should name it and go on, as for any other text that is not JSON.",
+    "The same decoding is used for tadu.json, facts, records, link files, the history index and git blobs."
+  ],
+  "done_when": [
+    "Every reader of files treats JSON nested too deeply as text that is not JSON, with tests for a task file, tadu.json, a record and a fact."
+  ]
+}

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-69b83c78-b0eb-455b-81b0-1a80f3bdf801",
   "title": "Resolve the remaining low divergences of the 2026-12-08 conformance audit",
-  "state": "in_progress",
+  "state": "done",
   "category": "format",
   "type": "chore",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "each listed finding is fixed, or the spec states the behaviour"
+  ],
+  "closed": "2026-12-24",
+  "result": "Resolve the remaining low divergences of the 2026-12-08 conformance audit",
+  "evidence": [
+    "Commit beb5cfd on origin/main settles each remaining finding: A-05 and A-11 (spec wording of queue ready and of the state combinations), A-10 and A-17 (schemas and is_one_line refuse the same line breaks), A-12 (a newer version written as text or 3.0), A-13 (an unreadable tadu.json is reported once), B-17 (exit status and output streams documented); B-15 was already refused. Full gate green: 4062 passed, 37 skipped."
   ]
 }
