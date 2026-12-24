@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-20cbec8c-9f36-4f0e-b625-c1d3acb6cd6a",
+  "title": "Reading a fetched commit fails in a partial clone with git 2.43",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:cloud",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "git 2.43 (Ubuntu 24.04) with GIT_NO_LAZY_FETCH=1 ends cat-file --batch with 'could not fetch' instead of answering 'missing', so GitObjectReader (tadu/git_object_reader.py) raises 'git cat-file gave an unreadable answer' and never fetches the object. adopt, settle and release fail in every partial clone there."
+  ],
+  "done_when": [
+    "GitObjectReader starts git again and fetches the object; tests/test_git_object_reader.py passes with git 2.43."
+  ]
+}
