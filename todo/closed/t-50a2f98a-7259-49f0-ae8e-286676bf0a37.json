@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-50a2f98a-7259-49f0-ae8e-286676bf0a37",
   "title": "Let a wrong source quote or place of a claimed fact be corrected",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "low",
@@ -15,5 +15,10 @@
   ],
   "notes": [
     "fact set refuses the sources key and fact source only adds, so a mistyped quote, page or path of a claimed fact can only be fixed by dropping the fact and adding it again, which leaves a closed fact behind that says nothing."
+  ],
+  "closed": "2026-12-24",
+  "result": "Let a wrong source quote or place of a claimed fact be corrected",
+  "evidence": [
+    "be4b933 on origin/main: `tadu fact source ID QUOTE PLACE --replace INDEX` swaps one wrong source of a claimed fact, numbered as `fact check` prints it; full gate green (4088 passed, 37 skipped, coverage 100%)."
   ]
 }

@@ -1,4 +1,5 @@
 import functools
+import itertools
 import os
 from collections.abc import Callable, Iterator
 from contextlib import AbstractContextManager
@@ -40,34 +41,46 @@ def update_golden(request: pytest.FixtureRequest) -> bool:
     return bool(request.config.getoption("--update-golden"))
 
 
+@pytest.fixture(scope="session")
+def private_folder(tmp_path_factory: pytest.TempPathFactory) -> Callable[[], Path]:
+    """`private_folder()`: a new empty folder.
+
+    `mktemp` lists every folder made before it, which adds up when each test makes three.
+    """
+    base, numbers = tmp_path_factory.mktemp("private"), itertools.count()
+
+    def make() -> Path:
+        folder = base / str(next(numbers))
+        folder.mkdir()
+        return folder
+
+    return make
+
+
 @pytest.fixture(autouse=True)
-def private_item_cache(
-    monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
-) -> Path:
+def private_item_cache(monkeypatch: pytest.MonkeyPatch, private_folder: Callable[[], Path]) -> Path:
     """Every test gets its own item cache directory, never the user's ~/.cache."""
-    directory = tmp_path_factory.mktemp("cache")
+    directory = private_folder()
     monkeypatch.setenv("TADU_CACHE_DIR", str(directory))
     monkeypatch.delenv("TADU_NO_CACHE", raising=False)
     return directory
 
 
 @pytest.fixture(autouse=True)
-def private_state_dir(
-    monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory
-) -> Path:
+def private_state_dir(monkeypatch: pytest.MonkeyPatch, private_folder: Callable[[], Path]) -> Path:
     """Every test gets its own state directory, never the user's."""
-    directory = tmp_path_factory.mktemp("state")
+    directory = private_folder()
     monkeypatch.setenv("TADU_STATE_DIR", str(directory))
     return directory
 
 
 @pytest.fixture(autouse=True)
-def config_home(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory) -> Path:
+def config_home(monkeypatch: pytest.MonkeyPatch, private_folder: Callable[[], Path]) -> Path:
     """Every test gets an empty user config directory, never the user's ~/.config/tadu.
 
     Its `tadu/config.toml` is the default config file, there only when a test writes it.
     """
-    directory = tmp_path_factory.mktemp("config")
+    directory = private_folder()
     monkeypatch.setenv("XDG_CONFIG_HOME", str(directory))
     monkeypatch.delenv("TADU_CONFIG", raising=False)
     return directory

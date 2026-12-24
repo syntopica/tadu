@@ -7,7 +7,6 @@ from pathlib import Path
 from tadu.check_branch_name import check_branch_name
 from tadu.check_origin import check_origin
 from tadu.fetched_env import FETCHED_ENV
-from tadu.git_checkout import git_checkout
 from tadu.history_error import HistoryError
 from tadu.remote_default_branch import remote_default_branch
 from tadu.remote_tip import RemoteTip
@@ -31,8 +30,9 @@ def fetch_remote_tip(
     if not directory.is_dir():
         msg = f"no checkout at {directory}"
         raise HistoryError(msg)
-    place = git_checkout(directory)[0]
-    root = Path(run_git(directory, ("rev-parse", "--show-toplevel")).strip())
+    said = run_git(directory, ("rev-parse", "--show-prefix", "--show-toplevel"))
+    place, _, top = said.partition("\n")
+    root = Path(top.removesuffix("\n"))
     check_origin(root, remote)
     if branch is None:
         try:
