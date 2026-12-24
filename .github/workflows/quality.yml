@@ -100,7 +100,11 @@ jobs:
       - name: Compile the tests once
         run: uv run pytest --collect-only -qq -n 0 --no-cov | tail -n 3
 
+      # The tests write tens of thousands of small files; in memory they do not wait
+      # for the runner's disk.
       - name: Run the quality gate
+        env:
+          TMPDIR: /dev/shm
         run: uv run codeality-py gate --json
 
       # The gate type-checks the package only; tadu holds its tests to the
