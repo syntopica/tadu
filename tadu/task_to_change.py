@@ -24,7 +24,8 @@ def task_to_change(
 
     With `open_only`, a closed task named by its id is refused. With `finishing` (a close), a
     task in both open/ and closed/, as a close that stopped halfway leaves it, gives its open
-    file, to finish that close; any other command is told how to finish it. TaskCommandError when no task, or more than one, is named.
+    file, to finish that close; any other command is told how to finish it. TaskCommandError
+    when no task, or more than one, is named.
     """
     match = getattr(args, "match", None)
     if args.id:

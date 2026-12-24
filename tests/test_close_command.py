@@ -14,6 +14,7 @@ def args(path: Path, **overrides: str | date | bool | None) -> argparse.Namespac
         "path": str(path),
         "match": "fix",
         "id": None,
+        "decided": None,
         "duplicate_of": None,
         "superseded_by": None,
         "evidence": "e",

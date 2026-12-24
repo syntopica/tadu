@@ -116,10 +116,10 @@ An agent takes its work from `tadu next`. When it meets a question only a person
 records the question with `tadu add --kind decision` and the options as notes, adds the decision to
 the `blocked_by` of the task it holds up (`tadu set ID "blocked_by+=<decision id>" --write`), and
 goes on with the next task. `tadu inbox` shows the decision when the person is back.
-`tadu close --id ID --evidence "<who decided, where or when>" --result "<answer>" --write` closes it
+`tadu close --id ID --decided "<answer>" --write` closes it as done, with the answer as its result,
 and lists the tasks that waited on it. A `TODO.md` item has no `blocked_by`: there the agent blocks
 the item with `tadu mark --state blocked --note` naming the decision, and `tadu mark --state open`
-reopens it.
+unblocks it. A task closed by mistake comes back with `tadu reopen ID --reason "<why>" --write`.
 
 ## Facts and conclusions
 
@@ -146,7 +146,7 @@ know when to use them.
 | `--allow` | Tools |
 | --------- | ----- |
 | `read` (default) | `list`, `show`, `changes`, `ready`, `next`, `inbox`, `urgent`, `prime`, `similar`, `feed`, `doctor`; with a fact collection, also `fact_list` and `fact_show` |
-| `write` | also `add`, `close`, `mark`, `set` and `claim` |
+| `write` | also `add`, `close`, `reopen`, `mark`, `set` and `claim` |
 | `admin` | also `sync`, `init`, `archive`, `fmt` and `migrate` (marked destructive) |
 
 - Each tool is the command of that name, declared once: its arguments are the command's options
@@ -208,7 +208,7 @@ the agent as context. It prints nothing otherwise, never blocks the tool call an
 `0`.
 
 A backlog change is an `Edit` or `Write` of `TODO.md`, `TODO_LOG.md`, `TODO_HISTORY_INDEX.jsonl`
-or a task file under `todo/`; a shell command that writes one; or a `tadu close`, `add`, `mark`,
+or a task file under `todo/`; a shell command that writes one; or a `tadu close`, `reopen`, `add`, `mark`,
 `set`, `claim`, `archive`, `fmt` or `migrate` run with `--write`. Shell commands are matched as text and
 never run.
 

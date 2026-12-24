@@ -21,10 +21,11 @@ def task_close_conflict(
     state, result = task_str(record, "state"), task_str(record, "result")
     resolution, kept = task_str(record, "resolution"), task_str(record, "duplicate_of")
     flag = "--evidence" if state == "done" else "--resolution"
+    given = args.decided or args.result
     checks = (
         (wanted["state"] != state, f"as {state}; run the close again with {flag}"),
         (
-            bool(args.result) and result not in (args.result, task_str(record, "title")),
+            bool(given) and result not in (given, task_str(record, "title")),
             f"with result {result!r}; run the close again with that result, or without one",
         ),
         (

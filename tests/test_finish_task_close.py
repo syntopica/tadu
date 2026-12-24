@@ -151,7 +151,7 @@ def test_other_commands_say_how_to_finish_instead_of_ambiguous(
     root = stopped(tmp_path, sample_task(1, "done"), sample_task(1))
     assert main(["set", ID, "priority=high", "--root", str(root), "--write"]) == 2
     assert capsys.readouterr().err == (
-        f"tadu set: {ID}: in open/ and closed/, as a close that stopped halfway leaves it; "
+        f"tadu set: {ID}: a close that stopped halfway leaves the task in open/ and closed/: "
         f"run tadu close --id {ID} again to finish it\n"
     )
 

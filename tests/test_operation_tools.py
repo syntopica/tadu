@@ -1,7 +1,7 @@
 from tadu.operation_tools import operation_tools
 
 READS = ["list", "show", "changes", "ready", "next", "inbox", "urgent", "prime", "similar", "feed"]
-WRITES = ["add", "close", "mark", "set", "claim"]
+WRITES = ["add", "close", "mark", "set", "claim", "reopen"]
 ADMIN = ["sync", "init", "archive", "fmt", "migrate"]
 
 

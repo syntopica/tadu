@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.decided_keys import decided_keys
+from tadu.refuse_close_options import refuse_close_options
 from tadu.resolve_task_ids import resolve_task_ids
 from tadu.task_command_error import TaskCommandError
 from tadu.task_states import OPEN_TASK_STATES
@@ -20,18 +22,14 @@ def closed_task(
 ) -> dict[str, object]:
     """The task with its closing keys appended; nothing it held is removed.
 
-    --evidence closes it as done (result: --result, else the title), --resolution as cancelled,
-    --duplicate-of or --superseded-by as cancelled with that link and a resolution naming the
-    task kept. A blank option is refused.
+    --evidence closes it as done (result: --result, else the title), --decided closes a decision as
+    done with the answer as its result, --resolution closes as cancelled, and --duplicate-of or
+    --superseded-by as cancelled with that link and a resolution naming the task kept.
     """
     if task_str(task, "state") not in OPEN_TASK_STATES:
-        msg = f"{task['id']} is already {task['state']}"
+        msg = f"{task['id']} is already {task['state']}; tadu reopen brings it back"
         raise TaskCommandError(msg)
-    for option in ("evidence", "resolution", "result", "duplicate_of", "superseded_by"):
-        given = getattr(args, option)
-        if given is not None and not given.strip():
-            msg = f"--{option.replace('_', '-')} must not be blank"
-            raise TaskCommandError(msg)
+    refuse_close_options(args)
     closed = {**task, "closed": day.isoformat()}
     for link, said in (("duplicate_of", "Duplicate of"), ("superseded_by", "Superseded by")):
         if getattr(args, link):
@@ -40,5 +38,7 @@ def closed_task(
             return {**closed, "state": "cancelled", "resolution": reason, link: kept}
     if args.resolution:
         return {**closed, "state": "cancelled", "resolution": args.resolution}
+    if args.decided:
+        return {**closed, **decided_keys(task, args.decided, args.result)}
     result = args.result or task_str(task, "title")
     return {**closed, "state": "done", "result": result, "evidence": [args.evidence]}

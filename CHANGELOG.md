@@ -17,6 +17,10 @@
   from, such as an email, and complete that item through a provider program once its tasks are
   done, or give the link up. `tadu inbox` counts the sources waiting on a person. See
   [Sources](docs/workspace-and-board.md#sources).
+- `tadu reopen ID --reason TEXT` brings a done or cancelled task back to pending and keeps what it
+  was closed with in its notes (format 2; also an MCP tool).
+- `tadu close --decided ANSWER` closes a decision as done with the answer as its result (format 2).
+  `close --resolution` on a decision now says that it records it as dropped.
 - `[providers]` in the config file names the provider programs and the workspaces where `settle`
   may complete their items.
 - `tadu list --parent ID` lists the children of a task (also `parent` in the MCP `list` tool).
@@ -73,6 +77,8 @@
   or an answer pasted from a model, cannot send a sequence to the terminal.
 - `doctor` checks the documents and quotes of claimed facts too, as warnings (V008, V009, V010, V019,
   V020). Before, only `fact check ID` said that a claimed fact quotes what its document does not say.
+- `tadu claim`, `set`, `close` and `mark` say which task file is not readable JSON and exit 2, where
+  they printed a traceback.
 - `tadu board` lets 128 connections wait instead of 5, so its page no longer loads slowly or stops
   halfway on a busy machine.
 - `tadu fmt --write` could overwrite a fact, finding or check saved while it ran: it read each file
@@ -83,6 +89,8 @@
 
 ### Changed
 
+- `tadu close` refuses `--result` with `--resolution`, `--duplicate-of` or `--superseded-by` in
+  format 2, where it dropped the text without a word: a cancelled task has no result.
 - `tadu next` (and `prime` and `inbox`, which count its tasks) leaves out a task with an open
   `blocked_by` task and the children of a deferred parent, as `ready` does. `tadu ready` leaves out
   `waiting` and `later` items, and in a `TODO.md` backlog items whose `Not before:` day is ahead.

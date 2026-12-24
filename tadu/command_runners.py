@@ -11,6 +11,7 @@ DATED_COMMANDS = {
     "add": "dispatch_add",
     "set": "run_set",
     "claim": "claim_command",
+    "reopen": "run_reopen",
     "close": "close_command",
     "mark": "mark_command",
     "archive": "run_archive",
@@ -44,4 +45,4 @@ SERVER_COMMANDS = {
     "mcp": "run_mcp",
 }
 # Commands that change a backlog hold its lock while they run.
-LOCKED_COMMANDS = frozenset({"set", "archive", "fmt", "migrate"})
+LOCKED_COMMANDS = frozenset({"set", "reopen", "archive", "fmt", "migrate"})

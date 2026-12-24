@@ -196,7 +196,7 @@ Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queu
 | | `tadu feed` | recently closed items as JSON |
 | **Write** | `tadu add` | a new item or task |
 | | `tadu mark` | an item's state (blocked, open, in progress) or fields |
-| | `tadu close` | close an item with its evidence or resolution |
+| | `tadu close`, `tadu reopen` | close an item with its evidence or resolution; bring a task closed by mistake back (format 2) |
 | | `tadu set`, `tadu claim` | change a task's own keys (format 2); take an item |
 | **Sources** | `tadu adopt`, `tadu settle`, `tadu release` | link a task to the item it came from, such as an email; complete that item when its tasks are done; give the link up |
 | **Maintain** | `tadu doctor` | check repositories against their format; never writes |
@@ -231,7 +231,7 @@ tadu mark --match "Accept charges over 10,000 EUR" --state blocked \
 ```
 
 `tadu inbox` shows the decision to the person; once it is closed, `tadu mark --state open`
-reopens the task. `mark`, `claim` and `close` work the same on both formats, and take an item's
+unblocks the task. `mark`, `claim` and `close` work the same on both formats, and take an item's
 key (`--id`) as well as text from its title. See [next, inbox, urgent](https://github.com/syntopica/tadu/blob/main/docs/commands.md#next-inbox-urgent).
 
 ### Close work with proof

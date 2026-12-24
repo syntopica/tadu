@@ -7,7 +7,7 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - [Conventions](#conventions)
 - Set up: [`init`](#init) · [`sync`](#sync) · [`migrate`](#migrate)
 - Read: [`list`](#list) · [`show`](#show) · [`changes`](#changes) · [`next`, `inbox`, `urgent`](#next-inbox-urgent) · [`ready`](#ready) · [`prime`](#prime) · [`similar`](#similar) · [`feed`](#feed)
-- Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`set`](#set) · [`claim`](#claim)
+- Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`reopen`](#reopen) · [`set`](#set) · [`claim`](#claim)
 - Sources: [`adopt`](#adopt) · [`settle`](#settle) · [`release`](#release)
 - Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check) · [`assessment`](#assessment)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
@@ -26,7 +26,7 @@ config file at all (before or after the command name). On `doctor`, `list`, `sho
 `next`, `inbox`, `urgent` and `similar`, `--no-json` turns off a `json = true` a file set; no other
 command has it. A config file that cannot be used exits `2`.
 
-**Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `set`,
+**Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `reopen`, `set`,
 `claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
 `--write`. It validates before writing, so none can produce a file `doctor` would reject. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
@@ -40,7 +40,7 @@ its history. `2` when the command refuses: invalid input, a target it will not
 touch, or a change that would break the format; nothing is written then.
 
 **Which repositories.** Every command but `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
-paths (default `.`; `set` and `claim` take them as `--root`), or `--workspace DIR` for every
+paths (default `.`; `set`, `claim` and `reopen` take them as `--root`), or `--workspace DIR` for every
 repository of a [workspace](workspace-and-board.md); giving both exits `2`. A repository is
 named by its directory, unless another path given has a directory of the same name: then both
 are named by their full path, so `~/acme/api` and `~/globex/api` never look alike. A directory
@@ -685,16 +685,17 @@ tadu close --match "Fix the header" --evidence "tests/test_header.py passes" --r
 | `--id KEY` | the item's key, as [`mark`](#mark) takes it |
 | `--match TEXT` | the one open item whose first line (format 2: title) contains it |
 | `--evidence TEXT` | close as done (`[x]`) with this `Evidence:` |
+| `--decided ANSWER` | format 2: close a decision as done, with the answer as its result |
 | `--resolution TEXT` | close as cancelled (`[-]`) with this `Resolution:` |
 | `--duplicate-of ID` | format 2: cancel as a duplicate of that task |
 | `--superseded-by ID` | format 2: cancel as replaced by that task |
-| `--result TEXT` | the `Result:` line (format 2 default: the title) |
+| `--result TEXT` | the `Result:` line (format 2: with `--evidence` only, and the title by default) |
 | `--category`, `--title` | format 1: the entry's category and text |
 | `--date DAY` | the closing day (default today) |
 | `--write` | apply instead of printing the diff |
 
-One of `--id` or `--match`, and one of `--evidence`, `--resolution`, `--duplicate-of` or
-`--superseded-by`, is required. A blank value is refused in both formats.
+One of `--id` or `--match`, and one of `--evidence`, `--decided`, `--resolution`, `--duplicate-of`
+or `--superseded-by`, is required. A blank value is refused in both formats.
 
 **Format 1.** The item is removed from `TODO.md` with its indented continuation lines and written
 into `TODO_LOG.md` as a dated entry; `close` prints the diff of both files, and after `--write`
@@ -731,12 +732,50 @@ file to `closed/`. Closing only adds lines, so it merges with edits made on othe
 reports each task that waited on the closed one and changes none of them: decide whether each
 moves to pending.
 
+A decision somebody made is done, not dropped: close it with `--decided` and the answer, or with
+`--evidence` and `--result` when the decision is recorded somewhere else, such as a commit.
+`--resolution` is for a decision nobody needs any more, and `close` says so when it is used on one.
+
+```bash
+tadu close --id t-5b1e8d3c --decided "Split charges above 10,000 EUR." --write
+```
+
 The closed file is written before the open one is deleted; a close stopped in between leaves
 both, which `doctor` reports as `J007`, and other commands on that task say so. Run the same close
 again (by `--id` or `--match`) to finish it, on the same terms as a format 1 close: the closed
 file's `closed` date, `result` and `resolution` stay, new evidence is appended, a result that was
 only the default (the title) takes the one given, and another state, result, resolution or
 duplicate is refused. An open copy edited since is refused too, with the keys that differ.
+
+## reopen
+
+Bring a done or cancelled task back to pending (format 2), when it was closed by mistake or closed
+the wrong way.
+
+```bash
+tadu reopen t-8c41d2e7 --reason "The retry path still fails" --write
+```
+
+The file moves from `closed/` or `archive/` to `open/`. What it was closed with leaves its keys and
+goes to the end of its `notes`, so nothing recorded is lost:
+
+```text
+Reopened 2026-11-20: The retry path still fails
+- Was done, closed 2026-11-18.
+- Result: Duplicate deliveries are rejected
+- Evidence: pytest tests/test_webhooks.py passes
+```
+
+- `--reason` is required and takes one line. `--root DIR` names the repository, or `--workspace`
+  and `--repository`. The task is given by its id or a prefix of it, as [`set`](#set) takes it.
+- The task comes back as `pending`, whatever it was before; `started` and the assignees stay. Take
+  it with [`claim`](#claim), or close it again the right way.
+- It reports the open tasks that wait on this one without being blocked, and those this one still
+  waits on, and changes none of them.
+- An open task is refused, and so is a `TODO.md` backlog, whose log only grows: add a new item
+  there that names the closed one.
+- The open file is written before the closed one is deleted. A reopen stopped in between leaves
+  both, which `doctor` reports as `J007`; run it again with the same reason to finish it.
 
 ## set
 
@@ -748,7 +787,8 @@ tadu set t-8c41d2e7 due=2026-11-20 "labels+=webhooks" --write
 
 `key=value` sets a key, `key+=v` and `key-=v` add to and remove from a list, `key=` removes the
 key. Moving to `in_progress` sets `started` once. `set` never changes `tadu`, `id`, `started` or
-`closed`, and does not close a task: that is `close`, so a closed task always has its proof.
+`closed`, and neither closes a task nor reopens one: that is `close`, so a closed task always has its
+proof, and [`reopen`](#reopen).
 `--root DIR` names the repository (default `.`), or `--workspace` and `--repository`. In
 `TODO.md` use [`mark`](#mark), which sets the fields an item has.
 

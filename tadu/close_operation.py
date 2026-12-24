@@ -21,6 +21,13 @@ CLOSE_OPERATION = Operation(
         ),
         Param("resolution", "text", "log it as [-] with this Resolution: line", exclusive="proof"),
         Param(
+            "decided",
+            "text",
+            "close a decision as done; this is its answer",
+            exclusive="proof",
+            format=2,
+        ),
+        Param(
             "duplicate_of",
             "text",
             "cancel it as a duplicate of this task",
@@ -41,7 +48,7 @@ CLOSE_OPERATION = Operation(
     ),
     access="write",
     describe="Close one finished open item: into TODO_LOG.md, or a task into todo/closed/. "
-    "Give `evidence` (a test, command result, commit or PR) for verified work, `resolution` "
-    "for dropped work, `duplicate_of` for a task another one repeats, or `superseded_by` for a "
-    "task another one replaces.",
+    "Give `evidence` (a test, command result, commit or PR) for verified work, `decided` "
+    "for a decision somebody made (its answer), `resolution` for dropped work, `duplicate_of` "
+    "for a task another one repeats, or `superseded_by` for a task another one replaces.",
 )

@@ -24,6 +24,7 @@ from tadu.run_migrate import run_migrate
 from tadu.run_next import run_next
 from tadu.run_prime import run_prime
 from tadu.run_ready import run_ready
+from tadu.run_reopen import run_reopen
 from tadu.run_set import run_set
 from tadu.run_show import run_show
 from tadu.run_similar import run_similar
@@ -54,6 +55,7 @@ def command_handlers(
         "add": lambda: dispatch_add(args, today),
         "set": lambda: run_set(args, today),
         "claim": lambda: claim_command(args, today),
+        "reopen": lambda: run_reopen(args, today),
         "archive": lambda: run_archive(args, today),
         "fmt": lambda: run_fmt(args),
         "migrate": lambda: run_migrate(args),

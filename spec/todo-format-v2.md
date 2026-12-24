@@ -22,7 +22,7 @@ todo/
 ```
 
 - The file name is the task id. The folder follows the state: closing moves a task from `open/`
-  to `closed/`.
+  to `closed/`, and reopening moves it back.
 - A project has only `open/` and `closed/` unless `tadu.json` sets an archive policy (below).
 - Nothing is ever deleted. A closed task stays the record that the work was done, or why it
   was dropped; the duplicate check and history questions search it.
@@ -212,14 +212,15 @@ the task itself or a `blocked_by` that closes a cycle.
 | `tadu add --title T --category C --type Y --priority P` | shows similar open and closed tasks first, then writes `open/<id>.json` with `created` and `created_by` (`--created-by` or `$TADU_ACTOR`); `--kind K` and `--check-on D` set `kind` and `check_on`, `--not-before D` sets `defer_until`, and an option the task cannot hold is refused |
 | `tadu set ID key=value ...` | changes fields; `key+=v` and `key-=v` for lists, `key=` to remove; moving to `in_progress` sets `started` once |
 | `tadu claim ID --as WHO` | sets the assignee, `in_progress` and `started` at once; refused for a blocked, deferred or closed task, or one someone else has in progress (`--force` takes it over) |
-| `tadu close --id ID --evidence E` | appends `closed`, `result` (default: the title) and `evidence`, moves the file to `closed/`, reports the tasks that waited on it; `--resolution R`, `--duplicate-of ID` or `--superseded-by ID` cancel instead. Run again on a task a stopped close left in `open/` and `closed/`, it finishes that close: the closed file is kept and gains only new evidence |
+| `tadu close --id ID --evidence E` | appends `closed`, `result` (default: the title) and `evidence`, moves the file to `closed/`, reports the tasks that waited on it; `--resolution R`, `--duplicate-of ID` or `--superseded-by ID` cancel instead. Run again on a task a stopped close left in `open/` and `closed/`, it finishes that close: the closed file is kept and gains only new evidence. `--decided ANSWER` closes a task of kind `decision` as done: the answer is its `result` |
+| `tadu reopen ID --reason WHY` | brings a done or cancelled task back to `open/` as `pending`; its `closed`, `result`, `evidence`, `resolution`, `superseded_by` and `duplicate_of` move to the end of its `notes`, after the day and the reason. Run again on a task a stopped reopen left in two folders, it finishes that reopen |
 | `tadu archive` | applies the archive policy, moving files unchanged |
 | `tadu fmt` | rewrites files that are not in canonical form |
 | `tadu list`, `show`, `ready`, `similar`, `feed`, `board` | read both formats |
 | `tadu show ID --history` | each change git recorded to the task, in every folder it was in, and before a migration to the Markdown item it came from |
 
-`tadu set` never changes `tadu`, `id`, `started` or `closed`, and does not close a task: that is
-`tadu close`, so a closed task always has its proof. Two agents claiming the same task on two
+`tadu set` never changes `tadu`, `id`, `started` or `closed`, and does not close or reopen a task:
+that is `tadu close`, so a closed task always has its proof, and `tadu reopen`. Two agents claiming the same task on two
 branches change the same lines, so the claim race is a git conflict, never a silent double claim.
 
 ## Doctor
@@ -241,7 +242,7 @@ rule block checks; format 1's TODO and log checks do not apply.
 | J004 | warning | a task file is not in canonical form; `tadu fmt` fixes it |
 | J005 | error | the file name differs from the id |
 | J006 | error | a task is in the wrong folder for its state, or its archive year or month is wrong, or a year mixes both layouts |
-| J007 | error | two files have the same id; in `open/` and `closed/`, a close stopped before deleting the open file: run it again to finish it |
+| J007 | error | two files have the same id; in `open/` and `closed/`, a close or a reopen stopped before deleting the file it moved: run it again to finish it |
 | J008 | warning | a category not declared in `tadu.json` |
 | J009 | warning | a type not declared in `tadu.json` |
 | J010 | warning | an open task needs triage: priority `untriaged`, category `general` or type `untriaged` |

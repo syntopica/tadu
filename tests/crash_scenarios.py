@@ -15,6 +15,7 @@ from crash_fixtures import (
     rich,
     task_id,
     tasks,
+    tasks_closed,
     tasks_split,
     unformatted,
     with_history,
@@ -108,6 +109,17 @@ SCENARIOS = (
     ),
     Scenario(
         "v2 claim", tasks, lambda r: ["claim", task_id(r, "Second thing"), "--as", "bob", "--write"]
+    ),
+    Scenario(
+        "v2 reopen",
+        tasks_closed,
+        lambda r: [
+            "reopen",
+            task_id(r, "Fix the header logo"),
+            "--reason",
+            "Closed by mistake.",
+            "--write",
+        ],
     ),
     Scenario("v2 close", tasks, lambda r: close_by_id(r, "tests pass")),
     Scenario("v2 close --match", tasks, same("close", "--match", "Fix the header", *EVIDENCE)),

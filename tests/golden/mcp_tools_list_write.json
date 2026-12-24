@@ -691,7 +691,7 @@
           "openWorldHint": false,
           "readOnlyHint": false
         },
-        "description": "Close one finished open item: into TODO_LOG.md, or a task into todo/closed/. Give `evidence` (a test, command result, commit or PR) for verified work, `resolution` for dropped work, `duplicate_of` for a task another one repeats, or `superseded_by` for a task another one replaces.",
+        "description": "Close one finished open item: into TODO_LOG.md, or a task into todo/closed/. Give `evidence` (a test, command result, commit or PR) for verified work, `decided` for a decision somebody made (its answer), `resolution` for dropped work, `duplicate_of` for a task another one repeats, or `superseded_by` for a task another one replaces.",
         "inputSchema": {
           "additionalProperties": false,
           "properties": {
@@ -701,6 +701,10 @@
             },
             "date": {
               "description": "YYYY-MM-DD; the closing day (default: today)",
+              "type": "string"
+            },
+            "decided": {
+              "description": "format 2: close a decision as done; this is its answer",
               "type": "string"
             },
             "duplicate_of": {
@@ -932,6 +936,42 @@
           "type": "object"
         },
         "name": "claim"
+      },
+      {
+        "annotations": {
+          "destructiveHint": false,
+          "idempotentHint": false,
+          "openWorldHint": false,
+          "readOnlyHint": false
+        },
+        "description": "Bring a done or cancelled task back to pending; what it was closed with moves into its notes. For a task closed by mistake, or a decision closed as dropped although somebody made it.",
+        "inputSchema": {
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "description": "the task's id, or a unique prefix of it (10 characters or more)",
+              "type": "string"
+            },
+            "preview": {
+              "description": "only say what would change; write nothing",
+              "type": "boolean"
+            },
+            "reason": {
+              "description": "why it is reopened; kept in its notes",
+              "type": "string"
+            },
+            "repository": {
+              "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "reason"
+          ],
+          "type": "object"
+        },
+        "name": "reopen"
       }
     ]
   }

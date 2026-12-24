@@ -60,6 +60,7 @@ def finished_task(
     evidence = list(task_strings(record, "evidence"))
     evidence += [item for item in task_strings(wanted, "evidence") if item not in evidence]
     finished = {**record, "evidence": evidence} if evidence else dict(record)
-    if args.result and task_str(record, "state") == "done":
-        finished["result"] = args.result
+    given = args.decided or args.result
+    if given and task_str(record, "state") == "done":
+        finished["result"] = given
     return finished

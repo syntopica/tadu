@@ -58,7 +58,7 @@ leaves behind. Each file is replaced by renaming a complete temporary copy over 
 ever half written, but a command that writes two files can stop between them:
 
 - a close in `TODO.md` and `TODO_LOG.md` (`T005`);
-- a close of a task in `open/` and `closed/` (`J007`);
+- a close or a reopen of a task, in `open/` and `closed/` (`J007`);
 - a migration that left `TODO.md` or `TODO_LOG.md` beside `todo/` (`C004`);
 - a `tadu migrate --recover` that did not finish (`C005`);
 - an `archive` that left tasks due to move (`C006`).
@@ -329,7 +329,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | J004 | warning | a task file is not in canonical form; `tadu fmt` rewrites it |
 | J005 | error | a task file's name differs from its id |
 | J006 | error | a task is in the wrong folder for its state, or its archive year or month is wrong |
-| J007 | error | two task files have the same id; in `open/` and `closed/`, a close stopped halfway: run it again |
+| J007 | error | two task files have the same id; in `open/` and `closed/`, a close or a reopen stopped halfway: the message says which to run again |
 | J008 | warning | a category is not declared in `tadu.json` |
 | J009 | warning | a type is not declared in `tadu.json` |
 | J010 | warning | an open task needs triage: priority `untriaged`, category `general` or type `untriaged` |

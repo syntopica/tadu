@@ -20,6 +20,10 @@ def prime_workflow(*, tasks: bool) -> tuple[str, ...]:
                 "A question only a person can answer: `tadu add --kind decision`, then "
                 '`tadu set ID "blocked_by+=<decision id>" --write` on the task it holds up.'
             ),
+            (
+                'Once they decide: `tadu close --id ID --decided "<answer>" --write`. A task closed '
+                'by mistake: `tadu reopen ID --reason "<why>" --write`.'
+            ),
             "Never edit the files under todo/ by hand; run `tadu doctor .` before committing.",
         )
     return (

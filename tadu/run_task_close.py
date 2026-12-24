@@ -45,6 +45,12 @@ def run_task_close(args: argparse.Namespace, day: date) -> int:
     if recorded is not None:
         verb = f"{'finished' if args.write else 'would finish'} the stopped close of"
     print(f"tadu close: {verb} {old.path.stem} as {task['state']} -> {where}")
+    if task["state"] == "cancelled" and task.get("kind") == "decision":
+        print(
+            "tadu close: note: this decision is now recorded as dropped; if somebody made it, "
+            "close it with --decided and their answer (tadu reopen brings it back)",
+            file=sys.stderr,
+        )
     for line in report:
         print(line)
     if not args.write:

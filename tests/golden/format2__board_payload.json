@@ -448,6 +448,10 @@
           "description": "YYYY-MM-DD; the closing day (default: today)",
           "type": "string"
         },
+        "decided": {
+          "description": "format 2: close a decision as done; this is its answer",
+          "type": "string"
+        },
         "duplicate_of": {
           "description": "format 2: cancel it as a duplicate of this task",
           "type": "string"
@@ -858,6 +862,32 @@
         }
       },
       "required": [],
+      "type": "object"
+    },
+    "reopen": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "the task's id, or a unique prefix of it (10 characters or more)",
+          "type": "string"
+        },
+        "preview": {
+          "description": "only say what would change; write nothing",
+          "type": "boolean"
+        },
+        "reason": {
+          "description": "why it is reopened; kept in its notes",
+          "type": "string"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "reason"
+      ],
       "type": "object"
     },
     "set": {

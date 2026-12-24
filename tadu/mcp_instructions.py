@@ -23,9 +23,11 @@ before which it cannot start. An item without a kind is unclassified; do not gue
   decision when the backlog is TODO.md. Go on with the next task instead of waiting or
   guessing.
 - When the user is present or asks what is waiting for them, call `inbox`. Once they
-  decide, `close` the decision with their answer as its `result` and who decided, where or
-  when, as its `evidence`. Under todo/, `close` then lists each task that waited
-  on it. `mark` a task `open` again when it was marked `blocked`.
+  decide, `close` the decision: under todo/ with their answer as `decided`, in TODO.md with
+  the answer as `result` and who decided, where or when, as `evidence`; never with
+  `resolution`, which records it as dropped. Under todo/, `close` then lists each task that
+  waited on it. `mark` a task `open` again when it was marked `blocked`.
+- When a task under todo/ was closed by mistake, `reopen` it with the reason.
 - When you start a task, `claim` it; when it is done and verified, call `close` with its
   evidence.
 - When the user asks what changed, for a retro or a status report, call `changes` (the

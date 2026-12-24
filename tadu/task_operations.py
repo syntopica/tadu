@@ -1,4 +1,4 @@
-"""The operations that change an item named by its key: set and claim."""
+"""The operations that change an item named by its key: set, claim and reopen."""
 
 from __future__ import annotations
 
@@ -44,6 +44,19 @@ TASK_OPERATIONS = (
             Param("force", "flag", "take over an item someone else has in progress"),
         ),
         access="write",
+        target="root",
+    ),
+    Operation(
+        "reopen",
+        "bring a closed task back to pending (format 2)",
+        (
+            replace(KEY, help="the task's id, or a unique prefix of it (10 characters or more)"),
+            Param("reason", "text", "why it is reopened; kept in its notes", required=True),
+        ),
+        access="write",
+        describe="Bring a done or cancelled task back to pending; what it was closed with moves "
+        "into its notes. For a task closed by mistake, or a decision closed as dropped although "
+        "somebody made it.",
         target="root",
     ),
 )

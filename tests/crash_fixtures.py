@@ -35,6 +35,11 @@ def tasks(repo: Path) -> None:
         run(repo, "add", "--title", title, "--priority", "normal", "--write")
 
 
+def tasks_closed(repo: Path) -> None:
+    tasks(repo)
+    run(repo, "close", "--match", "Fix the header", *EVIDENCE)
+
+
 def blocked(repo: Path) -> None:
     markdown(repo)
     run(

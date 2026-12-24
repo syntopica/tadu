@@ -16,6 +16,7 @@ def test_root_option_of_set_and_claim() -> None:
     assert (
         command_root_word(["tadu", "claim", "t-12345678", "--as", "ana", "--root", "a b"]) == "a b"
     )
+    assert command_root_word(["tadu", "reopen", "t-12345678", "--root", "shop"]) == "shop"
     assert command_root_word(["tadu", "set", "t-12345678", "priority=high", "--root"]) is None
 
 
