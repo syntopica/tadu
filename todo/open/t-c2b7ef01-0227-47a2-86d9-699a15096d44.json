@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-c2b7ef01-0227-47a2-86d9-699a15096d44",
+  "title": "tadu migrate writes a task outside its folder when the ID is not a task id",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "tadu/v1_task.py takes any `ID:` text as the task id and tadu/task_location.py makes a path of it. `ID: a/b` stops migrate --write with FileNotFoundError after it has started; `ID: ../../../x` in a TODO.md beside a task backlog makes migrate write x.json outside the repository."
+  ],
+  "done_when": [
+    "An ID that is not a task id stays in the notes and the task gets a derived id."
+  ]
+}

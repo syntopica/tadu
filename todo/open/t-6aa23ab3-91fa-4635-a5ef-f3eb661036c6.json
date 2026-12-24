@@ -1,0 +1,17 @@
+{
+  "tadu": 2,
+  "id": "t-6aa23ab3-91fa-4635-a5ef-f3eb661036c6",
+  "title": "tadu mcp ends when a tool name is not text",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "A tools/call message whose params.name is a list, as {\"name\": [\"x\"]}, reaches `params.get(\"name\") in tools` in tadu/mcp_handle.py, raises TypeError (unhashable) and ends the server: the messages after it get no answer."
+  ],
+  "done_when": [
+    "The message gets error -32602 and the server answers the next one."
+  ]
+}
