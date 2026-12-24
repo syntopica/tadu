@@ -845,6 +845,10 @@ is a mark, a random `urn:uuid:` in `links`. The task file is yours to commit. Wi
 new task's ID is drawn when it is written, so the `task` and `path` a dry run prints are not those
 of the real write.
 
+In a partial clone (`git clone --filter=blob:none`), `adopt`, `settle` and `release` fetch the few
+files they need from the remote, with a limit of 60 seconds for each and without asking for a
+password. A file that cannot be fetched is an error, never read as one that is not there.
+
 With `--write` it writes the task first, then commits the link on the workspace's remote branch and
 pushes it, leaving the working tree alone. When the link is not published, or that is not known, it
 exits `2` with the task written: run it again with `--task ID`. Adopting a source that already has a

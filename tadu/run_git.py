@@ -21,12 +21,14 @@ def run_git(
 ) -> str:
     """Git's standard output for `args` in `root`, given `data` on standard input.
 
-    `env` adds to the environment. HistoryError with the first line git printed, without its `fatal: `, when git fails.
+    `env` adds to the environment. HistoryError when git fails, with the first line it
+    printed that is no warning, without its `fatal: `.
     """
     with git_process(root, args, env=env) as process:
         out, err = process.communicate(data.encode())
     if process.returncode:
-        said = err.decode(errors="replace").strip().splitlines()
+        lines = err.decode(errors="replace").strip().splitlines()
+        said = [line for line in lines if not line.startswith("warning: ")]
         msg = said[0].removeprefix("fatal: ") if said else f"git {args[0]} failed"
         raise HistoryError(msg)
     return out.decode(errors="replace")

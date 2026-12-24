@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 from git_repo import commit, git
+from partial_clone import partial_clone
 from remote_repo import remote_repo
 from sample_link import LINK
 
@@ -40,3 +41,15 @@ def test_a_commit_that_would_delete_something_is_refused(tmp_path: Path, linked:
     tip = replace(fetch_remote_tip(clone), place="ops/")
     with pytest.raises(HistoryError, match="would change more than its own file"):
         link_commit(tip, LINK, "chore: link a source")
+
+
+@pytest.mark.parametrize("left_out", ["blob:none", "tree:0"])
+def test_a_partial_clone_makes_and_pushes_the_commit(tmp_path: Path, left_out: str) -> None:
+    bare, clone = remote_repo(tmp_path)
+    commit(clone, {"docs/deep/a.md": "a\n"}, "Docs")
+    git(clone, "push", "-q", "origin", "main")
+    tip = fetch_remote_tip(partial_clone(bare, tmp_path / "partial", left_out))
+    made = link_commit(tip, LINK, "chore: link a source")
+    git(tip.root, "push", "-q", "origin", f"{made}:refs/heads/main")
+    assert git(bare, "show", "main:source-links/0b6f.json") == source_link_text(LINK)
+    assert git(bare, "show", "main:README.md") == "shop\n"

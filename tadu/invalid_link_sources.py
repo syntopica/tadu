@@ -22,7 +22,7 @@ def invalid_link_sources(tip: RemoteTip) -> dict[str, str | None]:
     listing = ("ls-tree", "-z", "--full-tree", tip.commit, "--", folder)
     entries = run_git(tip.root, listing, env=FETCHED_ENV).split("\0")[:-1]
     found: dict[str, str | None] = {}
-    with GitObjectReader(tip.root, env=FETCHED_ENV) as reader:
+    with GitObjectReader(tip.root, fetched=True) as reader:
         for entry in entries:
             if not isinstance(read_source_link_entry(reader, entry), SourceLink):
                 blob = reader.read(entry.partition("\t")[0].split()[2])

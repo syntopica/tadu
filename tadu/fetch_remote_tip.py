@@ -16,6 +16,8 @@ from tadu.run_remote_git import run_remote_git
 
 # no FETCH_HEAD, tags or submodules, and no refspec of the config, which could move local refs
 _FETCH = ("fetch", "--no-tags", "--no-write-fetch-head", "--no-recurse-submodules", "--refmap=")
+# a clone without folders gets those of the commit here, where git has a time limit
+_FOLDERS = ("--no-replace-objects", "rev-list", "--no-walk", "--objects", "--quiet")
 
 
 def fetch_remote_tip(
@@ -42,6 +44,7 @@ def fetch_remote_tip(
     tracking = f"refs/remotes/origin/{branch}"
     try:
         run_remote_git(root, (*_FETCH, "origin", f"+refs/heads/{branch}:{tracking}"))
+        run_remote_git(root, (*_FOLDERS, "--filter=blob:none", tracking))
     except HistoryError:
         msg = f"could not fetch {branch} from origin"
         raise HistoryError(msg) from None

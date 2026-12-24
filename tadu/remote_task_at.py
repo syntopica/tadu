@@ -5,7 +5,6 @@ from __future__ import annotations
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from tadu.fetched_env import FETCHED_ENV
 from tadu.git_object_reader import GitObjectReader
 from tadu.parse_task_text import parse_task_text
 from tadu.remote_task import RemoteTask
@@ -22,7 +21,7 @@ _STATES = {"done": "done", "cancelled": "cancelled"}
 def remote_task_at(tip: RemoteTip, path: str, linked: LinkedTask) -> RemoteTask:
     """The task at `path`, as remote_task_files writes it; unreadable with the reason."""
     folder, _, inside = path.partition("//")
-    with GitObjectReader(tip.root, env=FETCHED_ENV) as reader:
+    with GitObjectReader(tip.root, fetched=True) as reader:
         found = reader.read(f"{tip.commit}:{folder}/{inside}")
     try:
         file = parse_task_text(Path(inside), found[1].decode() if found else "")

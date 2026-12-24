@@ -25,7 +25,7 @@ def remote_task_files(tip: RemoteTip, backlog: str) -> dict[str, tuple[str, ...]
     has no valid format 2 todo/tadu.json there.
     """
     todo = posixpath.normpath(posixpath.join(tip.place, backlog, TODO_DIR))
-    with GitObjectReader(tip.root, env=FETCHED_ENV) as reader:
+    with GitObjectReader(tip.root, fetched=True) as reader:
         found = reader.read(f"{tip.commit}:{todo}/{TODO_CONFIG}")
     try:
         config: object = json.loads(found[1]) if found else None

@@ -33,7 +33,8 @@ def link_commit(tip: RemoteTip, link: SourceLink, message: str) -> str:
         run_git(tip.root, ("read-tree", tip.commit), env=env)
         entry = f"100644 {blob}\t{path}\0"
         run_git(tip.root, ("update-index", "-z", "--index-info"), entry, env=env)
-        tree = run_git(tip.root, ("write-tree",), env=env).strip()
+        # a partial clone lacks files; every entry but the new one is the fetched commit's own
+        tree = run_git(tip.root, ("write-tree", "--missing-ok"), env=env).strip()
     # a submodule that the config ignores must still show as deleted
     diff = ("diff-tree", "-r", "-z", "--no-renames", "--ignore-submodules=none", "--name-status")
     changed = run_git(tip.root, (*diff, tip.commit, tree), env=FETCHED_ENV).split("\0")[:-1]

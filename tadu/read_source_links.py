@@ -34,7 +34,7 @@ def read_source_links(
     entries = run_git(tip.root, ("ls-tree", "-z", sha), env=FETCHED_ENV).split("\0")[:-1]
     valid: list[SourceLink] = []
     invalid: list[tuple[str, str]] = []
-    with GitObjectReader(tip.root, env=FETCHED_ENV) as reader:
+    with GitObjectReader(tip.root, fetched=True) as reader:
         for entry in sorted(entries, key=lambda line: line.partition("\t")[2]):
             found = read_source_link_entry(reader, entry)
             if isinstance(found, SourceLink):

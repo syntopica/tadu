@@ -6,7 +6,6 @@ import tomllib
 from typing import TYPE_CHECKING
 
 from tadu.fetch_remote_tip import fetch_remote_tip
-from tadu.fetched_env import FETCHED_ENV
 from tadu.git_object_reader import GitObjectReader
 from tadu.parse_workspace import parse_workspace
 from tadu.workspace_error import WorkspaceError
@@ -26,7 +25,7 @@ def fetched_workspace(directory: Path) -> tuple[Workspace, RemoteTip]:
     """
     tip = fetch_remote_tip(directory)
     name = f"{tip.place}{WORKSPACE_FILE}"
-    with GitObjectReader(tip.root, env=FETCHED_ENV) as reader:
+    with GitObjectReader(tip.root, fetched=True) as reader:
         found = reader.read(f"{tip.commit}:{name}")
     if found is None:
         msg = f"{name} is not on origin/{tip.branch}"

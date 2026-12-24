@@ -1,7 +1,9 @@
 from pathlib import Path
 
 import pytest
-from git_repo import commit, git_repo
+from git_repo import commit, git, git_repo
+from partial_clone import partial_clone
+from remote_repo import remote_repo
 
 from tadu.history_error import HistoryError
 from tadu.run_git import run_git
@@ -32,3 +34,12 @@ def test_an_added_environment_reaches_git(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "shop")
     env = {"GIT_AUTHOR_NAME": "Zoe", "GIT_AUTHOR_EMAIL": "zoe@example.com"}
     assert run_git(root, ("var", "GIT_AUTHOR_IDENT"), env=env).startswith("Zoe ")
+
+
+def test_a_warning_is_not_the_reason(tmp_path: Path) -> None:
+    clone = partial_clone(remote_repo(tmp_path)[0], tmp_path / "partial")
+    blob = git(clone, "rev-parse", "HEAD:README.md").strip()
+    with pytest.raises(HistoryError) as raised:
+        run_git(clone, ("cat-file", "blob", blob), env={"GIT_NO_LAZY_FETCH": "1"})
+    assert "lazy fetching" not in str(raised.value)
+    assert blob in str(raised.value)

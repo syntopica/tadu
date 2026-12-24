@@ -6,11 +6,12 @@ import contextlib
 import subprocess
 from typing import IO, TYPE_CHECKING, Self, cast
 
+from tadu.fetch_missing_object import fetch_missing_object
+from tadu.fetched_env import FETCHED_ENV
 from tadu.git_process import git_process
 from tadu.history_error import HistoryError
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
     from pathlib import Path
     from types import TracebackType
 
@@ -20,8 +21,14 @@ _HEADER_FIELDS = 3
 class GitObjectReader:
     """One long-lived `cat-file --batch`: a request is a line, the reply a header and the bytes."""
 
-    def __init__(self, root: Path, *, env: Mapping[str, str] | None = None) -> None:
-        """Start git in `root`, `env` added to the environment; HistoryError without git."""
+    def __init__(self, root: Path, *, fetched: bool = False) -> None:
+        """Start git in `root`; HistoryError without git.
+
+        `fetched` is for a commit that came from the remote: replacements are off, and an
+        object a partial clone lacks is fetched within a time limit, or is a HistoryError.
+        """
+        self._root, self._fetched = root, fetched
+        env = FETCHED_ENV if fetched else None
         self._process = git_process(
             root, ("cat-file", "--batch"), errors=subprocess.DEVNULL, env=env
         )
@@ -52,6 +59,17 @@ class GitObjectReader:
 
     def read(self, spec: str) -> tuple[str, bytes] | None:
         """The object's id and bytes for a revision spec such as `<commit>:<path>`; None when absent."""
+        found = self._ask(spec)
+        if found or not self._fetched or not fetch_missing_object(self._root, spec):
+            return found
+        found = self._ask(spec)
+        if found is None:
+            msg = f"git does not have {spec}"
+            raise HistoryError(msg)
+        return found
+
+    def _ask(self, spec: str) -> tuple[str, bytes] | None:
+        """Git's answer; None when it says the object is missing."""
         try:
             self._stdin.write(spec.encode() + b"\n")
             self._stdin.flush()
