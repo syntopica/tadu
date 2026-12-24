@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c14dead5-aefa-406a-9acf-3505f25b5694",
   "title": "tadu mark on a task backlog does not take the backlog lock",
-  "state": "pending",
+  "state": "cancelled",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -15,5 +15,8 @@
   ],
   "done_when": [
     "mark waits while another command holds the lock of a task backlog, as set, claim and close do."
-  ]
+  ],
+  "closed": "2026-12-24",
+  "resolution": "Duplicate of t-5cc328d0-d9aa-4c9d-a6d5-118ae5c11b92.",
+  "duplicate_of": "t-5cc328d0-d9aa-4c9d-a6d5-118ae5c11b92"
 }

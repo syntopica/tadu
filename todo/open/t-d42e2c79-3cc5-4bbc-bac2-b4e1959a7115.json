@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-d42e2c79-3cc5-4bbc-bac2-b4e1959a7115",
   "title": "Completing a migration with an unreadable task file asks for a rerun that never works",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "tadu/plan_completion.py uses load_task_files(todo)[0] and drops the problems. Reproduced: a migrated task file with a git conflict marker and its item back in TODO.md: every run ends with 'File exists: ...; run it again to finish'.",
     "Next step: refuse the completion while load_task_files reports a problem."

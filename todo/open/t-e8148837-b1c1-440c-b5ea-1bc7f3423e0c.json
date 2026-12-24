@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-e8148837-b1c1-440c-b5ea-1bc7f3423e0c",
   "title": "Commands that change TODO.md replace a symbolic link with a copy and leave the real file old",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "tadu/write_file_atomically.py renames a temporary file over the path it is given, link or not. Reproduced with add: TODO.md becomes a regular file with the new item and the linked file never gets it, so the two part ways without a message.",
     "Next step: resolve the target once in write_file_atomically (its callers for AGENTS.md already pass a resolved path)."

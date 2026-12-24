@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-fee98530-0de9-4fbc-9b28-c6b59fc07e35",
   "title": "tadu close drops the evidence an open task already holds",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "tadu/closed_task.py sets evidence to [args.evidence], and tadu/decided_keys.py does the same. Reproduced: tadu set ID 'evidence+=first run: log 41 passes' --write, then tadu close --id ID --evidence 'second run' --write: the closed file holds only 'second run', and nothing says so.",
     "spec/todo-format-v2.md calls evidence on an open task valid and kept, and docs/commands.md says closing only adds lines.",

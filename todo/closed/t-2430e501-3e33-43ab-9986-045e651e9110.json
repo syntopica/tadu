@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2430e501-3e33-43ab-9986-045e651e9110",
   "title": "close, mark and claim --id can change a different TODO.md item than the one named",
-  "state": "pending",
+  "state": "cancelled",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -16,5 +16,8 @@
   ],
   "done_when": [
     "With another writer changing TODO.md while close --id, mark --id or claim waits for the lock, the item with that id is changed or the command is refused; two claims at once leave one owner and one refusal."
-  ]
+  ],
+  "closed": "2026-12-24",
+  "resolution": "Duplicate of t-0d06d933-f6e1-4cf9-a304-3c15f8fdc205.",
+  "duplicate_of": "t-0d06d933-f6e1-4cf9-a304-3c15f8fdc205"
 }
