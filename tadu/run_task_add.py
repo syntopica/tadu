@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.new_task import new_task
+from tadu.print_new_task_findings import print_new_task_findings
 from tadu.save_task import save_task
 from tadu.similar_task_lines import similar_task_lines
 from tadu.task_add_refusal import task_add_refusal
@@ -37,4 +38,5 @@ def run_task_add(args: argparse.Namespace, today: date) -> int:
         f"tadu add: {'wrote' if args.write else 'would write'} {where}"
         + ("" if args.write else " (dry run: add --write)")
     )
+    print_new_task_findings("add", todo, (None, task), today)
     return 0

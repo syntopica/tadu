@@ -207,7 +207,8 @@ from the board is written at once, unless the call asks for a `preview`.
 Every write goes through the same validation, so none can produce a file doctor would reject, with
 one exception: `tadu migrate` keeps every item, also one that makes an invalid task, and lists what
 to fix. A change is refused when it adds a relation to the task itself or a `blocked_by` that closes
-a cycle.
+a cycle. A change that is allowed but that doctor will report, such as an undeclared category, a claim
+of a `later` task or an agent's own `direction`, is written, and the command names the finding.
 
 | command | what it does |
 |---|---|

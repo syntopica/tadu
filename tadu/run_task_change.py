@@ -6,6 +6,7 @@ import sys
 from typing import TYPE_CHECKING
 
 from tadu.apply_task_change import apply_task_change
+from tadu.print_new_task_findings import print_new_task_findings
 from tadu.save_task import save_task
 from tadu.task_backlog_dir import task_backlog_dir
 from tadu.task_command_error import TaskCommandError
@@ -48,4 +49,5 @@ def run_task_change(command: str, args: argparse.Namespace, changes: list[str], 
     verb = "wrote" if args.write else "would write"
     note = "" if args.write else " (dry run: add --write)"
     print(f"tadu {command}: {verb} {where}: {', '.join(changed)}{note}")
+    print_new_task_findings(command, todo, (old, task), today)
     return 0

@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.adopted_task import adopted_task
+from tadu.print_new_task_findings import print_new_task_findings
 from tadu.save_task import save_task
 from tadu.with_backlog_lock import with_backlog_lock
 
@@ -26,6 +27,7 @@ def write_adopted_task(
         # read again: the task may have changed while the network was asked
         task, old, mark = adopted_task(args, today, root / "todo", link)
         written.append((str(task["id"]), mark, save_task(root / "todo", task, old, write=True)))
+        print_new_task_findings("adopt", root / "todo", (old, task), today)
         return 0
 
     with_backlog_lock(str(root), run)

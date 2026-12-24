@@ -9,6 +9,7 @@ from tadu.backlog_unchanged import backlog_unchanged
 from tadu.closed_copy import closed_copy
 from tadu.closed_task import closed_task
 from tadu.finished_task import finished_task
+from tadu.print_new_task_findings import print_new_task_findings
 from tadu.save_task import save_task
 from tadu.short_task_id import short_task_id
 from tadu.task_backlog_dir import task_backlog_dir
@@ -53,6 +54,7 @@ def run_task_close(args: argparse.Namespace, day: date) -> int:
             "close it with --decided and their answer (tadu reopen brings it back)",
             file=sys.stderr,
         )
+    print_new_task_findings("close", todo, (old, task), day)
     for line in report:
         print(line)
     if not args.write:

@@ -1,6 +1,6 @@
 {
   "exit": 0,
-  "stderr": "",
+  "stderr": "tadu add: note: tadu doctor will report J010: needs triage: priority untriaged, category general, type untriaged\n",
   "stdout": "tadu add: wrote todo/open/t-00000000-0000-4000-8000-000000000001.json\n",
   "tree": {
     "todo/archive/2025/t-00000000-0000-4000-8000-000000000206.json": "{\n  \"tadu\": 2,\n  \"id\": \"t-00000000-0000-4000-8000-000000000206\",\n  \"title\": \"Retire the old importer\",\n  \"state\": \"done\",\n  \"category\": \"core\",\n  \"type\": \"feature\",\n  \"priority\": \"normal\",\n  \"created\": \"2026-11-01\",\n  \"closed\": \"2025-01-05\",\n  \"result\": \"Removed.\",\n  \"evidence\": [\n    \"CI passes\"\n  ]\n}\n",

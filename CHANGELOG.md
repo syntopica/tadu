@@ -23,6 +23,9 @@
   `close --resolution` on a decision now says that it records it as dropped.
 - `[providers]` in the config file names the provider programs and the workspaces where `settle`
   may complete their items.
+- In a task backlog, `add`, `set`, `mark`, `claim`, `close`, `reopen` and `adopt` say on standard
+  error which `doctor` findings the change causes, such as an undeclared category or a claimed
+  `later` task. Findings the task had before are not repeated, and the exit status is as before.
 - `tadu list --parent ID` lists the children of a task (also `parent` in the MCP `list` tool).
 - The labels `direction` (a goal a person declares) and `auto-ready` (a task an agent moved to
   ready under one) have a documented meaning, and `doctor` checks open tasks that carry them. J024

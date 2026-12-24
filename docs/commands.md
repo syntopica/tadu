@@ -27,10 +27,14 @@ config file at all (before or after the command name). On `doctor`, `list`, `sho
 command has it. A config file that cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `reopen`, `set`,
-`claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
-`--write`; as an [MCP tool](agents.md#mcp-server) or a call of the board it writes at once unless
-`preview` is true. It validates before writing, so none can produce a file `doctor` would reject,
-except `migrate`, which keeps every item and lists the tasks to fix. Like the
+`claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and
+changes nothing until `--write`; as an [MCP tool](agents.md#mcp-server) or a call of the board it
+writes at once unless `preview` is true. It validates before writing, so none can produce a file `doctor` would reject,
+except `migrate`, which keeps every item and lists the tasks to fix. In a task backlog, a command
+that adds, changes or closes a task also says on standard error, dry run included, what
+[`doctor`](doctor.md) will report because of that change and did not report before, such as
+`tadu add: note: tadu doctor will report J008: category 'nope' is not declared in tadu.json`. The
+change is still made, and the exit status does not change. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
 directory (POSIX) while they read and write, so two of them never interleave. A command stopped
 halfway (Ctrl-C, a killed process, a crash) leaves a state `doctor` reports, and running the same

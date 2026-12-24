@@ -7,6 +7,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.is_task_backlog import is_task_backlog
+from tadu.print_new_task_findings import print_new_task_findings
 from tadu.reopen_report import reopen_report
 from tadu.reopen_source import reopen_source
 from tadu.reopened_task import reopened_task
@@ -53,4 +54,5 @@ def run_reopen(args: argparse.Namespace, today: date) -> int:
     print("\n".join((f"tadu reopen: {verb} {name} as pending -> {where}", *report)))
     if not args.write:
         print("(dry run: add --write)")
+    print_new_task_findings("reopen", todo, (closed, task), today)
     return 0

@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tadu.claimed_task import claimed_task
 from tadu.locate_task import locate_task
+from tadu.print_new_task_findings import print_new_task_findings
 from tadu.save_task import save_task
 from tadu.task_backlog_dir import task_backlog_dir
 from tadu.task_command_error import TaskCommandError
@@ -35,4 +36,5 @@ def run_claim(args: argparse.Namespace, today: date) -> int:
         f"tadu claim: {verb} {where} for {args.who}"
         + ("" if args.write else " (dry run: add --write)")
     )
+    print_new_task_findings("claim", todo, (old, task), today)
     return 0
