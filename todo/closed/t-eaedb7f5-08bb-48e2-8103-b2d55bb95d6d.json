@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-eaedb7f5-08bb-48e2-8103-b2d55bb95d6d",
   "title": "Say in an assessment brief which other records are about the same matter",
-  "state": "in_progress",
+  "state": "done",
   "category": "agent-ergonomics",
   "type": "feature",
   "priority": "normal",
@@ -15,5 +15,10 @@
   "notes": [
     "Seen while settling a batch of objections: most came from two records of one topic that contradicted each other, and the brief of either shows only what that record rests on. Several objections had one cause.",
     "Smallest next step: decide whether the brief lists id and title of the records with the same topic or subject, without their content, so the judge can ask for them. It must not mention any opinion."
+  ],
+  "closed": "2026-12-24",
+  "result": "Say in an assessment brief which other records are about the same matter",
+  "evidence": [
+    "548855f: assessment brief names the other records of the collection on the same subject or topic, id and title only, at most 30, no opinion (tadu/brief_related.py, tadu/related_records.py); tests/test_brief_related.py, tests/test_related_records.py, blindness test unchanged; full gate green on 548855f (4027 passed, 37 skipped; ruff, format, mypy, codeality-py, deptry, audit, gitleaks, doctor)"
   ]
 }

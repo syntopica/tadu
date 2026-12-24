@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-f400c2a5-a86a-4b61-882f-2f47897dfc94",
   "title": "Print the short task id in next, inbox, urgent, prime and command messages",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "those outputs print the short id, covered by tests"
+  ],
+  "closed": "2026-12-24",
+  "result": "Print the short task id in next, inbox, urgent, prime and command messages",
+  "evidence": [
+    "29e176b: next, inbox, urgent, prime and the command messages print the short id (tadu/short_task_ids.py); goldens and tests/test_short_task_ids.py; full gate green on 548855f (4027 passed, 37 skipped; ruff, format, mypy, codeality-py, deptry, audit, gitleaks, doctor)"
   ]
 }

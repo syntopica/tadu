@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-df83d13b-cbbf-4544-9586-646c9a0a372e",
   "title": "Reword the confusing CLI and doctor messages listed in the 2026-12-08 audit",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "each message in table B-18 and A-14, A-15 is reworded or kept with a reason, covered by tests"
+  ],
+  "closed": "2026-12-24",
+  "result": "Reword the confusing CLI and doctor messages listed in the 2026-12-08 audit",
+  "evidence": [
+    "29e176b, 856cfaf: the messages of audit rows B-18, A-14 and A-15 reworded, C002 and J013 kept as they are on purpose; full gate green on 548855f (4027 passed, 37 skipped; ruff, format, mypy, codeality-py, deptry, audit, gitleaks, doctor)"
   ]
 }
