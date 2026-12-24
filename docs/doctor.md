@@ -346,3 +346,6 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | J021 | warning | `duplicate_of` points to a task that is itself a duplicate |
 | J022 | warning | the notes hold an `ID:` line of another id: the task's ID, which an older tadu's migrate lost; `tadu migrate --recover` gives it back |
 | J023 | warning | keys of an open task contradict each other or its state: `defer_until` or `check_on` after `due`, in progress while `defer_until` is ahead or `kind` is later, `queue` ready on a waiting or later task (format 1's `F004`) |
+| J024 | error | an open task labelled `direction` has a `created_by` that starts with `agent:`; only a person declares a direction |
+| J025 | warning | an open task labelled `direction` has no `done_when` |
+| J026 | warning | an open task labelled `auto-ready` has a `parent` that is not an open direction, no `parent`, or no backticked command in `done_when` |

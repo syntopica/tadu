@@ -19,8 +19,11 @@
   [Sources](docs/workspace-and-board.md#sources).
 - `[providers]` in the config file names the provider programs and the workspaces where `settle`
   may complete their items.
-
 - `tadu list --parent ID` lists the children of a task (also `parent` in the MCP `list` tool).
+- The labels `direction` (a goal a person declares) and `auto-ready` (a task an agent moved to
+  ready under one) have a documented meaning, and `doctor` checks open tasks that carry them. J024
+  is an error, so a backlog with an open direction made by an agent now fails: take the label off
+  with `tadu set ID labels-=direction --write`. J025 and J026 are warnings.
 
 - `tadu fact`: verified facts in a collection (`tadu-facts.json` and one JSON file per fact, inside
   a git checkout). A fact carries machine-checkable evidence (file hash and quote, statute,

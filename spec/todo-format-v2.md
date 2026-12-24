@@ -78,7 +78,7 @@ as `null`, `""` or `[]`.
 | `type` | slug declared in `tadu.json`, or `untriaged` | yes | kind of work (`bug`, `feature`, ...) |
 | `priority` | `urgent` `high` `normal` `low` `untriaged` | yes | `untriaged` = not decided; it sorts between high and normal |
 | `kind` | `task` `decision` `waiting` `later` | | the next move: work to do, a choice a person must make, something another person or organization owes, not now; absent = unclassified (format 1's `Kind:`) |
-| `labels` | slugs | | topics and epics |
+| `labels` | slugs | | topics and epics; two have a meaning, see [Label conventions](#label-conventions) |
 | `milestone` | slug declared in `tadu.json` | | release or milestone |
 | `created` | date | set by `tadu add` | day recorded |
 | `created_by` | person id or `agent:<name>` | set by `tadu add` | who recorded it |
@@ -172,6 +172,19 @@ back, and leaves out the children, at any depth, of a `parent` with a future `de
 kind `later` (`--with-deferred-children` lists them). Closing a task reports each task that waited on it and changes none of them: the agent
 decides whether a freed task moves to `pending`. Until it does, doctor lists it (J014).
 
+## Label conventions
+
+Labels are free slugs, but two mean the same in every backlog. `doctor` checks the open tasks that
+carry them (J024 to J026).
+
+- `direction`: a goal a person declares, such as "Every command has a test". Its title states the
+  goal and its `done_when` says when it is reached. An agent never writes this label. A direction is
+  open while its state is and its `kind` is not `later`; it is not work to start, its children are.
+- `auto-ready`: a task an agent moved to `queue` `ready` without asking a person. Its `parent` is an
+  open direction, and a line of its `done_when` holds the command that checks it between backticks.
+
+`created_by` is a record, not proof of who wrote a task: anyone can pass `--created-by`.
+
 ## Ids
 
 Files store the full id, 122 random bits, generated on any branch without coordination; short
@@ -239,6 +252,9 @@ rule block checks; format 1's TODO and log checks do not apply.
 | J021 | warning | `duplicate_of` points to a task that is itself a duplicate |
 | J022 | warning | the notes hold an `ID:` line of another id, the ID an older tadu's migrate lost; `tadu migrate --recover` gives it back |
 | J023 | warning | keys of an open task contradict each other or its state, as format 1's F004: `defer_until` or `check_on` after `due`, in progress while `defer_until` is ahead or `kind` is later, `queue` ready on a waiting or later task |
+| J024 | error | an open task labelled `direction` has a `created_by` that starts with `agent:`; only a person declares a direction |
+| J025 | warning | an open task labelled `direction` has no `done_when` |
+| J026 | warning | an open task labelled `auto-ready` has a `parent` that is not an open direction, no `parent`, or no backticked command in `done_when` |
 | I001 | warning | a temporary `.<name>.<random>.tmp` file, or the `.todo.migrating/` folder, of a tadu write that stopped halfway |
 
 ## Versions
