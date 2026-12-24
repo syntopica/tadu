@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-7785993c-022a-463e-a7b1-3ca6e21277a2",
+  "title": "Bound git's own fetches when history is read in a partial clone",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "later",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "notes": [
+    "adopt, settle and release fetch a missing object once within 60 s and never prompt. show --history, changes and the seal checks of doctor still leave it to git, which in a partial clone fetches each missing object by itself, without a time limit, and may ask for a password. In tadu mcp or a hook nobody can answer.",
+    "Decide first whether a password prompt in a terminal should keep working; GIT_TERMINAL_PROMPT=0 only for mcp and the hook would leave it."
+  ]
+}

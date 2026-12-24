@@ -1,0 +1,25 @@
+{
+  "tadu": 2,
+  "id": "t-5b2e9107-dcf0-48d4-900c-e4760731c61b",
+  "title": "Bring the test suite back under its 60 s budget in CI",
+  "state": "in_progress",
+  "category": "ci-portability",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "created_by": "agent:lane",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
+  "related": [
+    "t-4f4842be-8fc7-470d-a781-274238d5db88"
+  ],
+  "notes": [
+    "Every push of code since 2026-12-22 fails the Quality workflow on main, only because pytest takes 58 to 72 s against the 60 s budget of codeality-py.toml on 4-core runners; all tests pass. A red main hides a real failure."
+  ],
+  "done_when": [
+    "The gate passes on every Python version of the CI matrix with room to spare, without fewer tests and without a higher budget."
+  ]
+}
