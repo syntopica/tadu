@@ -27,8 +27,8 @@ clean repository prints nothing.
 - Exit status `0` when there are no errors (warnings alone still exit `0`), `1` when at least one
   error is reported.
 - `--json` prints one JSON object per finding.
-- A file that cannot be read as UTF-8 produces an `E001` finding, and the other checks and
-  repositories still run.
+- A file that cannot be read as UTF-8 produces an `E001` finding (`J001` for a task file), and the
+  other checks and repositories still run.
 - Without paths it checks `.`. `--workspace DIR` checks the files of every repository of a
   [workspace](workspace-and-board.md) checked out on this machine, then the workspace's items as
   a whole (the `W` codes); `--repository KEY` only that repository's files. Giving paths and

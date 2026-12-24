@@ -11,12 +11,12 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - Sources: [`adopt`](#adopt) · [`settle`](#settle) · [`release`](#release)
 - Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check) · [`assessment`](#assessment)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
-- Integrate: [`board`](#board) · [`mcp`](#mcp) · [`hook claude`](#hook-claude)
+- Integrate: [`board`](#board) · [`mcp`](#mcp) · [`hook claude`](#hook-claude) · [`hook codex`](#hook-codex)
 
 ## Conventions
 
 **One format's options.** `add`, `mark` and `close` refuse, with exit `2`, an option only the
-other backlog format takes, such as `--kind` on a task backlog or `--type` on `TODO.md`; the help
+other backlog format takes, such as `--no-id` on a task backlog or `--type` on `TODO.md`; the help
 marks them `format 1:` or `format 2:`.
 
 **Config files.** Options you would give every time can live in a [config
@@ -28,7 +28,9 @@ command has it. A config file that cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `reopen`, `set`,
 `claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and changes nothing until
-`--write`. It validates before writing, so none can produce a file `doctor` would reject. Like the
+`--write`; as an [MCP tool](agents.md#mcp-server) or a call of the board it writes at once unless
+`preview` is true. It validates before writing, so none can produce a file `doctor` would reject,
+except `migrate`, which keeps every item and lists the tasks to fix. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
 directory (POSIX) while they read and write, so two of them never interleave. A command stopped
 halfway (Ctrl-C, a killed process, a crash) leaves a state `doctor` reports, and running the same
@@ -130,7 +132,7 @@ tadu sync . --write   # apply it
 | `--write` | apply instead of printing the diff |
 
 - A repository with `todo/tadu.json` gets a block that names only the task backlog (format 2);
-  any other gets the block for both formats. Both carry the v5 marker.
+  any other gets the block for both formats. Both carry the v6 marker.
 - The block sits between `<!-- tadu:rule v6 -->` and `<!-- /tadu:rule -->` marker lines; only the
   text between them changes. Markers count only as a whole line outside a fenced code block, so
   quoting them in prose or in an example is safe.
@@ -292,7 +294,7 @@ hard-wrapped item shows whole; a title over 160 characters is cut to 157 plus `.
 | `--check-before DAY` | items to look at again before that day |
 | `--include-cancelled` | keep cancelled items |
 | `--open` | open items only; closed ones are not even read, so it is the fastest query for pending work |
-| `--history` | closed items of all time instead of `--done-days` |
+| `--history` | closed items of all time instead of `--done-days`; cancelled ones still need `--include-cancelled` |
 | `--view NAME` | a saved view of the workspace; filters given beside it win (needs `--workspace`) |
 
 A closed child follows `--done-days`, `--history` and `--open` like any other item, so
@@ -793,7 +795,8 @@ tadu set t-8c41d2e7 due=2026-11-20 "labels+=webhooks" --write
 `key=value` sets a key, `key+=v` and `key-=v` add to and remove from a list, `key=` removes the
 key. Moving to `in_progress` sets `started` once. `set` never changes `tadu`, `id`, `started` or
 `closed`, and neither closes a task nor reopens one: that is `close`, so a closed task always has its
-proof, and [`reopen`](#reopen).
+proof, and [`reopen`](#reopen). The other keys of a closed or archived task can be corrected with it,
+`result` and `evidence` included, as long as the task stays a valid closed one.
 `--root DIR` names the repository (default `.`), or `--workspace` and `--repository`. In
 `TODO.md` use [`mark`](#mark), which sets the fields an item has.
 
@@ -1193,3 +1196,9 @@ tadu assessment list --all --without example-labs/reader-6
 
 A Claude Code `PostToolUse` hook that runs the doctor checks after an agent changes the backlog.
 See [agents.md](agents.md#claude-code-hook).
+
+## hook codex
+
+The hooks of the Codex plugin. On a prompt that asks about the backlog it adds the briefing of
+[`prime`](#prime); after a shell command or a patch that changes the backlog it runs the doctor
+checks. It changes nothing. See [agents.md](agents.md).

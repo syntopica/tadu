@@ -18,7 +18,7 @@ MARK_OPERATION = Operation(
         ITEM_ID,
         ITEM_MATCH,
         Param("state", "choice", "new state", tuple(MARK_STATES)),
-        Param("kind", "choice", "set the item's Kind:", KINDS, format=1),
+        Param("kind", "choice", "set the kind (TODO.md: Kind:)", KINDS),
         Param("priority", "choice", "set the priority", PRIORITIES),
         Param(
             "assignees",
@@ -28,7 +28,12 @@ MARK_OPERATION = Operation(
             metavar="PERSON",
         ),
         Param("due", "text", "set the deadline, YYYY-MM-DD", metavar="YYYY-MM-DD"),
-        Param("check_on", "text", "set Check on:, YYYY-MM-DD", metavar="YYYY-MM-DD", format=1),
+        Param(
+            "check_on",
+            "text",
+            "set the day to look at it again, YYYY-MM-DD",
+            metavar="YYYY-MM-DD",
+        ),
         Param(
             "not_before",
             "text",

@@ -4,9 +4,11 @@ from __future__ import annotations
 
 STATES = {"open": "pending", "in_progress": "in_progress", "blocked": "blocked"}
 KEYS = {
+    "Kind": "kind",
     "Priority": "priority",
     "Assignees": "assignees",
     "Due": "due",
+    "Check on": "check_on",
     "Not before": "defer_until",
     "Labels": "labels",
     "Queue": "queue",
@@ -20,8 +22,7 @@ def mark_task_changes(
     """`tadu set` changes for a mark: the state, the note, then each field.
 
     Blocked takes the note as its `blocker`; leaving blocked drops the blocker; any other note
-    is added to the notes. The fields are those tasks have: mark refuses Kind and Check on
-    before (see format_refusal).
+    is added to the notes.
     """
     changes = [f"state={STATES[state]}"] if state is not None else []
     if state is not None and state != "blocked":

@@ -99,6 +99,7 @@
 
 ### Changed
 
+- `tadu mark --kind` and `--check-on` also work on a task backlog, which refused them.
 - `tadu close` refuses `--result` with `--resolution`, `--duplicate-of` or `--superseded-by` in
   format 2, where it dropped the text without a word: a cancelled task has no result.
 - `tadu next` (and `prime` and `inbox`, which count its tasks) leaves out a task with an open

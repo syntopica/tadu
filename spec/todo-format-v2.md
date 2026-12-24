@@ -81,7 +81,7 @@ left out, never written as `null`, `""` or `[]`; any other key keeps its value, 
 | `labels` | slugs | | topics and epics; two have a meaning, see [Label conventions](#label-conventions) |
 | `milestone` | slug declared in `tadu.json` | | release or milestone |
 | `created` | date | set by `tadu add` | day recorded |
-| `created_by` | person id or `agent:<name>` | set by `tadu add` | who recorded it |
+| `created_by` | person id or `agent:<name>` | set by `tadu add` when it knows the actor | who recorded it; absent = not recorded |
 | `started` | date | set by tadu | first day in progress; never moved back |
 | `due` | date | | deadline |
 | `defer_until` | date | | not before this day: left out of `tadu ready`, `next`, `inbox` and `urgent` until then (format 1's `Not before:`) |
@@ -195,38 +195,53 @@ carry them (J024 to J026).
 
 Files store the full id, 122 random bits, generated on any branch without coordination; short
 stored ids would collide (with 8 hex digits, a 10% chance at 30,000 tasks). Commands show the
-shortest unique prefix of at least 8 hex digits (`t-8c41d2e7`) and accept one. A prefix that
+shortest unique prefix of at least 10 characters, `t-` and 8 hex digits (`t-8c41d2e7`), and accept one. A prefix that
 matches several tasks is refused with the candidates listed, never guessed. Two branches creating
 the same id would create the same file: git reports the conflict and doctor reports J007.
 
 ## Commands
 
-Every command that writes is a dry run until `--write`, and writes through the same validation,
-so none can produce a file doctor would reject. A change is refused when it adds a relation to
-the task itself or a `blocked_by` that closes a cycle.
+Every command that writes is a dry run until `--write`. The same change called as an MCP tool or
+from the board is written at once, unless the call asks for a `preview`.
+
+Every write goes through the same validation, so none can produce a file doctor would reject, with
+one exception: `tadu migrate` keeps every item, also one that makes an invalid task, and lists what
+to fix. A change is refused when it adds a relation to the task itself or a `blocked_by` that closes
+a cycle.
 
 | command | what it does |
 |---|---|
 | `tadu init --format 2` | creates `todo/tadu.json` and the agent rule block |
 | `tadu migrate` | converts `TODO.md`, `TODO_LOG.md` and the log's archived years (`docs/todo-log/YYYY.md`) into task files, then removes them (git keeps their history); run beside a task backlog with them still there, it completes the migration and removes them; `--recover` brings back, from that history, what an older tadu's migrate lost |
-| `tadu add --title T --category C --type Y --priority P` | shows similar open and closed tasks first, then writes `open/<id>.json` with `created` and `created_by` (`--created-by` or `$TADU_ACTOR`); `--kind K` and `--check-on D` set `kind` and `check_on`, `--not-before D` sets `defer_until`, and an option the task cannot hold is refused |
+| `tadu add --title T --category C --type Y --priority P` | shows similar open and closed tasks first, then writes `open/<id>.json` with `created` and, when `--created-by` or `$TADU_ACTOR` names the actor, `created_by`; `--kind K` and `--check-on D` set `kind` and `check_on`, `--not-before D` sets `defer_until`, and an option the task cannot hold is refused |
 | `tadu set ID key=value ...` | changes fields; `key+=v` and `key-=v` for lists, `key=` to remove; moving to `in_progress` sets `started` once |
+| `tadu mark (--id ID \| --match TEXT) ...` | changes an open task as `set` does, with the options format 1 has; `--state open` is `pending`, and `--state blocked` takes `--note` as the `blocker` |
 | `tadu claim ID --as WHO` | sets the assignee, `in_progress` and `started` at once; refused for a blocked, deferred or closed task, or one someone else has in progress (`--force` takes it over) |
 | `tadu close --id ID --evidence E` | appends `closed`, `result` (default: the title) and `evidence`, moves the file to `closed/`, reports the tasks that waited on it; `--resolution R`, `--duplicate-of ID` or `--superseded-by ID` cancel instead. Run again on a task a stopped close left in `open/` and `closed/`, it finishes that close: the closed file is kept and gains only new evidence. `--decided ANSWER` closes a task of kind `decision` as done: the answer is its `result` |
 | `tadu reopen ID --reason WHY` | brings a done or cancelled task back to `open/` as `pending`; its `closed`, `result`, `evidence`, `resolution`, `superseded_by` and `duplicate_of` move to the end of its `notes`, after the day and the reason. Run again on a task a stopped reopen left in two folders, it finishes that reopen |
 | `tadu archive` | applies the archive policy, moving files unchanged |
 | `tadu fmt` | rewrites files that are not in canonical form |
 | `tadu list`, `show`, `ready`, `similar`, `feed`, `board` | read both formats |
+| `tadu next`, `inbox`, `urgent`, `prime` | read both formats: what an agent can take alone, what waits on a person, what is pressing, and a short briefing of the backlog |
+| `tadu changes` | what git recorded for the whole backlog between two days |
+| `tadu doctor` | the checks below; it never writes |
+| `tadu sync` | writes the agent rule block into the instruction file, or brings an older one up to date |
+| `tadu mcp`, `tadu hook` | the commands as MCP tools; the checks and the briefing as hooks of an agent client |
 | `tadu show ID --history` | each change git recorded to the task, in every folder it was in, and before a migration to the Markdown item it came from |
 
 `tadu set` never changes `tadu`, `id`, `started` or `closed`, and does not close or reopen a task:
-that is `tadu close`, so a closed task always has its proof, and `tadu reopen`. Two agents claiming the same task on two
-branches change the same lines, so the claim race is a git conflict, never a silent double claim.
+that is `tadu close`, so a closed task always has its proof, and `tadu reopen`. It does change the
+other keys of a closed or archived task, its `result` and `evidence` included, so a mistake in the
+record can be corrected; the result must still be a valid closed task, and git keeps what it said
+before. Two agents claiming the same task on two branches change the same lines, so the claim race
+is a git conflict, never a silent double claim.
 
 ## Doctor
 
-`tadu doctor` runs these checks on a repository with `todo/tadu.json`, with the history index and
-rule block checks; format 1's TODO and log checks do not apply.
+`tadu doctor` runs these checks on a repository with `todo/tadu.json`. It also runs the history index
+checks (H001 to H006) and the rule block checks (R001 to R005), and reports a file it cannot read as
+E001, or as J001 when it is a task file: [docs/doctor.md](../docs/doctor.md) lists them. Format 1's
+TODO and log checks do not apply.
 
 | code | severity | finding |
 |---|---|---|

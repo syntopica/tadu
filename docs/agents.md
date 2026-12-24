@@ -74,7 +74,7 @@ Contributors need nothing else: the block tells any agent, or any person, how to
 how to log closed work in a shape `doctor` accepts. [`sync`](commands.md#sync) has every option.
 
 The current block is v6. A repository synced with an older one gets an `R004` warning until
-`tadu sync . --write` updates it. What earlier versions added:
+`tadu sync . --write` updates it. What each version added:
 
 | Version | Adds |
 | ------- | ---- |
@@ -82,6 +82,7 @@ The current block is v6. A repository synced with an older one gets an `R004` wa
 | v3 | `tadu close`, running `tadu doctor .` before committing, and how to install tadu |
 | v4 | item kinds; `next`, `inbox`, `urgent`, `add` and `mark`, so an agent working alone records a decision for a person instead of waiting for one; querying the backlog instead of reading it whole; `tadu similar` before adding an item; working a task backlog through its commands |
 | v5 | naming a task by its title, never its ID, in anything a person reads; a bounded pending-work review through `tadu prime .`; a block for a repository that keeps only a task backlog |
+| v6 | keeping formatters and linters off the backlog files; running only `tadu doctor .` for a commit that changes nothing but the backlog |
 
 ### Other agents
 

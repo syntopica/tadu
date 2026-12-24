@@ -50,15 +50,17 @@ def test_set_on_a_task_already_in_progress_does_not_stamp_started(tmp_path: Path
     assert "started" in task(root)
 
 
+def test_mark_sets_the_kind_and_the_day_to_check(tmp_path: Path) -> None:
+    root = task_backlog(tmp_path, [sample_task(1)])
+    argv = ["mark", str(root), "--id", ONE, "--kind", "waiting", "--check-on", "2026-01-01"]
+    assert main([*argv, "--write"]) == 0
+    assert (task(root)["kind"], task(root)["check_on"]) == ("waiting", "2026-01-01")
+
+
 def test_mark_refuses_what_a_task_cannot_take(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1), sample_task(2, "done")])
-    assert (
-        main(["mark", str(root), "--id", ONE, "--kind", "decision", "--check-on", "2026-01-01"])
-        == 2
-    )
-    assert "a task backlog takes no --kind, --check-on" in capsys.readouterr().err
     done = sample_id(2)
     assert main(["mark", str(root), "--id", done, "--priority", "high"]) == 2
     assert f"tadu mark: {done} is closed" in capsys.readouterr().err
