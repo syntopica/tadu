@@ -56,8 +56,9 @@ def test_a_missing_folder_or_a_file_that_cannot_go_is_left_alone(
     def refuse(path: str) -> None:
         raise PermissionError(path)
 
-    monkeypatch.setattr(os, "unlink", refuse)
-    remove_stale_temporaries(tmp_path, REPOSITORY_TEMPORARY)
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "unlink", refuse)
+        remove_stale_temporaries(tmp_path, REPOSITORY_TEMPORARY)
     assert stuck.exists()
 
 
