@@ -108,6 +108,9 @@
 - `tadu set` with nothing to change says `nothing to change` and leaves the file alone.
 - `doctor` no longer asks to block a task on a `blocked_by` task that does not exist (J015 beside
   J012), and J006 for a year with mixed folders names the missing archive policy when there is none.
+- `adopt`, `settle` and `release` work in a partial clone with git 2.43 (Ubuntu 24.04), which ends
+  at a file it may not fetch instead of reporting it missing. They failed with "git cat-file gave
+  an unreadable answer".
 - In a partial clone, `adopt`, `settle` and `release` no longer let git fetch missing files without a
   time limit or ask for a password, and a file git cannot get is an error, not an absent file.
 - `tadu changes` names a folder that does not exist and goes on, instead of stopping with a traceback.

@@ -1,4 +1,7 @@
+import subprocess
+import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from git_repo import commit, git, git_repo
@@ -6,7 +9,11 @@ from partial_clone import partial_clone
 from remote_repo import remote_repo
 
 from tadu.git_object_reader import GitObjectReader
+from tadu.git_process import git_process
 from tadu.history_error import HistoryError
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 
 def test_reads_blobs_and_trees_and_none_when_absent(tmp_path: Path) -> None:
@@ -51,6 +58,32 @@ def test_a_file_that_cannot_be_fetched_never_reads_as_absent(tmp_path: Path) -> 
         pytest.raises(HistoryError, match=r"git does not have HEAD:README\.md"),
     ):
         reader.read("HEAD:README.md")
+
+
+def test_a_git_that_ends_at_a_missing_object_is_started_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = git_repo(tmp_path)
+    commit(root, {"a.txt": "a\n"}, "one")
+    ending = [True, False, True, False]
+
+    def start(
+        place: Path, args: tuple[str, ...], errors: int, *, env: "Mapping[str, str] | None"
+    ) -> subprocess.Popen[bytes]:
+        if ending.pop(0):
+            # what git 2.43 does in a partial clone: it takes the request and ends
+            pipe = subprocess.PIPE
+            return subprocess.Popen([sys.executable, "-c", "input()"], stdin=pipe, stdout=pipe)
+        return git_process(place, args, errors, env=env)
+
+    monkeypatch.setattr("tadu.git_object_reader.git_process", start)
+    with GitObjectReader(root, fetched=True) as reader:
+        found = reader.read("HEAD:a.txt")
+    assert found is not None
+    assert found[1] == b"a\n"
+    with GitObjectReader(root, fetched=True) as reader:
+        assert reader.read("HEAD:gone.md") is None
+        assert reader.read("HEAD:a.txt") == found
 
 
 def test_an_object_still_missing_after_the_fetch(

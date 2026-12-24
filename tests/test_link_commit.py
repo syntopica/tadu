@@ -39,7 +39,9 @@ def test_a_commit_that_would_delete_something_is_refused(tmp_path: Path, linked:
     commit(clone, {}, "Symlink")
     git(clone, "push", "-q", "origin", "main")
     tip = replace(fetch_remote_tip(clone), place="ops/")
-    with pytest.raises(HistoryError, match="would change more than its own file"):
+    # git 2.43 refuses the new entry itself when the folder is a symlink
+    said = "would change more than its own file|You have both ops and ops/source-links/"
+    with pytest.raises(HistoryError, match=said):
         link_commit(tip, LINK, "chore: link a source")
 
 

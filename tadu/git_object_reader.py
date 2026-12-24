@@ -28,9 +28,13 @@ class GitObjectReader:
         object a partial clone lacks is fetched within a time limit, or is a HistoryError.
         """
         self._root, self._fetched = root, fetched
-        env = FETCHED_ENV if fetched else None
+        self._start()
+
+    def _start(self) -> None:
+        """Start git."""
+        env = FETCHED_ENV if self._fetched else None
         self._process = git_process(
-            root, ("cat-file", "--batch"), errors=subprocess.DEVNULL, env=env
+            self._root, ("cat-file", "--batch"), errors=subprocess.DEVNULL, env=env
         )
         # both streams are piped by git_process
         self._stdin = cast("IO[bytes]", self._process.stdin)
@@ -46,6 +50,10 @@ class GitObjectReader:
         error: BaseException | None,
         trace: TracebackType | None,
     ) -> None:
+        """Stop git."""
+        self._stop()
+
+    def _stop(self) -> None:
         """Close both pipes, stop git when it has not exited, and reap it."""
         try:
             with contextlib.suppress(OSError):
@@ -69,11 +77,16 @@ class GitObjectReader:
         return found
 
     def _ask(self, spec: str) -> tuple[str, bytes] | None:
-        """Git's answer; None when it says the object is missing."""
+        """Git's answer; None when it says the object is missing, or ends for lack of it."""
         try:
             self._stdin.write(spec.encode() + b"\n")
             self._stdin.flush()
             header = self._stdout.readline()
+            if not header and self._fetched:
+                # git 2.43 ends at an object it may not fetch; `read` finds out whether it did
+                self._stop()
+                self._start()
+                return None
             if header.endswith(b" missing\n"):
                 return None
             parts = header.split()
