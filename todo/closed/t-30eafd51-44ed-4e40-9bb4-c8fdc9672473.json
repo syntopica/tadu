@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-30eafd51-44ed-4e40-9bb4-c8fdc9672473",
   "title": "Align the deferral rules of tadu next with tadu ready, and honour Not before in format 1 ready",
-  "state": "pending",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "normal",
@@ -15,5 +15,10 @@
   ],
   "done_when": [
     "the spec states what next and ready leave out, and tests cover the same cases for both commands and both formats"
+  ],
+  "closed": "2026-12-24",
+  "result": "next and ready leave out the same held-back items",
+  "evidence": [
+    "Commit 0cb6d43; tests/test_next_and_ready_agree.py. Full gate on 2026-12-24: 3931 tests passed, 100% coverage, ruff, mypy, codeality-py, deptry, pip-audit, gitleaks and doctor clean."
   ]
 }

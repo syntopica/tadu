@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b60e8d84-011a-4e8e-8d3f-4a1d53a9dfcf",
   "title": "Escape control characters when a list or show command prints a record",
-  "state": "in_progress",
+  "state": "done",
   "category": "facts",
   "type": "security",
   "priority": "normal",
@@ -14,5 +14,10 @@
   ],
   "notes": [
     "fact, finding, check, assessment and task lists print stored text as it is, so an escape sequence in a record, or in an answer pasted from a model, reaches the terminal. board_handler.py already escapes with isprintable. Next step: one shared print helper used by every list and show command, with a test."
+  ],
+  "closed": "2026-12-24",
+  "result": "Stored control characters are printed as visible text",
+  "evidence": [
+    "Commit 36d6160 and the follow-up that covers messages printed before a command runs; tests/test_escaped_output.py. Full gate on 2026-12-24: 3931 tests passed, 100% coverage, ruff, mypy, codeality-py, deptry, pip-audit, gitleaks and doctor clean."
   ]
 }

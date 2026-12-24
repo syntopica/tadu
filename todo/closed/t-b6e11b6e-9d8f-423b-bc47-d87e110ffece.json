@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-b6e11b6e-9d8f-423b-bc47-d87e110ffece",
   "title": "Keep empty x- and unknown values and sort unknown keys in the canonical writer",
-  "state": "in_progress",
+  "state": "done",
   "category": "format",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "an empty x- value survives fmt, and unknown key order no longer changes the bytes"
+  ],
+  "closed": "2026-12-24",
+  "result": "Empty x- and unknown values survive a rewrite and unknown keys are sorted",
+  "evidence": [
+    "Commit 9a44237; tests/test_without_known_empties.py. Full gate on 2026-12-24: 3931 tests passed, 100% coverage, ruff, mypy, codeality-py, deptry, pip-audit, gitleaks and doctor clean."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-74443d46-8278-4efd-b1b6-151bb7404257",
   "title": "Doctor reports claimed facts whose document quote is missing",
-  "state": "in_progress",
+  "state": "done",
   "category": "doctor",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "doctor prints V019 for a claimed fact whose quote is not in its document"
+  ],
+  "closed": "2026-12-24",
+  "result": "Doctor warns when a claimed fact's document or quote is missing",
+  "evidence": [
+    "Commit 53e3f31; tests/test_fact_evidence_findings.py. Full gate on 2026-12-24: 3931 tests passed, 100% coverage, ruff, mypy, codeality-py, deptry, pip-audit, gitleaks and doctor clean."
   ]
 }

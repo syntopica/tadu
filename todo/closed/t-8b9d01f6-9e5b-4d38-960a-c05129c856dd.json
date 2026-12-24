@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8b9d01f6-9e5b-4d38-960a-c05129c856dd",
   "title": "Doctor checks for the direction and auto-ready label conventions",
-  "state": "in_progress",
+  "state": "done",
   "category": "doctor",
   "type": "feature",
   "priority": "high",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "tadu doctor reports an error for a direction whose created_by starts with agent:, a warning for a direction without done_when, and a warning for an open auto-ready task whose parent is not an open direction or whose done_when has no backticked command; the spec documents both labels; tests cover each case"
+  ],
+  "closed": "2026-12-24",
+  "result": "Doctor reports J024 to J026 for the direction and auto-ready labels",
+  "evidence": [
+    "Commit 2be6afc; tests/test_label_conventions.py. Full gate on 2026-12-24: 3931 tests passed, 100% coverage, ruff, mypy, codeality-py, deptry, pip-audit, gitleaks and doctor clean."
   ]
 }

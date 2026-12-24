@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1deb1ea4-966c-4f7e-a001-cdc657c63714",
   "title": "Report deferred tasks separately from due checks in tadu next",
-  "state": "pending",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "normal",
@@ -14,5 +14,10 @@
   ],
   "done_when": [
     "CLI tests cover undated, future, and due check_on values on later items and a due check on a blocked task. The next summary and inbox agree on due reviews, while preserving the full count of deferred items."
+  ],
+  "closed": "2026-12-24",
+  "result": "The next summary counts deferred items apart from due checks",
+  "evidence": [
+    "Commit 0cb6d43; tests/test_next_summary.py. Full gate on 2026-12-24: 3931 tests passed, 100% coverage, ruff, mypy, codeality-py, deptry, pip-audit, gitleaks and doctor clean."
   ]
 }
