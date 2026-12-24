@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-1aa445ae-2224-4418-aa73-28c776d0ae9c",
+  "title": "doctor and record commands stop with a traceback on odd record keys",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "A verified fact whose `subject` is a list stops `tadu doctor` (TypeError in tadu/fact_current_findings.py). A `record` that is no kind stops `check set` and `finding set` (KeyError in tadu/save_record.py), and `finding review` when a fact under it has one (tadu/seen_digest.py)."
+  ],
+  "done_when": [
+    "doctor reports the file and the commands answer with a message."
+  ]
+}
