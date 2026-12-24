@@ -46,6 +46,7 @@ def test_tools_ping_and_errors() -> None:
         "id": 7,
         "error": {"code": -32602, "message": "Unknown tool"},
     }
+    assert handle("tools/call", {"name": ["next"]}) == handle("tools/call", {"name": "add"})
     assert handle("server/discover") == {
         "jsonrpc": "2.0",
         "id": 7,

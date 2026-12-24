@@ -30,7 +30,7 @@ def v1_task(
     """The task and the display name of its category (the **Category:** prefix, else the section).
 
     Unknown values get the defaults: category general, type untriaged, priority untriaged. An
-    item without an ID gets a stable one derived from `source` (file and position) and its title.
+    item without a valid ID gets a stable one derived from `source` (file and position) and its title.
     A field format 2 has no key for stays in the notes as its line (see v1_field_keys).
     """
     match = ITEM_STATE_PATTERN.match(block[0])
@@ -69,7 +69,7 @@ def v1_task(
     )
     task: dict[str, object] = {
         "tadu": TASK_FORMAT_VERSION,
-        "id": fields.get("ID") or stable_task_id(source, title),
+        "id": stable_task_id(source, title),
         "title": title.rstrip("."),
         "state": state,
         "category": re.sub(r"[^a-z0-9]+", "-", shown.lower()).strip("-") or UNKNOWN_CATEGORY,

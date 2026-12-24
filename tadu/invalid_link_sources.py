@@ -25,7 +25,9 @@ def invalid_link_sources(tip: RemoteTip) -> dict[str, str | None]:
     with GitObjectReader(tip.root, fetched=True) as reader:
         for entry in entries:
             if not isinstance(read_source_link_entry(reader, entry), SourceLink):
-                blob = reader.read(entry.partition("\t")[0].split()[2])
+                _, kind, sha = entry.partition("\t")[0].split()
+                # a submodule names a commit of another repository, which git does not have here
+                blob = reader.read(sha) if kind == "blob" else None
                 # keys: a tree has each name once
                 found[entry] = None if blob is None else named_source(blob[1])
     return found

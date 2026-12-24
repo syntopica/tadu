@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c2b7ef01-0227-47a2-86d9-699a15096d44",
   "title": "tadu migrate writes a task outside its folder when the ID is not a task id",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "An ID that is not a task id stays in the notes and the task gets a derived id."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu migrate writes a task outside its folder when the ID is not a task id",
+  "evidence": [
+    "tadu/held_field_key.py; tests/test_v1_task.py::test_an_id_that_is_not_a_task_id_stays_in_the_notes"
   ]
 }

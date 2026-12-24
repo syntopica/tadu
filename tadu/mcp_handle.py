@@ -40,7 +40,7 @@ def mcp_handle(
         reply["result"] = {}
     elif method == "tools/list":
         reply["result"] = {"tools": list(tools.values())}
-    elif method == "tools/call" and isinstance(params, dict) and params.get("name") in tools:
+    elif method == "tools/call" and isinstance(params, dict) and str(params.get("name")) in tools:
         reply["result"] = call(str(params["name"]), params.get("arguments", {}))
     elif method == "tools/call":
         reply["error"] = {"code": -32602, "message": "Unknown tool"}

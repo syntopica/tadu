@@ -5,15 +5,15 @@ from __future__ import annotations
 from tadu.held_field_key import held_field_key
 from tadu.task_defaults import DEFAULT_TASK_TYPES, UNKNOWN_TYPE
 
-UNHELD = ("Queue", "Estimate", "Not before", "Kind", "Check on")
+UNHELD = ("ID", "Queue", "Estimate", "Not before", "Kind", "Check on")
 
 
 def v1_field_keys(fields: dict[str, str], state: str) -> tuple[dict[str, object], list[str]]:
-    """Task keys for Labels, Queue, Estimate, Not before, Kind and Check on, and the lines left.
+    """Task keys for ID, Labels, Queue, Estimate, Not before, Kind and Check on, and the lines left.
 
     The first label that is a default type is the type, the others stay labels. What
     held_field_key gives no key keeps its field line, in file order, for the task's notes: a
-    value that does not parse and `Queue: ready` on an item that is not pending.
+    value that does not parse, an ID that is not a task id (it would name the task's file) and `Queue: ready` on an item that is not pending.
     `Queue: backlog` is the default and needs nothing.
     """
     labels = [label.strip() for label in fields.get("Labels", "").split(",") if label.strip()]

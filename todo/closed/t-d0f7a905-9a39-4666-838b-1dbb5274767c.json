@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d0f7a905-9a39-4666-838b-1dbb5274767c",
   "title": "A submodule under source-links stops tadu settle",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "Such an entry is an invalid entry whose source is not known, like a folder."
+  ],
+  "closed": "2026-12-24",
+  "result": "A submodule under source-links stops tadu settle",
+  "evidence": [
+    "tadu/invalid_link_sources.py; tests/test_invalid_link_sources.py::test_a_submodule_has_no_source_git_can_read"
   ]
 }

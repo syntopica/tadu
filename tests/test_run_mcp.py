@@ -1,5 +1,6 @@
 import io
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -67,3 +68,23 @@ def test_the_tools_follow_allow(
         reply = json.loads(capsys.readouterr().out)
         names.append(len(reply["result"]["tools"]))
     assert names == [11, 17, 22]
+
+
+def test_an_output_that_is_not_utf_8_still_gets_every_answer(tmp_path: Path) -> None:
+    (tmp_path / "TODO.md").write_text("- [ ] Buy 日本 tea.\n", encoding="utf-8")
+    env = os.environ | {"PYTHONIOENCODING": "cp1252"}
+    texts = []
+    for command, sent in (("mcp", messages(CALL)), ("list", b""), ("list --json", b"")):
+        name, *options = command.split()
+        done = subprocess.run(  # noqa: S603
+            [sys.executable, "-m", "tadu.cli", name, str(tmp_path), *options],
+            input=sent,
+            capture_output=True,
+            check=True,
+            timeout=30,
+            env=env,
+        )
+        texts.append(done.stdout.decode("cp1252"))
+    assert "Buy 日本 tea" in json.loads(texts[0])["result"]["content"][0]["text"]
+    assert "Buy \\u65e5\\u672c tea" in texts[1]
+    assert "Buy 日本 tea" in json.loads(texts[2])["title"]

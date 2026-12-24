@@ -1,10 +1,11 @@
-"""A text stream that never passes a control character on."""
+"""A text stream that passes on no control character and none its encoding cannot hold."""
 
 from __future__ import annotations
 
 from typing import TextIO
 
 from tadu.escape_controls import escape_controls
+from tadu.escape_unencodable import escape_unencodable
 
 
 class EscapedStream:
@@ -15,8 +16,8 @@ class EscapedStream:
         self._stream = stream
 
     def write(self, text: str) -> int:
-        """Write the text, its control characters escaped; the length of `text`, as streams do."""
-        self._stream.write(escape_controls(text))
+        """Write the text, escaped where needed; the length of `text`, as streams do."""
+        self._stream.write(escape_unencodable(escape_controls(text), self._stream.encoding))
         return len(text)
 
     def __getattr__(self, name: str) -> object:

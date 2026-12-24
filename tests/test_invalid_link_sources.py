@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from git_repo import commit, git_repo
+from git_repo import commit, git, git_repo
 from sample_link import LINK
 
 from tadu.invalid_link_sources import invalid_link_sources
@@ -37,3 +37,12 @@ def test_a_changed_file_is_another_entry(tmp_path: Path) -> None:
     second = commit(root, {"source-links/x.json": "["}, "Two")
     tips = [RemoteTip(root, "main", sha, "") for sha in (first, second)]
     assert set(invalid_link_sources(tips[0])) != set(invalid_link_sources(tips[1]))
+
+
+def test_a_submodule_has_no_source_git_can_read(tmp_path: Path) -> None:
+    root = git_repo(tmp_path)
+    commit(root, {"README.md": "x"}, "One")
+    git(root, "update-index", "--add", "--cacheinfo", f"160000,{'1' * 40},source-links/a.json")
+    git(root, "commit", "-q", "-m", "Submodule")
+    tip = RemoteTip(root, "main", git(root, "rev-parse", "HEAD").strip(), "")
+    assert list(invalid_link_sources(tip).values()) == [None]

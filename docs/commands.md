@@ -80,7 +80,8 @@ or tasks of `todo/closed/` and `todo/archive/`. Cancelled items are hidden unles
 [format 1 spec](../spec/todo-format-v1.md#tadu-list---json)). Add `--compact` to omit the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
 its shortest unique id prefix (`t-8c41d2e7`), and any command takes such a prefix of at least 10
 characters; an ambiguous prefix is refused with the candidates listed. A control character in stored text is
-printed as `\u001b`, in lines and in JSON alike, so a record cannot send a sequence to the terminal.
+printed as `\u001b`, in lines and in JSON alike, so a record cannot send a sequence to the terminal. A character the output's encoding cannot
+hold, such as `日` in a Windows code page, is printed the same way, as `\u65e5`.
 
 **Environment.**
 
@@ -180,7 +181,7 @@ tadu migrate --write    # write todo/, then remove the converted files (git keep
   once `tadu.json` has an archive policy.
 - An item keeps its `ID:` as the task id; an item without one gets an id derived from its file,
   position and title, so converting twice gives the same ids. An id used twice keeps its first
-  task.
+  task. An `ID:` that is not a task id (`t-` and a UUID4), such as `SHOP-12`, stays in the notes.
 - Legacy items convert to valid tasks: a title over 200 characters, or written as a bold lead
   sentence, keeps its first sentence and moves the rest into the notes; a done or cancelled item
   with no day, result, evidence or resolution gets the migration day and a "legacy item migrated

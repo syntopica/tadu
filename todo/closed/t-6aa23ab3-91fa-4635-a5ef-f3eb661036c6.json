@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-6aa23ab3-91fa-4635-a5ef-f3eb661036c6",
   "title": "tadu mcp ends when a tool name is not text",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "The message gets error -32602 and the server answers the next one."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu mcp ends when a tool name is not text",
+  "evidence": [
+    "tadu/mcp_handle.py; tests/test_mcp_handle.py::test_tools_ping_and_errors"
   ]
 }

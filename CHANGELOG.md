@@ -67,6 +67,12 @@
 
 ### Fixed
 
+- `tadu migrate` no longer makes a file name of an `ID:` that is not a task id: `ID: a/b` stopped it
+  halfway and `ID: ../../../x` could write outside the repository. The line stays in the notes.
+- Commands print a character the output's encoding cannot hold as `\u65e5` instead of stopping, and
+  `tadu mcp` answers in ASCII JSON whatever that encoding is.
+- `tadu mcp` answers a `tools/call` whose name is not text with an error instead of ending.
+- A submodule under `source-links/` no longer stops `tadu settle`.
 - A task id, slug, actor or link that ends in a newline, and `evidence`, `notes` or `done_when`
   with only blank lines, are now J003 errors; the JSON schema says the same. Before, `doctor`
   passed them, and the writer then dropped the blank list.

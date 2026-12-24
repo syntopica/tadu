@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import json
 from typing import TYPE_CHECKING
 
-from tadu.json_line import json_line
 from tadu.mcp_handle import mcp_handle
 from tadu.parse_json import parse_json
 
@@ -21,6 +21,7 @@ def mcp_serve(
     """Answer each message line until the input ends; a line that is not JSON is a parse error.
 
     JSON nested too deeply to decode is one too, rather than the end of the server.
+    Answers are ASCII, so no encoding of the output can fail to hold them.
     """
     for line in lines:
         if not line.strip():
@@ -36,4 +37,4 @@ def mcp_serve(
         else:
             reply = mcp_handle(message, tools, call)
         if reply is not None:
-            write(json_line(reply))
+            write(json.dumps(reply) + "\n")
