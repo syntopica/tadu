@@ -18,6 +18,6 @@
   "closed": "2026-12-24",
   "result": "The new item form sends a category it does not show after another repository is chosen",
   "evidence": [
-    "[\"tadu/board/render-change.js; tests/test_board_change_fields_js.py::test_a_field_two_formats_share_shows_what_will_be_sent\"]"
+    "tadu/board/render-change.js; tests/test_board_change_fields_js.py::test_a_field_two_formats_share_shows_what_will_be_sent"
   ]
 }
