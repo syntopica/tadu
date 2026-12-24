@@ -35,7 +35,8 @@
 - `tadu fact`: verified facts in a collection (`tadu-facts.json` and one JSON file per fact, inside
   a git checkout). A fact carries machine-checkable evidence (file hash and quote, statute,
   ruling, url, message, attestation), is verified by a person and sealed, and is corrected only by
-  a new fact that supersedes it. `fact list`, `show` and `cite` read; `doctor` adds the K, V and D
+  a new fact that supersedes it. A wrong source of a claimed fact is replaced with
+  `fact source ... --replace INDEX`. `fact list`, `show` and `cite` read; `doctor` adds the K, V and D
   findings (seals checked against git history, stale facts, citations of facts that are no longer
   current, tripwire sentences); `prime` and the MCP server (`fact_list`, `fact_show`) read
   collections. A repository without a collection behaves exactly as before. See

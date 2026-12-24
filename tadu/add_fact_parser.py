@@ -24,7 +24,7 @@ def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> N
     sub = fact.add_subparsers(dest="fact_command", required=True, parser_class=IntermixedParser)
     init = sub.add_parser("init", help="create a collection's tadu-facts.json")
     add = sub.add_parser("add", help="claim a fact, showing similar facts first")
-    source = sub.add_parser("source", help="add a source to a claimed fact")
+    source = sub.add_parser("source", help="add a source to a claimed fact, or replace one")
     change = sub.add_parser("set", help="change keys of a claimed fact")
     check = sub.add_parser("check", help="run the hash and quote checks of a fact's sources")
     verify = sub.add_parser(
@@ -49,6 +49,12 @@ def add_fact_parser(commands: argparse._SubParsersAction[IntermixedParser]) -> N
         parser.add_argument("fact_id", metavar="ID", help="a fact id or a unique prefix")
     source.add_argument("source_kind", metavar="KIND", choices=tuple(FACT_SOURCE_OPTIONS))
     add_fact_source_arguments(source)
+    source.add_argument(
+        "--replace",
+        type=int,
+        metavar="INDEX",
+        help="put it in the place of this source, numbered from 0 as fact check prints them",
+    )
     verify.add_argument("--by", "--as", required=True, dest="by", help="the person who decides")
     for parser in (refute, drop):
         parser.add_argument("--resolution", required=True, help="why, in one line")

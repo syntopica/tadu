@@ -1052,8 +1052,9 @@ unknown or ambiguous id, a newer format).
 - `fact add --topic T --subject S --predicate P --value V --as-of DATE --title T --statement LINE
   --by WHO [--supersedes ID] [--source-kind KIND source options]` writes a `claimed` fact. It prints
   the facts with the same subject and predicate first. `--value` is read by the predicate's type.
-- `fact source ID KIND source options` adds a source to a claimed fact; a file's `sha256` is
-  computed. Source options: `--root --path --page --reference --issuer --citation --article
+- `fact source ID KIND source options [--replace INDEX]` adds a source to a claimed fact, or with
+  `--replace` puts it in the place of a wrong one, given by the number `fact check` prints; a file's
+  `sha256` is computed. Source options: `--root --path --page --reference --issuer --citation --article
   --version-date --url --court --date --ecli --number --paragraph --retrieved --channel --id --from
   --attested-by --quote`; each kind takes only its own fields.
 - `fact set ID key=value ...` changes keys of a claimed fact. A list takes one text or a JSON

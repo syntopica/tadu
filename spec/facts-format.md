@@ -462,7 +462,7 @@ record, the proposed record and the collection, under the collection's lock. Fac
 |---|---|
 | `fact init` | creates `tadu-facts.json` |
 | `fact add` | writes a `claimed` fact; shows facts with the same subject and predicate first |
-| `fact source` | adds a source to a claimed fact; for `document`, computes `sha256` |
+| `fact source` | adds a source to a claimed fact, or replaces one with `--replace INDEX`; for `document`, computes `sha256` |
 | `fact check` | runs the hash and quote checks on a claimed fact; writes nothing |
 | `fact verify` | re-runs the checks, refuses on any failure or an `agent:` verifier, records `checks`, seals, moves to `closed/` |
 | `fact refute`, `fact drop` | closes without verifying; neither takes `--by` |
