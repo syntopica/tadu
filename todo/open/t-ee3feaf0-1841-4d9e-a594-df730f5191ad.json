@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-ee3feaf0-1841-4d9e-a594-df730f5191ad",
+  "title": "doctor reports a valid history index record that holds a line separator",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "tadu/check_history_index.py splits TODO_HISTORY_INDEX.jsonl with splitlines(), which also breaks at U+2028, U+2029 and U+0085. JSON allows them inside a string, so one valid record gives two H001 errors."
+  ],
+  "done_when": [
+    "Only a line feed ends a record."
+  ]
+}

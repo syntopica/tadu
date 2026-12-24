@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4d4af494-116c-4c39-bf72-520bc4c27563",
   "title": "Answer a tools/call whose name is not text instead of ending the MCP server",
-  "state": "pending",
+  "state": "cancelled",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -15,5 +15,8 @@
   ],
   "done_when": [
     "A tools/call with name {} or [] gets -32602 Unknown tool and the server answers the next message."
-  ]
+  ],
+  "closed": "2026-12-24",
+  "resolution": "Duplicate of t-6aa23ab3-91fa-4635-a5ef-f3eb661036c6.",
+  "duplicate_of": "t-6aa23ab3-91fa-4635-a5ef-f3eb661036c6"
 }

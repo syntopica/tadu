@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-9db88200-baa8-4cde-885e-70a78080562a",
   "title": "Report a task file with half an emoji instead of crashing every command that prints it",
-  "state": "pending",
+  "state": "cancelled",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -16,5 +16,8 @@
   ],
   "done_when": [
     "doctor reports the file as an error with its path, list, next, prime, ready and similar work on the rest of the backlog, and fmt --write does not raise."
-  ]
+  ],
+  "closed": "2026-12-24",
+  "resolution": "Duplicate of t-4a7352a2-7b6a-482b-8d50-4249fcb9896c.",
+  "duplicate_of": "t-4a7352a2-7b6a-482b-8d50-4249fcb9896c"
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e9ddfb8d-de97-47eb-868b-a588d0a8a29b",
   "title": "Keep the MCP server running when its answer holds text the output cannot encode",
-  "state": "pending",
+  "state": "cancelled",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -16,5 +16,8 @@
   ],
   "done_when": [
     "A tools/call whose answer holds a lone surrogate, and any answer with stdout in cp1252, are answered and the next message is too."
-  ]
+  ],
+  "closed": "2026-12-24",
+  "resolution": "Duplicate of t-914f3220-3f3d-47a5-b749-79e21a7cdd9d.",
+  "duplicate_of": "t-914f3220-3f3d-47a5-b749-79e21a7cdd9d"
 }
