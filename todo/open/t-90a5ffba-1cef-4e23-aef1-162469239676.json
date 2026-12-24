@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-90a5ffba-1cef-4e23-aef1-162469239676",
   "title": "Typing is:mine on a board without a me erases the word and filters nothing",
-  "state": "pending",
+  "state": "in_progress",
   "category": "board",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "Read and reproduced on 2026-12-24. With no me configured, typing is:mine and Enter empties the search box, adds no chip and leaves every card visible; assignee:me stays in the box. docs/workspace-and-board.md says a word that names nothing stays in the search.",
     "Cause: tadu/board/apply-typed-filters.js:21-29 drops the value @me when me is null and still replaces the text. Smallest next step: let parse-query.js treat is:mine as plain text when there is no me."

@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-97267d8f-167e-4dc6-b1aa-51e063ba5290",
   "title": "close --title loses the item's bold category and keeps the rest of the old wrapped title",
-  "state": "pending",
+  "state": "in_progress",
   "category": "cli",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "tadu/render_log_entry.py looks for the category prefix in the new title, so the entry gets the section or General, while docs/commands.md puts the item's own prefix before the section; the second line of a wrapped old title stays under the new one.",
     "Next step: take the prefix from the item's line before --title replaces the text, and leave out the lines up to the end of the old title."
