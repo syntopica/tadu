@@ -67,6 +67,10 @@
 
 ### Fixed
 
+- A task file that holds another task's id, as a copy made by hand does, is no longer changed:
+  `set`, `mark`, `claim`, `close` and `reopen` wrote over the file of that other task and lost it.
+- `close`, `claim` and `reopen` no longer stop with a traceback on a task file without `id`,
+  `state` or `closed`.
 - `tadu migrate` no longer makes a file name of an `ID:` that is not a task id: `ID: a/b` stopped it
   halfway and `ID: ../../../x` could write outside the repository. The line stays in the notes.
 - Commands print a character the output's encoding cannot hold as `\u65e5` instead of stopping, and

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-84bfa71d-14d8-479b-8c91-d26ac8edaa94",
   "title": "A task file holding another task's id makes a change overwrite that task",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "The command is refused, names both ids and changes nothing."
+  ],
+  "closed": "2026-12-24",
+  "result": "A task file holding another task's id makes a change overwrite that task",
+  "evidence": [
+    "tadu/read_named_task.py; tests/test_read_named_task.py::test_an_id_that_is_not_the_files"
   ]
 }

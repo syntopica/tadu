@@ -15,7 +15,8 @@ CLOSING_TEXTS = (
 
 def reopen_note(closed: dict[str, object], reason: str, day: str) -> list[str]:
     """Markdown lines: when and why it was reopened, then every closing key it loses."""
-    lines = [f"Reopened {day}: {reason}", f"- Was {closed['state']}, closed {closed['closed']}."]
+    was, since = closed.get("state", "closed"), closed.get("closed", "on a day it did not record")
+    lines = [f"Reopened {day}: {reason}", f"- Was {was}, closed {since}."]
     lines += [f"- {name}: {task_str(closed, key)}" for key, name in CLOSING_TEXTS if key in closed]
     first, *more = task_strings(closed, "evidence") or ("",)
     if first:

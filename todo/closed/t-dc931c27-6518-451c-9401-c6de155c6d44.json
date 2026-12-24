@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-dc931c27-6518-451c-9401-c6de155c6d44",
   "title": "close, claim and reopen stop with a traceback on a task without id, state or closed",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "The command answers with a message and exit 2, or goes on when the key is not needed."
+  ],
+  "closed": "2026-12-24",
+  "result": "close, claim and reopen stop with a traceback on a task without id, state or closed",
+  "evidence": [
+    "tadu/closed_task_refusal.py and tadu/reopen_note.py; tests/test_read_named_task.py::test_a_closed_task_without_a_key_it_needs"
   ]
 }

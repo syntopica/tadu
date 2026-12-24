@@ -16,8 +16,19 @@ if TYPE_CHECKING:
 
 
 def read_named_task(path: Path) -> TaskFile:
-    """The task in the file; TaskCommandError, saying why, when it cannot be read."""
+    """The task in the file; TaskCommandError, saying why, when it cannot be read.
+
+    Also when the file is not named by its task's id (doctor's J005): a change is written to the
+    file of that id, which may be another task's.
+    """
     try:
-        return read_task_file(path)
+        file = read_task_file(path)
     except (TaskFileError, UnreadableFileError) as error:
         raise TaskCommandError(str(error)) from error
+    held = file.task.get("id")
+    # path-name: a task file is named by its id
+    if held != path.stem:
+        # path-name: the message names the file
+        msg = f"{path.name}: holds the id {held!r}, not that of its name; fix it by hand"
+        raise TaskCommandError(msg)
+    return file

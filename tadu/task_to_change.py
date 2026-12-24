@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from tadu.closed_task_refusal import closed_task_refusal
 from tadu.load_task_files import load_task_files
 from tadu.locate_task import locate_task
+from tadu.read_named_task import read_named_task
 from tadu.short_task_ids import short_task_ids
 from tadu.task_command_error import TaskCommandError
 from tadu.task_str import task_str
@@ -42,7 +43,7 @@ def task_to_change(
     files, _ = load_task_files(todo, (OPEN_DIR,))
     candidates = [file for file in files if match in (task_str(file.task, "title") or "")]
     if len(candidates) == 1:
-        return candidates[0]
+        return read_named_task(candidates[0].path)
     short = short_task_ids(todo) if candidates else {}
     names = ", ".join(
         # path-name: the file stem is the task id
