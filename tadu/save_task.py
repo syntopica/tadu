@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.backlog_unchanged import backlog_unchanged
 from tadu.canonical_task_text import canonical_task_text
+from tadu.new_relation_problems import new_relation_problems
 from tadu.task_command_error import TaskCommandError
 from tadu.task_location import task_location
 from tadu.task_problems import task_problems
@@ -30,6 +31,8 @@ def save_task(todo: Path, task: dict[str, object], old: TaskFile | None, *, writ
         raise TaskCommandError(msg)
     cleaned = without_empty_values(task)
     problems = task_problems(cleaned)
+    if old is not None and not problems:
+        problems = new_relation_problems(todo, cleaned, old)
     if problems:
         msg = "refused, the task would be invalid: " + "; ".join(problems)
         raise TaskCommandError(msg)

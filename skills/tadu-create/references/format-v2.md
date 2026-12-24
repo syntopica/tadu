@@ -184,7 +184,8 @@ the same id would create the same file: git reports the conflict and doctor repo
 ## Commands
 
 Every command that writes is a dry run until `--write`, and writes through the same validation,
-so none can produce a file doctor would reject.
+so none can produce a file doctor would reject. A change is refused when it adds a relation to
+the task itself or a `blocked_by` that closes a cycle.
 
 | command | what it does |
 |---|---|
