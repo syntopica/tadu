@@ -12,10 +12,8 @@ from tadu.task_field_kinds import (
     TASK_ID_LIST_KEYS,
     TASK_LINE_KEYS,
     TASK_LIST_KEYS,
-    TASK_MANAGED_KEYS,
 )
-from tadu.task_key_order import TASK_KEY_ORDER
-from tadu.task_states import OPEN_TASK_STATES
+from tadu.task_key_refusal import task_key_refusal
 from tadu.task_strings import task_strings
 
 if TYPE_CHECKING:
@@ -35,17 +33,16 @@ def apply_task_change(task: dict[str, object], change: str, todo: Path) -> dict[
         msg = f"{change!r}: write key=value, key+=value, key-=value or key="
         raise TaskCommandError(msg)
     key, operation, value = match.groups()
-    if key in TASK_MANAGED_KEYS or (key not in TASK_KEY_ORDER and not key.startswith("x-")):
-        msg = f"{key}: {'set by tadu itself' if key in TASK_MANAGED_KEYS else 'not a task key'}"
-        raise TaskCommandError(msg)
-    if key == "state" and value not in OPEN_TASK_STATES:
-        msg = "state: use tadu close to close a task"
-        raise TaskCommandError(msg)
+    refusal = task_key_refusal(key, value)
+    if refusal:
+        raise TaskCommandError(refusal)
     if key not in TASK_LIST_KEYS:
         if operation != "=":
             msg = f"{key} is not a list: use {key}=value"
             raise TaskCommandError(msg)
-        single = resolve_task_ids(todo, [value])[0] if key in TASK_ID_KEYS and value else value
+        if not value:
+            return {name: held for name, held in task.items() if name != key}
+        single = resolve_task_ids(todo, [value])[0] if key in TASK_ID_KEYS else value
         return {**task, key: int(single) if key == "estimate" and single.isdecimal() else single}
     parts = [value] if key in TASK_LINE_KEYS else [p.strip() for p in value.split(",") if p.strip()]
     items = resolve_task_ids(todo, parts) if key in TASK_ID_LIST_KEYS else parts

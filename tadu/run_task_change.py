@@ -6,11 +6,11 @@ import sys
 from typing import TYPE_CHECKING
 
 from tadu.apply_task_change import apply_task_change
-from tadu.empty_values import EMPTY_VALUES
 from tadu.save_task import save_task
 from tadu.task_backlog_dir import task_backlog_dir
 from tadu.task_command_error import TaskCommandError
 from tadu.task_to_change import task_to_change
+from tadu.without_empty_values import without_empty_values
 
 if TYPE_CHECKING:
     import argparse
@@ -32,11 +32,11 @@ def run_task_change(command: str, args: argparse.Namespace, changes: list[str], 
         moved_in = task.get("state") == "in_progress" and old.task.get("state") != "in_progress"
         if moved_in and "started" not in task:
             task["started"] = today.isoformat()
+        before, after = without_empty_values(old.task), without_empty_values(task)
         changed = sorted(
             key
-            for key in {*task, *old.task}
-            if task.get(key) != old.task.get(key)
-            and not (task.get(key) in EMPTY_VALUES and old.task.get(key) in EMPTY_VALUES)
+            for key in {*before, *after}
+            if (key in before, before.get(key)) != (key in after, after.get(key))
         )
         where = save_task(todo, task, old, write=args.write)
     except TaskCommandError as error:

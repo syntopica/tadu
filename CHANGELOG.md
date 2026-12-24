@@ -65,6 +65,10 @@
   `--superseded-by` in format 2, as it did in format 1.
 - `tadu set` and `tadu close` refuse a relation to the task itself and a `blocked_by` that closes a
   cycle, which `doctor` would then report as J020 and J013.
+- A rewrite (`fmt`, `set`, `claim`, `close`) keeps an `x-` or unknown key whose value is empty, and
+  writes unknown keys sorted by name, so the same task always gives the same bytes. `doctor` asks for
+  `tadu fmt` (J004) once where a file holds unknown keys in another order. `tadu set ID x-key=` still
+  removes the key.
 - Every command prints a control character of a stored record as visible text (`\u001b`), so a title,
   or an answer pasted from a model, cannot send a sequence to the terminal.
 - `doctor` checks the documents and quotes of claimed facts too, as warnings (V008, V009, V010, V019,

@@ -9,15 +9,16 @@ from tadu.without_empty_values import without_empty_values
 
 
 def canonical_task_text(task: dict[str, object]) -> str:
-    """Known keys in canonical order, unknown keys after them, x- keys last; no empty values.
+    """Known keys in canonical order, unknown keys sorted after them, x- keys sorted last.
 
-    Two-space indent, one array element per line, UTF-8 and a final newline: the same task
+    A known key without a value is left out. Two-space indent, one array element per line, UTF-8 and a final newline: the same task
     always gives the same bytes, so a diff shows only real changes.
     """
     cleaned = without_empty_values(task)
     known = [key for key in TASK_KEY_ORDER if key in cleaned]
-    unknown = [key for key in cleaned if key not in TASK_KEY_ORDER and not key.startswith("x-")]
-    extensions = sorted(key for key in cleaned if key.startswith("x-"))
+    unknown = sorted(
+        cleaned.keys() - set(TASK_KEY_ORDER), key=lambda key: (key.startswith("x-"), key)
+    )
     # keys: JSON object keys of one task, unique by construction
-    ordered = {key: cleaned[key] for key in (*known, *unknown, *extensions)}
+    ordered = {key: cleaned[key] for key in (*known, *unknown)}
     return json.dumps(ordered, indent=2, ensure_ascii=False) + "\n"

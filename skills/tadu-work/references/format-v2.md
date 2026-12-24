@@ -66,8 +66,8 @@ todo/
 
 ## Fields
 
-Keys appear in this order, the canonical order. A key without a value is left out, never written
-as `null`, `""` or `[]`.
+Keys appear in this order, the canonical order. A key of this table without a value is
+left out, never written as `null`, `""` or `[]`; any other key keeps its value, empty or not.
 
 | key | value | required | meaning |
 |---|---|---|---|
@@ -122,7 +122,8 @@ a list with no line of text is refused, so blank evidence is no evidence.
 of `closed`, `result`, `resolution`, `superseded_by`, `duplicate_of`.
 
 **Form.** The same task always gives the same bytes: canonical key order, unknown keys after the
-known ones, `x-` keys last, two-space indent, one array element per line, UTF-8, final newline.
+known ones and `x-` keys last, both sorted by name, two-space indent, one array element per line,
+UTF-8, final newline.
 There is no `updated` field: every parallel edit would conflict on it, and git already records it;
 `tadu show ID --history` reads it there.
 
