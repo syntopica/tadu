@@ -10,7 +10,7 @@
           "openWorldHint": false,
           "readOnlyHint": true
         },
-        "description": "Items of the backlog as `repository:path:line [column] priority kind title` lines, filtered. Closed items of the last 14 days (`done_days`) are included unless `open` is true; `history` includes every closed item.",
+        "description": "Items of the backlog as `repository:path:line [column] priority kind title` lines, filtered. Closed items of the last 14 days (`done_days`) are included unless `open` is true; `history` includes every closed item. `parent` keeps the children of one task.",
         "inputSchema": {
           "additionalProperties": false,
           "properties": {
@@ -118,6 +118,10 @@
             "overdue": {
               "description": "due before today",
               "type": "boolean"
+            },
+            "parent": {
+              "description": "children of this task: its id, a unique prefix (10 characters or more) or a key list prints",
+              "type": "string"
             },
             "priority": {
               "description": "item priority",
@@ -752,7 +756,7 @@
           "openWorldHint": false,
           "readOnlyHint": false
         },
-        "description": "Set one open item's state: `blocked` with a note naming the blocker (such as the decision you added), `open` once it is unblocked, or `in_progress`. Also sets or changes its fields, such as priority or assignees, without editing the files.",
+        "description": "Set one open item's state: `blocked` with a note naming the blocker (for a task under todo/ that waits on another item, `set` its `blocked_by` instead), `open` once it is unblocked, or `in_progress`. Also sets or changes its fields, such as priority or assignees, without editing the files.",
         "inputSchema": {
           "additionalProperties": false,
           "properties": {

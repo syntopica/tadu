@@ -565,6 +565,10 @@
           "description": "due before today",
           "type": "boolean"
         },
+        "parent": {
+          "description": "children of this task: its id, a unique prefix (10 characters or more) or a key list prints",
+          "type": "string"
+        },
         "priority": {
           "description": "item priority",
           "enum": [

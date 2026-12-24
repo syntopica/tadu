@@ -18,12 +18,14 @@ before which it cannot start. An item without a kind is unclassified; do not gue
   tasks, most pressing first. Never act on a decision, waiting or later item.
 - Before adding an item, call `similar` with its title; do not add the same work twice.
 - When you reach a question only a person can answer, call `add` with kind `decision` and
-  the options and their trade-offs as notes, then `mark` the task it holds up `blocked`
-  with a note naming that decision, and go on with the next task instead of waiting or
+  the options and their trade-offs as notes. Then hold up the task that needs the answer:
+  `set` with `blocked_by+=<decision id>`, or `mark` it `blocked` with a note naming the
+  decision when the backlog is TODO.md. Go on with the next task instead of waiting or
   guessing.
 - When the user is present or asks what is waiting for them, call `inbox`. Once they
-  decide, `close` the decision with their answer as its result and `mark` the task it
-  held up `open` again.
+  decide, `close` the decision with their answer as its `result` and who decided, where or
+  when, as its `evidence`. Under todo/, `close` then lists each task that waited
+  on it. `mark` a task `open` again when it was marked `blocked`.
 - When you start a task, `claim` it; when it is done and verified, call `close` with its
   evidence.
 - When the user asks what changed, for a retro or a status report, call `changes` (the

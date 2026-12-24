@@ -47,7 +47,7 @@ MARK_OPERATION = Operation(
         Param("note", "text", "a paragraph added to the item; required for blocked"),
     ),
     access="write",
-    describe="Set one open item's state: `blocked` with a note naming the blocker (such as "
-    "the decision you added), `open` once it is unblocked, or `in_progress`. Also sets or "
+    describe="Set one open item's state: `blocked` with a note naming the blocker (for a "
+    "task under todo/ that waits on another item, `set` its `blocked_by` instead), `open` once it is unblocked, or `in_progress`. Also sets or "
     "changes its fields, such as priority or assignees, without editing the files.",
 )

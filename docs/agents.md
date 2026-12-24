@@ -113,10 +113,13 @@ twice; keep one. `doctor` checks only `AGENTS.md` or `CLAUDE.md`: after upgradin
 ### An agent working alone
 
 An agent takes its work from `tadu next`. When it meets a question only a person can answer, it
-records the question with `tadu add --kind decision` and the options as notes, blocks the task
-with `tadu mark --state blocked --note` naming the decision, and goes on with the next task.
-`tadu inbox` shows the decision when the person is back; once it is closed,
-`tadu mark --state open` reopens the task.
+records the question with `tadu add --kind decision` and the options as notes, adds the decision to
+the `blocked_by` of the task it holds up (`tadu set ID "blocked_by+=<decision id>" --write`), and
+goes on with the next task. `tadu inbox` shows the decision when the person is back.
+`tadu close --id ID --evidence "<who decided, where or when>" --result "<answer>" --write` closes it
+and lists the tasks that waited on it. A `TODO.md` item has no `blocked_by`: there the agent blocks
+the item with `tadu mark --state blocked --note` naming the decision, and `tadu mark --state open`
+reopens it.
 
 ## Facts and conclusions
 
