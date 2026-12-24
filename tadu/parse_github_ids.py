@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import json
+from tadu.parse_json import parse_json
 
 VERSION = 1
 
@@ -13,7 +13,7 @@ def parse_github_ids(text: str) -> dict[str, int]:
     The shape is `{"version": 1, "github_ids": {"<key>": <id above 0>, ...}}`. Nothing is
     guessed: a file that says something else protects nothing, so it is an error.
     """
-    data = json.loads(text)
+    data = parse_json(text)
     ids = data.get("github_ids") if isinstance(data, dict) else None
     if not isinstance(data, dict) or data.get("version") != VERSION or not isinstance(ids, dict):
         msg = f'expected {{"version": {VERSION}, "github_ids": {{...}}}}'

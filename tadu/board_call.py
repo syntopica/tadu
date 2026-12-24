@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 from http import HTTPStatus
 from typing import TYPE_CHECKING
 
@@ -12,6 +11,7 @@ from tadu.json_error import json_error
 from tadu.json_response import json_response
 from tadu.operation_host import OperationHost
 from tadu.operation_tools import operation_tools
+from tadu.parse_json import parse_json
 from tadu.run_operation import run_operation
 from tadu.scope import Scope
 
@@ -38,8 +38,8 @@ def board_call(
         message = f"this board allows {state.allow} only; start it with a higher --allow"
         return json_error(HTTPStatus.FORBIDDEN, message)
     try:
-        arguments = json.loads(body.decode())
-    except (UnicodeDecodeError, ValueError, RecursionError):
+        arguments = parse_json(body.decode())
+    except ValueError:  # includes text that is not UTF-8
         arguments = None
     if not isinstance(arguments, dict):
         return json_error(HTTPStatus.BAD_REQUEST, "the body must be a JSON object of arguments")

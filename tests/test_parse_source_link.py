@@ -68,7 +68,7 @@ def test_a_missing_key(key: str) -> None:
         ("{", "not strict JSON"),
         ("[]", "keys"),
         ('{"a\\u001b": 1, "a\\u001b": 2}', "duplicate key"),
-        ("[" * 100_000, "nested too deep"),
+        ("[" * 100_000, "nested deeper than 200 levels"),
     ],
 )
 def test_text_that_is_no_link(text: str, reason: str) -> None:

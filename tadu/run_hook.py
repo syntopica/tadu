@@ -6,12 +6,13 @@ import json
 
 from tadu.hook_backlog_root import hook_backlog_root
 from tadu.hook_report import hook_report
+from tadu.parse_json import parse_json
 
 
 def run_hook(stdin_text: str) -> str | None:
     """The PostToolUse JSON to print, or None to stay silent; malformed input is ignored."""
     try:
-        payload: object = json.loads(stdin_text)
+        payload: object = parse_json(stdin_text)
     except ValueError:
         return None
     root = hook_backlog_root(payload)

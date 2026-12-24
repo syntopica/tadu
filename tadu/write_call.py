@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import json
 from typing import TYPE_CHECKING
 
 from tadu.board_operation_path import BOARD_OPERATION_PATH
 from tadu.canonical_arguments import canonical_arguments
 from tadu.operation_tools import operation_tools
 from tadu.operations import OPERATIONS
+from tadu.parse_json import parse_json
 from tadu.tool_params import tool_params
 
 if TYPE_CHECKING:
@@ -26,8 +26,8 @@ def write_call(path: str, body: bytes, state: BoardState) -> tuple[str, dict[str
         return None
     operation = OPERATIONS[name]
     try:
-        given = canonical_arguments(tool_params(operation), json.loads(body.decode()))
-    except (UnicodeDecodeError, ValueError, RecursionError):
+        given = canonical_arguments(tool_params(operation), parse_json(body.decode()))
+    except ValueError:  # includes text that is not UTF-8
         return None
     if not operation.writes or not isinstance(given, dict) or given.get("preview") is True:
         return None

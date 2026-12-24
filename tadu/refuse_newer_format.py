@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import json
 from typing import TYPE_CHECKING
 
 from tadu.newer_format_error import NewerFormatError
+from tadu.parse_json import parse_json
 from tadu.task_format_version import TASK_FORMAT_VERSION
 
 if TYPE_CHECKING:
@@ -19,7 +19,7 @@ def refuse_newer_format(config: Path) -> None:
     A file that cannot be read or parsed is left to doctor, which names what is wrong.
     """
     try:
-        data: object = json.loads(config.read_text(encoding="utf-8"))
+        data: object = parse_json(config.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return
     found = data.get("tadu") if isinstance(data, dict) else None

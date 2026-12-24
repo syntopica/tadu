@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from tadu.parse_json import parse_json
 from tadu.program_error import ProgramError
 from tadu.provider_error import ProviderError
 from tadu.run_program import run_program
@@ -32,9 +33,9 @@ def provider_answer(provider: Provider, request: dict[str, object]) -> dict[str,
         msg = f"{label}: exit status {done.code}: {done.err.decode(errors='replace')}"
         raise ProviderError(shown_text(msg))
     try:
-        answer: object = json.loads(done.out.decode())
+        answer: object = parse_json(done.out.decode())
         json.dumps(answer, ensure_ascii=False).encode()  # a lone surrogate cannot be written
-    except (ValueError, RecursionError) as error:
+    except ValueError as error:
         msg = shown_text(f"{label}: the answer is not JSON in UTF-8: {error}")
         raise ProviderError(msg) from error
     if isinstance(answer, dict):

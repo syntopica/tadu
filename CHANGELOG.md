@@ -115,6 +115,8 @@
   undeclared category, type or milestone of every task (J008, J009, J019, C003).
 - The JSON Schemas refuse the same line breaks in one-line values as tadu does (U+2028 and the like),
   and tadu refuses one at the end of a value too.
+- A file with JSON nested very deeply no longer stops every command with a traceback: JSON nested
+  deeper than 200 levels is treated as text that is not JSON (`doctor`: J001, C002, H001, V001).
 
 ### Changed
 

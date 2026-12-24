@@ -6,6 +6,7 @@ import json
 from typing import TYPE_CHECKING
 
 from tadu.mcp_handle import mcp_handle
+from tadu.parse_json import parse_json
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -25,8 +26,8 @@ def mcp_serve(
         if not line.strip():
             continue
         try:
-            message = json.loads(line)
-        except (ValueError, RecursionError):
+            message = parse_json(line)
+        except ValueError:
             reply: dict[str, object] | None = {
                 "jsonrpc": "2.0",
                 "id": None,

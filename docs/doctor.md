@@ -250,7 +250,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | K002 | error | a collection sits inside `todo/` or another collection, or holds a task backlog |
 | K003 | error | a predicate's type changed while verified facts use it |
 | K004 | warning | no person rule matches a live fact, so it is missing from every person's list; only in a collection with `person_rules` |
-| V001 | error | a fact file is not JSON, has the wrong envelope, or breaks the state rules |
+| V001 | error | a fact file is not JSON (or is nested deeper than 200 levels), has the wrong envelope, or breaks the state rules |
 | V002 | warning | a fact file from a newer version: read, never rewritten |
 | V003 | warning | a fact file is not in canonical form; `tadu fmt` rewrites it when its seal stays the same |
 | V004 | error | a fact file's name differs from its id, or it is in the wrong folder for its state |
@@ -323,7 +323,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
-| J001 | error | a task file is not JSON, not an object, or has no usable `tadu` version |
+| J001 | error | a task file is not JSON (or is nested deeper than 200 levels), not an object, or has no usable `tadu` version |
 | J002 | warning | a task file from a newer format version: read, never rewritten |
 | J003 | error | a task is invalid (missing key, bad value, or a rule of its state) |
 | J004 | warning | a task file is not in canonical form; `tadu fmt` rewrites it |

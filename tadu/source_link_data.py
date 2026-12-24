@@ -16,9 +16,6 @@ def source_link_data(text: str) -> dict[str, object]:
     try:
         data = parse_strict_json(text)
         json.dumps(data, ensure_ascii=False).encode()  # a lone surrogate cannot be written back
-    except RecursionError as error:
-        msg = "nested too deep"
-        raise SourceLinkError(msg) from error
     except ValueError as error:
         msg = shown_text(f"not strict JSON in UTF-8: {error}")
         raise SourceLinkError(msg) from error

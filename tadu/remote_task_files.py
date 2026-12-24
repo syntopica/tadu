@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-import json
 import posixpath
 from typing import TYPE_CHECKING
 
 from tadu.fetched_env import FETCHED_ENV
 from tadu.git_object_reader import GitObjectReader
 from tadu.history_error import HistoryError
+from tadu.parse_json import parse_json
 from tadu.run_git import run_git
 from tadu.task_id_pattern import TASK_ID_PATTERN
 from tadu.todo_config_problems import todo_config_problems
@@ -28,7 +28,7 @@ def remote_task_files(tip: RemoteTip, backlog: str) -> dict[str, tuple[str, ...]
     with GitObjectReader(tip.root, fetched=True) as reader:
         found = reader.read(f"{tip.commit}:{todo}/{TODO_CONFIG}")
     try:
-        config: object = json.loads(found[1]) if found else None
+        config: object = parse_json(found[1].decode()) if found else None
     except ValueError:
         config = None
     if not isinstance(config, dict) or todo_config_problems(config):

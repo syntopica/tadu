@@ -2,8 +2,7 @@
 
 from __future__ import annotations
 
-import json
-
+from tadu.parse_json import parse_json
 from tadu.stored_session import StoredSession
 
 VERSION = 2
@@ -17,7 +16,7 @@ def parse_sessions(text: str) -> dict[str, StoredSession]:
     "sealed"}}}`. Version 1 (before tokens were renewed) is not read: everyone signed
     in then signs in once more.
     """
-    data = json.loads(text)
+    data = parse_json(text)
     sessions = data.get("sessions") if isinstance(data, dict) else None
     if (
         not isinstance(data, dict)

@@ -22,7 +22,7 @@ def link(name: str) -> SourceLink:
 INVALID = {
     "broken.json": "not strict JSON",
     "bytes.json": "not UTF-8",
-    "deep.json": "nested too deep",
+    "deep.json": "nested deeper than 200 levels",
     "linked.json": "not a regular file",
     "notes.md": "not a .json file",
     "old": "not a regular file",

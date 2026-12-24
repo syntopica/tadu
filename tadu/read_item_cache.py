@@ -16,7 +16,7 @@ def read_item_cache(path: Path) -> dict[str, object]:
     try:
         with path.open(encoding="utf-8") as handle:
             data: object = json.load(handle)
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError):
         return {}
     if not isinstance(data, dict) or data.get("version") != ITEM_CACHE_VERSION:
         return {}

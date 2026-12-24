@@ -529,7 +529,7 @@ exit 0, so V009, V010, V013, V014, V015, V016, K004, N002, D002, D004 and D006 d
 | K002 | error | collection inside `todo/` or another collection, or containing a task backlog |
 | K003 | error | a predicate's type changed while verified facts use it |
 | K004 | warning | no person rule matches a live fact; only in a collection with `person_rules` |
-| V001 | error | fact file not JSON, wrong envelope, or invalid against the state rules |
+| V001 | error | fact file not JSON (or nested deeper than 200 levels), wrong envelope, or invalid against the state rules |
 | V002 | warning | fact file from a newer version: read, never rewritten |
 | V003 | warning | not in canonical form |
 | V004 | error | file name differs from id, or wrong folder for its state |

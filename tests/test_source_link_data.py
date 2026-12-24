@@ -15,7 +15,7 @@ def test_the_values_are_left_as_they_are() -> None:
         ("{", "not strict JSON"),
         ('{"version": 1.0}', "not strict JSON"),
         ('{"a": "\\udcff"}', "UTF-8"),
-        ("[" * 100_000, "nested too deep"),
+        ("[" * 100_000, "nested deeper than 200 levels"),
         ("[]", "keys"),
         ('{"version": 2, "source": 2, "revision": 3, "tasks": 4}', "version"),
     ],

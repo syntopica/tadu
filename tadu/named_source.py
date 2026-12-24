@@ -15,6 +15,6 @@ def named_source(content: bytes) -> str | None:
         if not isinstance(source, str):
             return None
         split_source(source)
-    except (ValueError, RecursionError, ProviderError):
+    except (ValueError, ProviderError):
         return None
     return source

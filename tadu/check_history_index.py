@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import json
 from typing import TYPE_CHECKING
 
 from tadu.check_index_record_fields import check_index_record_fields
 from tadu.finding import Finding
+from tadu.parse_json import parse_json
 from tadu.read_text_exact import read_text_exact
 
 if TYPE_CHECKING:
@@ -24,8 +24,8 @@ def check_history_index(root: Path) -> tuple[Finding, ...]:
     unsorted_reported = False
     for number, line in enumerate(read_text_exact(path).splitlines(), start=1):
         try:
-            record = json.loads(line)
-        except json.JSONDecodeError:
+            record = parse_json(line)
+        except ValueError:
             record = None
         if not isinstance(record, dict):
             findings.append(Finding("H001", "error", str(path), number, "not a JSON object"))

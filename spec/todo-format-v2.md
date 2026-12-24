@@ -126,7 +126,7 @@ of `closed`, `result`, `resolution`, `superseded_by`, `duplicate_of`, and only a
 
 **Form.** The same task always gives the same bytes: canonical key order, unknown keys after the
 known ones and `x-` keys last, both sorted by name, two-space indent, one array element per line,
-UTF-8, final newline.
+UTF-8, final newline. JSON nested deeper than 200 levels is not read, whatever key holds it.
 There is no `updated` field: every parallel edit would conflict on it, and git already records it;
 `tadu show ID --history` reads it there.
 
@@ -256,7 +256,7 @@ TODO and log checks do not apply.
 | C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `todo/` and removes it |
 | C005 | warning | a `tadu migrate --recover` started and did not finish (it stopped, or refused something); run it again |
 | C006 | warning | closed tasks are due to move under the archive policy; `tadu archive --write` moves them |
-| J001 | error | a task file is not JSON, not an object, or has no usable `tadu` version |
+| J001 | error | a task file is not JSON (or is nested deeper than 200 levels), not an object, or has no usable `tadu` version |
 | J002 | warning | a task file from a newer format version: read, never rewritten |
 | J003 | error | a task is invalid (missing key, bad value, state rule) |
 | J004 | warning | a task file is not in canonical form; `tadu fmt` fixes it |
