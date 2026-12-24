@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 
 from tadu.dispatch import dispatch
+from tadu.escape_controls import escape_controls
 from tadu.newer_format_error import NewerFormatError
 from tadu.read_arguments import read_arguments
 
@@ -20,7 +21,7 @@ def main(argv: list[str] | None = None) -> int:
         args = read_arguments(argv, __doc__)
         return args if isinstance(args, int) else dispatch(args, main)
     except NewerFormatError as error:
-        print(f"tadu: {error}", file=sys.stderr)
+        print(f"tadu: {escape_controls(str(error))}", file=sys.stderr)
         return 0 if (sys.argv[1:] if argv is None else argv)[:1] == ["hook"] else 2
 
 

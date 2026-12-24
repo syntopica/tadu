@@ -34,6 +34,23 @@ def test_a_title_is_shown_escaped(
     assert not [c for c in out + err if ord(c) < 32 and c not in "\n\t"]
 
 
+def test_a_message_printed_before_the_command_runs_is_escaped(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    newer = task_backlog(tmp_path / "newer\x1b[31m", [], {"tadu": 3, "categories": {}})
+    config = tmp_path / "config\x1b[31m.toml"
+    config.write_text("no toml")
+    for argv in (
+        ["list", str(newer)],
+        ["fmt", str(newer), str(tmp_path / "other"), "--repository", "none"],
+        ["list", "--config", str(config)],
+    ):
+        assert main(argv) == 2
+        err = capsys.readouterr().err
+        assert "\\u001b[31m" in err
+        assert "\x1b" not in err
+
+
 def test_the_streams_are_the_callers_again_afterwards(tmp_path: Path) -> None:
     before = sys.stdout, sys.stderr
     main(["list", str(tmp_path / "none")])

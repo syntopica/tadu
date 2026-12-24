@@ -5,6 +5,7 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING
 
+from tadu.escape_controls import escape_controls
 from tadu.operations import OPERATIONS
 from tadu.target_path import target_path
 from tadu.workspace_error import WorkspaceError
@@ -24,6 +25,6 @@ def settle_target(args: argparse.Namespace) -> int | None:
     try:
         args.path = target_path(args, operation.access)
     except WorkspaceError as error:
-        print(f"tadu {args.command}: {error}", file=sys.stderr)
+        print(f"tadu {args.command}: {escape_controls(str(error))}", file=sys.stderr)
         return 2
     return None
