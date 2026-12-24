@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-452363df-4288-4b2f-a395-4b96bb643d0b",
   "title": "Report a file nested too deeply to decode instead of crashing every command",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "Every reader of files treats JSON nested too deeply as text that is not JSON, with tests for a task file, tadu.json, a record and a fact."
+  ],
+  "closed": "2026-12-24",
+  "result": "Report a file nested too deeply to decode instead of crashing every command",
+  "evidence": [
+    "Commit c6753ad on origin/main: every reader of outside JSON goes through parse_json, which refuses text nested deeper than 200 levels as text that is not JSON; doctor names it (J001, C002, H001, V001) and the other commands go on. tests/test_deeply_nested_files.py and tests/test_parse_json.py; full gate green: 4082 passed, 37 skipped."
   ]
 }
