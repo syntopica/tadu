@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-b0f53a8a-b814-4d19-8c6b-5920a61c16a4",
   "title": "tadu changes misreports a migration when git's diff.relative is on",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "Read and reproduced on 2026-12-24. A backlog in a subfolder that was migrated: changes shows Created 1 and Migrated 1. With git config diff.relative true it shows Created 2 and Removed 1.",
     "Cause: with that setting git prints paths relative to the folder, and tadu/migration_commit.py:19-23 compares them with the full ones. LOG_ARGS in tadu/git_log_commits.py:17-31 already neutralizes colour, renames and signatures. Smallest next step: add --no-relative there."

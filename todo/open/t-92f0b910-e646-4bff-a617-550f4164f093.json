@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-92f0b910-e646-4bff-a617-550f4164f093",
   "title": "A task file left outside open, closed and archive disappears and doctor says nothing",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "Read and reproduced on 2026-12-24. Move an open task from todo/open/ to todo/ itself (a wrong move, a merge or a mistyped folder): tadu list no longer shows it, and tadu doctor prints nothing and exits 0. J006 is 'a task in the wrong folder for its state', and its message already has words for a file in todo/ itself.",
     "Cause: tadu/checked_task_files.py:23 reads only the three known folders. Smallest next step: also look for t-*.json elsewhere under todo/ and report J006."

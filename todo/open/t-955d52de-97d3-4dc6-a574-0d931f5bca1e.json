@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-955d52de-97d3-4dc6-a574-0d931f5bca1e",
   "title": "show --history of a task reopened from the archive says the reopening created it",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "Read and reproduced on 2026-12-24. Close a task, archive it, reopen it, one commit each: before the reopening the history shows the move to todo/archive/; after it the reopening is shown as 'created in todo/open/...', with no change from done to pending, and the archive commit is gone. --field state therefore misses the reopening.",
     "Cause: tadu/task_places.py:28-30 looks in the archive only for a task that has a closed day and says closed never changes once set; tadu reopen removes it. A task closed again in another month has the same gap. Smallest next step: when the task was reopened, add its archive places with a glob of its file name instead of the closed day."

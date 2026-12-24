@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-96d62e83-5ee9-4cc8-a702-bdb21638e586",
   "title": "doctor on several repositories stops at the first one in a newer format",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "Read and reproduced on 2026-12-24. A workspace with one repository holding an invalid task and another whose tadu.json says format 3: tadu doctor --workspace prints only 'written in tadu format 3 ... upgrade tadu' and exits 2, so no finding of the first repository is shown. Two path arguments do the same.",
     "Cause: tadu/run_doctor.py:27 calls root_findings for each path and NewerFormatError leaves the loop. The closed task 'Skip only the newer-format repository in workspace commands' made list, next and others skip that repository with a notice; doctor was left out. Smallest next step: catch NewerFormatError per root in run_doctor and turn it into a finding."

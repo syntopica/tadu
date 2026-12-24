@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-78ed6013-9464-4664-9580-7a22b8007083",
   "title": "doctor reports T003 on an example inside a code fence of TODO.md",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "Read and reproduced on 2026-12-24. A fenced block in TODO.md that shows '- [x] an example of a closed item' gives 'T003 closed item in the active backlog' and exit status 1, while tadu list treats fenced lines as text.",
     "Cause: tadu/check_todo_file.py:30 matches every line of the file. Smallest next step: use the fence-aware line scan the item readers use."

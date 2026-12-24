@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-3681bfc7-6b34-4820-a2ae-f88eab718f6b",
   "title": "doctor says nothing about a lost todo/tadu.json when the repository has a fact collection",
-  "state": "pending",
+  "state": "in_progress",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-24",
   "created_by": "agent:reviewer",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
   "notes": [
     "Read and reproduced on 2026-12-24. A repository with facts/ and todo/open/ holding an invalid task, whose todo/tadu.json was deleted: only the V016 warning is printed and the exit status is 0. Without the fact collection the same state gives C001 and J003.",
     "Cause: tadu/task_checks_apply.py:14-22 looks for tadu.json, TODO.md or TODO_LOG.md and skips every task check otherwise. The fix of 'Report C001 for a todo/ folder without tadu.json' did not reach this gate. Smallest next step: also return True when lacks_todo_config(root)."
