@@ -114,7 +114,8 @@ One-line values hold no line break.
 **Markdown lines.** `notes`, `done_when` and `evidence` store Markdown as an array with one line
 per element, `""` for a blank line, read back with `"\n".join(...)`. Any Markdown round-trips,
 lists and fenced code included. Two branches that edit different lines merge, where a single
-string with `\n` escapes would conflict. The writer trims blank lines at the start and the end.
+string with `\n` escapes would conflict. The writer trims blank lines at the start and the end;
+a list with no line of text is refused, so blank evidence is no evidence.
 
 **Rules tied to the state.** `done` needs `closed`, `result` and `evidence`; `cancelled` needs
 `closed` and `resolution`; `blocked` needs `blocker`, `blocked_by` or both. An open task has none

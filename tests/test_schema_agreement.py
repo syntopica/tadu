@@ -38,6 +38,8 @@ VALUES: st.SearchStrategy[object] = st.sampled_from(
         ["ok"],
         ["Bad Label"],
         [""],
+        ["", "text"],
+        [" "],
         [1],
         "2026-02-30",
         "2026-1-5",

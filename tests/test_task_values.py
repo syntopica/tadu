@@ -57,7 +57,7 @@ def test_dates_and_lines() -> None:
         ("category", "ci-portability", ["CI", "-x", 1]),
         ("created_by", "agent:claude", ["Ana Smith", "agent:", 7]),
         ("estimate", 90, [0, -1, True, 1_000_000_000, "90"]),
-        ("notes", ["a", "", "```sh", "b"], [[], "a", ["a\nb"], [1]]),
+        ("notes", ["a", "", "```sh", "b"], [[], "a", ["a\nb"], [1], [""], ["", " "]]),
     ],
 )
 def test_value_checks(key: str, good: object, bad: list[object]) -> None:

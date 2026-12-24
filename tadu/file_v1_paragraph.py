@@ -10,7 +10,7 @@ from tadu.task_id_pattern import TASK_ID_PATTERN
 if TYPE_CHECKING:
     from tadu.v1_item_parts import V1ItemParts
 
-ID_TEXT = re.compile(TASK_ID_PATTERN.pattern.strip("^$"))
+ID_TEXT = re.compile(TASK_ID_PATTERN.pattern[1:-2])
 
 
 def file_v1_paragraph(lines: list[str], parts: V1ItemParts) -> None:

@@ -22,11 +22,16 @@ def closed_task(
 
     --evidence closes it as done (result: --result, else the title), --resolution as cancelled,
     --duplicate-of or --superseded-by as cancelled with that link and a resolution naming the
-    task kept.
+    task kept. A blank option is refused.
     """
     if task_str(task, "state") not in OPEN_TASK_STATES:
         msg = f"{task['id']} is already {task['state']}"
         raise TaskCommandError(msg)
+    for option in ("evidence", "resolution", "result", "duplicate_of", "superseded_by"):
+        given = getattr(args, option)
+        if given is not None and not given.strip():
+            msg = f"--{option.replace('_', '-')} must not be blank"
+            raise TaskCommandError(msg)
     closed = {**task, "closed": day.isoformat()}
     for link, said in (("duplicate_of", "Duplicate of"), ("superseded_by", "Superseded by")):
         if getattr(args, link):

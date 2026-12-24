@@ -17,7 +17,7 @@ from tadu.task_strings import task_strings
 if TYPE_CHECKING:
     from tadu.task_file import TaskFile
 
-LOST_ID = re.compile(f"ID: ({TASK_ID_PATTERN.pattern.strip('^$')})")
+LOST_ID = re.compile(f"ID: ({TASK_ID_PATTERN.pattern[1:-2]})")
 
 
 def task_file_findings(file: TaskFile) -> tuple[Finding, ...]:

@@ -354,13 +354,14 @@
       "pattern": "^[^\\n\\r]*\\S[^\\n\\r]*$"
     },
     "lines": {
-      "description": "Multi-line text as an array of lines. No element contains a line break; leading and trailing blank lines are trimmed by the canonical writer.",
+      "description": "Multi-line text as an array of lines. No element contains a line break; at least one is not blank; leading and trailing blank lines are trimmed by the canonical writer.",
       "type": "array",
       "items": {
         "type": "string",
         "pattern": "^[^\\n\\r]*$"
       },
-      "minItems": 1
+      "minItems": 1,
+      "contains": { "type": "string", "pattern": "\\S" }
     },
     "actor": {
       "description": "A person id of the workspace, or agent:<name> for an AI agent.",
