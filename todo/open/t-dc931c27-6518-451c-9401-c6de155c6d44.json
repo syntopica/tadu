@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-dc931c27-6518-451c-9401-c6de155c6d44",
+  "title": "close, claim and reopen stop with a traceback on a task without id, state or closed",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "KeyError in tadu/closed_task_refusal.py, tadu/run_task_close.py and tadu/reopen_note.py when the named file lacks `id`, `state` or `closed`, which doctor reports as J003."
+  ],
+  "done_when": [
+    "The command answers with a message and exit 2, or goes on when the key is not needed."
+  ]
+}
