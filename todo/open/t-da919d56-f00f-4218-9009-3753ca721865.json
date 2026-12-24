@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-da919d56-f00f-4218-9009-3753ca721865",
+  "title": "tadu migrate drops the heading of a section whose items name another category",
+  "state": "in_progress",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "In TODO.md, `## Launch week` over `- [ ] **Bugs:** Fix the form.` gives a task of category bugs, and \"Launch week\" is in no file of todo/ (tadu/v1_task.py), although docs/commands.md says a migration never drops text."
+  ],
+  "done_when": [
+    "Each such task keeps the heading in its notes."
+  ]
+}
