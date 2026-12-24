@@ -31,7 +31,7 @@ LOGGED = (
 
 
 def finish(root: Path, closing: Closing, capsys: pytest.CaptureFixture[str]) -> tuple[int, str]:
-    status = run_close(str(root), "Fix the header", closing, write=True)
+    status = run_close(str(root), lambda: "Fix the header", closing, write=True)
     return status, capsys.readouterr().err
 
 

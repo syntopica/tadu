@@ -1,0 +1,26 @@
+{
+  "tadu": 2,
+  "id": "t-5cc328d0-d9aa-4c9d-a6d5-118ae5c11b92",
+  "title": "tadu mark changes a task file without taking the lock of the backlog",
+  "state": "done",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-24",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:cloud"
+  ],
+  "notes": [
+    "set, claim, close, reopen and add hold it; tadu/mark_command.py calls run_task_mark without it. Of 40 marks of one task by 8 processes, 5 notes were lost, each command with exit 0: a mark writes between the check and the rename of another."
+  ],
+  "done_when": [
+    "mark waits for its turn like the other commands, and every mark is kept."
+  ],
+  "closed": "2026-12-24",
+  "result": "tadu mark changes a task file without taking the lock of the backlog",
+  "evidence": [
+    "tadu/mark_command.py; tests/test_changes_under_lock.py::test_a_mark_keeps_what_another_command_wrote; 40 marks by 8 processes now keep all 40 notes"
+  ]
+}

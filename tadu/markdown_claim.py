@@ -26,21 +26,27 @@ def markdown_claim(args: argparse.Namespace, today: date) -> int:
     The item is refused as a task would be (see claim_refusal), its Not before: standing for
     defer_until; --force takes over someone else's item and makes --as its only assignee.
     """
-    card = open_card("claim", args, today)
-    if card is None:
-        return 2
-    fields, who = card.item.fields, args.who
-    task: dict[str, object] = {
-        "state": STATES[card.item.state],
-        "assignees": list(fields.assignees),
-        "defer_until": iso_date(fields.not_before),
-    }
-    refusal = claim_refusal(Path(args.path), task, args, today)
-    if refusal is not None:
-        print(f"tadu claim: {card.item.key}: {refusal}", file=sys.stderr)
-        return 2
-    team = [who] if args.force else [*fields.assignees, *([] if who in fields.assignees else [who])]
-    request = MarkRequest("~", None, (("Assignees", ", ".join(team)),))
-    plan = lambda: plan_mark(Path(args.path), card.item.line - 1, request)  # noqa: E731
+    who = args.who
+
+    def plan() -> tuple[str, str, int] | None:
+        # under the lock: the card and its line hold only until another command writes
+        card = open_card("claim", args, today)
+        if card is None:
+            return None
+        fields = card.item.fields
+        task: dict[str, object] = {
+            "state": STATES[card.item.state],
+            "assignees": list(fields.assignees),
+            "defer_until": iso_date(fields.not_before),
+        }
+        refusal = claim_refusal(Path(args.path), task, args, today)
+        if refusal is not None:
+            print(f"tadu claim: {card.item.key}: {refusal}", file=sys.stderr)
+            return None
+        others = () if args.force else fields.assignees
+        team = [*others, *([] if who in others else [who])]
+        request = MarkRequest("~", None, (("Assignees", ", ".join(team)),))
+        return plan_mark(Path(args.path), card.item.line - 1, request)
+
     verbs = (f"would claim for {who}", f"claimed for {who}")
     return run_todo_change(Path(args.path), plan, verbs, write=args.write)

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-0d06d933-f6e1-4cf9-a304-3c15f8fdc205",
   "title": "Two agents closing at once in a TODO.md backlog close the wrong item",
-  "state": "in_progress",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
@@ -17,5 +17,10 @@
   ],
   "done_when": [
     "The id is resolved under the lock, so the item changed is always the one named."
+  ],
+  "closed": "2026-12-24",
+  "result": "Two agents closing at once in a TODO.md backlog close the wrong item",
+  "evidence": [
+    "tadu/run_close.py, tadu/markdown_mark.py and tadu/markdown_claim.py; tests/test_changes_under_lock.py; 40 closes by 6 processes now close all 40"
   ]
 }

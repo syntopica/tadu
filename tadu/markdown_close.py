@@ -26,9 +26,6 @@ def markdown_close(args: argparse.Namespace, day: date, today: date) -> int:
     if error is not None:
         print(f"tadu close: {error}", file=sys.stderr)
         return 2
-    match = item_match("close", args, today)
-    if match is None:
-        return 2
     closing = Closing(
         state="x" if args.evidence is not None else "-",
         proof=proof.strip(),
@@ -37,4 +34,4 @@ def markdown_close(args: argparse.Namespace, day: date, today: date) -> int:
         title=args.title,
         day=day,
     )
-    return run_close(args.path, match, closing, write=args.write)
+    return run_close(args.path, lambda: item_match("close", args, today), closing, write=args.write)

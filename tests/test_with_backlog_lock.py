@@ -49,6 +49,7 @@ def test_a_command_waits_for_the_lock_another_process_holds(tmp_path: Path) -> N
     [
         ["add", "{root}", "--title", "New", "--write"],
         ["set", ID, "priority=high", "--root", "{root}", "--write"],
+        ["mark", "{root}", "--id", ID, "--priority", "high", "--write"],
         ["claim", ID, "--as", "bob", "--root", "{root}", "--write"],
         ["close", "{root}", "--id", ID, "--evidence", "ok", "--write"],
         ["fmt", "{root}", "--write"],

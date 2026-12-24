@@ -15,6 +15,7 @@ from tadu.operations import OPERATIONS
 from tadu.run_task_mark import run_task_mark
 from tadu.task_format_version import TASK_FORMAT_VERSION
 from tadu.text_problem import text_problem
+from tadu.with_backlog_lock import with_backlog_lock
 
 if TYPE_CHECKING:
     import argparse
@@ -24,7 +25,8 @@ if TYPE_CHECKING:
 def mark_command(args: argparse.Namespace, today: date) -> int:
     """Refuse a blank or multi-line value and a block without its blocker, then mark.
 
-    A task backlog takes the mark as task changes; TODO.md as lines.
+    A task backlog takes the mark as task changes, under its lock, taken here; TODO.md takes it as
+    lines, which locks itself.
     """
     fields = mark_field_values(args)
     format_ = backlog_format(args.path)
@@ -45,5 +47,5 @@ def mark_command(args: argparse.Namespace, today: date) -> int:
         print(f"tadu mark: {problem}", file=sys.stderr)
         return 2
     if format_ == TASK_FORMAT_VERSION:
-        return run_task_mark(args, fields, today)
+        return with_backlog_lock(args.path, lambda: run_task_mark(args, fields, today))
     return markdown_mark(args, fields, today)

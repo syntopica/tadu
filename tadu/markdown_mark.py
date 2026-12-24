@@ -33,12 +33,15 @@ def markdown_mark(
     if problem is not None:
         print(f"tadu mark: {problem}", file=sys.stderr)
         return 2
-    match = item_match("mark", args, today)
-    if match is None:
-        return 2
     root = Path(args.path)
     marker = MARK_STATES[args.state] if args.state else None
-    plan = lambda: plan_mark(root, match, MarkRequest(marker, args.note, fields))  # noqa: E731
+
+    def plan() -> tuple[str, str, int] | None:
+        # under the lock: the line an id gives holds only until another command writes
+        match = item_match("mark", args, today)
+        request = MarkRequest(marker, args.note, fields)
+        return None if match is None else plan_mark(root, match, request)
+
     done = [*([args.state] if args.state else []), *(f"{name} {value}" for name, value in fields)]
     verbs = (f"would set {'; '.join(done)}", f"set {'; '.join(done)}")
     return run_todo_change(root, plan, verbs, write=args.write)

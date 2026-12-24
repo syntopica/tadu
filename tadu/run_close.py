@@ -13,17 +13,25 @@ from tadu.run_doctor import run_doctor
 from tadu.write_closed_backlog import write_closed_backlog
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from tadu.closing import Closing
 
 
-def run_close(path: str, match: str | int, closing: Closing, *, write: bool) -> int:
-    """Move the one open item matching `match` to the log; print the diff, apply with write."""
+def run_close(
+    path: str, match: Callable[[], str | int | None], closing: Closing, *, write: bool
+) -> int:
+    """Move the one open item matching `match()` to the log; print the diff, apply with write.
+
+    `match` is asked under the lock: a line it gives holds only until another command writes.
+    """
     root = Path(path)
     if not root.is_dir():
         print(f"{root}: not a directory", file=sys.stderr)
         return 2
     with backlog_lock(root):
-        plan = prepare_close(root, match, closing)
+        chosen = match()
+        plan = None if chosen is None else prepare_close(root, chosen, closing)
         if plan is None:
             return 2
         for target, before, after in (plan.log, plan.todo):

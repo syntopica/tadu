@@ -67,6 +67,11 @@
 
 ### Fixed
 
+- In a `TODO.md` backlog, `close --id`, `mark --id` and `claim` find the item once they hold the
+  lock. Two agents closing at the same moment could close, mark or claim another item than the one
+  named.
+- `tadu mark` takes the lock of a task backlog, as every other change does. Marks made at the same
+  moment could lose one another's change without a message.
 - `tadu prime` and the Codex prompt briefing give a task backlog without tasks its own workflow,
   not the commands of a `TODO.md` one.
 - `tadu similar` finds titles written in any script with spaces between words, and with or without
