@@ -38,7 +38,12 @@ def tip(tmp_path_factory: pytest.TempPathFactory) -> RemoteTip:
     (folder / "bytes.json").write_bytes(b"\xff")
     (folder / "linked.json").symlink_to("b.json")
     files = {"b.json": source_link_text(link("b.json")), "a.json": source_link_text(link("a.json"))}
-    files |= {"broken.json": "{", "deep.json": "[" * 100_000, "notes.md": "x", "old/c.json": "{}"}
+    files |= {
+        "broken.json": "{",
+        "deep.json": "[" * 201 + "]" * 201,
+        "notes.md": "x",
+        "old/c.json": "{}",
+    }
     files["z\x01.json"] = "{}"  # shown without the control character
     named = {f"team/source-links/{name}": text for name, text in files.items()}
     sha = commit(root, named | {"flat/source-links": "x"}, "Links")
