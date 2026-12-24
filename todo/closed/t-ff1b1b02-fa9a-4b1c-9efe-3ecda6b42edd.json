@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ff1b1b02-fa9a-4b1c-9efe-3ecda6b42edd",
   "title": "Warn when add, claim or set writes a task doctor will warn about",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "the command prints the warning it causes, covered by a test"
+  ],
+  "closed": "2026-12-24",
+  "result": "Warn when add, claim or set writes a task doctor will warn about",
+  "evidence": [
+    "Commit 0f31fa9 on origin/main: add, claim, set, mark, close, reopen and adopt print each doctor finding the change causes on stderr, also in a dry run, with the exit status unchanged. Tests test_new_task_findings.py and test_print_new_task_findings.py; full gate green with 4043 passed, 37 skipped."
   ]
 }
