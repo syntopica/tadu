@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-d257a44a-a706-4d2c-ad6b-142da332ec5c",
   "title": "Make id, slug, actor and URI patterns reject a trailing newline",
-  "state": "pending",
+  "state": "in_progress",
   "category": "format",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-08",
   "created_by": "agent:claude",
+  "started": "2026-12-24",
+  "assignees": [
+    "agent:lane"
+  ],
   "notes": [
     "Python $ matches before a final newline: check_task_slug(\"bug\\\\n\"), check_task_actor(\"ana\\\\n\") and check_task_id(<id>\\\\n) all pass; both JSON schemas reject them. Smallest next step: use fullmatch or \\\\Z in task_id_pattern, label_pattern, actor_pattern, uri_pattern, and bump ITEM_CACHE_VERSION so cached findings refresh.",
     "Evidence and reproduction: docs/audits/spec-conformance-2026-12-08.md, finding A-02."
