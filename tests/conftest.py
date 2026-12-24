@@ -14,7 +14,7 @@ from browser import chromium
 from fact_history_repo import HistoryRepo, fact_history_repo
 from fake_github import FakeGithub, fake_github
 from fake_github_web import fake_github_web
-from git_repo import git_repo
+from git_repo import QUIET, git_repo
 from hypothesis import settings
 from live_board import LiveBoard
 from team_board import serve_team_board
@@ -200,8 +200,8 @@ settings.load_profile("default")
 @pytest.fixture(autouse=True)
 def isolated_git(monkeypatch: pytest.MonkeyPatch) -> None:
     """Git run by tadu in a test never reads the user's or the system's configuration."""
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", os.devnull)
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for name, value in QUIET.items():
+        monkeypatch.setenv(name, value)
 
 
 @pytest.fixture(scope="module")

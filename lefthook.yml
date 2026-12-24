@@ -1,5 +1,6 @@
 # Affected tests run only for code changes; docs and backlog commits skip them.
-# The full gate runs once before a push, and CI keeps it too.
+# The full gate runs once before a push, and CI keeps it too. No check reads the design
+# documents or this backlog, so a push of only those skips it; the other docs are tested.
 pre-commit:
   piped: true
   commands:
@@ -27,4 +28,5 @@ pre-push:
     1-secrets:
       run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
     2-gate:
+      exclude: "{docs/{audits,specs,superpowers}/**,todo/**,TODO_HISTORY_INDEX.jsonl}"
       run: uv run --python 3.13 --all-extras codeality-py gate

@@ -5,8 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.apply_config import apply_config
-from tadu.build_parser import build_parser
-from tadu.config_slots import config_slots
+from tadu.command_line_parser import command_line_parser
 
 if TYPE_CHECKING:
     import argparse
@@ -22,8 +21,7 @@ def parse_command_line(
     config file. argparse exits on a bad command line, and on an option still required
     once the files are read; ConfigError or WorkspaceError for a file that cannot be used.
     """
-    parser, commands = build_parser(description)
-    slots = config_slots(commands)
+    parser, commands, slots = command_line_parser(description)
     args = parser.parse_args(argv)
     command = slots.get(args.command, {})
     apply_config(args, command, environ)

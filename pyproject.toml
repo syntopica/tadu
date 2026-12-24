@@ -40,7 +40,8 @@ tadu = ["rule_block_v6.md", "rule_block_v6_tasks.md", "board/*.html", "board/*.j
 
 [tool.pytest.ini_options]
 # -n auto: the tests run in parallel on every core (pytest-xdist); -n 0 runs them in one process.
-addopts = "-ra --strict-markers --strict-config -n auto -m 'not crash and not node and not live'"
+# worksteal: an idle worker takes tests from a busy one; the slow git tests sit in a few files.
+addopts = "-ra --strict-markers --strict-config -n auto --dist worksteal -m 'not crash and not node and not live'"
 xfail_strict = true
 filterwarnings = ["error"]
 testpaths = ["tests"]

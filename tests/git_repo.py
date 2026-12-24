@@ -7,7 +7,10 @@ import pytest
 from write_files import write_files
 
 # Tests commit with fixed names and dates, and never read the user's git configuration.
-QUIET = {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
+QUIET = {
+    "GIT_CONFIG_GLOBAL": str(Path(__file__).with_name("quiet_git.cfg")),
+    "GIT_CONFIG_NOSYSTEM": "1",
+}
 
 
 def git(root: Path, *args: str, author: str = "Ana", day: int = 1) -> str:

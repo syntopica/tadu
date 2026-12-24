@@ -117,6 +117,7 @@ def test_a_deleted_branch_is_not_restored(tmp_path: Path) -> None:
 def test_a_hook_that_refuses_is_not_retried(tmp_path: Path) -> None:
     bare, clone = remote_workspace(tmp_path, "ops/")
     hook = clone / ".git" / "hooks" / "pre-push"
+    hook.parent.mkdir()
     hook.write_text('#!/bin/sh\necho ran >> "$(git rev-parse --git-dir)/ran"\nexit 1\n')
     hook.chmod(0o755)
     before = head(bare)
