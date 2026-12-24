@@ -216,3 +216,13 @@ def test_task_backlog_gets_the_format_2_block(tmp_path: Path) -> None:
     (tmp_path / "AGENTS.md").write_text("# A\n")
     run_sync(str(tmp_path), None, write=True, adopt_legacy=False)
     assert (tmp_path / "AGENTS.md").read_text() == "# A\n\n" + task_rule_block_text()
+
+
+def test_a_file_that_ends_inside_a_code_fence_is_refused(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    original = "# Rules\n\n```bash\nmake test\n"
+    (tmp_path / "AGENTS.md").write_text(original)
+    assert run_sync(str(tmp_path), None, write=True, adopt_legacy=False) == 2
+    assert "ends inside an open code fence; close it first" in capsys.readouterr().err
+    assert (tmp_path / "AGENTS.md").read_text() == original

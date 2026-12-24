@@ -106,3 +106,10 @@ def test_undecodable_index_raises_unreadable_file(tmp_path: Path) -> None:
     (tmp_path / "TODO_HISTORY_INDEX.jsonl").write_bytes(b"\xff")
     with pytest.raises(UnreadableFileError):
         check_history_index(tmp_path)
+
+
+def test_a_separator_inside_a_text_ends_no_record(tmp_path: Path) -> None:
+    record = {"source": "codex", "conversation_id": "a\u2028b\x85", "review_status": "complete"}
+    line = json.dumps(record | {"review_version": 1}, ensure_ascii=False)
+    (tmp_path / "TODO_HISTORY_INDEX.jsonl").write_text(f"{line}\r\n", encoding="utf-8", newline="")
+    assert check_history_index(tmp_path) == ()

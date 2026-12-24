@@ -6,7 +6,7 @@ import difflib
 import sys
 from pathlib import Path
 
-from tadu.block_separator import block_separator
+from tadu.appended_rule_block import appended_rule_block
 from tadu.convert_newlines import convert_newlines
 from tadu.dominant_newline import dominant_newline
 from tadu.is_task_backlog import is_task_backlog
@@ -42,11 +42,14 @@ def run_sync(  # noqa: PLR0913
     block = convert_newlines(text, newline)
     after = replace_rule_block(before, block, adopt_legacy=adopt_legacy)
     if after is None:
-        start = before or convert_newlines(opening, newline)
-        after = start + block_separator(start, newline) + block
-    if same_ignoring_wrapping(after, before):
+        after = appended_rule_block(before or convert_newlines(opening, newline), block, newline)
+    if after is None:
+        print(f"{candidate}: ends inside an open code fence; close it first", file=sys.stderr)
+    elif same_ignoring_wrapping(after, before):
         print(f"{candidate}: up to date")
-        return 0
+        after = before
+    if after is None or after == before:
+        return 2 if after is None else 0
     print(
         "".join(
             difflib.unified_diff(

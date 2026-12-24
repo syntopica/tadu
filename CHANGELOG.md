@@ -67,6 +67,9 @@
 
 ### Fixed
 
+- `tadu sync` refuses an instruction file that ends inside an open code fence, exit 2. It wrote the
+  rule block into the code, where tadu does not see it, and `doctor` then reported it as malformed.
+- `doctor` no longer reports a history index record that holds a line separator such as U+2028.
 - `tadu migrate` dropped the heading of a section whose items name another category; each such task
   now keeps it in its notes.
 - `doctor`, `check set`, `finding set` and `finding review` no longer stop with a traceback on a

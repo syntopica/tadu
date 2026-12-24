@@ -147,7 +147,8 @@ tadu sync . --write   # apply it
   any other gets the block for both formats. Both carry the v6 marker.
 - The block sits between `<!-- tadu:rule v6 -->` and `<!-- /tadu:rule -->` marker lines; only the
   text between them changes. Markers count only as a whole line outside a fenced code block, so
-  quoting them in prose or in an example is safe.
+  quoting them in prose or in an example is safe. A file that ends inside an open code fence is
+  refused, exit `2`, as the block would become part of the code.
 - With no instruction file present, `sync` (and `init`) creates `AGENTS.md`. Otherwise it prefers `AGENTS.override.md`, `AGENTS.md`, then `CLAUDE.md`, matching Codex's precedence. A pre-existing block in `CLAUDE.md` does not hide a later `AGENTS.md`. Sync separate files explicitly with `--file`; no existing content in the other file is removed. Claude Code can instead import `AGENTS.md` from `CLAUDE.md` or use its built-in AGENTS.md support.
 - `--agent` writes the file an agent reads besides, or instead of, `AGENTS.md`: `gemini` is
   `GEMINI.md`, `copilot` is `.github/copilot-instructions.md` and `cursor` is

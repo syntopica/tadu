@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-c886d860-fe95-4107-8644-c1f81a51c4a7",
   "title": "Refuse tadu sync when the instruction file ends inside an open code fence",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "low",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "sync exits 2 naming the open fence and writes nothing, as add does."
+  ],
+  "closed": "2026-12-24",
+  "result": "Refuse tadu sync when the instruction file ends inside an open code fence",
+  "evidence": [
+    "tadu/appended_rule_block.py; tests/test_run_sync.py::test_a_file_that_ends_inside_a_code_fence_is_refused"
   ]
 }

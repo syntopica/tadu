@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from io import StringIO
 from typing import TYPE_CHECKING
 
 from tadu.check_index_record_fields import check_index_record_fields
@@ -22,7 +23,8 @@ def check_history_index(root: Path) -> tuple[Finding, ...]:
     seen: set[tuple[str, str]] = set()
     previous: tuple[str, str] | None = None
     unsorted_reported = False
-    for number, line in enumerate(read_text_exact(path).splitlines(), start=1):
+    # StringIO ends a line at a line feed only: JSON text may hold the other separators as they are
+    for number, line in enumerate(StringIO(read_text_exact(path)), start=1):
         try:
             record = parse_json(line)
         except ValueError:
