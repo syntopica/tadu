@@ -26,3 +26,11 @@ def test_a_broken_link_is_reported_and_stops_nothing(
 
 def test_a_folder_that_is_missing(tmp_path: Path) -> None:
     assert scan_task_folder(tmp_path / "gone") == {}
+
+
+def test_a_file_moved_meanwhile_is_left_out(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "gone.json").touch()
+    monkeypatch.setattr("tadu.scan_task_folder.entry_status", lambda _: None)
+    assert scan_task_folder(tmp_path) == {}
