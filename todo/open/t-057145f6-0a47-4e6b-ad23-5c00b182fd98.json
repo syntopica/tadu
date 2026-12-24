@@ -1,0 +1,14 @@
+{
+  "tadu": 2,
+  "id": "t-057145f6-0a47-4e6b-ad23-5c00b182fd98",
+  "title": "Find why two git-backed link tests failed once in the push gate",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-24",
+  "notes": [
+    "2026-12-24: in one pre-push gate with a load average near 40, tests/test_settle_races.py::test_what_the_provider_does_between_get_and_the_answer and tests/test_run_release.py::test_a_stale_clone_finds_no_active_link failed (2 failed, 3844 passed). The gate output does not keep the traceback. The five related files then passed 3 times in a row on the same commit (34 tests each). Next step: repeat them under load and keep the traceback."
+  ]
+}
