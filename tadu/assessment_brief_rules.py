@@ -15,6 +15,12 @@ What you are judging
 - A finding: does the conclusion follow from what it rests on, as firmly as `strength` says?
 - A check: would doing what `how` says give this result, and does `status` describe it?
 
+Records on the same subject or topic are named after the evidence, without what they say. When one
+may contradict this record, read it (`tadu fact show ID`, `tadu finding show ID` or
+`tadu check show ID`) or ask for it, and name in `reason` the one that does. Two records that cannot
+both be right are a reason to doubt, even when you cannot tell which one is wrong. Reading
+another record does not count for `did`.
+
 How to fill in the form
 - `model`: `<maker>/<model>` in lowercase. The exact id if you know it, else the product name you
   are shown. Never guess a version; leave it empty if you do not know.

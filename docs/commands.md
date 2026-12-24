@@ -659,17 +659,18 @@ tadu mark --id t-8c41d2e7 --kind decision --priority high --write
   picks the one open item whose first line (a task's title) contains it instead. No match or
   more than one exits `2` and lists the candidates.
 - `--state` is `blocked` (`[!]`), `pending` (`[ ]`; `open` is its older name and still works) or
-  `in_progress` (`[~]`); it is optional when a field is given. `--note` adds a paragraph at the end of the item, and blocking needs one, since
-  a blocked item names its blocker.
+  `in_progress` (`[~]`); it is optional when a field is given. `--note` adds a paragraph at the end
+  of the item, and blocking needs one, since a blocked item names its blocker.
 - `--kind`, `--priority`, `--assignees`, `--due`, `--check-on`, `--not-before`, `--labels`,
   `--queue` and `--estimate` set fields, checked as `add` checks them. An existing field line is
   replaced in place; a missing one is added as the item's last paragraph. A field cannot be
   cleared this way.
 - It prints the diff, writes only with `--write`, and has the same checks, lock and refusals as
   `add`.
-- On a task backlog the mark becomes [`set`](#set) changes of the open task: `blocked` takes the note as its `blocker` and leaving blocked drops it, another note
-  is added to the notes, and `--not-before` sets `defer_until`. `--kind` and `--check-on` set the
-  `kind` and `check_on` keys; use `set` for the task's other keys, such as its type.
+- On a task backlog the mark becomes [`set`](#set) changes of the open task: `blocked` takes the
+  note as its `blocker` and leaving blocked drops it, another note is added to the notes, and
+  `--not-before` sets `defer_until`. `--kind` and `--check-on` set the `kind` and `check_on` keys;
+  use `set` for the task's other keys, such as its type.
 
 ## close
 
@@ -793,10 +794,11 @@ tadu set t-8c41d2e7 due=2026-11-20 "labels+=webhooks" --write
 
 `key=value` sets a key, `key+=v` and `key-=v` add to and remove from a list, `key=` removes the
 key. A relation can lose the id of a task that no longer exists (`J012`), but never gain one. A change
-that leaves the task as it was says so and does not write the file. Moving to `in_progress` sets `started` once. `set` never changes `tadu`, `id`, `started` or
-`closed`, and neither closes a task nor reopens one: that is `close`, so a closed task always has its
-proof, and [`reopen`](#reopen). The other keys of a closed or archived task can be corrected with it,
-`result` and `evidence` included, as long as the task stays a valid closed one.
+that leaves the task as it was says so and does not write the file. Moving to `in_progress` sets
+`started` once. `set` never changes `tadu`, `id`, `started` or `closed`, and neither closes a task
+nor reopens one: that is `close`, so a closed task always has its proof, and [`reopen`](#reopen).
+The other keys of a closed or archived task can be corrected with it, `result` and `evidence`
+included, as long as the task stays a valid closed one.
 `--root DIR` names the repository (default `.`), or `--workspace` and `--repository`. In
 `TODO.md` use [`mark`](#mark), which sets the fields an item has.
 
@@ -1161,8 +1163,11 @@ be unique prefixes.
 
 - `assessment brief ID` prints one self-contained text: what the verdicts and the percentage mean,
   the record, the full content of each fact and check it rests on, the evidence numbered `E1`, `E2`
-  and so on (a file, a folder, missing on this machine or different from the recorded hash), and a
-  JSON form. It never mentions an opinion. When the record or something under it is not committed, a
+  and so on (a file, a folder, missing on this machine or different from the recorded hash), the
+  other records of the collection on the same subject or topic, and a JSON form. Those are named by
+  id, topic, subject and, for a fact, title, without what they say, so the model can ask for one
+  that may contradict the record: the same subject first, at most 30, without closed or replaced
+  ones. It never mentions an opinion. When the record or something under it is not committed, a
   note on stderr says so. For a web chat, paste it, attach the files it lists and ask for the form
   back.
 - `assessment add --answer FILE --by WHO [--model M] [--new-maker] [--outdated]` records the filled

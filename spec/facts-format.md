@@ -474,7 +474,7 @@ record, the proposed record and the collection, under the collection's lock. Fac
 | `finding set`, `check set` | changes keys; ids added to a finding are stamped, the others keep their stamp |
 | `finding review` | shows what changed under a finding; writing it puts each superseded fact's current successor in its place, stamps everything and records who reviewed it. Refused when a fact was retracted, refuted or dropped, or its chain forks. |
 | `finding list`, `check list` | the records of the collections in scope, as for `fact list` |
-| `assessment brief` | prints the self-contained text a model needs to judge a record: the rules, the record, all it rests on, the numbered evidence and a form; never an opinion |
+| `assessment brief` | prints the self-contained text a model needs to judge a record: the rules, the record, all it rests on, the numbered evidence, the names of the other records on the same subject or topic, and a form; never an opinion |
 | `assessment add` | records the filled form; refused when the record changed since the brief, unless `--outdated` |
 | `assessment settle` | closes or reopens an objection, or sets an assessment aside |
 | `assessment list`, `assessment show` | what needs another look, worst first; every opinion of one record |

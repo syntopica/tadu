@@ -106,7 +106,8 @@ answers it.
 
 1. **Brief.** `tadu assessment brief n-b137feb6 > brief.txt` prints all a model needs to judge the
    record, and a form at the end. Give it to the model in a new conversation, with the files it
-   lists. It mentions no earlier opinion: do not add one.
+   lists. It names the other records on the same subject or topic: give the model one when it asks.
+   It mentions no earlier opinion: do not add one.
 2. **Add.** Save the filled form and record it. `--new-maker` is only for the first model of a
    maker:
 

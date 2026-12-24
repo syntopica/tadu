@@ -56,7 +56,8 @@
   an edit; only a person settles one about a verified fact. An assessment never verifies a fact.
   `doctor` adds A001, and the fingerprint has test vectors in `spec/assessment-seen-vectors.json`.
   Collections without assessments read and print as before. `--group` can be repeated, and `show`
-  takes an assessment's id as well as the record's.
+  takes an assessment's id as well as the record's. A brief also names the other records on the same
+  subject or topic, so a judge can ask for one that may contradict what it reads.
 - [docs/records.md](docs/records.md): which record to use when, one example with a task, a fact, a
   check, a finding and an assessment, and the life of an assessment.
 
