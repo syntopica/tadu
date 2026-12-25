@@ -235,8 +235,9 @@ there, and `doctor` reports it (`C008`); a new one goes to `.tadu/`. `tadu migra
 - it moves nothing and exits `2` when the same task differs between the two folders, when the two
   history indexes differ, or when a `tadu.json` left in `todo/` says something the one in `.tadu/`
   does not: merge those by hand. The same goes when `.tadu/` holds something else, when either folder
-  is a symbolic link, when git has unmerged tasks, and when git ignores one of the two folders and
-  not the other, so that tasks neither leave the repository nor enter it unseen.
+  is a symbolic link or has one inside, when git has unmerged tasks, and when git ignores a file in
+  one of the two folders and not in the other, so that nothing leaves the repository or enters it
+  unseen.
 
 An older tadu does not see a backlog in `.tadu/`: its reading commands show no tasks, and `add`
 refuses. Upgrade tadu on every machine first, and change the paths `todo/` that hooks, CI jobs and

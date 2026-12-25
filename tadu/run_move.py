@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tadu.apply_backlog_move import apply_backlog_move
 from tadu.counted import counted
+from tadu.ignored_move_refusal import ignored_move_refusal
 from tadu.new_folder_refusal import new_folder_refusal
 from tadu.todo_layout import LEGACY_TODO_DIR
 
@@ -18,7 +19,9 @@ if TYPE_CHECKING:
 
 def run_move(root: Path, plan: BacklogMove, *, write: bool) -> int:
     """Print the plan; with `write`, apply it. Exit 2, moving nothing, when something refuses."""
-    refusal = new_folder_refusal(root, f"{LEGACY_TODO_DIR}/open/t-new.json")
+    refusal = new_folder_refusal(root, f"{LEGACY_TODO_DIR}/open/t-new.json") or (
+        ignored_move_refusal(root, plan)
+    )
     problems = (refusal, *plan.conflicts) if refusal else plan.conflicts
     for problem in problems:
         print(f"tadu migrate: {root}: {problem}", file=sys.stderr)

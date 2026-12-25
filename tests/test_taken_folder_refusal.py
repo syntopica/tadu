@@ -29,7 +29,14 @@ def test_a_linked_folder(tmp_path: Path) -> None:
     root = tmp_path / "linked"
     root.mkdir()
     (root / "todo").symlink_to(real / "todo")
-    assert "symbolic link" in (taken_folder_refusal(root) or "")
+    assert (taken_folder_refusal(root) or "").startswith("todo is a symbolic link")
+
+
+def test_a_link_inside_the_backlog(tmp_path: Path) -> None:
+    root = legacy_backlog(tmp_path / "shop", [])
+    (tmp_path / "elsewhere").mkdir()
+    (root / "todo" / "archive").symlink_to(tmp_path / "elsewhere")
+    assert (taken_folder_refusal(root) or "").startswith("todo/archive is a symbolic link")
 
 
 def test_migrate_keeps_the_markdown_backlog(
