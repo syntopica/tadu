@@ -29,7 +29,7 @@ class SourceWorkspace:
         git(clone, "push", "-q", "origin", "main")
 
     def open_tasks(self, repository: str) -> list[dict[str, object]]:
-        folder = self.repositories[repository] / "todo" / "open"
+        folder = self.repositories[repository] / ".tadu" / "open"
         return [json.loads(path.read_text()) for path in sorted(folder.glob("*.json"))]
 
     def links(self) -> tuple[SourceLink, ...]:

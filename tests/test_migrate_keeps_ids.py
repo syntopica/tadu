@@ -16,7 +16,7 @@ def task_files(root: Path) -> dict[str, dict[str, object]]:
     """Every migrated task by the stem of its file."""
     return {
         path.stem: json.loads(path.read_text())
-        for path in sorted((root / "todo").rglob("t-*.json"))
+        for path in sorted((root / ".tadu").rglob("t-*.json"))
     }
 
 
@@ -78,4 +78,4 @@ def test_an_item_a_stopped_close_left_open_is_closed_first(
     assert "TODO.md:5: an item is also closed in TODO_LOG.md (doctor's T005)" in (
         capsys.readouterr().err
     )
-    assert not (tmp_path / "todo").exists()
+    assert not (tmp_path / ".tadu").exists()

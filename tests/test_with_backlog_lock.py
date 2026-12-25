@@ -40,7 +40,7 @@ def test_a_command_waits_for_the_lock_another_process_holds(tmp_path: Path) -> N
         waited = time.monotonic() - started
     assert waited > 0.5
     assert (
-        json.loads(next((root / "todo" / "open").glob("*.json")).read_text())["priority"] == "high"
+        json.loads(next((root / ".tadu" / "open").glob("*.json")).read_text())["priority"] == "high"
     )
 
 

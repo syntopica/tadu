@@ -42,7 +42,7 @@ ADMIN_OPERATIONS = (
     ),
     Operation(
         "archive",
-        "move old closed tasks to todo/archive/ as todo/tadu.json's policy says (format 2)",
+        "move old closed tasks to .tadu/archive/ as .tadu/tadu.json's policy says (format 2)",
         (),
         access="admin",
     ),

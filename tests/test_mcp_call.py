@@ -94,7 +94,7 @@ def test_mark_and_claim_a_task(tmp_path: Path) -> None:
     scope = host((str(root),))
     blocked = mcp_call("mark", {"id": ident, "state": "blocked", "note": "Vendor."}, scope)
     assert blocked["isError"] is False
-    assert "wrote todo/open" in text(blocked)
+    assert "wrote .tadu/open" in text(blocked)
     preview = mcp_call("claim", {"id": ident, "who": "ana", "preview": True}, scope)
     assert (preview["isError"], "it is blocked" in text(preview)) == (True, True)
     opened = mcp_call("mark", {"id": ident, "state": "open"}, scope)

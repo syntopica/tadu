@@ -5,15 +5,15 @@ from __future__ import annotations
 import re
 
 BACKLOG_NAME_PATTERN = re.compile(
-    r"TODO(?:_LOG)?\.md|TODO_HISTORY_INDEX\.jsonl|todo/(?:[^\s;&|<>\"']*/)?[^\s;&|<>\"']*\.json"
+    r"TODO(?:_LOG)?\.md|TODO_HISTORY_INDEX\.jsonl|(?:\.tadu|todo)/(?:[^\s;&|<>\"']*/)?[^\s;&|<>\"']*\.json"
 )
 SHELL_WRITE_PATTERN = re.compile(
     r"open\(|write_text|sed\s+-i|\btee\b|\bmv\b|\bcp\b|\bpatch\b|\bperl\s+-[a-z]*i"
     r"|>\s*(?:\"[^\"]*|'[^']*|[^\s;&|<>\"']*)"
-    r"(?:TODO(?:_LOG)?\.md|TODO_HISTORY_INDEX\.jsonl|todo/[^\s;&|<>\"']*\.json)"
+    r"(?:TODO(?:_LOG)?\.md|TODO_HISTORY_INDEX\.jsonl|(?:\.tadu|todo)/[^\s;&|<>\"']*\.json)"
 )
 BACKLOG_PATH_PATTERN = re.compile(
-    r"((?:[^;&|<>\"'=(]*/)?)(?:TODO(?:_LOG)?\.md|TODO_HISTORY_INDEX\.jsonl|todo/[^\s;&|<>\"']*\.json)"
+    r"((?:[^;&|<>\"'=(]*/)?)(?:TODO(?:_LOG)?\.md|TODO_HISTORY_INDEX\.jsonl|(?:\.tadu|todo)/[^\s;&|<>\"']*\.json)"
 )
 TADU_WRITE_PATTERN = re.compile(
     r"\btadu\s+(?:close|add|mark|set|claim|reopen|archive|fmt|migrate)\b(?=.*--write)", re.DOTALL

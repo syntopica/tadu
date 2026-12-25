@@ -11,7 +11,7 @@ if TYPE_CHECKING:
 
 
 def nearest_backlog_root(start: Path) -> Path | None:
-    """The first of `start` and its ancestors that contains a TODO.md or a todo/tadu.json, or None."""
+    """The first of `start` and its ancestors that contains a TODO.md or a .tadu/tadu.json, or None."""
     for directory in (start, *start.parents):
         if (directory / "TODO.md").is_file() or is_task_backlog(directory):
             return directory

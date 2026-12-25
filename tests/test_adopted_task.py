@@ -18,7 +18,7 @@ TODAY = date(2025, 3, 4)
 
 
 def todo(tmp_path: Path, links: object) -> Path:
-    return task_backlog(tmp_path, [sample_task(1, links=links)]) / "todo"
+    return task_backlog(tmp_path, [sample_task(1, links=links)]) / ".tadu"
 
 
 def test_the_marks_of_the_link_and_the_task(tmp_path: Path) -> None:

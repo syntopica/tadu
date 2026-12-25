@@ -13,7 +13,7 @@ TODAY = local_today().isoformat()
 
 def read(root: Path, folder: str, number: int) -> dict[str, object]:
     data: dict[str, object] = json.loads(
-        (root / "todo" / folder / f"{sample_id(number)}.json").read_text()
+        (root / ".tadu" / folder / f"{sample_id(number)}.json").read_text()
     )
     return data
 
@@ -42,7 +42,7 @@ def test_close_as_done_reports_waiting_tasks_and_changes_none(
         == 0
     )
     lines = capsys.readouterr().out.splitlines()
-    assert lines[-5].startswith("tadu close: closed t-00000001 as done -> todo/closed/")
+    assert lines[-5].startswith("tadu close: closed t-00000001 as done -> .tadu/closed/")
     assert lines[-4].endswith(
         ": nothing blocks it now; if it can start, run tadu set t-00000002 state=pending --write"
     )
@@ -58,7 +58,7 @@ def test_close_as_done_reports_waiting_tasks_and_changes_none(
         "Ship the exporter",
     )
     assert closed["evidence"] == ["pytest passes"]
-    assert not (root / "todo" / "open" / f"{sample_id(1)}.json").exists()
+    assert not (root / ".tadu" / "open" / f"{sample_id(1)}.json").exists()
     assert {n: read(root, "open", n) for n in (2, 3, 5, 6)} == before
 
 

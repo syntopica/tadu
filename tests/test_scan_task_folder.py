@@ -13,7 +13,7 @@ def test_a_broken_link_is_reported_and_stops_nothing(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], target: str
 ) -> None:
     repo = task_backlog(tmp_path, [sample_task(1)])
-    folder = repo / "todo/open"
+    folder = repo / ".tadu/open"
     (folder / "broken.json").symlink_to(target)
     (folder / "2026").mkdir()
     (folder / "2026/notes.txt").touch()

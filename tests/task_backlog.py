@@ -8,8 +8,8 @@ from tadu.task_location import task_location
 def task_backlog(
     root: Path, tasks: list[dict[str, object]], config: dict[str, object] | None = None
 ) -> Path:
-    """Write todo/tadu.json and each task where its state puts it; return the repository root."""
-    todo = root / "todo"
+    """Write .tadu/tadu.json and each task where its state puts it; return the repository root."""
+    todo = root / ".tadu"
     todo.mkdir(parents=True, exist_ok=True)
     settings = config if config is not None else {"tadu": 2, "categories": {"core": "Core"}}
     (todo / "tadu.json").write_text(json.dumps(settings))

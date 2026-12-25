@@ -12,21 +12,24 @@ from tadu.parse_json import parse_json
 from tadu.run_git import run_git
 from tadu.task_id_pattern import TASK_ID_PATTERN
 from tadu.todo_config_problems import todo_config_problems
-from tadu.todo_layout import TASK_SUFFIX, TODO_CONFIG, TODO_DIR
+from tadu.todo_layout import TASK_SUFFIX, TODO_CONFIG, TODO_DIRS
 
 if TYPE_CHECKING:
     from tadu.remote_tip import RemoteTip
 
 
 def remote_task_files(tip: RemoteTip, backlog: str) -> dict[str, tuple[str, ...]]:
-    """Every task file under the backlog's todo/, by id, as `<todo folder>//<path inside it>`.
+    """Every task file under the backlog's todo folder, by id, as `<todo folder>//<path inside it>`.
 
     The `//`, which no git path has, keeps the todo folder known. HistoryError when the commit
-    has no valid format 2 todo/tadu.json there.
+    has no valid format 2 tadu.json there.
     """
-    todo = posixpath.normpath(posixpath.join(tip.place, backlog, TODO_DIR))
+    folder = posixpath.normpath(posixpath.join(tip.place, backlog))
+    # the remote may be at the other side of a move from todo/ to .tadu/
+    places = [posixpath.normpath(posixpath.join(folder, name)) for name in TODO_DIRS]
     with GitObjectReader(tip.root, fetched=True) as reader:
-        found = reader.read(f"{tip.commit}:{todo}/{TODO_CONFIG}")
+        read = [(todo, reader.read(f"{tip.commit}:{todo}/{TODO_CONFIG}")) for todo in places]
+    todo, found = next((pair for pair in read if pair[1]), read[0])
     try:
         config: object = parse_json(found[1].decode()) if found else None
     except ValueError:

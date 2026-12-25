@@ -38,7 +38,7 @@ sqlite3 "file:...state.vscdb?mode=ro" \
 
 ## Index identity
 
-- `conversation_id` for `TODO_HISTORY_INDEX.jsonl` is the `composerId` (stable,
+- `conversation_id` for the history index is the `composerId` (stable,
   provider-native).
 - The change fingerprint is a hash over the conversation's bubble keys plus the
   `composerData` blob; bubble count alone misses edits.

@@ -19,9 +19,9 @@ def test_a_change_that_changes_nothing_leaves_the_file_alone(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    path = root / "todo" / "open" / f"{sample_id(1)}.json"
+    path = root / ".tadu" / "open" / f"{sample_id(1)}.json"
     path.write_text(f" {path.read_text()}")
     before = path.read_text()
     assert main(["set", sample_id(1), "priority=normal", "--root", str(root), "--write"]) == 0
-    assert capsys.readouterr().out == f"tadu set: todo/open/{path.name}: nothing to change\n"
+    assert capsys.readouterr().out == f"tadu set: .tadu/open/{path.name}: nothing to change\n"
     assert path.read_text() == before

@@ -4,7 +4,14 @@
 
 ### Compatibility
 
-- The rule block is v6. Repositories synced with an older one get an `R004`
+- The task backlog is in `.tadu/` instead of `todo/`, and its history index is
+  `.tadu/history-index.jsonl`. A backlog in `todo/` still works, with a `C008` warning until
+  `tadu migrate --write` moves it. tadu 0.2.0 and older see no tasks in `.tadu/`: upgrade tadu on
+  every machine, and change the paths `todo/` in hooks, CI jobs and formatter excludes, before
+  moving a backlog. See
+  [Moving a backlog out of `todo/`](docs/commands.md#moving-a-backlog-out-of-todo).
+- Tasks in both folders stop every other command until `tadu migrate --write` brings them together.
+- The rule block is v7. Repositories synced with an older one get an `R004`
   warning until `tadu sync . --write` updates them.
 - `[providers]` in the default config file breaks tadu 0.2.0 and older for the commands that read
   config files (`list`, `show`, `next`, `ready`, `inbox`, `urgent`, `prime`, `similar`, `feed`,

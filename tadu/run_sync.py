@@ -26,7 +26,7 @@ def run_sync(  # noqa: PLR0913
     """Print the diff for the rule block; apply it only with write, to the text that was read.
 
     A new file starts with the opening text its agent needs, such as Cursor's front matter.
-    `task_backlog` asks for the format 2 block before todo/tadu.json exists (tadu init).
+    `task_backlog` asks for the format 2 block before .tadu/tadu.json exists (tadu init).
     """
     root = Path(path)
     if not root.is_dir():

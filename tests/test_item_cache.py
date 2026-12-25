@@ -38,7 +38,7 @@ def titles(root: Path, cutoff: date = date.min) -> list[str]:
 
 def test_record_round_trip(tmp_path: Path) -> None:
     root = shop(tmp_path)
-    file = read_task_file(next((root / "todo" / "open").iterdir()))
+    file = read_task_file(next((root / ".tadu" / "open").iterdir()))
     item = task_item(file, root)
     assert record_item(json.loads(json.dumps(item_record(item)))) == item
 
@@ -66,9 +66,9 @@ def test_unchanged_files_come_from_the_cache(
 def test_edits_and_deletions_are_seen(tmp_path: Path) -> None:
     root = shop(tmp_path)
     titles(root)
-    path = next((root / "todo" / "open").iterdir())
+    path = next((root / ".tadu" / "open").iterdir())
     path.write_text(path.read_text().replace('"Task 1"', '"Task one, renamed"'))
-    (root / "todo" / "closed" / f"{sample_task(2)['id']}.json").unlink()
+    (root / ".tadu" / "closed" / f"{sample_task(2)['id']}.json").unlink()
     assert titles(root) == ["Task one, renamed", "Task 3"]
 
 
@@ -127,8 +127,8 @@ def test_a_broken_record_of_a_file_now_unreadable_is_dropped(
 
 def test_unreadable_files_are_skipped_and_other_files_ignored(tmp_path: Path) -> None:
     root = shop(tmp_path)
-    (root / "todo" / "open" / "t-bad.json").write_text("{")
-    (root / "todo" / "open" / "notes.txt").write_text("x")
+    (root / ".tadu" / "open" / "t-bad.json").write_text("{")
+    (root / ".tadu" / "open" / "notes.txt").write_text("x")
     assert titles(root) == ["Task 1", "Task 2", "Task 3"]
 
 

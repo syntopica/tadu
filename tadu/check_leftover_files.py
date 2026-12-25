@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.finding import Finding
 from tadu.leftover_patterns import MIGRATION_STAGING, ROOT_TEMPORARY, TASK_TEMPORARY
-from tadu.todo_layout import TODO_DIR
+from tadu.todo_folder import todo_folder
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -16,7 +16,7 @@ def check_leftover_files(root: Path) -> tuple[Finding, ...]:
     """I001 for each temporary file, and for the migration folder, a stopped write left.
 
     tadu replaces a file by renaming a complete temporary copy over it, and `tadu migrate`
-    builds `todo/` in a staging folder; a command killed before the rename leaves them
+    builds `.tadu/` in a staging folder; a command killed before the rename leaves them
     behind. Nothing reads them, but `git add -A` would commit them.
     """
     found = [
@@ -26,8 +26,8 @@ def check_leftover_files(root: Path) -> tuple[Finding, ...]:
         if ROOT_TEMPORARY.fullmatch(path.name)
     ] + [
         path
-        for path in sorted((root / TODO_DIR).rglob(".*.tmp"))
-        # path-name: matches the temporary names tadu gives the files it writes under todo/
+        for path in sorted(todo_folder(root).rglob(".*.tmp"))
+        # path-name: matches the temporary names tadu gives the files it writes in the todo folder
         if TASK_TEMPORARY.fullmatch(path.name)
     ]
     message = (

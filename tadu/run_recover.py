@@ -10,7 +10,7 @@ from tadu.is_task_backlog import is_task_backlog
 from tadu.record_recovery import record_recovery
 from tadu.recovery_source import recovery_source
 from tadu.start_recovery import start_recovery
-from tadu.todo_layout import TODO_DIR
+from tadu.todo_folder import todo_folder
 
 
 def run_recover(path: str, revision: str | None, *, write: bool) -> int:
@@ -32,7 +32,7 @@ def run_recover(path: str, revision: str | None, *, write: bool) -> int:
         print(f"tadu migrate: {root}: {source}", file=sys.stderr)
         return 2
     commit, texts = source
-    todo = root / TODO_DIR
+    todo = todo_folder(root)
     held = start_recovery(todo, commit, write=write)
     if held is not None:
         print(f"tadu migrate: {held[1]}", file=sys.stderr if held[0] else sys.stdout)

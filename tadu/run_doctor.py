@@ -12,6 +12,7 @@ from tadu.local_today import local_today
 from tadu.newer_format_error import NewerFormatError
 from tadu.root_findings import root_findings
 from tadu.roots_fact_findings import roots_fact_findings
+from tadu.two_backlogs_error import TwoBacklogsError
 
 if TYPE_CHECKING:
     from datetime import date
@@ -30,7 +31,7 @@ def run_doctor(
     for raw in paths:
         try:
             findings += root_findings(Path(raw))
-        except NewerFormatError as error:
+        except (NewerFormatError, TwoBacklogsError) as error:
             if len(paths) == 1:
                 raise
             findings.append(Finding("C007", "error", raw, 0, str(error)))

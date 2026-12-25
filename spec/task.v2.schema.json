@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/syntopica/tadu/blob/main/spec/task.v2.schema.json",
   "title": "tadu task, format version 2",
-  "description": "One task per file: todo/open/<id>.json, todo/closed/<id>.json, or (when archiving is enabled) todo/archive/YYYY/<id>.json or todo/archive/YYYY/MM/<id>.json. Vocabulary checks (categories, types) and cross-file checks (unique ids, blocked_by targets, cycles) are done by the checker against todo/tadu.json.",
+  "description": "One task per file: .tadu/open/<id>.json, .tadu/closed/<id>.json, or (when archiving is enabled) .tadu/archive/YYYY/<id>.json or .tadu/archive/YYYY/MM/<id>.json. Vocabulary checks (categories, types) and cross-file checks (unique ids, blocked_by targets, cycles) are done by the checker against .tadu/tadu.json.",
   "type": "object",
   "required": [
     "tadu",
@@ -41,11 +41,11 @@
       ]
     },
     "category": {
-      "description": "Required. Area of the product; a key of categories in todo/tadu.json, or general (always allowed: tadu's existing fallback category, used by migration when unknown; doctor lists open general tasks for triage).",
+      "description": "Required. Area of the product; a key of categories in .tadu/tadu.json, or general (always allowed: tadu's existing fallback category, used by migration when unknown; doctor lists open general tasks for triage).",
       "$ref": "#/$defs/slug"
     },
     "type": {
-      "description": "Required. Kind of work; one of types in todo/tadu.json (default list: bug feature chore test docs refactor perf security), or untriaged (always allowed: not decided yet; doctor lists open untriaged tasks).",
+      "description": "Required. Kind of work; one of types in .tadu/tadu.json (default list: bug feature chore test docs refactor perf security), or untriaged (always allowed: not decided yet; doctor lists open untriaged tasks).",
       "$ref": "#/$defs/slug"
     },
     "priority": {
@@ -77,7 +77,7 @@
       "minItems": 1
     },
     "milestone": {
-      "description": "Release or milestone this task belongs to; a key of milestones in todo/tadu.json (doctor warns otherwise).",
+      "description": "Release or milestone this task belongs to; a key of milestones in .tadu/tadu.json (doctor warns otherwise).",
       "$ref": "#/$defs/slug"
     },
     "created": {

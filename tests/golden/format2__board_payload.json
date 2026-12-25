@@ -27,7 +27,7 @@
       "milestone": null,
       "not_before": null,
       "organizations": [],
-      "path": "todo/open/t-00000000-0000-4000-8000-000000000201.json",
+      "path": ".tadu/open/t-00000000-0000-4000-8000-000000000201.json",
       "priority": "high",
       "problems": [],
       "project": null,
@@ -62,7 +62,7 @@
       "milestone": null,
       "not_before": null,
       "organizations": [],
-      "path": "todo/open/t-00000000-0000-4000-8000-000000000208.json",
+      "path": ".tadu/open/t-00000000-0000-4000-8000-000000000208.json",
       "priority": "normal",
       "problems": [],
       "project": null,
@@ -97,7 +97,7 @@
       "milestone": null,
       "not_before": null,
       "organizations": [],
-      "path": "todo/open/t-00000000-0000-4000-8000-000000000203.json",
+      "path": ".tadu/open/t-00000000-0000-4000-8000-000000000203.json",
       "priority": "normal",
       "problems": [],
       "project": null,
@@ -132,7 +132,7 @@
       "milestone": null,
       "not_before": null,
       "organizations": [],
-      "path": "todo/open/t-00000000-0000-4000-8000-000000000202.json",
+      "path": ".tadu/open/t-00000000-0000-4000-8000-000000000202.json",
       "priority": "normal",
       "problems": [],
       "project": null,
@@ -172,7 +172,7 @@
       "milestone": null,
       "not_before": null,
       "organizations": [],
-      "path": "todo/open/t-00000000-0000-4000-8000-000000000207.json",
+      "path": ".tadu/open/t-00000000-0000-4000-8000-000000000207.json",
       "priority": "normal",
       "problems": [
         {
@@ -296,7 +296,7 @@
           "type": "array"
         },
         "milestone": {
-          "description": "format 2: milestone slug declared in todo/tadu.json",
+          "description": "format 2: milestone slug declared in .tadu/tadu.json",
           "type": "string"
         },
         "no_id": {

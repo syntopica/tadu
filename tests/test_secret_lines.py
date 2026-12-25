@@ -79,7 +79,7 @@ def test_the_projects_own_prose_holds_no_false_alarm() -> None:
         *ROOT.glob("spec/*"),
         *ROOT.glob("docs/*.md"),
     ]
-    texts += sorted(ROOT.glob("todo/*/*.json"))
+    texts += sorted(ROOT.glob(".tadu/*/*.json"))
     assert [
         (path.name, secret_lines(path.read_text()))
         for path in texts

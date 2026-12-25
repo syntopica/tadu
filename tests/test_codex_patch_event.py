@@ -8,12 +8,12 @@ def test_finds_backlog_paths_after_unrelated_files(tmp_path: Path) -> None:
         "cwd": str(tmp_path),
         "tool_name": "apply_patch",
         "tool_input": {
-            "input": "*** Update File: app.py\n+x\n*** Update File: todo/open/task.json\n+x"
+            "input": "*** Update File: app.py\n+x\n*** Update File: .tadu/open/task.json\n+x"
         },
     }
     event = codex_patch_event(payload)
     assert event["tool_name"] == "Write"
-    assert event["tool_input"] == {"file_path": str(tmp_path / "todo/open/task.json")}
+    assert event["tool_input"] == {"file_path": str(tmp_path / ".tadu/open/task.json")}
 
 
 def test_raw_patch_input_and_unrelated_or_malformed_patches(tmp_path: Path) -> None:

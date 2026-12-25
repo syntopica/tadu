@@ -8,7 +8,8 @@ from typing import TYPE_CHECKING
 from tadu.cached_folder_items import cached_folder_items
 from tadu.task_item_order import task_item_order
 from tadu.task_states import OPEN_TASK_STATES
-from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR, TODO_DIR
+from tadu.todo_folder import todo_folder
+from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR
 from tadu.unreadable_file_error import UnreadableFileError
 
 if TYPE_CHECKING:
@@ -26,7 +27,7 @@ def read_task_items(root: Path, backlog: str, cutoff: date) -> tuple[BacklogItem
     folder that cannot be listed is an UnreadableFileError. Unchanged files come
     from the item cache (see cached_folder_items).
     """
-    todo = root / backlog / TODO_DIR
+    todo = todo_folder(root / backlog)
     archive = todo / ARCHIVE_DIR
     try:
         # path-name: year folders inside one archive, unique within it

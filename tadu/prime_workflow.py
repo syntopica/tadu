@@ -24,7 +24,7 @@ def prime_workflow(*, tasks: bool) -> tuple[str, ...]:
                 'Once they decide: `tadu close --id ID --decided "<answer>" --write`. A task closed '
                 'by mistake: `tadu reopen ID --reason "<why>" --write`.'
             ),
-            "Never edit the files under todo/ by hand; run `tadu doctor .` before committing.",
+            "Never edit the files under .tadu/ by hand; run `tadu doctor .` before committing.",
         )
     return (
         'Before adding work: `tadu similar "<title>"`, then `tadu add` into TODO.md.',

@@ -37,7 +37,9 @@ def run_hook(root: Path, tmp_path: Path, doctor_exit: int = 0) -> subprocess.Com
 def repo(tmp_path: Path) -> Path:
     """A repository with one commit holding code and a backlog."""
     root = git_repo(tmp_path / "repo")
-    commit(root, {"app.py": "x = 1\n", "todo/open/t-1.json": "{}\n", "TODO.md": "# TODO\n"}, "base")
+    commit(
+        root, {"app.py": "x = 1\n", ".tadu/open/t-1.json": "{}\n", "TODO.md": "# TODO\n"}, "base"
+    )
     return root
 
 
@@ -55,11 +57,11 @@ FULL = "full\n"
 @pytest.mark.parametrize(
     ("files", "expected"),
     [
-        ({"todo/open/t-2.json": "{}\n"}, DOCTOR),
-        ({"todo/open/t-1.json": ""}, DOCTOR),
+        ({".tadu/open/t-2.json": "{}\n"}, DOCTOR),
+        ({".tadu/open/t-1.json": ""}, DOCTOR),
         ({"TODO.md": "# TODO\n\n- one\n"}, DOCTOR),
         ({"TODO_LOG.md": "# Log\n", "TODO_HISTORY_INDEX.jsonl": "{}\n"}, DOCTOR),
-        ({"todo/open/t-2.json": "{}\n", "app.py": "x = 2\n"}, FULL),
+        ({".tadu/open/t-2.json": "{}\n", "app.py": "x = 2\n"}, FULL),
         ({"app.py": "x = 2\n"}, FULL),
         ({"my notes.txt": "a\n"}, FULL),
         ({"todo.md": "lower case is not the backlog\n"}, FULL),
@@ -88,13 +90,13 @@ def test_only_a_backlog_only_commit_runs_doctor_instead_of_the_rest(
 def test_a_rename_out_of_the_backlog_counts_as_a_change_outside_it(
     repo: Path, tmp_path: Path
 ) -> None:
-    git(repo, "mv", "todo/open/t-1.json", "notes.json")
+    git(repo, "mv", ".tadu/open/t-1.json", "notes.json")
     done = run_hook(repo, tmp_path)
     assert done.stdout == FULL
 
 
 def test_a_failing_doctor_fails_the_hook(repo: Path, tmp_path: Path) -> None:
-    stage(repo, {"todo/open/t-2.json": "{}\n"})
+    stage(repo, {".tadu/open/t-2.json": "{}\n"})
     assert run_hook(repo, tmp_path, doctor_exit=1).returncode == 1
 
 

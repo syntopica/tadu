@@ -1,4 +1,4 @@
-"""Keep the format 1 headers in todo/tadu.json."""
+"""Keep the format 1 headers in .tadu/tadu.json."""
 
 from __future__ import annotations
 

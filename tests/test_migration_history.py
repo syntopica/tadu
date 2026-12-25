@@ -22,7 +22,7 @@ def migrated(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> tuple[Path, 
     assert main(["migrate", str(root), "--write"]) == 0
     git(root, "add", "-A")
     git(root, "commit", "-qm", "Migrate", day=20)
-    (task,) = (root / "todo/closed").iterdir()
+    (task,) = (root / ".tadu/closed").iterdir()
     capsys.readouterr()
     return root, json.loads(task.read_text())["id"]
 
@@ -39,7 +39,7 @@ def test_the_task_goes_on_with_its_markdown_history(
             {
                 "field": "file",
                 "before": "docs/todo-log/2026.md",
-                "after": f"todo/closed/{key}.json",
+                "after": f".tadu/closed/{key}.json",
             },
         ),
         ("Archive", {"field": "file", "before": "TODO_LOG.md", "after": "docs/todo-log/2026.md"}),
@@ -73,7 +73,7 @@ def test_a_task_added_later_starts_at_its_creation(
     )
     git(root, "add", "-A")
     git(root, "commit", "-qm", "Add new", day=21)
-    (new,) = (root / "todo/open").iterdir()
+    (new,) = (root / ".tadu/open").iterdir()
     capsys.readouterr()
     assert main(["show", new.stem, str(root), "--history", "--json"]) == 0
     assert [e["subject"] for e in json.loads(capsys.readouterr().out)["history"]] == ["Add new"]

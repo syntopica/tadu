@@ -14,7 +14,7 @@ RECOVERED_KEY = "x-format-1-recovered"
 
 
 def recovered_commits(todo: Path) -> tuple[str, ...]:
-    """The commit ids `tadu migrate --recover` finished from, as todo/tadu.json records them."""
+    """The commit ids `tadu migrate --recover` finished from, as .tadu/tadu.json records them."""
     try:
         kept = read_todo_config(todo).get(RECOVERED_KEY)
     except TaskFileError:

@@ -1,6 +1,6 @@
 """No backlog, however broken, makes a read command crash: it reports, it never raises.
 
-hypothesis builds TODO.md/TODO_LOG.md files and todo/ task folders from real and broken
+hypothesis builds TODO.md/TODO_LOG.md files and .tadu/ task folders from real and broken
 pieces; a traceback from any command is a failure. `--hypothesis-profile=thorough` searches
 longer (runs of 1,500 and 700 examples found nothing).
 """
@@ -69,7 +69,7 @@ READS = (
     ["urgent"],
     ["feed"],
 )
-TASKS = [json.loads(p.read_text()) for p in sorted((ROOT / "todo").glob("*/*.json"))]
+TASKS = [json.loads(p.read_text()) for p in sorted((ROOT / ".tadu").glob("*/*.json"))]
 VALUES: st.SearchStrategy[object] = st.sampled_from(
     [
         None,
@@ -128,9 +128,9 @@ def test_any_task_backlog(  # type: ignore[misc]  # hypothesis's given is typed 
     tasks: list[tuple[dict[str, object], list[tuple[str, object]], bool]],
 ) -> None:
     with tempfile.TemporaryDirectory() as directory:
-        todo = Path(directory, "todo")
+        todo = Path(directory, ".tadu")
         (todo / "open").mkdir(parents=True)
-        (todo / "tadu.json").write_text((ROOT / "todo" / "tadu.json").read_text())
+        (todo / "tadu.json").write_text((ROOT / ".tadu" / "tadu.json").read_text())
         for number, (base, changes, broken) in enumerate(tasks):
             task = copy.deepcopy(base) | dict(changes)
             text = json.dumps(task)

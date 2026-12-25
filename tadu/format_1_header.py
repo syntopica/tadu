@@ -9,7 +9,7 @@ def format_1_header(texts: dict[str, str]) -> dict[str, list[str]]:
     """File name -> its lines before the first `##` heading or item, for each file that has any.
 
     The title, the quoted summary (a history coverage note, say) and the log marker describe
-    the backlog, not one task, so the migration keeps them verbatim in todo/tadu.json. The files are those of texts: the two
+    the backlog, not one task, so the migration keeps them verbatim in .tadu/tadu.json. The files are those of texts: the two
     Markdown files and the archived years of the log.
     """
     header: dict[str, list[str]] = {}

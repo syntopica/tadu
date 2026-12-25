@@ -35,9 +35,9 @@ def test_preview_text_leaves_out_the_command_line_hints() -> None:
     const { showsEmptyColumns } = await load("shows-empty-columns.js");
     out({
       text: [
-        previewText("tadu mark: would write todo/open/t-1.json: state (dry run: add --write)"),
+        previewText("tadu mark: would write .tadu/open/t-1.json: state (dry run: add --write)"),
         previewText("TODO.md:3: would set blocked; run again with --write"),
-        previewText("tadu close: would close t-1 as done -> todo/closed/t-1.json\\n(dry run: add --write)\\n"),
+        previewText("tadu close: would close t-1 as done -> .tadu/closed/t-1.json\\n(dry run: add --write)\\n"),
       ],
       empty: [
         showsEmptyColumns({ showEmpty: false, payload: { writable: [] } }),
@@ -48,9 +48,9 @@ def test_preview_text_leaves_out_the_command_line_hints() -> None:
     """)
     assert shown == {
         "text": [
-            "tadu mark: would write todo/open/t-1.json: state",
+            "tadu mark: would write .tadu/open/t-1.json: state",
             "TODO.md:3: would set blocked",
-            "tadu close: would close t-1 as done -> todo/closed/t-1.json\n",
+            "tadu close: would close t-1 as done -> .tadu/closed/t-1.json\n",
         ],
         "empty": [False, True, True],
     }

@@ -8,7 +8,7 @@ from tadu.shared_params import ITEM_ID, ITEM_MATCH
 
 CLOSE_OPERATION = Operation(
     "close",
-    "close one open item: into TODO_LOG.md, or (format 2) into todo/closed/",
+    "close one open item: into TODO_LOG.md, or (format 2) into .tadu/closed/",
     (
         ITEM_ID,
         ITEM_MATCH,
@@ -47,7 +47,7 @@ CLOSE_OPERATION = Operation(
         Param("date", "day", "the closing day (default: today)"),
     ),
     access="write",
-    describe="Close one finished open item: into TODO_LOG.md, or a task into todo/closed/. "
+    describe="Close one finished open item: into TODO_LOG.md, or a task into .tadu/closed/. "
     "Give `evidence` (a test, command result, commit or PR) for verified work, `decided` "
     "for a decision somebody made (its answer), `resolution` for dropped work, `duplicate_of` "
     "for a task another one repeats, or `superseded_by` for a task another one replaces.",

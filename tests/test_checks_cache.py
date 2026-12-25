@@ -21,8 +21,8 @@ def trusting(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def backlog(tmp_path: Path) -> Path:
     root = task_backlog(tmp_path, [sample_task(1), sample_task(2, "done", closed="2026-11-10")])
-    (root / "todo" / "open" / "t-bad.json").write_text("{")
-    (root / "todo" / "open" / f"{sample_task(3)['id']}.json").write_text(
+    (root / ".tadu" / "open" / "t-bad.json").write_text("{")
+    (root / ".tadu" / "open" / f"{sample_task(3)['id']}.json").write_text(
         json.dumps(sample_task(3, notes=["key: AKIA" + "Q7XJ" * 4]))
     )
     return root

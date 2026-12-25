@@ -17,6 +17,7 @@ from tadu.markdown_commit_pairs import markdown_commit_pairs
 from tadu.markdown_commit_versions import markdown_commit_versions
 from tadu.migration_commit import migration_commit
 from tadu.task_commit_pairs import task_commit_pairs
+from tadu.todo_layout import TODO_DIRS
 
 if TYPE_CHECKING:
     from datetime import date
@@ -24,7 +25,7 @@ if TYPE_CHECKING:
     from tadu.change_entry import ChangeEntry
     from tadu.change_repository import ChangeRepository
 
-BACKLOG_PATHS = ("TODO.md", "TODO_LOG.md", "docs/todo-log", "todo")
+BACKLOG_PATHS = ("TODO.md", "TODO_LOG.md", "docs/todo-log", *TODO_DIRS)
 # git stops at the commit date on this machine's clock; the days that count are the authors'.
 SLACK_DAYS = 2
 

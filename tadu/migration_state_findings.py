@@ -6,7 +6,8 @@ from typing import TYPE_CHECKING
 
 from tadu.finding import Finding
 from tadu.pending_recovery import PENDING_KEY
-from tadu.todo_layout import TODO_CONFIG, TODO_DIR
+from tadu.todo_folder import todo_folder
+from tadu.todo_layout import TODO_CONFIG
 from tadu.v1_file_names import V1_FILES
 
 if TYPE_CHECKING:
@@ -22,12 +23,14 @@ def migration_state_findings(root: Path, config: dict[str, object]) -> list[Find
             f"tadu migrate --recover from {pending[:12]} started and has not finished (stopped, "
             "or refused something); run it again to finish it"
         )
-        findings.append(Finding("C005", "warning", str(root / TODO_DIR / TODO_CONFIG), 0, message))
+        findings.append(
+            Finding("C005", "warning", str(todo_folder(root) / TODO_CONFIG), 0, message)
+        )
     for name in V1_FILES:
         if (root / name).is_file():
             message = (
                 f"{name} is ignored next to a task backlog; tadu migrate --write brings what it "
-                "holds into todo/ and removes it"
+                "holds into the task backlog and removes it"
             )
             findings.append(Finding("C004", "warning", str(root / name), 0, message))
     return findings

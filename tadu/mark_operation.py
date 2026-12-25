@@ -55,6 +55,6 @@ MARK_OPERATION = Operation(
     ),
     access="write",
     describe="Set one open item's state: `blocked` with a note naming the blocker (for a "
-    "task under todo/ that waits on another item, `set` its `blocked_by` instead), `pending` once it is unblocked, or `in_progress`. Also sets or "
+    "task under .tadu/ that waits on another item, `set` its `blocked_by` instead), `pending` once it is unblocked, or `in_progress`. Also sets or "
     "changes its fields, such as priority or assignees, without editing the files.",
 )

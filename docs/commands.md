@@ -74,7 +74,7 @@ names (`--due-before` is `due_before`), checked the same way, since both run the
 **Closed items.** Reading commands include the done and cancelled items of the last
 `--done-days` days (default 14): entries of `TODO_LOG.md` and of the log's archived years
 (`docs/todo-log/YYYY.md`) dated on or after that day and not before the log's `tadu:log` marker,
-or tasks of `todo/closed/` and `todo/archive/`. Cancelled items are hidden unless asked for.
+or tasks of `.tadu/closed/` and `.tadu/archive/`. Cancelled items are hidden unless asked for.
 
 **Output.** Lines for people, `--json` for one JSON object per item (the keys are in the
 [format 1 spec](../spec/todo-format-v1.md#tadu-list---json)). Add `--compact` to omit the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
@@ -108,7 +108,7 @@ Start a backlog in a repository that has none.
 ```bash
 tadu init                 # print the plan
 tadu init --write         # format 1: TODO.md, TODO_LOG.md and the rule block
-tadu init --format 2 --write   # a task backlog: todo/tadu.json and the rule block
+tadu init --format 2 --write   # a task backlog: .tadu/tadu.json and the rule block
 ```
 
 | Option | Meaning |
@@ -143,7 +143,7 @@ tadu sync . --write   # apply it
 | `--adopt-legacy` | replace an older, unmarked section headed "Continuous TODO" |
 | `--write` | apply instead of printing the diff |
 
-- A repository with `todo/tadu.json` gets a block that names only the task backlog (format 2);
+- A repository with `.tadu/tadu.json` gets a block that names only the task backlog (format 2);
   any other gets the block for both formats. Both carry the v6 marker.
 - The block sits between `<!-- tadu:rule v6 -->` and `<!-- /tadu:rule -->` marker lines; only the
   text between them changes. Markers count only as a whole line outside a fenced code block, so
@@ -170,15 +170,16 @@ tadu sync . --write   # apply it
 
 ## migrate
 
-Convert a format 1 backlog into a task backlog (format 2).
+Convert a format 1 backlog into a task backlog (format 2), or move a task backlog that is still in
+`todo/` to `.tadu/` (see [Moving a backlog out of `todo/`](#moving-a-backlog-out-of-todo)).
 
 ```bash
 tadu migrate            # print the plan
-tadu migrate --write    # write todo/, then remove the converted files (git keeps them)
+tadu migrate --write    # write .tadu/, then remove the converted files (git keeps them)
 ```
 
 - Converts `TODO.md`, `TODO_LOG.md` and the log's archived years (`docs/todo-log/YYYY.md`), in
-  that order. Archived entries become closed tasks in `todo/closed/`; `tadu archive` moves them
+  that order. Archived entries become closed tasks in `.tadu/closed/`; `tadu archive` moves them
   once `tadu.json` has an archive policy.
 - An item keeps its `ID:` as the task id; an item without one gets an id derived from its file,
   position and title, so converting twice gives the same ids. An id used twice keeps its first
@@ -207,23 +208,46 @@ tadu migrate --write    # write todo/, then remove the converted files (git keep
   `blocked_by`, and an entry without a closing day says in its notes that it is closed on the
   migration day.
 - The header of each file (its title, the quoted summary such as a history coverage note, the log
-  marker) is kept verbatim in `todo/tadu.json` as `x-format-1-header`.
-- The files are written into a staging folder (`.todo.migrating/`) and renamed to `todo/` at once,
-  so an interrupted run leaves no half-written `todo/`. It refuses a repository that has no
-  `TODO.md`, with exit status `2`, and one whose `todo/` folder is not a task backlog
-  (`todo/ already exists; move it away first`). A backlog with an item a stopped close left both open and closed
+  marker) is kept verbatim in `.tadu/tadu.json` as `x-format-1-header`.
+- The files are written into a staging folder (`.todo.migrating/`) and renamed to `.tadu/` at once,
+  so an interrupted run leaves no half-written `.tadu/`. It refuses a repository that has no
+  `TODO.md`, with exit status `2`, and one whose `.tadu/` folder is not a task backlog
+  (`.tadu/ already exists; move it away first`). A backlog with an item a stopped close left both open and closed
   (`T005`) is refused until that close is finished, or the task would be migrated twice.
 
 A file edited while it is converted is kept and `migrate` exits `2`: run it again to bring the edit in.
 
 Run `tadu sync . --write` afterwards to update the agent rules.
 
+### Moving a backlog out of `todo/`
+
+tadu 0.2 and older kept the task backlog in `todo/`. Every command still reads and writes a backlog
+there, and `doctor` reports it (`C008`); a new one goes to `.tadu/`. `tadu migrate --write` moves it:
+
+- the whole folder is renamed, with every file in it, and `TODO_HISTORY_INDEX.jsonl` becomes
+  `.tadu/history-index.jsonl`. Nothing inside the files changes, so the format is still 2;
+- commit the old and the new paths together. Git records the files as renamed, so
+  `show --history` and `changes` go on across the move;
+- a task that comes back to `todo/` later, as when a branch made before the move is merged, moves
+  too when `migrate` runs again; one `.tadu/` already holds, equal, is removed;
+- until then, tasks in both folders stop every command but `migrate`, because no answer from one of them would
+  be complete;
+- it moves nothing and exits `2` when the same task differs between the two folders, when the two
+  history indexes differ, or when a `tadu.json` left in `todo/` says something the one in `.tadu/`
+  does not: merge those by hand. The same goes when `.tadu/` holds something else, when either folder
+  is a symbolic link, when git has unmerged tasks, and when git ignores one of the two folders and
+  not the other, so that tasks neither leave the repository nor enter it unseen.
+
+An older tadu does not see a backlog in `.tadu/`: its reading commands show no tasks, and `add`
+refuses. Upgrade tadu on every machine first, and change the paths `todo/` that hooks, CI jobs and
+formatter excludes name.
+
 ### Completing a migration
 
-A migration only ends once nothing of the Markdown files is missing from `todo/`, and then they are
+A migration only ends once nothing of the Markdown files is missing from `.tadu/`, and then they are
 removed. Run on a task backlog with `TODO.md` or `TODO_LOG.md` still beside it (a migration that
 stopped, by this tadu or an older one; files edited or added since; a file written by hand next to
-`todo/`), `tadu migrate` completes it:
+`.tadu/`), `tadu migrate` completes it:
 
 - each item becomes its task, or merges into the task already made of it: a task's own values are
   never replaced, and what the item holds that the task lacks (a line edited since, a value the
@@ -252,7 +276,7 @@ tadu migrate --recover --write
 | Option | Meaning |
 | ------ | ------- |
 | `--recover` | complete the migration from git, as below |
-| `--from REV` | the commit to read `TODO.md` and `TODO_LOG.md` from; default: the commit before the migration (the one that first added `todo/tadu.json`; failing that, the one before the latest commit that deleted them) |
+| `--from REV` | the commit to read `TODO.md` and `TODO_LOG.md` from; default: the commit before the migration (the one that first added `.tadu/tadu.json`; failing that, the one before the latest commit that deleted them) |
 
 It completes the migration as above, but for what happened since: a task deleted since is not made
 again, and a value changed since stays without a note, as the change was yours. A task takes its
@@ -260,7 +284,7 @@ real ID back in the folder it is in now (`open/`, `closed/` or `archive/`) and e
 the lost id follows; a real ID another task file has is refused and named, and so is an id
 `doctor`'s `J005` or `J007` makes ambiguous.
 
-- A recovery is done once per commit. Before it writes anything else, `todo/tadu.json` marks it
+- A recovery is done once per commit. Before it writes anything else, `.tadu/tadu.json` marks it
   pending (`x-format-1-recovering`), and `doctor` warns about it (`C005`) until a run of it
   finishes; a recovery that stops, at any point, or refuses something is therefore never silent,
   and running it again finishes it. A recovery from another commit waits until the pending one is
@@ -645,7 +669,7 @@ join `Labels:` and `Assignees:`, `--defer-until` is `Not before:`, each `--done-
 `--created-by`, `--related` and `--link` have no place in `TODO.md` and are refused, never dropped.
 
 **On a task backlog (format 2)** `add` first shows similar open and closed tasks, then writes
-`todo/open/<id>.json` with `created` and `created_by` (`--created-by`, or `$TADU_ACTOR`).
+`.tadu/open/<id>.json` with `created` and `created_by` (`--created-by`, or `$TADU_ACTOR`).
 
 ```bash
 tadu add --title "Reject duplicate webhook deliveries" --category billing --type bug --priority high --write
@@ -693,7 +717,7 @@ tadu mark --id t-8c41d2e7 --kind decision --priority high --write
 
 ## close
 
-Close one open item with its proof: into `TODO_LOG.md` (format 1), or into `todo/closed/`
+Close one open item with its proof: into `TODO_LOG.md` (format 1), or into `.tadu/closed/`
 (format 2).
 
 ```bash
@@ -996,8 +1020,8 @@ is reported.
 
 ## archive
 
-Move old closed tasks to `todo/archive/YYYY/`, or `YYYY/MM/` for a busy year, as the archive
-policy in `todo/tadu.json` says (format 2). Without a policy nothing moves. Files move unchanged;
+Move old closed tasks to `.tadu/archive/YYYY/`, or `YYYY/MM/` for a busy year, as the archive
+policy in `.tadu/tadu.json` says (format 2). Without a policy nothing moves. Files move unchanged;
 the archive year and month come from each task's `closed` day. When closed tasks are due to move
 and the command has not run, `doctor` says so (`C006`); `tadu archive --write` moves them.
 A task with files in several folders (`J007`) is left where it is and named on standard error.

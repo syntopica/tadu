@@ -9,6 +9,7 @@ from tadu.fenced_lines import fenced_lines
 from tadu.finding import Finding
 from tadu.has_state_legend import has_state_legend
 from tadu.read_text_exact import read_text_exact
+from tadu.todo_folder import todo_folder
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -18,9 +19,9 @@ def check_todo_file(root: Path) -> tuple[Finding, ...]:
     """Report a missing backlog, a missing legend and closed items left active."""
     path = root / "TODO.md"
     if not path.is_file():
-        # A todo/ without tadu.json is a task backlog whose `tadu init --format 2` stopped.
-        hint = "; todo/ has no tadu.json: run tadu init --format 2 --write again"
-        message = "no TODO.md" + (hint if (root / "todo").is_dir() else "")
+        # A .tadu/ without tadu.json is a task backlog whose `tadu init --format 2` stopped.
+        hint = "; .tadu/ has no tadu.json: run tadu init --format 2 --write again"
+        message = "no TODO.md" + (hint if todo_folder(root).is_dir() else "")
         return (Finding("T001", "error", str(path), 0, message),)
     text = read_text_exact(path)
     if not text.strip():

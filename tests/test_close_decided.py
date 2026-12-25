@@ -19,7 +19,7 @@ def close(root: Path, *options: str) -> int:
 def test_the_answer_is_the_result(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [sample_task(1, kind="decision")])
     assert close(root, "--decided", "Split the large charges.") == 0
-    task = json.loads((root / "todo" / "closed" / f"{ID}.json").read_text())
+    task = json.loads((root / ".tadu" / "closed" / f"{ID}.json").read_text())
     assert (task["state"], task["result"]) == ("done", "Split the large charges.")
     assert task["evidence"] == ["Decided; the answer is the result."]
     assert main(["doctor", str(root)]) == 0

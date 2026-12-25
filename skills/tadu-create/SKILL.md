@@ -2,7 +2,7 @@
 name: tadu-create
 description:
   Builds a tadu backlog from the accessible coding-agent conversation history
-  into TODO.md and TODO_LOG.md (format 1) or one JSON file per task under todo/
+  into TODO.md and TODO_LOG.md (format 1) or one JSON file per task under .tadu/
   (format 2), plus the history index. Trigger when a repository
   has no usable backlog and the work is to audit past conversations, recovering
   every unfinished task, blocker, decision and milestone they contain. Do not
@@ -23,7 +23,7 @@ argument-hint: [repository-or-scope]
 - Prefer current repository evidence over stale conversational claims, and read
   later messages before deciding an earlier task's status.
 - Never copy credentials, tokens, secret values or personal data into the
-  backlog (`TODO.md`, `TODO_LOG.md` or `todo/`), the index, instructions or chat. Report the exposure with a
+  backlog (`TODO.md`, `TODO_LOG.md` or `.tadu/`), the index, instructions or chat. Report the exposure with a
   safe vault reference instead.
 - No commit, push, deploy, production write or destructive operation unless
   separately authorized.
@@ -49,7 +49,7 @@ argument-hint: [repository-or-scope]
   as a check (`tadu check add`) and a conclusion as a finding
   (`tadu finding add`). Never verify a fact: a person does. Without a
   collection, do not create one; say in the report that one would help.
-- Pick the format first. A repository with `todo/tadu.json` is format 2: never
+- Pick the format first. A repository with `.tadu/tadu.json` is format 2: never
   edit its task files by hand, use the commands in step 5. A new backlog is
   created in format 2 (`tadu init --format 2 --write`). An existing format 1
   backlog stays as it is unless the user asks to migrate it (`tadu migrate`: read the
@@ -61,9 +61,11 @@ argument-hint: [repository-or-scope]
 1. Resolve the repository root, read every applicable instruction file, and
    identify the canonical source of shared instructions. When an instruction
    file is generated or imports another file, edit the owning source, not the
-   generated output. Locate the project-owned backlog (`todo/tadu.json`, or
-   `TODO.md` and `TODO_LOG.md`) and `TODO_HISTORY_INDEX.jsonl`, ignoring vendor
-   and generated ones.
+   generated output. Locate the project-owned backlog (`.tadu/tadu.json`, or
+   `TODO.md` and `TODO_LOG.md`) and its history index
+   (`.tadu/history-index.jsonl`, or `TODO_HISTORY_INDEX.jsonl` in format 1),
+   ignoring vendor and generated ones. A backlog in `todo/` is an older layout:
+   `tadu migrate --write` moves it to `.tadu/`.
 2. Inventory accessible history: the conversation logs and summaries of every
    coding agent the user has run on this repository, including CLI agent
    sessions, tasks, rollouts and memories, and editor chat databases (for
@@ -73,7 +75,7 @@ argument-hint: [repository-or-scope]
    whether discussed work landed. Process large histories in bounded batches
    with deterministic source coverage. Parallel agents get non-overlapping
    source ranges; the coordinator deduplicates and verifies.
-3. Reuse `TODO_HISTORY_INDEX.jsonl` so unchanged conversations are never
+3. Reuse the history index so unchanged conversations are never
    reparsed. Load `references/history-index.md` for how to apply the skip,
    resume and retry rules.
 4. Recover work semantically: requests never completed, work promised but not
@@ -138,7 +140,7 @@ diary.
 Before finishing:
 
 1. Review the accessible history a second time through
-   `TODO_HISTORY_INDEX.jsonl`, looking for skipped ranges, duplicate records,
+   the history index, looking for skipped ranges, duplicate records,
    changed fingerprints, or untracked sources.
 2. Check whether later conversations completed earlier pending work, and
    reconcile material status claims against the current repository when
@@ -149,7 +151,7 @@ Before finishing:
    missing condition.
 5. Confirm no raw output, secret, or excessive historical narration entered
    the backlog, and that every historical completed or dropped item is closed
-   (format 1: in `TODO_LOG.md`; format 2: in `todo/closed/`) while active work
+   (format 1: in `TODO_LOG.md`; format 2: in `.tadu/closed/`) while active work
    remains open.
 6. Confirm the instruction change is concise, non-duplicative, and made in the
    owning source.
@@ -170,6 +172,6 @@ Before finishing:
 - In the summary a person reads, name each task by its title, never by its ID:
   IDs stay in commands and tool calls.
 - Show a focused diff summary for the backlog files (`TODO.md` and
-  `TODO_LOG.md`, or `todo/`), `TODO_HISTORY_INDEX.jsonl` and the instruction
+  `TODO_LOG.md`, or `.tadu/`), the history index and the instruction
   source. Do not dump the backlog
   or the index into chat.

@@ -19,7 +19,7 @@ TASK = {
 
 
 def run(script: str) -> object:
-    card = js_card(path="todo/open/t-1.json", text=json.dumps(TASK, indent=2))
+    card = js_card(path=".tadu/open/t-1.json", text=json.dumps(TASK, indent=2))
     return board_js(FAKE_DOM + f"const CARD = {json.dumps(card)};\n" + script)
 
 
@@ -108,6 +108,6 @@ def test_rows_and_cards_name_a_task_by_its_id() -> None:
     assert shown == [
         "t-55161023",
         "TODO.md:3-5",
-        "storefront \u203a shop · todo/open/t-1.json:1-19",
+        "storefront \u203a shop · .tadu/open/t-1.json:1-19",
         ["storefront", "shop", "t-55161023"],
     ]

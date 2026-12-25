@@ -19,7 +19,7 @@ def reopen(root: Path, *options: str, reason: str = "Closed by mistake.") -> int
 
 
 def opened(root: Path) -> dict[str, object]:
-    task: dict[str, object] = json.loads((root / "todo" / "open" / f"{ID}.json").read_text())
+    task: dict[str, object] = json.loads((root / ".tadu" / "open" / f"{ID}.json").read_text())
     return task
 
 
@@ -29,10 +29,10 @@ def test_a_done_task_moves_back_and_keeps_its_proof_in_the_notes(
     held = {"notes": ["Old note."], "started": "2026-10-30", "assignees": ["ana"]}
     done = sample_task(1, "done", evidence=["CI green", "", "and by hand"], **held)
     root = task_backlog(tmp_path, [done])
-    closed = root / "todo" / "closed" / f"{ID}.json"
+    closed = root / ".tadu" / "closed" / f"{ID}.json"
     assert reopen(root) == 0
     assert capsys.readouterr().out == (
-        f"tadu reopen: would reopen {SHORT} as pending -> todo/open/{ID}.json\n"
+        f"tadu reopen: would reopen {SHORT} as pending -> .tadu/open/{ID}.json\n"
         "(dry run: add --write)\n"
     )
     assert closed.exists()
@@ -60,7 +60,7 @@ def test_a_done_task_moves_back_and_keeps_its_proof_in_the_notes(
 
 def test_an_archived_duplicate_keeps_its_resolution_and_link(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [sample_task(2)])
-    archived = root / "todo" / "archive" / "2026" / f"{ID}.json"
+    archived = root / ".tadu" / "archive" / "2026" / f"{ID}.json"
     archived.parent.mkdir(parents=True)
     archived.write_text(json.dumps(sample_task(1, "cancelled", duplicate_of=sample_id(2))))
     assert reopen(root, "--write") == 0
@@ -83,7 +83,7 @@ def test_tasks_it_waits_on_or_that_wait_on_it_are_reported_and_left_alone(
         sample_task(5),
     ]
     root = task_backlog(tmp_path, [sample_task(1, "done", blocked_by=[sample_id(4)]), *others])
-    before = {p: p.read_text() for p in (root / "todo" / "open").iterdir()}
+    before = {p: p.read_text() for p in (root / ".tadu" / "open").iterdir()}
     assert reopen(root, "--write") == 0
     assert capsys.readouterr().out.splitlines()[1:] == [
         "  t-00000002 'Task 2' waits on this task but is pending: decide whether to block it",
@@ -113,7 +113,7 @@ def test_a_file_that_is_not_json_is_named_instead_of_a_traceback(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], command: str
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    (root / "todo" / "open" / f"{ID}.json").write_text("{bad")
+    (root / ".tadu" / "open" / f"{ID}.json").write_text("{bad")
     given = {
         "claim": ["claim", ID, "--root", str(root), "--as", "bo"],
         "set": ["set", ID, "priority=low", "--root", str(root)],

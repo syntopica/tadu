@@ -16,11 +16,11 @@ if TYPE_CHECKING:
 
 
 def stage_task_backlog(root: Path, tasks: tuple[dict[str, object], ...], config: str) -> Path:
-    """The folder with tadu.json and every task file, flushed to disk; one rename makes it todo/."""
+    """The folder with tadu.json and every task file, flushed to disk; one rename makes it .tadu/."""
     staging = root / MIGRATION_STAGING
     # writes: the staging folder an interrupted run left, which only a migration makes
     shutil.rmtree(staging, ignore_errors=True)
-    # writes: the staging folder, which nothing reads until it is renamed to todo/
+    # writes: the staging folder, which nothing reads until it is renamed to .tadu/
     staging.mkdir()
     # writes: in the staging folder
     (staging / TODO_CONFIG).write_text(config, encoding="utf-8")
@@ -30,5 +30,5 @@ def stage_task_backlog(root: Path, tasks: tuple[dict[str, object], ...], config:
         target.parent.mkdir(exist_ok=True)
         # writes: in the staging folder
         target.write_text(canonical_task_text(task), encoding="utf-8")
-    os.sync()  # one flush for all files, then todo/ appears whole or not at all
+    os.sync()  # one flush for all files, then .tadu/ appears whole or not at all
     return staging

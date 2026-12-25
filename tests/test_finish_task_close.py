@@ -15,7 +15,7 @@ ID = str(sample_task(1)["id"])
 def stopped(tmp_path: Path, recorded: dict[str, object], opened: dict[str, object]) -> Path:
     """A backlog with the task in closed/ and still in open/, as a stopped close leaves it."""
     root = task_backlog(tmp_path, [recorded, sample_task(2)])
-    (root / "todo" / "open" / f"{ID}.json").write_text(json.dumps(opened, indent=2) + "\n")
+    (root / ".tadu" / "open" / f"{ID}.json").write_text(json.dumps(opened, indent=2) + "\n")
     return root
 
 
@@ -24,7 +24,7 @@ def close(root: Path, *args: str) -> int:
 
 
 def closed(root: Path) -> dict[str, object]:
-    task: dict[str, object] = json.loads((root / "todo" / "closed" / f"{ID}.json").read_text())
+    task: dict[str, object] = json.loads((root / ".tadu" / "closed" / f"{ID}.json").read_text())
     return task
 
 
@@ -34,10 +34,10 @@ def test_finishing_keeps_the_record_and_adds_new_evidence(
     root = stopped(tmp_path, sample_task(1, "done"), sample_task(1))
     assert main(["close", str(root), "--id", ID, "--evidence", "CI green"]) == 0
     assert f"would finish the stopped close of {ID[:10]} as done" in capsys.readouterr().out
-    assert (root / "todo" / "open" / f"{ID}.json").exists()
+    assert (root / ".tadu" / "open" / f"{ID}.json").exists()
     assert close(root, "--evidence", "CI green") == 0
     assert f"finished the stopped close of {ID[:10]} as done" in capsys.readouterr().out
-    assert not (root / "todo" / "open" / f"{ID}.json").exists()
+    assert not (root / ".tadu" / "open" / f"{ID}.json").exists()
     task = closed(root)
     assert (task["closed"], task["result"]) == ("2026-11-01", "Done.")
     assert task["evidence"] == ["pytest passes", "CI green"]
@@ -115,10 +115,10 @@ def test_another_state_result_resolution_or_duplicate_is_refused(
     recorded, args, refusal = case
     root = stopped(tmp_path, recorded, sample_task(1))
     assert close(root, *args) == 2
-    where = f"todo/closed/{ID}.json"
+    where = f".tadu/closed/{ID}.json"
     expected = f"already closed in {where} by a close that stopped halfway, {refusal}"
     assert capsys.readouterr().err == f"tadu close: {expected}\n"
-    assert (root / "todo" / "open" / f"{ID}.json").exists()
+    assert (root / ".tadu" / "open" / f"{ID}.json").exists()
     assert closed(root) == recorded
 
 
@@ -140,7 +140,7 @@ def test_a_newer_or_unreadable_closed_copy_is_refused(
     assert "written by a newer tadu format; this tool will not rewrite it" in (
         capsys.readouterr().err
     )
-    (root / "todo" / "closed" / f"{ID}.json").write_text("{")
+    (root / ".tadu" / "closed" / f"{ID}.json").write_text("{")
     assert close(root, "--evidence", "e") == 2
     assert "not JSON" in capsys.readouterr().err
 
@@ -163,5 +163,5 @@ def test_a_closed_copy_changed_meanwhile_stops_the_finish(
     monkeypatch.setattr("tadu.run_task_close.backlog_unchanged", lambda *_: False)
     assert close(root, "--evidence", "CI green") == 2
     capsys.readouterr()
-    assert (root / "todo" / "open" / f"{ID}.json").exists()
+    assert (root / ".tadu" / "open" / f"{ID}.json").exists()
     assert closed(root)["evidence"] == ["pytest passes"]

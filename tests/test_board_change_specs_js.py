@@ -61,7 +61,7 @@ def test_fields_come_from_the_tool_schemas() -> None:
 def test_card_actions_by_state_and_format() -> None:
     cards = [
         js_card("backlog", key="k1", title="Fix it", priority="high", labels=["ux"]),
-        js_card("blocked", key="t-1", path="todo/open/t-1.json", repository="tasks"),
+        js_card("blocked", key="t-1", path=".tadu/open/t-1.json", repository="tasks"),
         js_card("in_progress", key="k3"),
         js_card("done", key="k4"),
     ]

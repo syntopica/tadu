@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tadu.check_index_record_fields import check_index_record_fields
 from tadu.finding import Finding
+from tadu.history_index_path import history_index_path
 from tadu.parse_json import parse_json
 from tadu.read_text_exact import read_text_exact
 
@@ -16,7 +17,7 @@ if TYPE_CHECKING:
 
 def check_history_index(root: Path) -> tuple[Finding, ...]:
     """Report malformed, mistyped, unknown-status, duplicate and out-of-order records."""
-    path = root / "TODO_HISTORY_INDEX.jsonl"
+    path = history_index_path(root)
     if not path.is_file():
         return ()
     findings: list[Finding] = []

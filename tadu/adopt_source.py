@@ -22,6 +22,7 @@ from tadu.similar_task_lines import similar_task_lines
 from tadu.source_scope import source_scope
 from tadu.split_source import split_source
 from tadu.task_command_error import TaskCommandError
+from tadu.todo_folder import todo_folder
 from tadu.write_adopted_task import write_adopted_task
 
 if TYPE_CHECKING:
@@ -40,12 +41,12 @@ def adopt_source(args: argparse.Namespace, today: date) -> int:
     root = adopt_backlog(local.paths[entry.key], entry)
     require_git_identity(tip.root)
     link = active_link(readable_source_links(tip), args.source)
-    task, old, _ = adopted_task(args, today, root / "todo", link)
+    task, old, _ = adopted_task(args, today, todo_folder(root), link)
     # this checkout may be behind: a task closed elsewhere would let settle complete the source
     refuse_closed_on_remote(args, workspace, local, str(task["id"]))
     provider = providers[name]
     item = adoptable_item(provider, source_id)
-    path = save_task(root / "todo", task, old, write=False)
+    path = save_task(todo_folder(root), task, old, write=False)
     if args.task is None:
         for line in similar_task_lines(root, args.title):
             print(line, file=sys.stderr)

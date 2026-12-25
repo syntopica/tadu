@@ -1,4 +1,7 @@
-# Using `TODO_HISTORY_INDEX.jsonl`
+# Using the history index
+
+The index is `.tadu/history-index.jsonl` in format 2 and `TODO_HISTORY_INDEX.jsonl`
+at the repository root in format 1.
 
 The record shape, the four statuses and the rules are in `format.md`, under
 `TODO_HISTORY_INDEX.jsonl`. This file is how an audit applies them.

@@ -26,7 +26,7 @@ def test_no_remote(tmp_path: Path) -> None:
 
 def test_a_format_1_backlog(tmp_path: Path) -> None:
     clone = source_workspace(tmp_path, {}).repositories["shop"]
-    (clone / "todo" / "tadu.json").unlink()
+    (clone / ".tadu" / "tadu.json").unlink()
     (clone / "TODO.md").write_text("# TODO\n")
-    with pytest.raises(TaskCommandError, match=r"no todo/tadu\.json"):
+    with pytest.raises(TaskCommandError, match=r"no .tadu/tadu\.json"):
         adopt_backlog(clone, SHOP)

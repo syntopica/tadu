@@ -20,7 +20,7 @@ def test_task_backlog_options_survive_a_later_migration(
     assert main(["add", str(tmp_path), "--title", "Ship importer", *options, "--write"]) == 0
     assert main(["migrate", str(tmp_path), "--write"]) == 0
     capsys.readouterr()
-    task = json.loads(next((tmp_path / "todo" / "open").glob("*.json")).read_text())
+    task = json.loads(next((tmp_path / ".tadu" / "open").glob("*.json")).read_text())
     assert {key: task.get(key) for key in ("labels", "assignees", "defer_until")} == {
         "labels": ["a", "b", "c"],
         "assignees": ["ana", "bot"],

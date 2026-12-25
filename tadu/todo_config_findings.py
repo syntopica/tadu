@@ -18,7 +18,7 @@ MISSING = "missing; restore it from git, or create it with tadu init --format 2 
 
 
 def todo_config_findings(todo: Path) -> tuple[tuple[Finding, ...], dict[str, object]]:
-    """C001 when todo/tadu.json is missing, C002 per problem, E001 when unreadable; and the config.
+    """C001 when .tadu/tadu.json is missing, C002 per problem, E001 when unreadable; and the config.
 
     The config is empty when it could not be read, so the task checks still run.
     """

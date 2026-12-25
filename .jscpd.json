@@ -18,7 +18,7 @@
     "tests/fixtures/**",
     "tests/golden/**",
     "AGENTS.md",
-    "tadu/rule_block_v6_tasks.md",
+    "tadu/rule_block_v7_tasks.md",
     "skills/*/references/**",
     "docs/superpowers/**",
     "docs/snippets/**",

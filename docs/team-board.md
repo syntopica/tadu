@@ -24,7 +24,7 @@ This guide is for whoever runs the board. It covers:
 
 ## How it works
 
-- **Items come from the server's checkouts, not from GitHub.** The board reads `TODO.md` (or `todo/`) in the checkouts listed in `tadu-workspace.local.toml`, exactly as `tadu board` always does. GitHub is asked only one question: which of the workspace's repositories can this person read?
+- **Items come from the server's checkouts, not from GitHub.** The board reads `TODO.md` (or `.tadu/`) in the checkouts listed in `tadu-workspace.local.toml`, exactly as `tadu board` always does. GitHub is asked only one question: which of the workspace's repositories can this person read?
 - **Each workspace repository is matched to a GitHub repository** by its `remote`, and then by GitHub's numeric repository id, which the board writes down (see [Repository ids](#repository-ids-tadu-workspacegithub-idsjson)).
 - **Access is checked with each person's own GitHub token.** Repositories they cannot read are removed before anything is scanned, so their items, names, projects, organizations and problems never reach that person's browser.
 - **When in doubt, it hides.** A repository that cannot be checked, whose GitHub identity changed, or whose id cannot be recorded is hidden from everyone until the doubt is resolved.

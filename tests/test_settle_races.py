@@ -135,7 +135,7 @@ def test_a_clone_never_pulled_sees_the_new_link_and_the_new_default_branch(
     git(shop, "switch", "-q", "-c", "trunk")
     name = f"{linked.task}.json"
     opened = json.dumps(settle_task(1, state="pending")[0])
-    commit(shop, {f"todo/closed/{name}": "", f"todo/open/{name}": opened}, "Reopen")
+    commit(shop, {f".tadu/closed/{name}": "", f".tadu/open/{name}": opened}, "Reopen")
     git(shop, "push", "-q", "origin", "trunk")
     bare = Path(git(shop, "remote", "get-url", "origin").strip())
     git(bare, "symbolic-ref", "HEAD", "refs/heads/trunk")

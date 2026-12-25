@@ -15,7 +15,7 @@ pytestmark = needs_git
 
 
 def config(root: Path) -> dict[str, object]:
-    found: dict[str, object] = json.loads((root / "todo" / "tadu.json").read_text())
+    found: dict[str, object] = json.loads((root / ".tadu" / "tadu.json").read_text())
     return found
 
 
@@ -33,7 +33,7 @@ def test_a_refused_recovery_stays_pending_and_doctor_says_so(
     assert main(["migrate", str(root), "--recover"]) == 0
     assert PENDING_KEY not in config(root)
     real = REAL_IDS["Decide the retry policy"]
-    taken = root / "todo" / "open" / f"{real}.json"
+    taken = root / ".tadu" / "open" / f"{real}.json"
     taken.write_text(
         json.dumps({**tasks(root)["Decide the retry policy"], "id": real, "title": "Else"})
     )
@@ -69,8 +69,8 @@ def test_another_recovery_waits_until_the_pending_one_is_finished(
 ) -> None:
     root = old_repo(tmp_path)
     other = "0" * 40
-    assert mark_recovery(root / "todo", other) is None
-    assert pending_recovery(root / "todo") == other
+    assert mark_recovery(root / ".tadu", other) is None
+    assert pending_recovery(root / ".tadu") == other
     assert main(["migrate", str(root), "--recover", "--write"]) == 2
     assert capsys.readouterr().err == (
         f"tadu migrate: the recovery from {other[:12]} has not finished; run it first "
@@ -86,11 +86,11 @@ def test_a_tadu_json_that_cannot_take_the_mark(
     assert main(["migrate", str(root), "--recover", "--write"]) == 2
     assert "tadu.json: changed meanwhile; run again" in capsys.readouterr().err
     monkeypatch.undo()
-    (root / "todo" / "tadu.json").write_text("{")
-    assert str(mark_recovery(root / "todo", "0" * 40)).startswith(
-        f"{root / 'todo' / 'tadu.json'}: not valid ("
+    (root / ".tadu" / "tadu.json").write_text("{")
+    assert str(mark_recovery(root / ".tadu", "0" * 40)).startswith(
+        f"{root / '.tadu' / 'tadu.json'}: not valid ("
     )
-    assert pending_recovery(root / "todo") is None
-    (root / "todo" / "tadu.json").write_text("[]")
+    assert pending_recovery(root / ".tadu") is None
+    (root / ".tadu" / "tadu.json").write_text("[]")
     assert main(["migrate", str(root), "--recover", "--write"]) == 2
     assert "tadu.json: not valid" in capsys.readouterr().err

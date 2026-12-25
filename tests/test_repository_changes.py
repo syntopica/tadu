@@ -50,14 +50,14 @@ def test_tasks_and_the_commit_that_migrated_them(tmp_path: Path) -> None:
     task = sample_task(1, id=ID, title="A")
     migrated = {
         "app/TODO.md": "",
-        "app/todo/tadu.json": "{}\n",
-        f"app/todo/open/{ID}.json": canonical_task_text(task),
+        "app/.tadu/tadu.json": "{}\n",
+        f"app/.tadu/open/{ID}.json": canonical_task_text(task),
     }
     commit(root, migrated, "Migrate")
     done = sample_task(1, "done", id=ID, title="A")
     commit(
         root,
-        {f"app/todo/open/{ID}.json": "", f"app/todo/closed/{ID}.json": canonical_task_text(done)},
+        {f"app/.tadu/open/{ID}.json": "", f"app/.tadu/closed/{ID}.json": canonical_task_text(done)},
         "Close",
     )
     assert events(root, date(2026, 11, 1), date(2026, 11, 30), "app") == [

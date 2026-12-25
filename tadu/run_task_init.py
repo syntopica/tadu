@@ -11,16 +11,17 @@ from tadu.is_blocked_target import is_blocked_target
 from tadu.leftover_patterns import REPOSITORY_TEMPORARY
 from tadu.remove_stale_temporaries import remove_stale_temporaries
 from tadu.run_sync import run_sync
-from tadu.todo_layout import TODO_CONFIG, TODO_DIR
+from tadu.todo_folder import todo_folder
+from tadu.todo_layout import TODO_CONFIG
 
 
 def run_task_init(path: str, file: str | None, *, write: bool) -> int:
-    """Add the rule block, then create todo/tadu.json when it is missing.
+    """Add the rule block, then create .tadu/tadu.json when it is missing.
 
     A repository that already has a TODO.md is pointed to tadu migrate instead.
     """
     root = Path(path)
-    target = root / TODO_DIR / TODO_CONFIG
+    target = todo_folder(root) / TODO_CONFIG
     if (root / "TODO.md").is_file():
         print(f"{root / 'TODO.md'}: exists; run tadu migrate to convert it", file=sys.stderr)
         return 2

@@ -48,7 +48,7 @@ def test_fmt_without_a_backlog_or_facts_still_exits_two(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     assert fmt(git_repo(tmp_path), write=False) == 2
-    assert "no todo/tadu.json" in capsys.readouterr().err
+    assert "no .tadu/tadu.json" in capsys.readouterr().err
 
 
 def test_a_fact_changed_while_fmt_worked_exits_two(

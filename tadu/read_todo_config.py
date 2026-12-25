@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def read_todo_config(todo: Path) -> dict[str, object]:
-    """The parsed todo/tadu.json; TaskFileError when it is missing, not JSON or not an object."""
+    """The parsed .tadu/tadu.json; TaskFileError when it is missing, not JSON or not an object."""
     path = todo / TODO_CONFIG
     if not path.is_file():
         raise TaskFileError(path, "missing")

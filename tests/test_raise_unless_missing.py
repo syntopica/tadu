@@ -19,7 +19,7 @@ def test_only_a_missing_folder_is_an_empty_one(tmp_path: Path) -> None:
 
 
 def test_a_folder_that_cannot_be_listed_is_a_problem_beside_the_files_read(tmp_path: Path) -> None:
-    todo = task_backlog(tmp_path, [sample_task(1)]) / "todo"
+    todo = task_backlog(tmp_path, [sample_task(1)]) / ".tadu"
     (todo / "closed").symlink_to(todo / "closed")  # a link to itself: no user can list it
     files, problems = load_task_files(todo)
     assert len(files) == 1

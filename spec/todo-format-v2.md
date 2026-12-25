@@ -1,11 +1,11 @@
 # tadu format v2: one JSON file per task
 
-Format 2 stores each task in its own JSON file under `todo/`. It exists because a single
+Format 2 stores each task in its own JSON file under `.tadu/`. It exists because a single
 growing `TODO.md` makes agents read only part of the backlog, and conflicts when several agents
 work on parallel branches. The measurements behind it are in
 [`bench/format-study/REPORT.md`](../bench/format-study/REPORT.md).
 
-A repository uses format 2 when it has `todo/tadu.json`; otherwise it uses format 1
+A repository uses format 2 when it has `.tadu/tadu.json`; otherwise it uses format 1
 ([`todo-format-v1.md`](todo-format-v1.md)). Every tadu command accepts both. `tadu migrate`
 converts format 1 to format 2. The machine-readable schemas are
 [`task.v2.schema.json`](task.v2.schema.json) and [`config.v2.schema.json`](config.v2.schema.json).
@@ -13,17 +13,23 @@ converts format 1 to format 2. The machine-readable schemas are
 ## Layout
 
 ```
-todo/
+.tadu/
   tadu.json                    format version, categories, types, milestones, policies
   open/<id>.json               pending, in_progress and blocked tasks
   closed/<id>.json             done and cancelled tasks
   archive/YYYY/<id>.json       optional: old closed tasks, moved whole
   archive/YYYY/MM/<id>.json    ...in month folders for a busy year
+  history-index.jsonl          optional: the conversations already reviewed
 ```
 
 - The file name is the task id. The folder follows the state: closing moves a task from `open/`
   to `closed/`, and reopening moves it back.
 - A project has only `open/` and `closed/` unless `tadu.json` sets an archive policy (below).
+- `history-index.jsonl` has the records of format 1's
+  [`TODO_HISTORY_INDEX.jsonl`](todo-format-v1.md#todo_history_indexjsonl).
+- tadu 0.2 and older kept this folder in `todo/`, and the index at the repository root. A reader
+  accepts both places and writes to the one in use; `tadu migrate` moves an old one to `.tadu/`. Tasks
+  in both folders are an error, never read as one backlog.
 - Nothing is ever deleted. A closed task stays the record that the work was done, or why it
   was dropped; the duplicate check and history questions search it.
 
@@ -133,7 +139,7 @@ alone), which UTF-8 cannot hold.
 There is no `updated` field: every parallel edit would conflict on it, and git already records it;
 `tadu show ID --history` reads it there.
 
-## `todo/tadu.json`
+## `.tadu/tadu.json`
 
 ```json
 {
@@ -219,8 +225,8 @@ of a `later` task or an agent's own `direction`, is written, and the command nam
 
 | command | what it does |
 |---|---|
-| `tadu init --format 2` | creates `todo/tadu.json` and the agent rule block |
-| `tadu migrate` | converts `TODO.md`, `TODO_LOG.md` and the log's archived years (`docs/todo-log/YYYY.md`) into task files, then removes them (git keeps their history); run beside a task backlog with them still there, it completes the migration and removes them; `--recover` brings back, from that history, what an older tadu's migrate lost |
+| `tadu init --format 2` | creates `.tadu/tadu.json` and the agent rule block |
+| `tadu migrate` | converts `TODO.md`, `TODO_LOG.md` and the log's archived years (`docs/todo-log/YYYY.md`) into task files, then removes them (git keeps their history); run beside a task backlog with them still there, it completes the migration and removes them; moves a task backlog from `todo/` to `.tadu/`; `--recover` brings back, from that history, what an older tadu's migrate lost |
 | `tadu add --title T --category C --type Y --priority P` | shows similar open and closed tasks first, then writes `open/<id>.json` with `created` and, when `--created-by` or `$TADU_ACTOR` names the actor, `created_by`; `--kind K` and `--check-on D` set `kind` and `check_on`, `--not-before D` sets `defer_until`, and an option the task cannot hold is refused |
 | `tadu set ID key=value ...` | changes fields; `key+=v` and `key-=v` for lists, `key=` to remove; moving to `in_progress` sets `started` once |
 | `tadu mark (--id ID \| --match TEXT) ...` | changes an open task as `set` does, with the options format 1 has; `--state open` is an older name of `pending`, and `--state blocked` takes `--note` as the `blocker` |
@@ -246,19 +252,20 @@ is a git conflict, never a silent double claim.
 
 ## Doctor
 
-`tadu doctor` runs these checks on a repository with `todo/tadu.json`. It also runs the history index
+`tadu doctor` runs these checks on a repository with `.tadu/tadu.json`. It also runs the history index
 checks (H001 to H006) and the rule block checks (R001 to R005), and reports a file it cannot read as
 E001, or as J001 when it is a task file: [docs/doctor.md](../docs/doctor.md) lists them. Format 1's
 TODO and log checks do not apply.
 
 | code | severity | finding |
 |---|---|---|
-| C001 | error | `todo/tadu.json` is missing while `todo/` holds task files |
-| C002 | error | `todo/tadu.json` is not valid |
+| C001 | error | `.tadu/tadu.json` is missing while `.tadu/` holds task files |
+| C002 | error | `.tadu/tadu.json` is not valid |
 | C003 | warning | `archive/` holds tasks but there is no archive policy |
-| C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `todo/` and removes it |
+| C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `.tadu/` and removes it |
 | C005 | warning | a `tadu migrate --recover` started and did not finish (it stopped, or refused something); run it again |
 | C006 | warning | closed tasks are due to move under the archive policy; `tadu archive --write` moves them |
+| C008 | warning | the backlog, or part of it, is still in `todo/`, or its history index at the repository root; `tadu migrate --write` moves it to `.tadu/` |
 | J001 | error | a task file is not JSON (or is nested deeper than 200 levels, gives a key twice or holds half of a surrogate pair), not an object, or has no usable `tadu` version |
 | J002 | warning | a task file from a newer format version: read, never rewritten |
 | J003 | error | a task is invalid (missing key, bad value, state rule) |
@@ -293,7 +300,7 @@ Every file carries its version. A reader upgrades older files through small step
 still opens a version-2 file; format 1 is Markdown and is converted once by `tadu migrate`. A tool
 never rewrites a file with a newer version than it knows: it reads the keys it understands and
 reports J002, so agents on different tadu versions cannot strip each other's fields. A newer
-version in `todo/tadu.json`, also one written as `"3"` or `3.0`, is different: the whole backlog
+version in `.tadu/tadu.json`, also one written as `"3"` or `3.0`, is different: the whole backlog
 moved to a format the tool does not know, so it stops before reading or writing anything and says
 to upgrade. Unknown keys are kept on rewrite. The version only changes for a breaking change; new optional keys do not
 change it.

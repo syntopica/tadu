@@ -42,7 +42,7 @@ def meanwhile_gaps(
     def reopened() -> None:
         task = settle_task(NAMES.index("reopened") + 1, state="pending")[0]
         shop, file = work.repositories["shop"], f"{links['reopened'].task}.json"
-        commit(shop, {f"todo/closed/{file}": "", f"todo/open/{file}": json.dumps(task)}, "Again")
+        commit(shop, {f".tadu/closed/{file}": "", f".tadu/open/{file}": json.dumps(task)}, "Again")
         git(shop, "push", "-q", "origin", "main")
 
     return {

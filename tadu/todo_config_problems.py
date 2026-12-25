@@ -13,7 +13,7 @@ CHECK_TYPES = list_check(lambda item: bool(LABEL_PATTERN.match(item)), "slugs")
 
 
 def todo_config_problems(config: dict[str, object]) -> tuple[str, ...]:
-    """Messages for todo/tadu.json; empty when it is valid. x- keys are left to teams."""
+    """Messages for .tadu/tadu.json; empty when it is valid. x- keys are left to teams."""
     problems = [
         f"unknown key {key}"
         for key in config

@@ -114,7 +114,7 @@ def test_every_add_option_reaches_the_task(tmp_path: Path) -> None:
     work = source_workspace(tmp_path, {"a": ITEM})
     work.push_task("shop", sample_task(1))
     work.push_task("shop", sample_task(2))
-    config = work.repositories["shop"] / "todo" / "tadu.json"
+    config = work.repositories["shop"] / ".tadu" / "tadu.json"
     config.write_text(
         json.dumps({"tadu": 2, "categories": {"sales": "Sales"}, "milestones": {"m1": "One"}})
     )

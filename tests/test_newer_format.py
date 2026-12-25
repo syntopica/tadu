@@ -24,9 +24,9 @@ def test_commands_stop_and_name_the_upgrade(
         assert main(argv) == 2
         err = capsys.readouterr().err
         assert err.startswith("tadu: ")
-        assert "todo/tadu.json: written in tadu format 3, and tadu " in err
+        assert ".tadu/tadu.json: written in tadu format 3, and tadu " in err
         assert err.endswith(" reads format 2 and older: upgrade tadu\n")
-    assert sorted(p.name for p in (root / "todo").iterdir()) == ["tadu.json"]
+    assert sorted(p.name for p in (root / ".tadu").iterdir()) == ["tadu.json"]
 
 
 def test_the_command_line_of_the_process_counts_too(
@@ -42,7 +42,7 @@ def test_the_hook_names_it_but_never_blocks(
 ) -> None:
     root = task_backlog(tmp_path, [], NEWER)
     monkeypatch.chdir(root)
-    payload = '{"tool_name": "Write", "tool_input": {"file_path": "todo/open/t.json"}}'
+    payload = '{"tool_name": "Write", "tool_input": {"file_path": ".tadu/open/t.json"}}'
     monkeypatch.setattr("sys.stdin", io.TextIOWrapper(io.BytesIO(payload.encode())))
     assert main(["hook", "claude"]) == 0
     assert "written in tadu format 3" in capsys.readouterr().err
@@ -67,7 +67,7 @@ def test_other_configs_are_left_to_doctor(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], text: str
 ) -> None:
     root = task_backlog(tmp_path, [])
-    (root / "todo" / "tadu.json").write_text(text)
+    (root / ".tadu" / "tadu.json").write_text(text)
     monkeypatch.chdir(root)
     main(["doctor", "."])
     assert "upgrade tadu" not in capsys.readouterr().err

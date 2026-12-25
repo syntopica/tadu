@@ -11,7 +11,7 @@ from tadu.task_location import task_location
 def format2_repo(tmp: Path) -> Path:
     """A task-file backlog: open, closed and archived tasks, extension keys, one newer file."""
     config = {"tadu": 2, "categories": {"core": "Core", "general": "General", "billing": "Billing"}}
-    todo = tmp / "todo"
+    todo = tmp / ".tadu"
     todo.mkdir(parents=True, exist_ok=True)
     (todo / "tadu.json").write_text(json.dumps(config), encoding="utf-8")
     for item in format2_tasks():

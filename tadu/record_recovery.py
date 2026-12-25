@@ -1,4 +1,4 @@
-"""Record in todo/tadu.json that a recovery from a commit is done."""
+"""Record in .tadu/tadu.json that a recovery from a commit is done."""
 
 from __future__ import annotations
 

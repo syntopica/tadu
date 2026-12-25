@@ -8,9 +8,9 @@ def test_missing_file_is_t001(tmp_path: Path) -> None:
 
 
 def test_t001_beside_a_todo_folder_without_its_config_says_to_rerun_init(tmp_path: Path) -> None:
-    (tmp_path / "todo").mkdir()
+    (tmp_path / ".tadu").mkdir()
     assert [(f.code, f.message) for f in check_todo_file(tmp_path)] == [
-        ("T001", "no TODO.md; todo/ has no tadu.json: run tadu init --format 2 --write again")
+        ("T001", "no TODO.md; .tadu/ has no tadu.json: run tadu init --format 2 --write again")
     ]
 
 

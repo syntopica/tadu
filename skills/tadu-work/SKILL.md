@@ -3,7 +3,7 @@ name: tadu-work
 description:
   Executes a project's existing tadu backlog end to end until every safe item is
   verified complete, blocked with evidence, or superseded. Trigger when the task
-  is to work through the backlog (TODO.md, or todo/ in format 2), clear it, or
+  is to work through the backlog (TODO.md, or .tadu/ in format 2), clear it, or
   resume autonomous TODO execution in the current repository, recording closed
   work with tadu close. Do
   not use for building a backlog from conversation history (that is
@@ -16,8 +16,8 @@ argument-hint: [scope-or-category]
 ## Rules
 
 - Scope is the current repository and its project-owned backlog. The primary
-  backlog is the root `TODO.md` (format 1) or `todo/` (format 2, when
-  `todo/tadu.json` exists); nested backlogs apply when their subproject is in
+  backlog is the root `TODO.md` (format 1) or `.tadu/` (format 2, when
+  `.tadu/tadu.json` exists); nested backlogs apply when their subproject is in
   scope. Write entries in the backlog's existing language. In format 2 never
   edit task files by hand: use `tadu claim`, `tadu set`, `tadu add` and
   `tadu close`, each a dry run until `--write`.
@@ -160,13 +160,14 @@ Flaky checks get exactly one retry, so noise does not read as divergence.
 
 1. Reconstruct the current state. Read applicable instruction files,
    `git status`, recent history, active plans, reports, and validation scripts,
-   and every project-owned backlog (`TODO.md` and `TODO_LOG.md`, or `todo/`) and
-   `TODO_HISTORY_INDEX.jsonl`. Query the backlog instead of reading it whole:
+   and every project-owned backlog (`TODO.md` and `TODO_LOG.md`, or `.tadu/`) and
+   its history index (`.tadu/history-index.jsonl`, or `TODO_HISTORY_INDEX.jsonl`
+   in format 1). Query the backlog instead of reading it whole:
    `tadu list --open`, `tadu ready`, `tadu next`, `tadu show KEY`. Ignore vendor
    and generated files. Determine which backlog is primary and which are scoped
    plans. With no project-owned backlog, stop and recommend `tadu-create`.
 2. When consulting conversation history, reuse the index instead of reparsing:
-   look up each conversation in `TODO_HISTORY_INDEX.jsonl` by `source` +
+   look up each conversation in it by `source` +
    `conversation_id`; skip unchanged `complete` and `irrelevant` records; read
    only content after `reviewed_through` when a reliable cursor exists; retry
    `partial` or `inaccessible` records only when their source or access changed;

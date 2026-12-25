@@ -31,5 +31,7 @@ def task_location_finding(file: TaskFile, todo: Path) -> Finding | None:
     if folder in allowed:
         return None
     places = " or ".join(f"{place}/" for place in allowed[:2])
-    message = f"{state} task in {folder or TODO_DIR}/; it belongs in {places}"
+    # path-name: shown to a person, as the folder stands in the repository
+    here = folder or todo.name or TODO_DIR
+    message = f"{state} task in {here}/; it belongs in {places}"
     return Finding("J006", "error", str(file.path), 0, message)

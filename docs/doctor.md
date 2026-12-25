@@ -60,9 +60,10 @@ ever half written, but a command that writes two files can stop between them:
 
 - a close in `TODO.md` and `TODO_LOG.md` (`T005`);
 - a close or a reopen of a task, in `open/` and `closed/` (`J007`);
-- a migration that left `TODO.md` or `TODO_LOG.md` beside `todo/` (`C004`);
+- a migration that left `TODO.md` or `TODO_LOG.md` beside `.tadu/` (`C004`);
 - a `tadu migrate --recover` that did not finish (`C005`);
-- an `archive` that left tasks due to move (`C006`).
+- an `archive` that left tasks due to move (`C006`);
+- a move out of `todo/` that left part of the backlog there (`C008`).
 
 Running the same command again finishes each of them (see [`close`](commands.md#close),
 [`migrate`](commands.md#migrate) and [`archive`](commands.md#archive)). A temporary
@@ -93,7 +94,7 @@ pipx run --spec tadu==<version> tadu doctor .
 **After every agent edit**, in Claude Code: see the [hook](agents.md#claude-code-hook).
 
 **Skip the rest of a hook on backlog-only commits.** A commit that changes only the backlog
-(`todo/`, `TODO.md`, `TODO_LOG.md`, `TODO_HISTORY_INDEX.jsonl`) gains nothing from a repository's
+(`.tadu/`, `TODO.md`, `TODO_LOG.md`, `TODO_HISTORY_INDEX.jsonl`) gains nothing from a repository's
 type-check, lint and tests, and an unrelated failing test can stop it from landing. Put these lines
 at the top of an existing pre-commit hook (`.husky/pre-commit`, `.git/hooks/pre-commit`, or any
 hook script). On a backlog-only commit they run `tadu doctor .` and nothing else; any other commit
@@ -103,8 +104,8 @@ is on disk.
 
 ```sh
 # tadu: a commit that changes only the backlog runs tadu doctor instead of the rest of this hook.
-if ! git diff --cached --quiet --no-renames -- todo TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl &&
-  git diff --cached --quiet --no-renames -- . ':(exclude)todo' ':(exclude)TODO.md' \
+if ! git diff --cached --quiet --no-renames -- .tadu TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl &&
+  git diff --cached --quiet --no-renames -- . ':(exclude).tadu' ':(exclude)TODO.md' \
     ':(exclude)TODO_LOG.md' ':(exclude)TODO_HISTORY_INDEX.jsonl'; then
   exec tadu doctor .
 fi
@@ -135,7 +136,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           # tadu: classify a push or pull request as code=true|false and backlog=true|false.
-          backlog=(todo TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl)
+          backlog=(.tadu TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl)
           outside=(.)
           for path in "${backlog[@]}"; do outside+=(":(exclude)$path"); done
           code=true
@@ -172,11 +173,13 @@ List the backlog in `.prettierignore`, and in the excludes of any hook or lint j
 checks files:
 
 ```text
-/todo/
+/.tadu/
 /TODO.md
 /TODO_LOG.md
 /TODO_HISTORY_INDEX.jsonl
 ```
+
+The last three are the files of format 1; a task backlog needs only the first line.
 
 [codeality](https://github.com/syntopica/codeality)'s `create-baseline` generates the hook
 excludes and the CI jobs above for a repository that keeps a tadu backlog.
@@ -234,7 +237,7 @@ entries and attach one entry's `Evidence:` to the other.
 ### Fact collections (K), record files (V), findings (N), assessments (A) and documents (D)
 
 `doctor` reads each git checkout's fact collections once, apart from the task checks. A checkout
-that holds a collection and no `todo/tadu.json`, `TODO.md` or `TODO_LOG.md` gets no task findings
+that holds a collection and no `.tadu/tadu.json`, `TODO.md` or `TODO_LOG.md` gets no task findings
 such as `T001`. Warnings alone exit `0`, so V009 (evidence missing on this machine), V010, V016 (shallow history) and the
 stale warnings do not fail a run. A fact file that is unreadable or invalid (V001) or from a newer
 version (V002) is checked no further. Evidence findings (V008 to V010, V019, V020) cover verified
@@ -248,7 +251,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
 | K001 | error | `tadu-facts.json` is unreadable or invalid, or written by a newer tadu |
-| K002 | error | a collection sits inside `todo/` or another collection, or holds a task backlog |
+| K002 | error | a collection sits inside `.tadu/` or another collection, or holds a task backlog |
 | K003 | error | a predicate's type changed while verified facts use it |
 | K004 | warning | no person rule matches a live fact, so it is missing from every person's list; only in a collection with `person_rules` |
 | V001 | error | a fact file is not JSON (or is nested deeper than 200 levels), has the wrong envelope, or breaks the state rules |
@@ -314,13 +317,14 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 
 | Code | Severity | Meaning |
 | ---- | -------- | ------- |
-| C001 | error | `todo/tadu.json` is missing while `todo/` holds task files |
-| C002 | error | `todo/tadu.json` is not valid |
-| C003 | warning | `todo/archive/` holds tasks but `tadu.json` has no archive policy |
-| C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `todo/` and removes it |
+| C001 | error | `.tadu/tadu.json` is missing while `.tadu/` holds task files |
+| C002 | error | `.tadu/tadu.json` is not valid |
+| C003 | warning | `.tadu/archive/` holds tasks but `tadu.json` has no archive policy |
+| C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `.tadu/` and removes it |
 | C005 | warning | an earlier `tadu migrate --recover` did not finish, because it stopped or refused something; run it again |
 | C006 | warning | closed tasks are due to move under the archive policy; `tadu archive --write` moves them |
 | C007 | error | the backlog is written in a format newer than this tadu reads: upgrade tadu. With one root the command stops and exits `2` instead |
+| C008 | warning | the backlog, or part of it, is still where tadu 0.2 kept it (`todo/`, or `TODO_HISTORY_INDEX.jsonl` beside `.tadu/`); `tadu migrate --write` moves it to `.tadu/` |
 
 ### Task files (J)
 

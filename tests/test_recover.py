@@ -39,9 +39,9 @@ def test_work_done_since_the_migration_stays(
     lost = str(tasks(root)["Export the lock"]["id"])
     follow = ["add", str(root), "--title", "Follow up", "--related", lost, "--priority", "normal"]
     assert main([*follow, "--write"]) == 0
-    deleted = next((root / "todo" / "open").glob("t-7837082b*.json"))
+    deleted = next((root / ".tadu" / "open").glob("t-7837082b*.json"))
     deleted.unlink()
-    edited = next((root / "todo" / "open").glob("t-14635936*.json"))
+    edited = next((root / ".tadu" / "open").glob("t-14635936*.json"))
     edited.write_text(json.dumps({**json.loads(edited.read_text()), "priority": "normal"}))
     commit(root, "work since")
     assert main(["migrate", str(root), "--recover", "--write"]) == 0
@@ -71,11 +71,11 @@ def test_a_recovery_that_stopped_midway_is_finished(
     with pytest.raises(KeyboardInterrupt):
         main(["migrate", str(root), "--recover", "--write"])
     monkeypatch.undo()
-    assert "x-format-1-recovered" not in (root / "todo" / "tadu.json").read_text()
+    assert "x-format-1-recovered" not in (root / ".tadu" / "tadu.json").read_text()
     assert main(["migrate", str(root), "--recover", "--write"]) == 0
     assert "(already written; the old file goes)" in capsys.readouterr().out
     assert {title: tasks(root)[title]["id"] for title in REAL_IDS} == REAL_IDS
-    assert "x-format-1-recovered" in (root / "todo" / "tadu.json").read_text()
+    assert "x-format-1-recovered" in (root / ".tadu" / "tadu.json").read_text()
     assert main(["doctor", str(root)]) == 0
 
 
@@ -90,11 +90,11 @@ def test_an_explicit_revision_and_the_refusals(
     assert "HEAD has no TODO.md or TODO_LOG.md; give --from REV" in capsys.readouterr().err
     assert main(["migrate", str(root), "--from", before]) == 2
     assert "--from goes with --recover" in capsys.readouterr().err
-    assert main(["migrate", str(root / "todo"), "--recover"]) == 2
+    assert main(["migrate", str(root / ".tadu"), "--recover"]) == 2
     assert "not a task backlog; nothing to recover" in capsys.readouterr().err
     elsewhere = tmp_path / "elsewhere"
-    (elsewhere / "todo").mkdir(parents=True)
-    (elsewhere / "todo" / "tadu.json").write_text((root / "todo" / "tadu.json").read_text())
+    (elsewhere / ".tadu").mkdir(parents=True)
+    (elsewhere / ".tadu" / "tadu.json").write_text((root / ".tadu" / "tadu.json").read_text())
     assert main(["migrate", str(elsewhere), "--recover"]) == 2
     assert "no commit deleted TODO.md; give --from REV" in capsys.readouterr().err
 

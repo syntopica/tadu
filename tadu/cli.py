@@ -8,6 +8,7 @@ from tadu.dispatch import dispatch
 from tadu.escape_controls import escape_controls
 from tadu.newer_format_error import NewerFormatError
 from tadu.read_arguments import read_arguments
+from tadu.two_backlogs_error import TwoBacklogsError
 from tadu.unreadable_file_error import UnreadableFileError
 
 
@@ -27,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         print(message, file=sys.stderr)
         return 2
-    except (NewerFormatError, UnreadableFileError) as error:
+    except (NewerFormatError, TwoBacklogsError, UnreadableFileError) as error:
         print(f"tadu: {escape_controls(str(error))}", file=sys.stderr)
         return 0 if (sys.argv[1:] if argv is None else argv)[:1] == ["hook"] else 2
 

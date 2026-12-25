@@ -20,7 +20,7 @@ def test_a_task_with_another_copy_is_not_archived(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], other: str
 ) -> None:
     alone, copied = sample_task(1, "done"), sample_task(2, "done")
-    todo = task_backlog(tmp_path, [alone, copied], CONFIG) / "todo"
+    todo = task_backlog(tmp_path, [alone, copied], CONFIG) / ".tadu"
     name = f"{sample_id(2)}.json"
     (todo / other).mkdir(parents=True, exist_ok=True)
     text = json.dumps({**copied, "evidence": ["another proof"]})

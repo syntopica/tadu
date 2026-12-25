@@ -183,21 +183,15 @@ def test_migrate_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> 
     assert not (root / "TODO.md").exists()
     assert not (root / "TODO_LOG.md").exists()
     assert (
-        json.loads((root / "todo" / "tadu.json").read_text())["categories"]["billing"] == "Billing"
+        json.loads((root / ".tadu" / "tadu.json").read_text())["categories"]["billing"] == "Billing"
     )
-    assert len(list((root / "todo" / "open").glob("*.json"))) == 3
-    assert len(list((root / "todo" / "closed").glob("*.json"))) == 3
+    assert len(list((root / ".tadu" / "open").glob("*.json"))) == 3
+    assert len(list((root / ".tadu" / "closed").glob("*.json"))) == 3
     capsys.readouterr()
     assert main(["migrate", str(root)]) == 2
     assert "already a task backlog" in capsys.readouterr().err
     assert main(["migrate", str(tmp_path / "empty")]) == 2
     assert "no TODO.md" in capsys.readouterr().err
-    taken = tmp_path / "taken"
-    (taken / "todo").mkdir(parents=True)
-    (taken / "TODO.md").write_text("- [ ] x\n")
-    assert main(["migrate", str(taken), "--write"]) == 2
-    assert "todo/ already exists; move it away first" in capsys.readouterr().err
-    assert (taken / "TODO.md").exists()
 
 
 def test_migrating_this_repository_shape(

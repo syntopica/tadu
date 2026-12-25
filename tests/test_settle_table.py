@@ -35,7 +35,7 @@ def test_closed_but_not_pushed_waits(tmp_path: Path, capsys: pytest.CaptureFixtu
     shop = work.repositories["shop"]
     closed = json.dumps(settle_task(1)[0])
     name = f"{linked.task}.json"
-    commit(shop, {f"todo/open/{name}": "", f"todo/closed/{name}": closed}, "Close")
+    commit(shop, {f".tadu/open/{name}": "", f".tadu/closed/{name}": closed}, "Close")
     assert main(settle_argv(work, "--write", "--json")) == 0
     assert json.loads(capsys.readouterr().out)["code"] == "waiting"
     assert source_state(work) == "open"

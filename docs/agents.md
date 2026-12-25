@@ -209,7 +209,7 @@ the agent as context. It prints nothing otherwise, never blocks the tool call an
 `0`.
 
 A backlog change is an `Edit` or `Write` of `TODO.md`, `TODO_LOG.md`, `TODO_HISTORY_INDEX.jsonl`
-or a task file under `todo/`; a shell command that writes one; or a `tadu close`, `reopen`, `add`, `mark`,
+or a file of the backlog under `.tadu/` (or `todo/`, its older place); a shell command that writes one; or a `tadu close`, `reopen`, `add`, `mark`,
 `set`, `claim`, `archive`, `fmt` or `migrate` run with `--write`. Shell commands are matched as text and
 never run.
 

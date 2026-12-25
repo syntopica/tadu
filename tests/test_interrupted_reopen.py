@@ -20,7 +20,7 @@ WHY = "Not done yet."
 def stopped(root: Path, folder: str = "closed", **changed: object) -> list[str]:
     """Both files as the stopped reopen leaves them; the command that finishes it."""
     task_backlog(root, [reopened_task(DONE, WHY, "2026-11-02") | changed])
-    path = root / "todo" / folder / f"{ID}.json"
+    path = root / ".tadu" / folder / f"{ID}.json"
     path.parent.mkdir(parents=True)
     path.write_text(canonical_task_text(DONE))
     return ["reopen", ID, "--root", str(root), "--reason"]
@@ -46,8 +46,8 @@ def test_every_command_names_the_reopen_and_running_it_again_finishes(
     assert "would finish the stopped reopen of" in capsys.readouterr().out
     assert main([*again, WHY, "--write"]) == 0
     assert "finished the stopped reopen of" in capsys.readouterr().out
-    assert not list((tmp_path / "todo" / folder).glob("*.json"))
-    kept = json.loads((tmp_path / "todo" / "open" / f"{ID}.json").read_text())
+    assert not list((tmp_path / ".tadu" / folder).glob("*.json"))
+    kept = json.loads((tmp_path / ".tadu" / "open" / f"{ID}.json").read_text())
     assert kept["notes"][0] == f"Reopened 2026-11-02: {WHY}"
 
 
@@ -57,7 +57,7 @@ def test_a_copy_changed_since_is_not_taken_for_a_stopped_reopen(
     again = stopped(tmp_path, priority="high")
     assert main([*again, WHY, "--write"]) == 2
     assert f"run tadu close --id {SHORT} again" in capsys.readouterr().err
-    assert (tmp_path / "todo" / "closed" / f"{ID}.json").exists()
+    assert (tmp_path / ".tadu" / "closed" / f"{ID}.json").exists()
 
 
 def test_an_archived_copy_no_stopped_command_explains_is_refused(
@@ -75,8 +75,8 @@ def test_a_task_in_two_closed_folders_is_refused(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     again = stopped(tmp_path)
-    (tmp_path / "todo" / "open" / f"{ID}.json").unlink()
-    twin = tmp_path / "todo" / "archive" / f"{ID}.json"
+    (tmp_path / ".tadu" / "open" / f"{ID}.json").unlink()
+    twin = tmp_path / ".tadu" / "archive" / f"{ID}.json"
     twin.parent.mkdir()
     twin.write_text(canonical_task_text({**DONE, "state": "pending"}))
     assert main([*again, WHY, "--write"]) == 2

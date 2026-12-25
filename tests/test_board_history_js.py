@@ -33,8 +33,8 @@ def events(tmp_path: Path) -> list[HistoryEvent]:
     (spaced,) = markdown_items("- [ ] Ship.\n\n\n  Old note.\n\n  Priority: low", "shop", "TODO.md")
     open_task = sample_task(1, notes=["Keep.", "Old."])
     done_task = sample_task(1, "done", notes=["Keep.", "New."], labels=["a"])
-    opened = task_version_item(tmp_path, "todo/open/x.json", canonical_task_text(open_task))
-    closed = task_version_item(tmp_path, "todo/closed/x.json", canonical_task_text(done_task))
+    opened = task_version_item(tmp_path, ".tadu/open/x.json", canonical_task_text(open_task))
+    closed = task_version_item(tmp_path, ".tadu/closed/x.json", canonical_task_text(done_task))
     return [
         HistoryEvent(ONE, None, todo),
         HistoryEvent(ONE, todo, log),

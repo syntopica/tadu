@@ -11,7 +11,7 @@ ONE = sample_id(1)
 
 
 def task(root: Path, folder: str = "open") -> dict[str, object]:
-    found: dict[str, object] = json.loads((root / "todo" / folder / f"{ONE}.json").read_text())
+    found: dict[str, object] = json.loads((root / ".tadu" / folder / f"{ONE}.json").read_text())
     return found
 
 
@@ -20,7 +20,7 @@ def test_mark_blocks_and_unblocks_a_task(
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1, title="Ship the exporter")])
     assert main(["mark", str(root), "--id", ONE, "--state", "blocked", "--note", "Vendor."]) == 0
-    assert "would write todo/open" in capsys.readouterr().out
+    assert "would write .tadu/open" in capsys.readouterr().out
     assert task(root)["state"] == "pending"
     argv = ["mark", str(root), "--match", "exporter", "--state", "blocked", "--note", "Vendor."]
     assert main([*argv, "--write"]) == 0

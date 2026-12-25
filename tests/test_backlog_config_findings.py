@@ -15,13 +15,13 @@ def codes(root: Path) -> list[str]:
 
 
 def test_configuration_findings(tmp_path: Path) -> None:
-    (tmp_path / "todo").mkdir()
+    (tmp_path / ".tadu").mkdir()
     assert codes(tmp_path) == ["C001"]
-    (tmp_path / "todo" / "tadu.json").write_text("{")
+    (tmp_path / ".tadu" / "tadu.json").write_text("{")
     assert codes(tmp_path) == ["C002"]
-    (tmp_path / "todo" / "tadu.json").write_text('{"tadu": 2}')
+    (tmp_path / ".tadu" / "tadu.json").write_text('{"tadu": 2}')
     assert codes(tmp_path) == ["C002"]
-    (tmp_path / "todo" / "tadu.json").write_bytes(b"\xff")
+    (tmp_path / ".tadu" / "tadu.json").write_bytes(b"\xff")
     assert codes(tmp_path) == ["E001"]
 
 
@@ -39,9 +39,9 @@ def test_a_bad_configuration_is_not_repeated_for_every_task(
     odd = {"category": "core", "type": "spike", "milestone": "v9"}
     archived = sample_task(2, "done", category="general")
     root = task_backlog(tmp_path, [sample_task(1, **odd), archived])
-    [closed] = (root / "todo" / "closed").iterdir()
-    year = root / "todo" / "archive" / str(archived["closed"])[:4]
+    [closed] = (root / ".tadu" / "closed").iterdir()
+    year = root / ".tadu" / "archive" / str(archived["closed"])[:4]
     year.mkdir(parents=True)
     closed.rename(year / closed.name)
-    (root / "todo" / "tadu.json").write_text(config)
+    (root / ".tadu" / "tadu.json").write_text(config)
     assert codes(root) == expected

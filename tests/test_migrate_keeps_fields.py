@@ -185,7 +185,7 @@ def test_kinds_and_check_on_days_work_in_the_migrated_backlog(
 ) -> None:
     (tmp_path / "TODO.md").write_text(EVERY_FIELD)
     assert main(["migrate", str(tmp_path), "--write"]) == 0
-    assert "types" not in json.loads((tmp_path / "todo" / "tadu.json").read_text())
+    assert "types" not in json.loads((tmp_path / ".tadu" / "tadu.json").read_text())
     capsys.readouterr()
     assert main(["list", str(tmp_path), "--kind", "decision"]) == 0
     titles = [line.split("] ", 1)[1] for line in capsys.readouterr().out.splitlines()]

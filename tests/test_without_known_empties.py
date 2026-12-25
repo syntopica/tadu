@@ -33,7 +33,7 @@ def test_fmt_and_set_keep_an_empty_extension_until_it_is_removed(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1) | {"x-b": [], "x-a": ""}])
-    file = root / "todo" / "open" / f"{sample_id(1)}.json"
+    file = root / ".tadu" / "open" / f"{sample_id(1)}.json"
     assert main(["fmt", str(root), "--write"]) == 0
     change = ["set", sample_id(1), "--root", str(root), "--write"]
     assert main([*change, "priority=high"]) == 0

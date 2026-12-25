@@ -18,7 +18,7 @@ def run(repo: Path, *argv: str) -> None:
 def task_id(repo: Path, title: str) -> str:
     return next(
         str(task["id"])
-        for task in (json.loads(path.read_text()) for path in (repo / "todo").rglob("t-*.json"))
+        for task in (json.loads(path.read_text()) for path in (repo / ".tadu").rglob("t-*.json"))
         if task["title"] == title
     )
 
@@ -62,13 +62,13 @@ def with_history(repo: Path) -> None:
 
 def unformatted(repo: Path) -> None:
     tasks(repo)
-    for path in (repo / "todo" / "open").glob("*.json"):
+    for path in (repo / ".tadu" / "open").glob("*.json"):
         path.write_text(json.dumps(json.loads(path.read_text())) + "\n")
 
 
 def archivable(repo: Path) -> None:
     tasks(repo)
-    config = repo / "todo" / "tadu.json"
+    config = repo / ".tadu" / "tadu.json"
     config.write_text(json.dumps({**json.loads(config.read_text()), "archive": {"after_days": 1}}))
     for number in range(3):
         run(repo, "add", "--title", f"Old work {number}", "--priority", "normal", "--write")
@@ -112,12 +112,12 @@ def leftovers_edited(repo: Path) -> None:
     leftovers(repo)
     with (repo / "TODO.md").open("a") as handle:
         handle.write("\n- [ ] Added after the migration stopped.\n")
-    path = next((repo / "todo" / "open").glob("t-55161023*.json"))
+    path = next((repo / ".tadu" / "open").glob("t-55161023*.json"))
     path.write_text(json.dumps({**json.loads(path.read_text()), "priority": "low"}, indent=2))
 
 
 def recovered_then_pruned(repo: Path) -> None:
     old_repo(repo)
     run(repo, "migrate", "--recover", "--write")
-    next((repo / "todo" / "closed").glob("t-9ca231da*.json")).unlink()
+    next((repo / ".tadu" / "closed").glob("t-9ca231da*.json")).unlink()
     commit(repo, "pruned")

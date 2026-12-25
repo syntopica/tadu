@@ -17,7 +17,7 @@ def titles(root: Path) -> list[list[tuple[str | None, str | None]]]:
     found = []
     with BlobReader(root) as blobs:
         source = ChangeSource("shop", None, root, "", ".", blobs)
-        for one in git_log_commits(root, ("todo",)):
+        for one in git_log_commits(root, (".tadu",)):
             pairs = task_commit_pairs(source, one)
             found.append([(b.state if b else None, a.state if a else None) for b, a in pairs])
     return found
@@ -25,12 +25,12 @@ def titles(root: Path) -> list[list[tuple[str | None, str | None]]]:
 
 def test_created_changed_moved_and_deleted(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "shop")
-    commit(root, {"todo/tadu.json": "{}\n", "todo/open/notes.json": "{}\n"}, "Config")
+    commit(root, {".tadu/tadu.json": "{}\n", ".tadu/open/notes.json": "{}\n"}, "Config")
     commit_task(root, ("open",), ONE, "Add one")
     commit_task(root, ("open",), TWO, "Add two")
     commit_task(root, ("open",), {**ONE, "state": "in_progress"}, "Start one")
     commit_task(root, ("closed", "open"), sample_task(1, "done"), "Close one")
-    commit(root, {f"todo/open/{TWO['id']}.json": ""}, "Drop two")
+    commit(root, {f".tadu/open/{TWO['id']}.json": ""}, "Drop two")
     assert titles(root) == [
         [(" ", None)],
         [("~", "x")],
@@ -54,7 +54,7 @@ def test_a_merge_that_took_one_side(tmp_path: Path) -> None:
 
 def test_other_folders_are_not_the_backlogs(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "shop")
-    commit(root, {f"other/todo/open/{ONE['id']}.json": canonical_task_text(ONE)}, "Elsewhere")
+    commit(root, {f"other/.tadu/open/{ONE['id']}.json": canonical_task_text(ONE)}, "Elsewhere")
     with BlobReader(root) as blobs:
         source = ChangeSource("shop", None, root, "", ".", blobs)
         assert task_commit_pairs(source, git_log_commits(root, ("other",))[0]) == []
@@ -63,6 +63,6 @@ def test_other_folders_are_not_the_backlogs(tmp_path: Path) -> None:
 def test_a_commit_that_left_the_task_as_it_was(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "shop")
     commit_task(root, ("open",), ONE, "Add")
-    git(root, "update-index", "--chmod=+x", f"todo/open/{ONE['id']}.json")
+    git(root, "update-index", "--chmod=+x", f".tadu/open/{ONE['id']}.json")
     git(root, "commit", "-qm", "Make it executable")
     assert titles(root) == [[], [(None, " ")]]

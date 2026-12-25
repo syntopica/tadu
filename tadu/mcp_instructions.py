@@ -4,7 +4,7 @@ from __future__ import annotations
 
 MCP_INSTRUCTIONS = """\
 tadu keeps this project's backlog: open work in TODO.md and closed work in TODO_LOG.md, or
-(format 2) one JSON file per task under todo/. An item may have a kind: task (work you can
+(format 2) one JSON file per task under .tadu/. An item may have a kind: task (work you can
 do), decision (a choice a person must make), waiting (someone else owes something) or later
 (not now). Due is its deadline, Check on the day to look at it again, Not before the first
 day it can start. An item without a kind is unclassified; do not guess one.
@@ -23,11 +23,11 @@ day it can start. An item without a kind is unclassified; do not guess one.
   decision when the backlog is TODO.md. Go on with the next task instead of waiting or
   guessing.
 - When the user is present or asks what is waiting for them, call `inbox`. Once they
-  decide, `close` the decision: under todo/ with their answer as `decided`, in TODO.md with
+  decide, `close` the decision: under .tadu/ with their answer as `decided`, in TODO.md with
   the answer as `result` and who decided, where or when, as `evidence`; never with
-  `resolution`, which records it as dropped. Under todo/, `close` then lists each task that
+  `resolution`, which records it as dropped. Under .tadu/, `close` then lists each task that
   waited on it. `mark` a task `pending` again when it was marked `blocked`.
-- When a task under todo/ was closed by mistake, `reopen` it with the reason.
+- When a task under .tadu/ was closed by mistake, `reopen` it with the reason.
 - When you start a task, `claim` it; when it is done and verified, call `close` with its
   evidence.
 - When the user asks what changed, for a retro or a status report, call `changes` (the

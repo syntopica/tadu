@@ -61,6 +61,6 @@ def test_a_mark_keeps_what_another_command_wrote(
         lambda _, run: main(other) or run(),
     )
     assert main(["mark", "--id", sample_id(1), "--priority", "high", str(root), "--write"]) == 0
-    text = (root / f"todo/open/{sample_id(1)}.json").read_text()
+    text = (root / f".tadu/open/{sample_id(1)}.json").read_text()
     assert "Theirs." in text
     assert '"priority": "high"' in text

@@ -612,7 +612,7 @@
               "type": "array"
             },
             "milestone": {
-              "description": "format 2: milestone slug declared in todo/tadu.json",
+              "description": "format 2: milestone slug declared in .tadu/tadu.json",
               "type": "string"
             },
             "no_id": {
@@ -691,7 +691,7 @@
           "openWorldHint": false,
           "readOnlyHint": false
         },
-        "description": "Close one finished open item: into TODO_LOG.md, or a task into todo/closed/. Give `evidence` (a test, command result, commit or PR) for verified work, `decided` for a decision somebody made (its answer), `resolution` for dropped work, `duplicate_of` for a task another one repeats, or `superseded_by` for a task another one replaces.",
+        "description": "Close one finished open item: into TODO_LOG.md, or a task into .tadu/closed/. Give `evidence` (a test, command result, commit or PR) for verified work, `decided` for a decision somebody made (its answer), `resolution` for dropped work, `duplicate_of` for a task another one repeats, or `superseded_by` for a task another one replaces.",
         "inputSchema": {
           "additionalProperties": false,
           "properties": {
@@ -760,7 +760,7 @@
           "openWorldHint": false,
           "readOnlyHint": false
         },
-        "description": "Set one open item's state: `blocked` with a note naming the blocker (for a task under todo/ that waits on another item, `set` its `blocked_by` instead), `pending` once it is unblocked, or `in_progress`. Also sets or changes its fields, such as priority or assignees, without editing the files.",
+        "description": "Set one open item's state: `blocked` with a note naming the blocker (for a task under .tadu/ that waits on another item, `set` its `blocked_by` instead), `pending` once it is unblocked, or `in_progress`. Also sets or changes its fields, such as priority or assignees, without editing the files.",
         "inputSchema": {
           "additionalProperties": false,
           "properties": {

@@ -13,7 +13,8 @@ from tadu.print_completion import print_completion
 from tadu.remove_stale_temporaries import remove_stale_temporaries
 from tadu.task_command_error import TaskCommandError
 from tadu.task_file_error import TaskFileError
-from tadu.todo_layout import CLOSED_DIR, OPEN_DIR, TODO_CONFIG, TODO_DIR
+from tadu.todo_folder import todo_folder
+from tadu.todo_layout import CLOSED_DIR, OPEN_DIR, TODO_CONFIG
 from tadu.unreadable_file_error import UnreadableFileError
 
 if TYPE_CHECKING:
@@ -30,7 +31,7 @@ def complete_migration(
     """
     remove = revision is None
     source = revision or " and ".join(texts)
-    todo = root / TODO_DIR
+    todo = todo_folder(root)
     try:
         plan = plan_completion(todo, texts, everything=remove)
     except (TaskFileError, UnreadableFileError) as error:

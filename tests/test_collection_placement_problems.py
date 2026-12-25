@@ -19,8 +19,8 @@ def test_clean_layout_has_no_problems(tmp_path: Path) -> None:
 
 
 def test_inside_todo_is_a_problem(tmp_path: Path) -> None:
-    m = _manifest(tmp_path, "todo/facts")
-    assert collection_placement_problems(tmp_path, (m,)) == ((m, "inside todo/"),)
+    m = _manifest(tmp_path, ".tadu/facts")
+    assert collection_placement_problems(tmp_path, (m,)) == ((m, "inside .tadu/"),)
 
 
 def test_inside_another_collection_is_a_problem(tmp_path: Path) -> None:
@@ -33,17 +33,17 @@ def test_inside_another_collection_is_a_problem(tmp_path: Path) -> None:
 
 def test_contains_task_backlog_is_a_problem(tmp_path: Path) -> None:
     m = _manifest(tmp_path, "a")
-    (tmp_path / "a/sub/todo").mkdir(parents=True)
-    (tmp_path / "a/sub/todo/tadu.json").write_text("{}")
+    (tmp_path / "a/sub/.tadu").mkdir(parents=True)
+    (tmp_path / "a/sub/.tadu/tadu.json").write_text("{}")
     (tmp_path / "a/TODO.md").write_text("")
     assert collection_placement_problems(tmp_path, (m,)) == (
         (m, "contains a task backlog at a/TODO.md"),
-        (m, "contains a task backlog at a/sub/todo/tadu.json"),
+        (m, "contains a task backlog at a/sub/.tadu/tadu.json"),
     )
 
 
 def test_problems_sorted_by_manifest_path(tmp_path: Path) -> None:
-    z = _manifest(tmp_path, "z/todo")
-    a = _manifest(tmp_path, "a/todo")
+    z = _manifest(tmp_path, "z/.tadu")
+    a = _manifest(tmp_path, "a/.tadu")
     got = collection_placement_problems(tmp_path, (z, a))
     assert [p for p, _ in got] == [a, z]

@@ -58,7 +58,7 @@ def test_task_file(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["show", "t-00000001", str(root), "--history"]) == 0
     out = capsys.readouterr().out
     assert "\nuncommitted  (working tree)\n  state: pending → in_progress\n" in out
-    assert "  Ana  Add task\n  created in todo/open/t-00000001" in out
+    assert "  Ana  Add task\n  created in .tadu/open/t-00000001" in out
 
 
 def test_shallow_clone_is_noted(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

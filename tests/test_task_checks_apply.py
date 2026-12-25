@@ -18,7 +18,7 @@ def repos(tmp_path_factory: pytest.TempPathFactory) -> dict[str, Path]:
         "plain": {"a.txt": "a"},
         "markdown": {**FACTS, "TODO.md": "# TODO\n"},
         "log": {**FACTS, "TODO_LOG.md": "# Log\n"},
-        "tasks": {**FACTS, "todo/tadu.json": "{}"},
+        "tasks": {**FACTS, ".tadu/tadu.json": "{}"},
     }.items():
         made[name] = git_repo(tmp_path_factory.mktemp(name))
         commit(made[name], files, "x")

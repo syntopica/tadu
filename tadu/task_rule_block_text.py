@@ -7,4 +7,4 @@ from importlib.resources import files
 
 def task_rule_block_text() -> str:
     """Return the format 2 block, markers included, ending in a newline."""
-    return files("tadu").joinpath("rule_block_v6_tasks.md").read_text(encoding="utf-8")
+    return files("tadu").joinpath("rule_block_v7_tasks.md").read_text(encoding="utf-8")

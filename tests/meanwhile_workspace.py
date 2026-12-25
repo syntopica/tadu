@@ -56,6 +56,6 @@ def meanwhile_workspace(
     git(blog, "switch", "-q", "-c", "next")
     opened = settle_task(NAMES.index("branch") + 1, "blog", "pending")[0]
     file = f"{links['branch'].task}.json"
-    commit(blog, {f"todo/closed/{file}": "", f"todo/open/{file}": json.dumps(opened)}, "Next")
+    commit(blog, {f".tadu/closed/{file}": "", f".tadu/open/{file}": json.dumps(opened)}, "Next")
     git(blog, "push", "-q", "origin", "next")
     return work, links, extra

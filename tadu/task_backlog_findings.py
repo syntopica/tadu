@@ -16,7 +16,7 @@ from tadu.task_set_findings import task_set_findings
 from tadu.task_str import task_str
 from tadu.task_vocabulary_findings import task_vocabulary_findings
 from tadu.todo_config_findings import todo_config_findings
-from tadu.todo_layout import TODO_DIR
+from tadu.todo_folder import todo_folder
 
 if TYPE_CHECKING:
     from datetime import date
@@ -28,7 +28,7 @@ if TYPE_CHECKING:
 
 def task_backlog_findings(root: Path, today: date) -> tuple[Finding, ...]:
     """Configuration, unreadable files, each file, duplicate ids, then relations and the archive."""
-    todo = root / TODO_DIR
+    todo = todo_folder(root)
     config_findings, config = todo_config_findings(todo)
     findings = list(config_findings)
     findings += stray_task_findings(todo)

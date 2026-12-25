@@ -64,14 +64,16 @@ def test_task_files_no_command_reads_are_named(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    file = root / f"todo/open/{sample_id(1)}.json"
-    (root / "todo/opne/deep").mkdir(parents=True)
-    shutil.copy(file, root / "todo/opne/deep")
-    file.rename(root / "todo" / file.name)
+    file = root / f".tadu/open/{sample_id(1)}.json"
+    (root / ".tadu/opne/deep").mkdir(parents=True)
+    shutil.copy(file, root / ".tadu/opne/deep")
+    file.rename(root / ".tadu" / file.name)
     status, out = doctor(capsys, root)
     assert status == 1
-    assert f"todo/{file.name}:0: error J006 a task file in todo/, where no command reads it" in out
-    assert "error J006 a task file in todo/opne/deep/" in out
+    assert (
+        f".tadu/{file.name}:0: error J006 a task file in .tadu/, where no command reads it" in out
+    )
+    assert "error J006 a task file in .tadu/opne/deep/" in out
 
 
 def test_a_newer_repository_does_not_hide_the_others(
@@ -79,8 +81,8 @@ def test_a_newer_repository_does_not_hide_the_others(
 ) -> None:
     newer = task_backlog(tmp_path / "newer", [], NEWER)
     broken = task_backlog(tmp_path / "broken", [])
-    (broken / "todo/open").mkdir()
-    (broken / f"todo/open/{sample_id(1)}.json").write_text("{")
+    (broken / ".tadu/open").mkdir()
+    (broken / f".tadu/open/{sample_id(1)}.json").write_text("{")
     status, out = doctor(capsys, newer, broken)
     assert status == 1
     assert out.count("error C007") == 1
@@ -92,7 +94,7 @@ def test_a_task_folder_that_cannot_be_listed_is_an_error(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], folder: str
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    locked = root / "todo" / folder
+    locked = root / ".tadu" / folder
     locked.mkdir(exist_ok=True)
     locked.chmod(0)
     try:
@@ -113,7 +115,7 @@ def test_a_lost_configuration_is_reported_beside_facts(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(fact_repo(tmp_path), [sample_task(1)])
-    (root / "todo/tadu.json").unlink()
+    (root / ".tadu/tadu.json").unlink()
     assert "error C001" in doctor(capsys, root)[1]
 
 

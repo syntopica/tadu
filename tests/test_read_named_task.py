@@ -31,7 +31,7 @@ def test_an_id_that_is_not_the_files(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], argv: list[str], held: str
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1), sample_task(2)])
-    path = root / f"todo/open/{sample_id(1)}.json"
+    path = root / f".tadu/open/{sample_id(1)}.json"
     task = json.loads(path.read_text())
     path.write_text(json.dumps({**task, "id": held or 7}))
     before = files(root)
@@ -45,14 +45,14 @@ def test_a_closed_task_without_a_key_it_needs(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], lacking: str
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1, "done")])
-    path = root / f"todo/closed/{sample_id(1)}.json"
+    path = root / f".tadu/closed/{sample_id(1)}.json"
     task = json.loads(path.read_text())
     del task[lacking]
     path.write_text(json.dumps(task))
     assert main(["claim", sample_id(1), "--as", "ana", "--root", str(root)]) == 2
     assert "tadu reopen t-00000001" in capsys.readouterr().err
     assert main(["reopen", sample_id(1), "--reason", "again", "--root", str(root), "--write"]) == 0
-    reopened = (root / f"todo/open/{sample_id(1)}.json").read_text()
+    reopened = (root / f".tadu/open/{sample_id(1)}.json").read_text()
     assert (
         "- Was closed, closed 20" if lacking == "state" else "- Was done, closed on a"
     ) in reopened

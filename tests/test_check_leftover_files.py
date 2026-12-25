@@ -43,24 +43,24 @@ def test_other_temporary_files_are_not_tadus(tmp_path: Path) -> None:
     for name in (".README.md.k2_9xq0a.tmp", ".TODO.md.short.tmp", ".TODO.md.K2_9XQ0A.tmp"):
         (tmp_path / name).write_text("not ours")
     (tmp_path / "TODO.md.k2_9xq0a.tmp").write_text("not hidden")
-    (tmp_path / "todo").mkdir()
-    (tmp_path / "todo" / ".notes.txt.k2_9xq0a.tmp").write_text("not a task")
+    (tmp_path / ".tadu").mkdir()
+    (tmp_path / ".tadu" / ".notes.txt.k2_9xq0a.tmp").write_text("not a task")
     assert check_leftover_files(tmp_path) == ()
 
 
 def test_temporary_task_and_config_files_anywhere_under_todo(tmp_path: Path) -> None:
-    for folder in ("todo", "todo/open", "todo/closed", "todo/archive/2025/03"):
+    for folder in (".tadu", ".tadu/open", ".tadu/closed", ".tadu/archive/2025/03"):
         (tmp_path / folder).mkdir(parents=True)
-    (tmp_path / "todo" / ".tadu.json.abcdefgh.tmp").write_text("{")
-    (tmp_path / "todo" / "open" / f".{TASK}.a1b2c3d4.tmp").write_text("{")
-    (tmp_path / "todo" / "closed" / f".{TASK}.zzzzzzzz.tmp").write_text("{")
-    (tmp_path / "todo" / "archive" / "2025" / "03" / f".{TASK}.0_0_0_0_.tmp").write_text("{")
-    (tmp_path / "todo" / "open" / TASK).write_text("{}")
+    (tmp_path / ".tadu" / ".tadu.json.abcdefgh.tmp").write_text("{")
+    (tmp_path / ".tadu" / "open" / f".{TASK}.a1b2c3d4.tmp").write_text("{")
+    (tmp_path / ".tadu" / "closed" / f".{TASK}.zzzzzzzz.tmp").write_text("{")
+    (tmp_path / ".tadu" / "archive" / "2025" / "03" / f".{TASK}.0_0_0_0_.tmp").write_text("{")
+    (tmp_path / ".tadu" / "open" / TASK).write_text("{}")
     assert [path for _, _, path, _ in leftovers(tmp_path)] == [
-        "todo/.tadu.json.abcdefgh.tmp",
-        f"todo/archive/2025/03/.{TASK}.0_0_0_0_.tmp",
-        f"todo/closed/.{TASK}.zzzzzzzz.tmp",
-        f"todo/open/.{TASK}.a1b2c3d4.tmp",
+        ".tadu/.tadu.json.abcdefgh.tmp",
+        f".tadu/archive/2025/03/.{TASK}.0_0_0_0_.tmp",
+        f".tadu/closed/.{TASK}.zzzzzzzz.tmp",
+        f".tadu/open/.{TASK}.a1b2c3d4.tmp",
     ]
 
 

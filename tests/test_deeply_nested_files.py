@@ -20,7 +20,7 @@ DEEP = "[" * 2_000_000
 @pytest.fixture
 def root(tmp_path: Path) -> Path:
     made = task_backlog(tmp_path, [sample_task(1, title="Fix the lamp"), sample_task(2)])
-    (made / "todo" / "open" / f"{sample_id(2)}.json").write_text(DEEP)
+    (made / ".tadu" / "open" / f"{sample_id(2)}.json").write_text(DEEP)
     return made
 
 
@@ -46,7 +46,7 @@ def test_set_refuses_it(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
 def test_doctor_names_the_configuration_and_the_history_index(
     root: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    (root / "todo" / "tadu.json").write_text(DEEP)
+    (root / ".tadu" / "tadu.json").write_text(DEEP)
     (root / "TODO_HISTORY_INDEX.jsonl").write_text(f"{DEEP}\n")
     assert main(["doctor", str(root)]) == 1
     out = capsys.readouterr().out

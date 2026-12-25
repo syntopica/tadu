@@ -47,28 +47,28 @@ def test_unreadable_task_files(tmp_path: Path, text: str, reason: str) -> None:
 
 def test_load_task_files_reports_unreadable_ones(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [sample_task(1), sample_task(2, "done")])
-    (root / "todo" / "open" / "bad.json").write_text("{")
-    (root / "todo" / "open" / "latin.json").write_bytes(b"\xff")
-    files, problems = load_task_files(root / "todo")
+    (root / ".tadu" / "open" / "bad.json").write_text("{")
+    (root / ".tadu" / "open" / "latin.json").write_bytes(b"\xff")
+    files, problems = load_task_files(root / ".tadu")
     assert [f.path.parent.name for f in files] == ["open", "closed"]
     assert sorted(p.name for p, _ in problems) == ["bad.json", "latin.json"]
-    only_open, _ = load_task_files(root / "todo", ("open",))
+    only_open, _ = load_task_files(root / ".tadu", ("open",))
     assert len(only_open) == 1
 
 
 def test_config_is_read_and_a_backlog_is_recognised(tmp_path: Path) -> None:
     assert not is_task_backlog(tmp_path)
     with pytest.raises(TaskFileError, match="missing"):
-        read_todo_config(tmp_path / "todo")
+        read_todo_config(tmp_path / ".tadu")
     root = task_backlog(tmp_path, [])
     assert is_task_backlog(root)
-    assert read_todo_config(root / "todo")["tadu"] == 2
-    (root / "todo" / "tadu.json").write_text("{")
+    assert read_todo_config(root / ".tadu")["tadu"] == 2
+    (root / ".tadu" / "tadu.json").write_text("{")
     with pytest.raises(TaskFileError, match="not JSON"):
-        read_todo_config(root / "todo")
-    (root / "todo" / "tadu.json").write_text("[1]")
+        read_todo_config(root / ".tadu")
+    (root / ".tadu" / "tadu.json").write_text("[1]")
     with pytest.raises(TaskFileError, match="not a JSON object"):
-        read_todo_config(root / "todo")
+        read_todo_config(root / ".tadu")
 
 
 def test_config_names() -> None:

@@ -10,7 +10,7 @@ from tadu.cli import main
 
 
 def added(root: Path) -> dict[str, object]:
-    task: dict[str, object] = json.loads(next((root / "todo" / "open").glob("*.json")).read_text())
+    task: dict[str, object] = json.loads(next((root / ".tadu" / "open").glob("*.json")).read_text())
     return task
 
 
@@ -48,7 +48,7 @@ def test_an_option_the_task_cannot_hold_is_refused(
     root = task_backlog(tmp_path, [])
     assert main(["add", str(root), "--title", "Something", *options, "--write"]) == 2
     assert capsys.readouterr().err.startswith(f"tadu add: {refusal}")
-    assert not (root / "todo" / "open").exists()
+    assert not (root / ".tadu" / "open").exists()
 
 
 def test_the_same_day_twice_is_one_day(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

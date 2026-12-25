@@ -20,7 +20,7 @@ def test_dash_without_priority() -> None:
 
 def test_task_file_shows_due_and_its_id() -> None:
     card = sample_card()
-    item = replace(card.item, path="todo/open/t-1.json", key="t-1")
+    item = replace(card.item, path=".tadu/open/t-1.json", key="t-1")
     line = format_card_line(replace(card, item=item), "t-1")
     assert line == "shop:t-1 [backlog/decision] high due 2026-12-01 T"
 

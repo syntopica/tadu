@@ -1,6 +1,6 @@
 """A backlog that an older tadu's migrate converted, losing IDs, fields and text.
 
-fixtures/old_migration holds TODO.md and TODO_LOG.md and the todo/ that migrate wrote of them,
+fixtures/old_migration holds TODO.md and TODO_LOG.md and the .tadu/ that migrate wrote of them,
 as it wrote it: three tasks lost their `ID:`, `Kind:`, `Check on:` and `Not before:` stayed
 note lines, the words of a `Depends on:`, an unparseable `Queue:` and `Estimate:`, the first of
 two `Priority:` lines, the log's prose entry and both headers were dropped.
@@ -27,7 +27,7 @@ needs_git = pytest.mark.skipif(shutil.which("git") is None, reason="needs git")
 
 
 def leftovers(root: Path) -> Path:
-    """The old migration's todo/ with TODO.md and TODO_LOG.md still beside it."""
+    """The old migration's .tadu/ with TODO.md and TODO_LOG.md still beside it."""
     shutil.copytree(FIXTURE, root, dirs_exist_ok=True)
     return root
 
@@ -66,14 +66,14 @@ def old_repo(root: Path) -> Path:
     commit(root, "backlog")
     (root / "TODO.md").unlink()
     (root / "TODO_LOG.md").unlink()
-    shutil.copytree(FIXTURE / "todo", root / "todo")
+    shutil.copytree(FIXTURE / ".tadu", root / ".tadu")
     commit(root, "migrate")
     return root
 
 
 def tasks(root: Path) -> dict[str, dict[str, object]]:
     """Every task of the backlog by title."""
-    found = (json.loads(path.read_text()) for path in (root / "todo").rglob("t-*.json"))
+    found = (json.loads(path.read_text()) for path in (root / ".tadu").rglob("t-*.json"))
     return {str(task["title"]): task for task in found}
 
 
@@ -82,8 +82,8 @@ def words(text: str) -> set[str]:
 
 
 def lost_lines(root: Path) -> list[str]:
-    """The fixture's Markdown lines with a word that no file of todo/ holds."""
-    held = words(" ".join(path.read_text() for path in (root / "todo").rglob("*.json")))
+    """The fixture's Markdown lines with a word that no file of .tadu/ holds."""
+    held = words(" ".join(path.read_text() for path in (root / ".tadu").rglob("*.json")))
     return [
         f"{name}:{number}: {line}"
         for name in ("TODO.md", "TODO_LOG.md")

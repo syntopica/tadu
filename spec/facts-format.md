@@ -20,7 +20,7 @@ A collection is a directory holding a manifest named `tadu-facts.json`. Every fi
 is a manifest, so a damaged one is reported (K001) instead of being skipped. Discovery runs once
 per git checkout root over `git ls-files --cached --others --exclude-standard`, so a new collection
 is found before its first commit. A repository that is not under git has no collections, because
-sealing needs history. A collection may not sit inside `todo/`, inside another collection, or
+sealing needs history. A collection may not sit inside `.tadu/`, inside another collection, or
 contain a task backlog (K002).
 
 ```
@@ -526,7 +526,7 @@ exit 0, so V009, V010, V013, V014, V015, V016, K004, N002, D002, D004 and D006 d
 | code | severity | finding |
 |---|---|---|
 | K001 | error | `tadu-facts.json` unreadable or invalid, or written by a newer tadu |
-| K002 | error | collection inside `todo/` or another collection, or containing a task backlog |
+| K002 | error | collection inside `.tadu/` or another collection, or containing a task backlog |
 | K003 | error | a predicate's type changed while verified facts use it |
 | K004 | warning | no person rule matches a live fact; only in a collection with `person_rules` |
 | V001 | error | fact file not JSON (or nested deeper than 200 levels), wrong envelope, or invalid against the state rules |

@@ -560,7 +560,7 @@ tadu board --workspace /srv/team-workspace --port 9000     # one of them overrid
 - **A repository keeps to itself.** A command that reads repositories (`list`, `show`, `next`,
   `inbox`, `urgent`, `ready`, `similar`, `feed`, `mcp`) ignores a workspace from a file when the
   command line names repository paths, or when it runs in a repository with a backlog (a
-  `TODO.md` or `todo/tadu.json`), which is then its default path; a `view` from a file goes with
+  `TODO.md` or `.tadu/tadu.json`), which is then its default path; a `view` from a file goes with
   it. So `tadu list .`, and an agent running `tadu next` in one repository, see that repository
   only, never the workspace's other items; `--workspace` still reaches the workspace from
   anywhere. `board` and `doctor`, which have no default path, use the configured workspace

@@ -7,12 +7,12 @@ from typing import TYPE_CHECKING
 from tadu.checkout_top import checkout_top
 from tadu.find_fact_manifests import find_fact_manifests
 from tadu.lacks_todo_config import lacks_todo_config
-from tadu.todo_layout import TODO_CONFIG, TODO_DIR
+from tadu.todo_layout import TODO_CONFIG, TODO_DIRS
 
 if TYPE_CHECKING:
     from pathlib import Path
 
-_BACKLOG_FILES = (f"{TODO_DIR}/{TODO_CONFIG}", "TODO.md", "TODO_LOG.md")
+_BACKLOG_FILES = (*(f"{name}/{TODO_CONFIG}" for name in TODO_DIRS), "TODO.md", "TODO_LOG.md")
 
 
 def task_checks_apply(root: Path) -> bool:

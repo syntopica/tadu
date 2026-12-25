@@ -10,7 +10,7 @@ from tadu.task_to_change import task_to_change
 
 
 def test_an_id_or_a_title_match_is_needed(tmp_path: Path) -> None:
-    todo = task_backlog(tmp_path, [sample_task(1), sample_task(2, "done")]) / "todo"
+    todo = task_backlog(tmp_path, [sample_task(1), sample_task(2, "done")]) / ".tadu"
     with pytest.raises(TaskCommandError, match="give --id, or --match"):
         task_to_change(todo, argparse.Namespace(id=None), open_only=False)
     done = argparse.Namespace(id=sample_id(2))

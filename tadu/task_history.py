@@ -10,6 +10,7 @@ from tadu.closed_days import closed_days
 from tadu.git_log_commits import git_log_commits
 from tadu.history_event import HistoryEvent
 from tadu.history_source import HistorySource
+from tadu.layout_free_version import layout_free_version
 from tadu.migration_history import migration_history
 from tadu.task_object import task_object
 from tadu.task_places import task_places
@@ -43,11 +44,16 @@ def task_history(
         head = next((after for _, _, after in versions if after), None)
         working = (item.path, text)
         found: list[tuple[GitCommit | None, Version, tuple[str, str]]] = []
-        found += [(None, head, working)] if working != head else []
+        found += (
+            [(None, head, working)]
+            if layout_free_version(working) != layout_free_version(head)
+            else []
+        )
         found += [
             (commit, next((b for b in befores if b), None), after)
             for commit, befores, after in versions
-            if after is not None and after not in befores
+            if after is not None
+            and layout_free_version(after) not in map(layout_free_version, befores)
         ]
         events = [
             HistoryEvent(

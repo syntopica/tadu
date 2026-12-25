@@ -19,7 +19,7 @@ UPGRADE = "written in tadu format 3"
 
 def upgrade_tasks(workspace: Path) -> None:
     """A teammate upgraded the workspace's `tasks` repository to format 3."""
-    (workspace / "tasks" / "todo" / "tadu.json").write_text(json.dumps(NEWER))
+    (workspace / "tasks" / ".tadu" / "tadu.json").write_text(json.dumps(NEWER))
 
 
 def test_a_command_inside_a_newer_checkout_reads_the_path_it_names(
@@ -65,4 +65,7 @@ def test_the_board_shows_the_rest_and_refuses_a_change_by_name(tmp_path: Path) -
     answered = json.loads(body)
     assert (status, answered["code"]) == (200, 2), answered
     assert UPGRADE in answered["errors"]
-    assert sorted(p.name for p in (workspace / "tasks" / "todo").iterdir()) == ["open", "tadu.json"]
+    assert sorted(p.name for p in (workspace / "tasks" / ".tadu").iterdir()) == [
+        "open",
+        "tadu.json",
+    ]

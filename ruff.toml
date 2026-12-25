@@ -67,6 +67,7 @@ ignore = [
 "**/tests/**" = ["D", "S101", "INP001", "PLR2004"]
 # The commands report to the terminal; print is their output channel.
 "tadu/run_doctor.py" = ["T201"]
+"tadu/run_move.py" = ["T201"]
 "tadu/adopt_source.py" = ["T201"]
 "tadu/print_new_task_findings.py" = ["T201"]
 "tadu/print_source.py" = ["T201"]

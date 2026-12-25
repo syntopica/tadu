@@ -13,7 +13,7 @@ from tadu.remote_tip import RemoteTip
 
 MARK = "urn:uuid:11111111-1111-4111-8111-111111111111"
 CONFIG = json.dumps({"tadu": 2, "categories": {"shop": "Shop"}})
-TODO = "apps/api/todo"
+TODO = "apps/api/.tadu"
 DONE: dict[str, object] = {"state": "done", "closed": "2025-03-04", "result": "Sent"}
 DONE |= {"evidence": ["mail"]}
 CANCELLED: dict[str, object] = {"state": "cancelled", "closed": "2025-03-04", "resolution": "No"}
@@ -86,10 +86,10 @@ def test_the_pushed_state(pushed: tuple[RemoteTip, dict[str, tuple[str, ...]]], 
 def test_neither_a_local_close_nor_a_replacement_counts(tmp_path: Path) -> None:
     _, clone = remote_repo(tmp_path)
     name = f"{task_id('open')}.json"
-    opened = {"todo/tadu.json": CONFIG, f"todo/open/{name}": text("open", {})}
+    opened = {".tadu/tadu.json": CONFIG, f".tadu/open/{name}": text("open", {})}
     sha = commit(clone, opened, "Open")
     git(clone, "push", "-q", "origin", "main")
-    closed = {f"todo/open/{name}": "", f"todo/closed/{name}": text("open", DONE)}
+    closed = {f".tadu/open/{name}": "", f".tadu/closed/{name}": text("open", DONE)}
     git(clone, "replace", sha, commit(clone, closed, "Close"))
     tip = fetch_remote_tip(clone)
     linked = LinkedTask("shop", task_id("open"), MARK)

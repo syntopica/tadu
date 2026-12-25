@@ -27,7 +27,7 @@ def repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
         f"facts/closed/{A}.json": canonical_fact_text(stale),
         f"facts/closed/{broken['id']}.json": canonical_fact_text(broken),
         "bad/tadu-facts.json": json.dumps({"tadu": 2, "bogus": True}),
-        "todo/inner/tadu-facts.json": json.dumps(MANIFEST),
+        ".tadu/inner/tadu-facts.json": json.dumps(MANIFEST),
     }
     commit(root, files, "facts")
     return root

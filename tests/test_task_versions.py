@@ -33,17 +33,17 @@ def test_created_moved_and_merged(tmp_path: Path) -> None:
         git(root, "merge", "-q", "--no-edit", "side", day=9)
     merged = {**done, "priority": "high"}
     commit_task(root, ("closed",), merged, "Keep both")
-    spec = (f":(glob)todo/**/{NAME}",)
+    spec = (f":(glob).tadu/**/{NAME}",)
     keep, close, raise_it, add = git_log_commits(root, spec)
     assert len(keep.parents) == 2
     with BlobReader(root) as blobs:
-        assert task_versions(add, "", blobs) == ((None,), (f"todo/open/{NAME}", text(TASK)))
-        assert task_versions(raise_it, "", blobs)[1] == (f"todo/open/{NAME}", text(high))
+        assert task_versions(add, "", blobs) == ((None,), (f".tadu/open/{NAME}", text(TASK)))
+        assert task_versions(raise_it, "", blobs)[1] == (f".tadu/open/{NAME}", text(high))
         assert task_versions(close, "", blobs) == (
-            ((f"todo/open/{NAME}", text(TASK)),),
-            (f"todo/closed/{NAME}", text(done)),
+            ((f".tadu/open/{NAME}", text(TASK)),),
+            (f".tadu/closed/{NAME}", text(done)),
         )
         assert task_versions(keep, "", blobs) == (
-            ((f"todo/closed/{NAME}", text(done)), None),
-            (f"todo/closed/{NAME}", text(merged)),
+            ((f".tadu/closed/{NAME}", text(done)), None),
+            (f".tadu/closed/{NAME}", text(merged)),
         )

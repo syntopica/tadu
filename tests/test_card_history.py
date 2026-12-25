@@ -31,7 +31,7 @@ def test_markdown_item_and_task_file(tmp_path: Path) -> None:
     tasks = git_repo(tmp_path / "tasks")
     task = sample_task(1)
     commit_task(tasks, ("open",), task, "Add task")
-    events, _ = card_history(card_of(tasks, f"todo/open/{task['id']}.json"), tasks)
+    events, _ = card_history(card_of(tasks, f".tadu/open/{task['id']}.json"), tasks)
     assert [e.commit.subject for e in events if e.commit] == ["Add task"]
 
 

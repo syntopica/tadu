@@ -10,6 +10,6 @@ from tadu.remote_tip import RemoteTip
 def test_a_path_git_cannot_give_is_unreadable(tmp_path: Path) -> None:
     root = git_repo(tmp_path)
     tip = RemoteTip(root, "main", commit(root, {"a": "a\n"}, "one"), "")
-    found = remote_task_at(tip, "todo//closed/t.json", LinkedTask("shop", "t", "urn:uuid:1"))
+    found = remote_task_at(tip, ".tadu//closed/t.json", LinkedTask("shop", "t", "urn:uuid:1"))
     assert found.state == "unreadable"
-    assert "todo/closed/t.json: not JSON" in (found.reason or "")
+    assert ".tadu/closed/t.json: not JSON" in (found.reason or "")

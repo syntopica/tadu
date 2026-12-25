@@ -17,7 +17,7 @@ CLOSED = "it belongs in closed/ or archive/2025/"
         ("done", "archive/2025/03", None),
         ("pending", "closed", "pending task in closed/; it belongs in open/"),
         ("pending", "open/sub", "pending task in open/sub/; it belongs in open/"),
-        ("pending", ".", "pending task in todo/; it belongs in open/"),
+        ("pending", ".", "pending task in .tadu/; it belongs in open/"),
         ("done", "open", f"done task in open/; {CLOSED}"),
         ("done", "closed/2025", f"done task in closed/2025/; {CLOSED}"),
         ("done", "archive", f"done task in archive/; {CLOSED}"),

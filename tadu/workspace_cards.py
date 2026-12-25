@@ -8,6 +8,7 @@ from tadu.build_cards import build_cards
 from tadu.newer_format_error import NewerFormatError
 from tadu.read_repository_items import read_repository_items
 from tadu.scan_problem import ScanProblem
+from tadu.two_backlogs_error import TwoBacklogsError
 
 if TYPE_CHECKING:
     from datetime import date
@@ -33,7 +34,7 @@ def workspace_cards(
             continue
         try:
             found = read_repository_items(root, entry.backlog, entry.key, cutoff)
-        except NewerFormatError as error:
+        except (NewerFormatError, TwoBacklogsError) as error:
             found = ScanProblem(entry.key, str(error))
         if isinstance(found, ScanProblem):
             problems.append(found)

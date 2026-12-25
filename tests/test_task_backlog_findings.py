@@ -31,7 +31,7 @@ def test_a_clean_backlog_and_the_checks_it_gets(tmp_path: Path) -> None:
 
 def test_file_findings(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    open_dir = root / "todo" / "open"
+    open_dir = root / ".tadu" / "open"
     (open_dir / "broken.json").write_text("{")
     (open_dir / "no-id.json").write_text(
         json.dumps({k: v for k, v in sample_task(7).items() if k != "id"})
@@ -48,7 +48,7 @@ def test_file_findings(tmp_path: Path) -> None:
 
 def test_location_and_duplicate_findings(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    todo = root / "todo"
+    todo = root / ".tadu"
     (todo / "closed" / f"{sample_id(2)}.json").parent.mkdir()
     (todo / "closed" / f"{sample_id(2)}.json").write_text(
         json.dumps(sample_task(2), indent=2) + "\n"
@@ -69,7 +69,7 @@ def test_archive_layouts(tmp_path: Path) -> None:
     root = task_backlog(
         tmp_path, [], {"tadu": 2, "categories": {"core": "Core"}, "archive": {"after_days": 1}}
     )
-    year = root / "todo" / "archive" / "2026"
+    year = root / ".tadu" / "archive" / "2026"
     for number, folder in ((1, year), (2, year / "11")):
         folder.mkdir(parents=True, exist_ok=True)
         (folder / f"{sample_id(number)}.json").write_text(
@@ -147,7 +147,7 @@ def test_a_log_left_by_a_migration_that_stopped_is_c004_too(tmp_path: Path) -> N
             str(root / "TODO_LOG.md"),
             (
                 "TODO_LOG.md is ignored next to a task backlog; tadu migrate --write brings what it "
-                "holds into todo/ and removes it"
+                "holds into the task backlog and removes it"
             ),
         )
     ]
@@ -155,7 +155,7 @@ def test_a_log_left_by_a_migration_that_stopped_is_c004_too(tmp_path: Path) -> N
 
 def test_a_task_both_open_and_closed_is_a_close_that_stopped(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [sample_task(1, "done"), sample_task(2, "done")])
-    todo = root / "todo"
+    todo = root / ".tadu"
     (todo / "open" / f"{sample_id(1)}.json").parent.mkdir()
     (todo / "open" / f"{sample_id(1)}.json").write_text(json.dumps(sample_task(1), indent=2) + "\n")
     archived = todo / "archive" / "2026" / f"{sample_id(2)}.json"
@@ -182,7 +182,7 @@ def test_doctor_command_on_a_task_backlog(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1, state="odd")])
-    (root / "AGENTS.md").write_text("<!-- tadu:rule v6 -->\n<!-- /tadu:rule -->\n")
+    (root / "AGENTS.md").write_text("<!-- tadu:rule v7 -->\n<!-- /tadu:rule -->\n")
     assert main(["doctor", str(root)]) == 1
     out = capsys.readouterr().out
     assert "error J003 state must be one of pending" in out

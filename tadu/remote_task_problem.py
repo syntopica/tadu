@@ -14,7 +14,7 @@ if TYPE_CHECKING:
 
 
 def remote_task_problem(file: TaskFile, linked: LinkedTask) -> str | None:
-    """The first reason, None when there is none; the file's path is its place inside todo/."""
+    """The first reason, None when there is none; the file's path is its place inside .tadu/."""
     task = file.task
     if not file.writable:
         return "written by a newer tadu"

@@ -18,7 +18,7 @@ def test_each_manifest_defect_with_its_code(tmp_path: Path) -> None:
     good = manifest(tmp_path, "good", MANIFEST)
     unknown = manifest(tmp_path, "unknown", {**MANIFEST, "bogus": 1})
     newer = manifest(tmp_path, "newer", {**MANIFEST, "tadu": 3})
-    in_todo = manifest(tmp_path, "todo/inner", MANIFEST)
+    in_todo = manifest(tmp_path, ".tadu/inner", MANIFEST)
     outer = manifest(tmp_path, "outer", MANIFEST)
     inner = manifest(tmp_path, "outer/inner", MANIFEST)
     manifests = (good, unknown, newer, in_todo, outer, inner)

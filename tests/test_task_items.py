@@ -29,10 +29,10 @@ def test_task_item_fields(tmp_path: Path) -> None:
         related=[str(sample_task(3)["id"])],
     )
     root = task_backlog(tmp_path, [task])
-    item = task_item(read_task_file(next((root / "todo" / "open").glob("*.json"))), root)
+    item = task_item(read_task_file(next((root / ".tadu" / "open").glob("*.json"))), root)
     assert item.key == task["id"]
     assert item.stable
-    assert item.path == f"todo/open/{task['id']}.json"
+    assert item.path == f".tadu/open/{task['id']}.json"
     assert (item.line, item.state, item.title) == (1, "!", "Task 1")
     assert item.end_line == len(json.dumps(task, indent=2).splitlines())
     assert item.fields.priority is None
@@ -47,7 +47,7 @@ def test_task_item_fields(tmp_path: Path) -> None:
 
 
 def test_a_broken_task_still_shows(tmp_path: Path) -> None:
-    path = tmp_path / "todo" / "open" / "x.json"
+    path = tmp_path / ".tadu" / "open" / "x.json"
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps({"tadu": 2, "estimate": True, "state": "odd"}))
     item = task_item(read_task_file(path), tmp_path)
@@ -65,7 +65,7 @@ def test_read_task_items_order_and_window(tmp_path: Path) -> None:
         sample_task(6, priority="untriaged"),
     ]
     root = task_backlog(tmp_path, tasks)
-    archive = root / "todo" / "archive"
+    archive = root / ".tadu" / "archive"
     for number, year in ((7, "2025"), (8, "2026")):
         (archive / year).mkdir(parents=True)
         (archive / year / f"{sample_task(number)['id']}.json").write_text(

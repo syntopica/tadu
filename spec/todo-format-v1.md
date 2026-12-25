@@ -141,7 +141,7 @@ back; use `git checkout HEAD -- <file>`.
 
 A machine-readable coverage index, not a conversation archive. One current JSON
 record per stable `source` + `conversation_id`, sorted by those fields, at the
-repository root:
+repository root (in format 2, `.tadu/history-index.jsonl`):
 
 ```json
 {
@@ -511,7 +511,7 @@ port = 8123
   line's, else the user's file's. A command that reads repository paths drops
   a workspace the user's file gives, and a view with it, when the command line
   names paths or when the current directory holds a `TODO.md` or a
-  `todo/tadu.json` (its default path); `doctor` and `board` have no default
+  `.tadu/tadu.json` (its default path); `doctor` and `board` have no default
   path and keep it. `--no-config` reads no table of either file.
 
 ## Columns

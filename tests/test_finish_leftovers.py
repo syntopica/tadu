@@ -33,7 +33,7 @@ def test_an_older_migration_is_completed_and_the_files_removed(
         "2026-11-05",
     )
     assert found["Legacy migration of the billing module"]["closed"] == "2025-05-01"
-    header = json.loads((root / "todo" / "tadu.json").read_text())["x-format-1-header"]
+    header = json.loads((root / ".tadu" / "tadu.json").read_text())["x-format-1-header"]
     assert (
         header["TODO.md"][3]
         == "> History coverage: Partial (the 2024 Slack export was not available)."
@@ -50,13 +50,13 @@ def test_a_migration_this_tadu_stopped_only_loses_its_files(
     for name in ("TODO.md", "TODO_LOG.md"):
         shutil.copy(FIXTURE / name, tmp_path / name)
     assert main(["migrate", str(tmp_path), "--write"]) == 0
-    before = {path: path.read_text() for path in (tmp_path / "todo").rglob("*.json")}
+    before = {path: path.read_text() for path in (tmp_path / ".tadu").rglob("*.json")}
     for name in ("TODO.md", "TODO_LOG.md"):
         shutil.copy(FIXTURE / name, tmp_path / name)
     capsys.readouterr()
     assert main(["migrate", str(tmp_path), "--write"]) == 0
     assert "make 0 changes" in capsys.readouterr().out
-    assert {path: path.read_text() for path in (tmp_path / "todo").rglob("*.json")} == before
+    assert {path: path.read_text() for path in (tmp_path / ".tadu").rglob("*.json")} == before
     assert not (tmp_path / "TODO.md").exists()
 
 
@@ -70,7 +70,7 @@ def test_items_added_or_changed_since_and_tasks_changed_since_lose_nothing(
         .replace("Smallest unblock: ask Ana to chase it.", "Smallest unblock: ask Bo to chase it.")
     )
     (root / "TODO.md").write_text(todo_md + "\n- [ ] Added after the migration stopped.\n")
-    task_path = next((root / "todo" / "open").glob("t-55161023*.json"))
+    task_path = next((root / ".tadu" / "open").glob("t-55161023*.json"))
     task = json.loads(task_path.read_text())
     task_path.write_text(json.dumps({**task, "priority": "low"}, indent=2) + "\n")
     assert main(["migrate", str(root), "--write"]) == 0
@@ -99,10 +99,10 @@ def test_a_lone_log_or_a_hand_made_todo_md_beside_a_task_backlog_is_brought_in(
     fresh = tmp_path / "fresh"
     fresh.mkdir()
     assert main(["init", str(fresh), "--format", "2", "--write"]) == 0
-    (fresh / "TODO.md").write_text("# TODO\n\n- [ ] Written by hand next to todo/.\n")
+    (fresh / "TODO.md").write_text("# TODO\n\n- [ ] Written by hand next to .tadu/.\n")
     assert main(["migrate", str(fresh), "--write"]) == 0
     capsys.readouterr()
-    assert list(tasks(fresh)) == ["Written by hand next to todo/"]
+    assert list(tasks(fresh)) == ["Written by hand next to .tadu/"]
     assert not (fresh / "TODO.md").exists()
 
 
@@ -110,13 +110,13 @@ def test_what_cannot_be_done_keeps_the_files(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = leftovers(tmp_path)
-    newer = next((root / "todo" / "open").glob("t-14635936*.json"))
+    newer = next((root / ".tadu" / "open").glob("t-14635936*.json"))
     newer.write_text(json.dumps({**json.loads(newer.read_text()), "tadu": 3}))
     assert main(["migrate", str(root), "--write"]) == 2
     assert "written by a newer tadu format; left as it is" in capsys.readouterr().err
     assert (root / "TODO.md").exists()
     for broken in ("{", "[]"):
-        (root / "todo" / "tadu.json").write_text(broken)
+        (root / ".tadu" / "tadu.json").write_text(broken)
         assert main(["migrate", str(root), "--write"]) == 2
         assert "tadu.json: not valid" in capsys.readouterr().err
 
@@ -138,13 +138,13 @@ def test_a_real_id_another_task_has_or_a_failed_write_keeps_the_files(
     root = leftovers(tmp_path)
     real = REAL_IDS["Decide the retry policy"]
     other = {**tasks(root)["Decide the retry policy"], "id": real, "title": "Something else"}
-    (root / "todo" / "open" / f"{real}.json").write_text(json.dumps(other))
+    (root / ".tadu" / "open" / f"{real}.json").write_text(json.dumps(other))
     assert main(["migrate", str(root), "--write"]) == 2
-    assert f"was {real}, which {root / 'todo' / 'open' / real}.json has; merge by hand" in (
+    assert f"was {real}, which {root / '.tadu' / 'open' / real}.json has; merge by hand" in (
         capsys.readouterr().err
     )
     assert (root / "TODO.md").exists()
-    (root / "todo" / "open" / f"{real}.json").unlink()
+    (root / ".tadu" / "open" / f"{real}.json").unlink()
     monkeypatch.setattr("tadu.complete_migration.apply_completion", lambda *_: False)
     assert main(["migrate", str(root), "--write"]) == 2
     capsys.readouterr()

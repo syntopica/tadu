@@ -79,7 +79,7 @@ def migrated(root: Path, todo: str, log: str) -> set[str]:
     (root / "TODO.md").write_text(todo)
     (root / "TODO_LOG.md").write_text(log)
     assert main(["migrate", str(root), "--write"]) == 0
-    files = sorted((root / "todo").rglob("*.json"))
+    files = sorted((root / ".tadu").rglob("*.json"))
     return words(" ".join(path.read_text() for path in files))
 
 
@@ -116,7 +116,7 @@ def test_loose_text_in_todo_md_becomes_pending_tasks_and_is_listed(
         "  TODO.md:12: Trailing prose after the item, at top level.",
         "  TODO.md:14: ## Empty section",
     ]
-    assert not (tmp_path / "todo").exists()
+    assert not (tmp_path / ".tadu").exists()
     words_after = migrated(tmp_path, LOOSE, "# TODO Log\n")
     assert {"subsection", "trailing", "prose"} <= words_after
 
@@ -155,7 +155,7 @@ def test_the_headers_are_kept_in_tadu_json(
 ) -> None:
     migrated(tmp_path, HISTORY, HISTORY_LOG)
     capsys.readouterr()
-    config = json.loads((tmp_path / "todo" / "tadu.json").read_text())
+    config = json.loads((tmp_path / ".tadu" / "tadu.json").read_text())
     assert config["x-format-1-header"] == {
         "TODO.md": HISTORY.split("\n\n## ", 1)[0].splitlines(),
         "TODO_LOG.md": HISTORY_LOG.split("\n\n## ", 1)[0].splitlines(),

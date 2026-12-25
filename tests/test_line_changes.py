@@ -21,7 +21,7 @@ def test_new_item() -> None:
 
 def test_task_lines_and_none_across_a_migration(tmp_path: Path) -> None:
     task = task_version_item(
-        tmp_path, "todo/open/x.json", canonical_task_text(sample_task(1, notes=["N."]))
+        tmp_path, ".tadu/open/x.json", canonical_task_text(sample_task(1, notes=["N."]))
     )
     assert line_changes(None, task) == (("+", "notes", "N."),)
     (markdown,) = markdown_items("- [ ] Task 1.\n\n  N.", "shop", "TODO.md")

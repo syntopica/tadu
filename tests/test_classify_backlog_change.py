@@ -8,7 +8,7 @@ from git_repo import QUIET, commit, git_repo
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = REPO_ROOT / "docs" / "snippets" / "classify_backlog_change.sh"
-BASE_FILES = {"app.py": "x = 1\n", "todo/open/t-1.json": "{}\n", "TODO.md": "# TODO\n"}
+BASE_FILES = {"app.py": "x = 1\n", ".tadu/open/t-1.json": "{}\n", "TODO.md": "# TODO\n"}
 
 
 def classify(root: Path, tmp_path: Path, base: str) -> str:
@@ -28,10 +28,10 @@ def classify(root: Path, tmp_path: Path, base: str) -> str:
 @pytest.mark.parametrize(
     ("files", "expected"),
     [
-        ({"todo/open/t-2.json": "{}\n"}, "code=false\nbacklog=true\n"),
-        ({"todo/open/t-1.json": ""}, "code=false\nbacklog=true\n"),
+        ({".tadu/open/t-2.json": "{}\n"}, "code=false\nbacklog=true\n"),
+        ({".tadu/open/t-1.json": ""}, "code=false\nbacklog=true\n"),
         ({"TODO_LOG.md": "# Log\n"}, "code=false\nbacklog=true\n"),
-        ({"todo/open/t-2.json": "{}\n", "app.py": "x = 2\n"}, "code=true\nbacklog=true\n"),
+        ({".tadu/open/t-2.json": "{}\n", "app.py": "x = 2\n"}, "code=true\nbacklog=true\n"),
         ({"app.py": "x = 2\n"}, "code=true\nbacklog=false\n"),
     ],
     ids=["new task file", "deleted task file", "format 1 log", "mixed", "code only"],

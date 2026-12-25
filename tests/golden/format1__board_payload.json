@@ -211,7 +211,7 @@
           "type": "array"
         },
         "milestone": {
-          "description": "format 2: milestone slug declared in todo/tadu.json",
+          "description": "format 2: milestone slug declared in .tadu/tadu.json",
           "type": "string"
         },
         "no_id": {

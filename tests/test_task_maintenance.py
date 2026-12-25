@@ -12,8 +12,8 @@ CONFIG = {"tadu": 2, "categories": {"core": "Core"}}
 
 def files(root: Path, folder: str) -> list[str]:
     return sorted(
-        p.relative_to(root / "todo" / folder).as_posix()
-        for p in (root / "todo" / folder).rglob("*.json")
+        p.relative_to(root / ".tadu" / folder).as_posix()
+        for p in (root / ".tadu" / folder).rglob("*.json")
     )
 
 
@@ -22,7 +22,7 @@ def test_archive_without_a_policy_moves_nothing(
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1, "done", closed="2020-01-01")])
     assert main(["archive", str(root), "--write"]) == 0
-    assert "no archive policy in todo/tadu.json" in capsys.readouterr().out
+    assert "no archive policy in .tadu/tadu.json" in capsys.readouterr().out
     assert files(root, "closed") == [f"{sample_id(1)}.json"]
 
 
@@ -55,7 +55,7 @@ def test_archive_regroups_a_year_that_became_busy(tmp_path: Path) -> None:
     assert main(["archive", str(root), "--write"]) == 0
     assert files(root, "archive") == [f"2024/{sample_id(1)}.json"]
     for number in (2, 3):
-        path = root / "todo" / "closed" / f"{sample_id(number)}.json"
+        path = root / ".tadu" / "closed" / f"{sample_id(number)}.json"
         path.write_text(json.dumps(sample_task(number, "done", closed="2024-03-02")))
     assert main(["archive", str(root), "--write"]) == 0
     assert files(root, "archive") == [f"2024/03/{sample_id(n)}.json" for n in (1, 2, 3)]
@@ -75,7 +75,7 @@ def test_archive_refuses_a_policy_doctor_rejects(
     tasks = [sample_task(1, "done", closed="2020-01-01")]
     root = task_backlog(tmp_path, tasks, {**CONFIG, "archive": policy})
     assert main(["archive", str(root), "--write"]) == 2
-    assert capsys.readouterr().err == f"tadu archive: todo/tadu.json: {why}\n"
+    assert capsys.readouterr().err == f"tadu archive: .tadu/tadu.json: {why}\n"
     assert files(root, "closed") == [f"{sample_id(1)}.json"]
     assert main(["doctor", str(root)]) == 1
     out = capsys.readouterr().out
@@ -99,18 +99,18 @@ def test_archive_leaves_a_task_doctor_rejects_and_counts_as_doctor_does(
 def test_archive_refusals(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["archive", str(tmp_path)]) == 2
     root = task_backlog(tmp_path, [])
-    (root / "todo" / "tadu.json").write_text("{")
+    (root / ".tadu" / "tadu.json").write_text("{")
     assert main(["archive", str(root)]) == 2
     assert "not JSON" in capsys.readouterr().err
 
 
 def test_fmt(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     root = task_backlog(tmp_path, [sample_task(1), sample_task(2)])
-    messy = root / "todo" / "open" / f"{sample_id(1)}.json"
+    messy = root / ".tadu" / "open" / f"{sample_id(1)}.json"
     messy.write_text(json.dumps(dict(reversed(sample_task(1).items()))))
     assert main(["fmt", str(root)]) == 0
     assert capsys.readouterr().out.splitlines() == [
-        f"todo/open/{sample_id(1)}.json",
+        f".tadu/open/{sample_id(1)}.json",
         "tadu fmt: would rewrite 1 file (dry run: add --write)",
     ]
     assert main(["fmt", str(root), "--write"]) == 0
@@ -122,11 +122,11 @@ def test_fmt(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_init_format_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["init", str(tmp_path), "--format", "2"]) == 0
-    assert not (tmp_path / "todo").exists()
+    assert not (tmp_path / ".tadu").exists()
     assert main(["init", str(tmp_path), "--format", "2", "--write"]) == 0
-    config = json.loads((tmp_path / "todo" / "tadu.json").read_text())
+    config = json.loads((tmp_path / ".tadu" / "tadu.json").read_text())
     assert config == {"tadu": 2, "categories": {"general": "General"}}
-    assert "<!-- tadu:rule v6 -->" in (tmp_path / "AGENTS.md").read_text()
+    assert "<!-- tadu:rule v7 -->" in (tmp_path / "AGENTS.md").read_text()
     capsys.readouterr()
     assert main(["doctor", str(tmp_path)]) == 0
 
@@ -137,33 +137,33 @@ def test_init_format_2_refusals(tmp_path: Path, capsys: pytest.CaptureFixture[st
     assert "run tadu migrate to convert it" in capsys.readouterr().err
     other = tmp_path / "other"
     other.mkdir()
-    (other / "todo").write_text("a file")
+    (other / ".tadu").write_text("a file")
     assert main(["init", str(other), "--format", "2"]) == 2
     assert "not a regular file" in capsys.readouterr().err
     bad = tmp_path / "bad"
     bad.mkdir()
-    (bad / "AGENTS.md").write_text("<!-- tadu:rule v6 -->\nno close\n")
+    (bad / "AGENTS.md").write_text("<!-- tadu:rule v7 -->\nno close\n")
     assert main(["init", str(bad), "--format", "2", "--write"]) == 2
-    assert not (bad / "todo").exists()
+    assert not (bad / ".tadu").exists()
 
 
 def test_archive_by_count_only_and_tidy_folders(tmp_path: Path) -> None:
     tasks = [sample_task(n, "done", closed=f"2026-10-0{n}") for n in range(1, 4)]
     root = task_backlog(tmp_path, tasks, {**CONFIG, "archive": {"keep_closed": 2}})
-    misplaced = root / "todo" / "archive" / "2022" / f"{sample_id(9)}.json"
+    misplaced = root / ".tadu" / "archive" / "2022" / f"{sample_id(9)}.json"
     misplaced.parent.mkdir(parents=True)
     misplaced.write_text(json.dumps(sample_task(9, "done", closed="2023-05-05")))
     assert main(["archive", str(root), "--write"]) == 0
     assert files(root, "closed") == [f"{sample_id(2)}.json", f"{sample_id(3)}.json"]
     assert files(root, "archive") == [f"2023/{sample_id(9)}.json", f"2026/{sample_id(1)}.json"]
-    assert not (root / "todo" / "archive" / "2022").exists()
+    assert not (root / ".tadu" / "archive" / "2022").exists()
 
 
 def test_fmt_and_set_refuse_a_file_changed_since_it_was_read(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    messy = root / "todo" / "open" / f"{sample_id(1)}.json"
+    messy = root / ".tadu" / "open" / f"{sample_id(1)}.json"
     messy.write_text(json.dumps(dict(reversed(sample_task(1).items()))))
     monkeypatch.setattr("tadu.run_fmt.backlog_unchanged", lambda *_: False)
     monkeypatch.setattr("tadu.save_task.backlog_unchanged", lambda *_: False)

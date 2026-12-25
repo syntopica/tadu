@@ -34,7 +34,7 @@ ADD_OPERATION = Operation(
             "task, decision, waiting or later (default: none)",
             KINDS,
         ),
-        Param("milestone", "text", "milestone slug declared in todo/tadu.json", format=2),
+        Param("milestone", "text", "milestone slug declared in .tadu/tadu.json", format=2),
         *ADD_FIELD_PARAMS,
         Param("no_id", "flag", "do not give the item an ID", format=1),
         *TASK_LINK_PARAMS,

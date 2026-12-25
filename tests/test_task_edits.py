@@ -12,7 +12,7 @@ TODAY = local_today().isoformat()
 
 
 def task_at(root: Path, number: int) -> dict[str, object]:
-    path = next((root / "todo").rglob(f"{sample_id(number)}.json"))
+    path = next((root / ".tadu").rglob(f"{sample_id(number)}.json"))
     data: dict[str, object] = json.loads(path.read_text())
     return data
 
@@ -33,7 +33,7 @@ def test_add_shows_similar_tasks_then_writes(
     captured = capsys.readouterr().out.splitlines()
     assert captured[0].startswith("similar 0.75: ")
     assert captured[1].endswith("(dry run: add --write)")
-    assert not list((root / "todo" / "open").glob("t-*.json"))[1:]
+    assert not list((root / ".tadu" / "open").glob("t-*.json"))[1:]
     monkeypatch.setenv("TADU_ACTOR", "agent:claude")
     extra = [
         "--type",
@@ -50,7 +50,7 @@ def test_add_shows_similar_tasks_then_writes(
     assert main([*args, *extra, "--discovered-from", sample_id(1), "--write"]) == 0
     written = [
         json.loads(p.read_text())
-        for p in (root / "todo" / "open").glob("*.json")
+        for p in (root / ".tadu" / "open").glob("*.json")
         if sample_id(1) not in p.name
     ]
     assert len(written) == 1
@@ -172,7 +172,7 @@ def test_set_never_rewrites_a_newer_file(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [])
-    path = root / "todo" / "open" / f"{sample_id(1)}.json"
+    path = root / ".tadu" / "open" / f"{sample_id(1)}.json"
     path.parent.mkdir()
     path.write_text(json.dumps({**sample_task(1), "tadu": 3}))
     assert main(["set", sample_id(1), "priority=high", "--root", str(root), "--write"]) == 2

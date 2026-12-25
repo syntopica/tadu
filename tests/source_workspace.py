@@ -23,7 +23,7 @@ def source_workspace(
     """
     workspace = ready_template(build_pushed_repo, "tadu-workspace.toml", WORKSPACE, "Workspace")
     _, root = copy_repo(workspace, tmp_path / "workspace")
-    backlog = ready_template(build_pushed_repo, "todo/tadu.json", BACKLOG, "Backlog")
+    backlog = ready_template(build_pushed_repo, ".tadu/tadu.json", BACKLOG, "Backlog")
     repositories = {key: copy_repo(backlog, tmp_path / key)[1] for key in ("shop", "blog")}
     paths = "".join(f"{key} = {json.dumps(str(path))}\n" for key, path in repositories.items())
     (root / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\n{paths}")

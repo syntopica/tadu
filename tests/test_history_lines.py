@@ -49,7 +49,7 @@ def test_field_removed_and_spacing_only() -> None:
 
 def test_task_lines_name_their_field(tmp_path: Path) -> None:
     task = task_version_item(
-        tmp_path, "todo/open/x.json", canonical_task_text(sample_task(1, notes=["N."]))
+        tmp_path, ".tadu/open/x.json", canonical_task_text(sample_task(1, notes=["N."]))
     )
     lines = history_lines(history_json(HistoryEvent(None, None, task)))
     assert lines[-1] == "  + notes: N."

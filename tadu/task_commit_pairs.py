@@ -6,10 +6,11 @@ from dataclasses import replace
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
+from tadu.layout_free_version import layout_free_version
 from tadu.task_todo_folder import task_todo_folder
 from tadu.task_version_item import task_version_item
 from tadu.task_versions import task_versions
-from tadu.todo_layout import TASK_SUFFIX, TODO_DIR
+from tadu.todo_layout import TASK_SUFFIX, TODO_DIRS
 
 if TYPE_CHECKING:
     from tadu.backlog_item import BacklogItem
@@ -27,7 +28,7 @@ def task_commit_pairs(
     left it unlike every parent; a task that every parent had and the merge dropped was removed.
     """
     prefix, root, blobs = source.prefix, source.root, source.blobs
-    todo = (PurePosixPath(source.backlog) / TODO_DIR).as_posix()
+    folders = [(PurePosixPath(source.backlog) / name).as_posix() for name in TODO_DIRS]
     by_task: dict[str, list[GitFileChange]] = {}
     for change in commit.files:
         path = PurePosixPath(change.path.removeprefix(prefix))
@@ -35,14 +36,17 @@ def task_commit_pairs(
         if (
             path.suffix == TASK_SUFFIX
             and path.name.startswith("t-")
-            and task_todo_folder(path.as_posix()) == todo
+            and task_todo_folder(path.as_posix()) in folders
         ):
             # keys: one list per task id, to pair a move's delete and add
             by_task.setdefault(path.stem, []).append(change)
     pairs: list[tuple[BacklogItem | None, BacklogItem | None]] = []
     for changes in by_task.values():
         befores, after = task_versions(replace(commit, files=tuple(changes)), prefix, blobs)
-        if (after is not None and after in befores) or (after is None and None in befores):
+        placed = [layout_free_version(version) for version in befores]
+        if (after is not None and layout_free_version(after) in placed) or (
+            after is None and None in befores
+        ):
             continue
         before = next((version for version in befores if version), None)
         pairs.append(

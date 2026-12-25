@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 
 def finish_leftovers(root: Path, *, write: bool) -> int:
-    """Bring all the files hold into todo/, then remove them.
+    """Bring all the files hold into .tadu/, then remove them.
 
     However they came to be there (a migration that stopped, by this tadu or an older one,
     files edited or added since), each item merges into its task or becomes one, and the

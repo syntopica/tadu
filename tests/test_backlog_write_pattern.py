@@ -32,10 +32,10 @@ def test_backlog_paths_in_a_word() -> None:
     assert BACKLOG_PATH_PATTERN.findall(">/r s/TODO.md") == ["/r s/"]
     assert BACKLOG_PATH_PATTERN.findall("open('/d/TODO_LOG.md','w')") == ["/d/"]
     assert BACKLOG_PATH_PATTERN.findall("TODO.md") == [""]
-    assert BACKLOG_PATH_PATTERN.findall("/r/todo/open/t-1.json") == ["/r/"]
+    assert BACKLOG_PATH_PATTERN.findall("/r/.tadu/open/t-1.json") == ["/r/"]
 
 
 def test_task_files() -> None:
-    assert BACKLOG_NAME_PATTERN.search("sed -i s/a/b/ todo/open/t-1.json")
-    assert SHELL_WRITE_PATTERN.search("echo '{}' > todo/open/t-1.json")
-    assert not SHELL_WRITE_PATTERN.search("cat todo/open/t-1.json")
+    assert BACKLOG_NAME_PATTERN.search("sed -i s/a/b/ .tadu/open/t-1.json")
+    assert SHELL_WRITE_PATTERN.search("echo '{}' > .tadu/open/t-1.json")
+    assert not SHELL_WRITE_PATTERN.search("cat .tadu/open/t-1.json")

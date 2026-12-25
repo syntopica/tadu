@@ -69,7 +69,7 @@ def test_a_merge_never_replaces_a_value_and_can_be_repeated() -> None:
 
 
 def test_the_headers_are_added_to_tadu_json_without_replacing_any(tmp_path: Path) -> None:
-    todo = task_backlog(tmp_path, []) / "todo"
+    todo = task_backlog(tmp_path, []) / ".tadu"
     assert header_config_change(todo, {}) is None
     change = header_config_change(todo, {"TODO.md": ["# TODO", "", "> Note."]})
     assert change is not None
@@ -88,7 +88,7 @@ def test_a_stopped_rename_leaves_a_stale_file_whichever_comes_first(tmp_path: Pa
     for name in ("a", "b"):
         (tmp_path / name).mkdir()
     first = task_backlog(tmp_path / "a", [sample_task(1), sample_task(2)])
-    files = load_task_files(first / "todo")[0]
+    files = load_task_files(first / ".tadu")[0]
     current, stale = renamed_tasks(files, {LOST: REAL})
     assert [(old.path.name, path.name) for old, path, _ in stale] == [
         (f"{LOST}.json", f"{REAL}.json")
@@ -101,8 +101,8 @@ def test_a_stopped_rename_leaves_a_stale_file_whichever_comes_first(tmp_path: Pa
 
 def test_an_ambiguous_or_newer_task_keeps_its_id(tmp_path: Path) -> None:
     root = task_backlog(tmp_path, [{**sample_task(1), "tadu": 3}, sample_task(3)])
-    (root / "todo" / "open" / "renamed.json").write_text(json.dumps(sample_task(3)))
-    files = load_task_files(root / "todo")[0]
+    (root / ".tadu" / "open" / "renamed.json").write_text(json.dumps(sample_task(3)))
+    files = load_task_files(root / ".tadu")[0]
     refused = refused_recoveries(files, {LOST: REAL, OTHER: REAL}, lambda *_: True)
     assert [reason.split(": ", 1)[1] for reason in refused.values()] == [
         f"was {REAL}; written by a newer tadu format",
@@ -149,7 +149,7 @@ def test_a_changed_file_or_a_failed_write_stops_a_completion(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1), sample_task(3)])
-    files = load_task_files(root / "todo")[0]
+    files = load_task_files(root / ".tadu")[0]
     changed = CompletionPlan((), (), ((files[0], "{}"),), None, ())
     files[0].path.write_text("{}")
     assert not apply_completion(changed, ())

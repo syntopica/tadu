@@ -30,7 +30,7 @@ def test_a_task_is_not_closed_in_favour_of_itself(
     root = task_backlog(tmp_path, [sample_task(1)])
     assert main(["close", str(root), "--id", ONE, option, ONE, "--write"]) == 2
     assert "points to the task itself" in capsys.readouterr().err
-    assert (root / "todo" / "open" / f"{ONE}.json").exists()
+    assert (root / ".tadu" / "open" / f"{ONE}.json").exists()
 
 
 def test_a_change_that_closes_a_cycle_is_refused_and_names_it(
@@ -50,5 +50,5 @@ def test_a_cycle_already_there_does_not_stop_other_changes(tmp_path: Path) -> No
     change = ["set", ONE, f"blocked_by+={THREE}", "priority=high", "--root", str(root), "--write"]
     assert main(change) == 0
     assert main(["close", str(root), "--id", ONE, "--evidence", "ok", "--write"]) == 0
-    closed = json.loads((root / "todo" / "closed" / f"{ONE}.json").read_text())
+    closed = json.loads((root / ".tadu" / "closed" / f"{ONE}.json").read_text())
     assert closed["blocked_by"] == [TWO, THREE]

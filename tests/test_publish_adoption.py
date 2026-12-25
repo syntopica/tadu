@@ -14,7 +14,7 @@ TASK = LINK.tasks[0]
 def test_the_link_is_published(tmp_path: Path) -> None:
     work = source_workspace(tmp_path, {})
     args = Namespace(source="mail:a", workspace=work.root)
-    assert publish_adoption(args, TASK, "todo/open/a.json", "r1")
+    assert publish_adoption(args, TASK, ".tadu/open/a.json", "r1")
     assert [(link.revision, link.tasks) for link in work.links()] == [("r1", (TASK,))]
     message = git(work.root, "log", "-1", "--format=%s", "origin/main")
     assert message == "chore: link a source to a task\n"
@@ -27,7 +27,7 @@ def test_an_invalid_link_pushed_meanwhile(
     commit(work.root, {"source-links/x.json": "{"}, "Bad")
     git(work.root, "push", "-q", "origin", "main")
     args = Namespace(source="mail:a", workspace=work.root)
-    assert not publish_adoption(args, TASK, "todo/open/a.json", "r1")
+    assert not publish_adoption(args, TASK, ".tadu/open/a.json", "r1")
     err = capsys.readouterr().err
     assert "x.json" in err
     assert f"--task {TASK.task}" in err

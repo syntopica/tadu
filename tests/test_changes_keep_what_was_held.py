@@ -24,7 +24,7 @@ def markdown(root: Path, todo: str, log: str = LOG) -> Path:
 
 
 def closed(root: Path) -> dict[str, object]:
-    return dict(json.loads((root / f"todo/closed/{ID}.json").read_text()))
+    return dict(json.loads((root / f".tadu/closed/{ID}.json").read_text()))
 
 
 def test_a_close_adds_to_the_evidence_a_task_holds(tmp_path: Path) -> None:
@@ -56,7 +56,7 @@ def test_a_list_field_that_holds_something_else_is_not_replaced(
 ) -> None:
     state, key, argv = case
     root = task_backlog(tmp_path, [sample_task(1, state)])
-    file = next((root / "todo").glob(f"*/{ID}.json"))
+    file = next((root / ".tadu").glob(f"*/{ID}.json"))
     file.write_text(json.dumps({**json.loads(file.read_text()), key: held}))
     before = file.read_text()
     assert main([*argv, str(root), "--write"]) == 2
@@ -146,7 +146,7 @@ def test_a_file_edited_while_its_tasks_are_written_is_kept(
     assert "changed while it was converted, so it was kept" in capsys.readouterr().err
     assert main(["migrate", str(root), "--write"]) == 0
     assert not todo.exists()
-    texts = [path.read_text() for path in (root / "todo/open").iterdir()]
+    texts = [path.read_text() for path in (root / ".tadu/open").iterdir()]
     for title in ("Ship it", "Added meanwhile", "Added at the end"):
         assert sum(title in text for text in texts) == 1
 
@@ -162,7 +162,7 @@ def test_a_completion_names_the_task_file_it_cannot_read(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = task_backlog(tmp_path, [sample_task(1)])
-    (root / f"todo/open/{ID}.json").write_text("<<<<<<< HEAD\n")
+    (root / f".tadu/open/{ID}.json").write_text("<<<<<<< HEAD\n")
     (root / "TODO.md").write_text(f"- [ ] Task 1\n\n  ID: {ID}\n")
     assert main(["migrate", str(root), "--write"]) == 2
     error = capsys.readouterr().err

@@ -60,7 +60,7 @@ def test_command_converts_and_removes_them(
     )
     assert main(["migrate", str(root), "--write"]) == 0
     assert "removed TODO.md, TODO_LOG.md, docs/todo-log/2024.md" in capsys.readouterr().out
-    task = json.loads((root / f"todo/closed/{ID}.json").read_text())
+    task = json.loads((root / f".tadu/closed/{ID}.json").read_text())
     assert (task["title"], task["closed"]) == ("Archived", "2025-06-01")
     assert sorted(p.name for p in (root / "docs/todo-log").iterdir()) == ["README.md"]
 

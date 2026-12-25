@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 
 
 def dispatch_add(args: argparse.Namespace, today: date) -> int:
-    """A task backlog (todo/tadu.json) gets a task file; any other repository gets a TODO.md item.
+    """A task backlog (.tadu/tadu.json) gets a task file; any other repository gets a TODO.md item.
 
     An option only the other format takes exits 2 (see format_refusal). A task file is
     written under the backlog's lock.

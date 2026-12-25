@@ -10,7 +10,7 @@ from tadu.task_version_item import task_version_item
 def test_keys_in_order_as_text(tmp_path: Path) -> None:
     task = sample_task(1, labels=["a", "b"], estimate=30, notes=["n"])
     task |= {"x-team": {"k": 1}, "zz": "z"}
-    item = task_version_item(tmp_path, "todo/open/x.json", canonical_task_text(task))
+    item = task_version_item(tmp_path, ".tadu/open/x.json", canonical_task_text(task))
     facts = task_facts(item)
     assert list(facts) == [
         "file",
@@ -36,5 +36,5 @@ def test_keys_in_order_as_text(tmp_path: Path) -> None:
 
 def test_no_item_and_broken_text(tmp_path: Path) -> None:
     assert task_facts(None) == {}
-    broken = task_version_item(tmp_path, "todo/open/x.json", "[]")
-    assert task_facts(broken) == {"file": "todo/open/x.json", "text": "not a JSON object"}
+    broken = task_version_item(tmp_path, ".tadu/open/x.json", "[]")
+    assert task_facts(broken) == {"file": ".tadu/open/x.json", "text": "not a JSON object"}

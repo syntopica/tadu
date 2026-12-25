@@ -13,7 +13,7 @@ if TYPE_CHECKING:
 
 
 def refuse_newer_format(config: Path) -> None:
-    """NewerFormatError when todo/tadu.json declares a format above TASK_FORMAT_VERSION.
+    """NewerFormatError when .tadu/tadu.json declares a format above TASK_FORMAT_VERSION.
 
     An older tadu would misread such a backlog and could write format 2 files into it.
     A file that cannot be read or parsed is left to doctor, which names what is wrong.

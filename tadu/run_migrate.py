@@ -21,10 +21,10 @@ if TYPE_CHECKING:
 
 
 def run_migrate(args: argparse.Namespace) -> int:
-    """Print the plan; with --write, write todo/ and remove the converted files (git keeps them).
+    """Print the plan; with --write, write .tadu/ and remove the converted files (git keeps them).
 
-    The files are written into a staging folder, flushed to disk once and renamed to todo/, so
-    thousands of tasks convert in seconds and an interrupted run leaves no half-written todo/.
+    The files are written into a staging folder, flushed to disk once and renamed to .tadu/, so
+    thousands of tasks convert in seconds and an interrupted run leaves no half-written .tadu/.
 
     Tasks doctor would flag (a closed item without evidence, say) are still written and listed,
     so nothing is lost; fix them after migrating. Exit 2 when there is nothing to migrate, or

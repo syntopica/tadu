@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 from tadu.backlog_file_names import BACKLOG_FILE_NAMES
+from tadu.todo_layout import TODO_DIRS
 
 
 def codex_patch_event(payload: dict[str, object]) -> dict[str, object]:
@@ -18,6 +19,8 @@ def codex_patch_event(payload: dict[str, object]) -> dict[str, object]:
     for header in re.findall(r"^\*\*\* (?:Add|Update|Delete) File: (.+)$", patch, re.MULTILINE):
         path = cwd / header
         # path-name: compare patch file names with the backlog file names, retaining the full path.
-        if path.name in BACKLOG_FILE_NAMES or (path.suffix == ".json" and "todo" in path.parts):
+        if path.name in BACKLOG_FILE_NAMES or (
+            path.suffix in (".json", ".jsonl") and not set(TODO_DIRS).isdisjoint(path.parts)
+        ):
             return {**payload, "tool_name": "Write", "tool_input": {"file_path": str(path)}}
     return payload

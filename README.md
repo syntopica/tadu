@@ -128,15 +128,16 @@ A repository keeps its backlog in one of two formats:
 
 | | Format 1: Markdown | Format 2: task files |
 | - | - | - |
-| Open work | `TODO.md` | `todo/open/<id>.json` |
-| Closed work | `TODO_LOG.md`, old years in `docs/todo-log/YYYY.md` | `todo/closed/`, old tasks in `todo/archive/` |
-| Settings | — | `todo/tadu.json`: categories, types, milestones, policies |
+| Open work | `TODO.md` | `.tadu/open/<id>.json` |
+| Closed work | `TODO_LOG.md`, old years in `docs/todo-log/YYYY.md` | `.tadu/closed/`, old tasks in `.tadu/archive/` |
+| Settings | — | `.tadu/tadu.json`: categories, types, milestones, policies |
 | Best for | a small backlog people also read and edit | large backlogs, many agents on parallel branches |
 | Spec | [todo-format-v1.md](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v1.md) | [todo-format-v2.md](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v2.md) |
 
 The reading commands, `doctor`, `add` and `close` work with both; `tadu migrate` converts format 1
 to format 2. An optional
-`TODO_HISTORY_INDEX.jsonl` records which past agent conversations were already reviewed.
+history index (`TODO_HISTORY_INDEX.jsonl` in format 1, `.tadu/history-index.jsonl` in format 2) records
+which past agent conversations were already reviewed.
 
 In format 1, an item is a Markdown checklist entry with optional fields, and a closed item moves
 to the log with its proof:
@@ -246,7 +247,7 @@ tadu close --match "Fix the header" --evidence "tests/test_header.py passes" --r
 ```
 
 The item moves from `TODO.md` into `TODO_LOG.md` under its year and month, or on a task backlog
-from `todo/open/` to `todo/closed/`. A close `doctor` would reject is refused. See
+from `.tadu/open/` to `.tadu/closed/`. A close `doctor` would reject is refused. See
 [close](https://github.com/syntopica/tadu/blob/main/docs/commands.md#close).
 
 ### See an item's history
@@ -298,12 +299,14 @@ narrow and shape it. The board's Changes view and the MCP `changes` tool show th
 ### Move to task files
 
 ```bash
-tadu migrate --write       # TODO.md, TODO_LOG.md and archived years become todo/*.json
+tadu migrate --write       # TODO.md, TODO_LOG.md and archived years become .tadu/*.json
 tadu add --title "Reject duplicate webhook deliveries" --category billing --type bug --priority high --write
 tadu claim t-8c41d2e7 --as agent:claude --write
 tadu set t-8c41d2e7 due=2026-11-20 "labels+=webhooks" --write
 tadu close --id t-8c41d2e7 --evidence "pnpm test -- webhook-idempotency passes" --write
 ```
+
+A backlog that tadu 0.2 or older keeps in `todo/` moves to `.tadu/` with the same `tadu migrate --write`.
 
 Work through the commands, never by editing the JSON by hand. See [migrate](https://github.com/syntopica/tadu/blob/main/docs/commands.md#migrate)
 and the [format 2 spec](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v2.md).
@@ -329,7 +332,7 @@ backlog out of a project you share, ignore it for your clone only and put the ag
 personal instruction file ignored the same way:
 
 ```bash
-printf 'todo/\nCLAUDE.local.md\n' >> .git/info/exclude
+printf '.tadu/\nCLAUDE.local.md\n' >> .git/info/exclude
 tadu init --format 2 --file CLAUDE.local.md --write
 ```
 
@@ -455,7 +458,7 @@ tests/          test_<module>.py for the package's modules, plus shared helpers 
 spec/           the format specs and JSON schemas
 docs/           user documentation
 bench/          the format study and benchmark scripts
-todo/           tadu's own backlog, in format 2
+.tadu/          tadu's own backlog, in format 2
 ```
 
 Tests run in parallel ([pytest-xdist](https://pytest-xdist.readthedocs.io), `-n auto` in

@@ -1,4 +1,4 @@
-"""The text of a new todo/tadu.json."""
+"""The text of a new .tadu/tadu.json."""
 
 from __future__ import annotations
 

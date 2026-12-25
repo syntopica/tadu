@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # tadu: classify a push or pull request as code=true|false and backlog=true|false.
-backlog=(todo TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl)
+backlog=(.tadu TODO.md TODO_LOG.md TODO_HISTORY_INDEX.jsonl)
 outside=(.)
 for path in "${backlog[@]}"; do outside+=(":(exclude)$path"); done
 code=true

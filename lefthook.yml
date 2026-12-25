@@ -14,7 +14,7 @@ pre-commit:
       run: uv run ruff check {staged_files}
     4-affected:
       glob: "*.{py,toml,lock,cfg,ini,json,yml,yaml}"
-      exclude: "{docs/**,todo/**,TODO_HISTORY_INDEX.jsonl}"
+      exclude: "{docs/**,.tadu/**,TODO_HISTORY_INDEX.jsonl}"
       run: uv run codeality-py affected
 
 commit-msg:
@@ -28,5 +28,5 @@ pre-push:
     1-secrets:
       run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
     2-gate:
-      exclude: "{docs/{audits,specs,superpowers}/**,todo/**,TODO_HISTORY_INDEX.jsonl}"
+      exclude: "{docs/{audits,specs,superpowers}/**,.tadu/**,TODO_HISTORY_INDEX.jsonl}"
       run: uv run --python 3.13 --all-extras codeality-py gate

@@ -27,14 +27,14 @@ def test_new_item_has_every_present_fact() -> None:
 
 
 def test_task_versions_and_a_migration(tmp_path: Path) -> None:
-    old = task_version_item(tmp_path, "todo/open/x.json", canonical_task_text(sample_task(1)))
+    old = task_version_item(tmp_path, ".tadu/open/x.json", canonical_task_text(sample_task(1)))
     new = task_version_item(
-        tmp_path, "todo/open/x.json", canonical_task_text(sample_task(1, labels=["a"]))
+        tmp_path, ".tadu/open/x.json", canonical_task_text(sample_task(1, labels=["a"]))
     )
     assert item_changes(old, new) == (("labels", None, "a"),)
     assert item_changes(new, old) == (("labels", "a", None),)
     (markdown,) = markdown_items("- [ ] Task 1.", "shop", "TODO.md")
     assert item_changes(markdown, new) == (
-        ("file", "TODO.md", "todo/open/x.json"),
+        ("file", "TODO.md", ".tadu/open/x.json"),
         ("format", "1", "2"),
     )

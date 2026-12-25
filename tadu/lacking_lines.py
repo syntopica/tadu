@@ -1,4 +1,4 @@
-"""What a task converted from format 1 holds that the task already in todo/ does not."""
+"""What a task converted from format 1 holds that the task already in .tadu/ does not."""
 
 from __future__ import annotations
 

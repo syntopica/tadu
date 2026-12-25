@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 
 
 def run_archive(args: argparse.Namespace, today: date) -> int:
-    """Move old closed tasks to archive/ as todo/tadu.json's policy says; files move unchanged.
+    """Move old closed tasks to archive/ as .tadu/tadu.json's policy says; files move unchanged.
 
     Without a policy nothing moves: a small project keeps only open/ and closed/. Exit 2 for a
     policy doctor rejects (C002); a task file it rejects (J003), and a task with
@@ -37,10 +37,10 @@ def run_archive(args: argparse.Namespace, today: date) -> int:
     policy = config.get("archive")
     problems = archive_policy_problems(policy) if "archive" in config else ()
     if problems:
-        print(f"tadu archive: todo/tadu.json: {'; '.join(problems)}", file=sys.stderr)
+        print(f"tadu archive: .tadu/tadu.json: {'; '.join(problems)}", file=sys.stderr)
         return 2
     if not isinstance(policy, dict):
-        print("tadu archive: no archive policy in todo/tadu.json; closed tasks stay in closed/")
+        print("tadu archive: no archive policy in .tadu/tadu.json; closed tasks stay in closed/")
         return 0
     moves = archive_moves(valid_task_files(todo), todo, policy, today)
     for name in sorted(copied_task_files(todo)):

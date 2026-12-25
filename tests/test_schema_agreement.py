@@ -19,8 +19,8 @@ from tadu.todo_config_problems import todo_config_problems
 ROOT = Path(__file__).parent.parent
 TASK_SCHEMA = json.loads((ROOT / "spec" / "task.v2.schema.json").read_text())
 CONFIG_SCHEMA = json.loads((ROOT / "spec" / "config.v2.schema.json").read_text())
-TASKS = [json.loads(p.read_text()) for p in sorted((ROOT / "todo").glob("*/*.json"))]
-CONFIG = json.loads((ROOT / "todo" / "tadu.json").read_text())
+TASKS = [json.loads(p.read_text()) for p in sorted((ROOT / ".tadu").glob("*/*.json"))]
+CONFIG = json.loads((ROOT / ".tadu" / "tadu.json").read_text())
 VALUES: st.SearchStrategy[object] = st.sampled_from(
     [
         None,

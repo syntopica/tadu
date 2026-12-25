@@ -1,4 +1,4 @@
-"""Mark in todo/tadu.json that a recovery has started."""
+"""Mark in .tadu/tadu.json that a recovery has started."""
 
 from __future__ import annotations
 

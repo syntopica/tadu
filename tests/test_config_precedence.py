@@ -135,7 +135,7 @@ def test_values_are_read_as_the_command_line_reads_them(user_file: Path) -> None
     assert parse("init")["format"] == "2"
 
 
-@pytest.mark.parametrize("backlog", ["TODO.md", "todo/tadu.json"])
+@pytest.mark.parametrize("backlog", ["TODO.md", ".tadu/tadu.json"])
 def test_inside_a_repository_its_backlog_beats_a_configured_workspace(
     tmp_path: Path, user_file: Path, monkeypatch: pytest.MonkeyPatch, backlog: str
 ) -> None:

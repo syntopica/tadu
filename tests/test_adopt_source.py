@@ -49,10 +49,10 @@ def test_a_provider_failure(tmp_path: Path, capsys: pytest.CaptureFixture[str]) 
 def test_a_task_that_cannot_be_linked(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     work = source_workspace(tmp_path, {"a": ITEM})
     work.push_task("shop", sample_task(1, "done"))
-    (work.repositories["shop"] / "todo" / "open").mkdir(exist_ok=True)
+    (work.repositories["shop"] / ".tadu" / "open").mkdir(exist_ok=True)
     for task, said in ((sample_id(1), "is done"), (sample_id(9), "no such task")):
         assert said in refused(work, adopt_argv(work, task=task), capsys)
-    stray = work.repositories["shop"] / "todo" / "open" / f"{sample_id(2)}.json"
+    stray = work.repositories["shop"] / ".tadu" / "open" / f"{sample_id(2)}.json"
     stray.write_text(canonical_task_text(sample_task(2, "done")))
     assert main([*adopt_argv(work, task=sample_id(2)), "--write"]) == 2
     assert "not an open and valid task" in capsys.readouterr().err
@@ -98,12 +98,12 @@ def test_every_other_refusal(
 def test_a_todo_md_backlog_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     work = source_workspace(tmp_path, {"a": ITEM})
     shop = work.repositories["shop"]
-    (shop / "todo" / "tadu.json").unlink()
+    (shop / ".tadu" / "tadu.json").unlink()
     (shop / "TODO.md").write_text("# TODO\n")
     assert main([*adopt_argv(work), "--write"]) == 2
-    assert "no todo/tadu.json" in capsys.readouterr().err
+    assert "no .tadu/tadu.json" in capsys.readouterr().err
     assert work.links() == ()
-    assert not (shop / "todo" / "open").exists()
+    assert not (shop / ".tadu" / "open").exists()
 
 
 def test_a_json_dry_run_names_similar_tasks_on_stderr(
@@ -160,7 +160,7 @@ def test_a_task_the_remote_has_closed(
     work = source_workspace(tmp_path, {"a": ITEM})
     checkout = work.repositories["shop"]
     work.push_task("shop", sample_task(1))
-    (checkout / "todo" / "open" / f"{sample_id(1)}.json").unlink()
+    (checkout / ".tadu" / "open" / f"{sample_id(1)}.json").unlink()
     work.push_task("shop", sample_task(1, state))
     git(checkout, "reset", "-q", "--hard", "HEAD~1")
     argv = adopt_argv(work, task=sample_id(1))

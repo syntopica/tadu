@@ -5,7 +5,7 @@ description: Use when the user asks to review pending tasks, see the backlog, fi
 
 # Review pending work
 
-Use the current repository's Tadu backlog, either `TODO.md` or `todo/tadu.json`. Start with the native prompt's Tadu snapshot when present; it already contains the live `prime` briefing. Otherwise call the MCP `prime` tool or `tadu prime .` once. Do not search for backlog files or read all task documents to discover the format.
+Use the current repository's Tadu backlog, either `TODO.md` or `.tadu/tadu.json`. Start with the native prompt's Tadu snapshot when present; it already contains the live `prime` briefing. Otherwise call the MCP `prime` tool or `tadu prime .` once. Do not search for backlog files or read all task documents to discover the format.
 
 Use the smallest follow-up query that answers the request: `urgent` for priorities and deadlines, `inbox` for decisions and follow-ups, `next` for executable work, or `list --open --json --compact --limit 20` for a filtered inventory. Read an individual task with `show` when details matter. Preserve pagination; never request an unlimited full JSON inventory for an initial review.
 

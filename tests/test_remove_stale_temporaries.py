@@ -89,7 +89,7 @@ def test_init_run_again_clears_what_a_killed_init_left(
     assert not left.exists()
     tasks.mkdir()
     assert main(["init", str(tasks), "--format", "2", "--write"]) == 0
-    left = aged(tasks / "todo" / ".tadu.json.k2_9xq0a.tmp")
+    left = aged(tasks / ".tadu" / ".tadu.json.k2_9xq0a.tmp")
     clean_stale_temporaries.cache_clear()
     assert main(["init", str(tasks), "--format", "2", "--write"]) == 0
     assert not left.exists()

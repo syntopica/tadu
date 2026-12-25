@@ -16,7 +16,7 @@ GONE_TWIN = f"{GONE[:-1]}a"
 
 
 def relation(root: Path) -> object:
-    return json.loads((root / "todo" / "open" / f"{sample_id(1)}.json").read_text()).get("related")
+    return json.loads((root / ".tadu" / "open" / f"{sample_id(1)}.json").read_text()).get("related")
 
 
 @pytest.mark.parametrize("key", [GONE, GONE[:10]])
@@ -33,14 +33,14 @@ def test_set_removes_a_missing_task_from_a_relation(
 
 
 def test_a_key_the_relation_does_not_hold_is_looked_up_in_the_backlog(tmp_path: Path) -> None:
-    todo = task_backlog(tmp_path, [sample_task(1), sample_task(2)]) / "todo"
+    todo = task_backlog(tmp_path, [sample_task(1), sample_task(2)]) / ".tadu"
     assert held_task_ids(todo, ["t-00000002"], [GONE]) == [sample_id(2)]
     with pytest.raises(TaskCommandError, match="no such task"):
         held_task_ids(todo, [GONE], [sample_id(2)])
 
 
 def test_a_prefix_of_two_held_ids_is_not_guessed(tmp_path: Path) -> None:
-    todo = task_backlog(tmp_path, [sample_task(1)]) / "todo"
+    todo = task_backlog(tmp_path, [sample_task(1)]) / ".tadu"
     assert held_task_ids(todo, [GONE_TWIN], [GONE, GONE_TWIN]) == [GONE_TWIN]
     with pytest.raises(TaskCommandError, match="no such task"):
         held_task_ids(todo, [GONE[:10]], [GONE, GONE_TWIN])

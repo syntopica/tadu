@@ -17,7 +17,7 @@ TODAY = date(2026, 11, 16)
 
 
 def codes(root: Path, task: dict[str, object], old: dict[str, object] | None = None) -> list[str]:
-    todo = root / "todo"
+    todo = root / ".tadu"
     before = read_task_file(task_location(todo, old)) if old else None
     return [f.code for f in new_task_findings(todo, before, task, TODAY)]
 
@@ -43,7 +43,7 @@ def test_a_new_task_gets_what_doctor_says(
     task = sample_task(1) | keys
     assert codes(root, task) == expected
     task_backlog(tmp_path, [*others, task])
-    name = task_location(root / "todo", task).name
+    name = task_location(root / ".tadu", task).name
     assert expected == [f.code for f in task_backlog_findings(root, TODAY) if name in f.path]
 
 
@@ -57,7 +57,7 @@ def test_what_the_task_had_before_is_not_repeated(tmp_path: Path) -> None:
 def test_an_invalid_old_file_does_not_stop_it(tmp_path: Path) -> None:
     old = sample_task(1, "in_progress", started="soon")
     root = task_backlog(tmp_path, [])
-    path = task_location(root / "todo", old)
+    path = task_location(root / ".tadu", old)
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(old))
     assert codes(root, old | {"started": "2026-11-15", "type": "zzz"}, old) == ["J009"]
