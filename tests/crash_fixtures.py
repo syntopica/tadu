@@ -83,6 +83,15 @@ def archivable(repo: Path) -> None:
         )
 
 
+def movable(repo: Path) -> None:
+    """Two linked tasks here, and the backlog `shop` in a folder, so both are watched."""
+    tasks(repo)
+    first, second = (task_id(repo, title) for title in ("Fix the header logo", "Second thing"))
+    run(repo, "set", second, f"blocked_by+={first}", "--write")
+    (repo / "shop").mkdir()
+    run(repo / "shop", "init", "--format", "2", "--write")
+
+
 def markdown_split(repo: Path) -> None:
     markdown(repo)
     tadu(repo, ["close", "--match", "Fix the header", *EVIDENCE], stop=(3, "SIGKILL"))

@@ -11,6 +11,7 @@ from crash_fixtures import (
     leftovers_of_this_tadu,
     markdown,
     markdown_split,
+    movable,
     recovered_then_pruned,
     rich,
     task_id,
@@ -144,6 +145,20 @@ SCENARIOS = (
         lambda r: close_by_id(r, "tests pass"),
         retry=lambda r: close_by_id(r, "CI 812 green"),
         evidence=("tests pass", "CI 812 green"),
+    ),
+    Scenario(
+        "v2 move two linked tasks",
+        movable,
+        lambda r: [
+            "move",
+            task_id(r, "Fix the header logo"),
+            task_id(r, "Second thing"),
+            "--to",
+            "shop",
+            "--write",
+        ],
+        backlogs=(".", "shop"),
+        untold=True,  # doctor does not know that a task here is a copy of one still open there
     ),
     Scenario("v2 fmt", unformatted, same("fmt", ".", "--write")),
     Scenario("v2 archive", archivable, same("archive", ".", "--write")),

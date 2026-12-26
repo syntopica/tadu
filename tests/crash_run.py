@@ -26,7 +26,8 @@ class Scenario:
 
     `retry` is the command run again after a stop (the same one by default); `evidence` is (the
     first close's proof, the retry's), counted instead of comparing the end state with the
-    command's own. Every half-done state must be one doctor tells from the finished one.
+    command's own; `backlogs` are the ones doctor reads. Every half-done
+    state must be one doctor tells from the finished one, unless it is `untold`.
     """
 
     name: str
@@ -35,6 +36,8 @@ class Scenario:
     retry: Callable[[Path], list[str]] | None = None
     evidence: tuple[str, str] = ("", "")
     needs_git: bool = False
+    backlogs: tuple[str, ...] = (".",)
+    untold: bool = False
 
 
 @dataclass(frozen=True)
@@ -90,9 +93,9 @@ def quiet(repo: Path, argv: list[str]) -> tuple[int, str]:
         return main(argv), out.getvalue()
 
 
-def doctor(repo: Path) -> tuple[int, frozenset[str]]:
-    """doctor's exit status and the codes it reports."""
-    status, out = quiet(repo, ["doctor", "."])
+def doctor(repo: Path, scenario: Scenario) -> tuple[int, frozenset[str]]:
+    """doctor's exit status and the codes it reports on the scenario's backlogs."""
+    status, out = quiet(repo, ["doctor", *scenario.backlogs])
     return status, frozenset(re.findall(r"(?:error|warning) ([A-Z]\d{3})", out))
 
 
@@ -116,7 +119,7 @@ def check(scenario: Scenario, stop: str, work: Path) -> tuple[list[str], int]:
         known,
         snapshot(template, known)[0],
         snapshot(clean, known)[0],
-        doctor(clean),
+        doctor(clean, scenario),
     )
     problems: list[str] = []
     for number, step in enumerate(steps, start=1):
@@ -131,10 +134,10 @@ def stopped(scenario: Scenario, base: Baseline, stop: tuple[int, str]) -> list[s
     shutil.copytree(base.template, repo, symlinks=True)
     problems = [] if tadu(repo, base.argv, stop=stop) in STOPPED[stop[1]] else [": not stopped"]
     files, stray = snapshot(repo, base.known)
-    state, found = state_of(files, base.before, base.after), doctor(repo)
+    state, found = state_of(files, base.before, base.after), doctor(repo, scenario)
     if stray and "I001" not in found[1]:
         problems.append(f": {stray} left and doctor says nothing")
-    if state == "partial" and found == base.finished:
+    if state == "partial" and found == base.finished and not scenario.untold:
         problems.append(": half done and doctor says what it says when done")
     if state == "complete" and not stray:
         return problems
@@ -144,8 +147,10 @@ def stopped(scenario: Scenario, base: Baseline, stop: tuple[int, str]) -> list[s
     quiet(repo, base.retry)
     end = snapshot(repo, base.known)
     problems += [f", then run again: {problem}" for problem in ended(scenario, state, end, base)]
-    if not scenario.evidence[0] and doctor(repo) != base.finished:
-        problems.append(f", then run again: doctor says {doctor(repo)}, not {base.finished}")
+    if not scenario.evidence[0] and doctor(repo, scenario) != base.finished:
+        problems.append(
+            f", then run again: doctor says {doctor(repo, scenario)}, not {base.finished}"
+        )
     return problems
 
 

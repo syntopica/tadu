@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-141baa29-42f8-483b-a46b-1512156bf98d",
+  "title": "Have doctor tell a move that stopped halfway",
+  "state": "pending",
+  "category": "cli",
+  "type": "improvement",
+  "priority": "low",
+  "kind": "later",
+  "labels": [
+    "move"
+  ],
+  "created": "2026-12-26",
+  "notes": [
+    "A move stopped between writing the copies and closing the originals leaves the tasks open in both repositories. Running it again finishes it, and a move to a third repository is refused, but doctor reports nothing. The crash scenario \"v2 move two linked tasks\" is marked untold for this.",
+    "Smallest next step: decide whether doctor may read the local note of a stopped move (tadu/stopped_move_path.py), since the same backlog would then report differently on another machine and in CI."
+  ],
+  "done_when": [
+    "doctor names a stopped move, and the crash scenario passes without untold."
+  ]
+}
