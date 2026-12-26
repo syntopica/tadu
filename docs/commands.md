@@ -842,7 +842,8 @@ tadu set t-8c41d2e7 due=2026-11-20 "labels+=webhooks" --write
 ```
 
 `key=value` sets a key, `key+=v` and `key-=v` add to and remove from a list, `key=` removes the
-key. A relation can lose the id of a task that no longer exists (`J012`), but never gain one. A change
+key. To replace a list, give its first entry with `=` and each other one with `+=`
+(`"notes=First." "notes+=Second."`); a JSON array is refused. A relation can lose the id of a task that no longer exists (`J012`), but never gain one. A change
 that leaves the task as it was says so and does not write the file. Moving to `in_progress` sets
 `started` once. `set` never changes `tadu`, `id`, `started`, `closed` or `moved_to`, and neither closes a task
 nor reopens one: that is `close`, so a closed task always has its proof, and [`reopen`](#reopen).

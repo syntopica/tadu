@@ -47,6 +47,8 @@
 - Two backlogs of one repository, one reached through a link, no longer share an item cache.
 - `doctor` keeps the `V007` findings it already has when git then fails on another deleted fact
   collection.
+- `set` refuses a JSON array for a list field. It stored the array as one entry and dropped the
+  entries the field held.
 
 ## 0.3.0
 

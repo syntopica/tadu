@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from tadu.held_strings import held_strings
 from tadu.held_task_ids import held_task_ids
 from tadu.is_short_number import is_short_number
+from tadu.json_list_refusal import json_list_refusal
 from tadu.resolve_task_ids import resolve_task_ids
 from tadu.task_change_refusal import task_change_refusal
 from tadu.task_command_error import TaskCommandError
@@ -35,7 +36,9 @@ def apply_task_change(task: dict[str, object], change: str, todo: Path) -> dict[
         msg = f"{change!r}: write key=value, key+=value, key-=value or key="
         raise TaskCommandError(msg)
     key, operation, value = match.groups()
-    refusal = task_change_refusal(todo, task, key, value)
+    refusal = task_change_refusal(todo, task, key, value) or json_list_refusal(
+        key, operation, value
+    )
     if refusal:
         raise TaskCommandError(refusal)
     if key not in TASK_LIST_KEYS:
