@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-d96e327b-8e4c-4d37-9dc0-7d8fb5c6e392",
+  "title": "Refuse a JSON array given as one value to a list field in tadu set",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-26",
+  "created_by": "agent:claude",
+  "notes": [
+    "2026-12-26, tadu 0.3.0: 'tadu set ID notes=[\"a\",\"b\"]' stores the whole array text as one note and drops the existing notes. The dry run prints only 'would write ...: notes', so the loss is not visible. It collapsed the notes of 13 tasks in one repository; git restored them.",
+    "The working form is notes=first notes+=second. Smallest next step: reject a value that parses as a JSON array for a list field and name that form in the error and in the help; print the entry count before and after in the dry run."
+  ],
+  "done_when": [
+    "tadu set refuses a JSON array for a list field with an error that shows the working form, covered by a test."
+  ]
+}
