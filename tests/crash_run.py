@@ -27,7 +27,7 @@ class Scenario:
     `retry` is the command run again after a stop (the same one by default); `evidence` is (the
     first close's proof, the retry's), counted instead of comparing the end state with the
     command's own; `backlogs` are the ones doctor reads. Every half-done
-    state must be one doctor tells from the finished one, unless it is `untold`.
+    state must be one doctor tells from the finished one.
     """
 
     name: str
@@ -37,7 +37,6 @@ class Scenario:
     evidence: tuple[str, str] = ("", "")
     needs_git: bool = False
     backlogs: tuple[str, ...] = (".",)
-    untold: bool = False
 
 
 @dataclass(frozen=True)
@@ -137,7 +136,7 @@ def stopped(scenario: Scenario, base: Baseline, stop: tuple[int, str]) -> list[s
     state, found = state_of(files, base.before, base.after), doctor(repo, scenario)
     if stray and "I001" not in found[1]:
         problems.append(f": {stray} left and doctor says nothing")
-    if state == "partial" and found == base.finished and not scenario.untold:
+    if state == "partial" and found == base.finished:
         problems.append(": half done and doctor says what it says when done")
     if state == "complete" and not stray:
         return problems

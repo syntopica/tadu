@@ -9,6 +9,8 @@
   `moved_to`. Relations between the moved tasks are kept; one to a task that stays is refused, or
   left out with `--drop-relations`. With `--workspace`, the link of an adopted source follows its
   task. It is also an MCP tool and, except with `--auth github`, a board action.
+- `doctor` reports a `tadu move` that stopped before closing the task (`W005`) when it is given both
+  repositories, or their workspace.
 
 ### Changed
 

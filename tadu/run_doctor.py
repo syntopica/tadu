@@ -12,6 +12,7 @@ from tadu.local_today import local_today
 from tadu.newer_format_error import NewerFormatError
 from tadu.root_findings import root_findings
 from tadu.roots_fact_findings import roots_fact_findings
+from tadu.stopped_move_findings import stopped_move_findings
 from tadu.two_backlogs_error import TwoBacklogsError
 
 if TYPE_CHECKING:
@@ -34,6 +35,7 @@ def run_doctor(
             if len(paths) == 1:
                 raise
             findings.append(Finding("C007", "error", raw, 0, str(error)))
+    findings += stopped_move_findings(paths)
     findings += roots_fact_findings(paths, today or local_today())
     if workspace is not None and today is not None:
         findings += check_workspace_items(Path(workspace), today)

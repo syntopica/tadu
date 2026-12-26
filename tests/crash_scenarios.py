@@ -158,7 +158,6 @@ SCENARIOS = (
             "--write",
         ],
         backlogs=(".", "shop"),
-        untold=True,  # doctor does not know that a task here is a copy of one still open there
     ),
     Scenario("v2 fmt", unformatted, same("fmt", ".", "--write")),
     Scenario("v2 archive", archivable, same("archive", ".", "--write")),

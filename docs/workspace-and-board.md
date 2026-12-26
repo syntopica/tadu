@@ -60,7 +60,8 @@ tadu board --workspace .
 ```
 
 `doctor --workspace` reports unknown assignees (`W001`), IDs shared between repositories
-(`W002`), repositories that could not be scanned (`W003`) and an invalid workspace (`W004`).
+(`W002`), repositories that could not be scanned (`W003`), an invalid workspace (`W004`) and moves
+between its repositories that stopped halfway (`W005`).
 
 ## Saved views
 

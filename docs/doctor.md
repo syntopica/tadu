@@ -63,6 +63,8 @@ ever half written, but a command that writes two files can stop between them:
 
 - a close in `TODO.md` and `TODO_LOG.md` (`T005`);
 - a close, a reopen or a move of a task, in `open/` and `closed/` (`J007`);
+- a move of a task still open in one repository, with its copy in another (`W005`, when `doctor` is
+  given both, or their workspace);
 - a migration that left `TODO.md` or `TODO_LOG.md` beside `.tadu/` (`C004`);
 - a `tadu migrate --recover` that did not finish (`C005`);
 - an `archive` that left tasks due to move (`C006`);
@@ -341,6 +343,7 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | W002 | warning | an `ID:` is used in more than one repository of the workspace |
 | W003 | warning | a workspace repository could not be scanned |
 | W004 | error | the workspace file or local configuration is invalid |
+| W005 | warning | a `tadu move` stopped halfway: an open task has a copy in another of the repositories checked; the message says which command to run again |
 
 ### Files (E)
 

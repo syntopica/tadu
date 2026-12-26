@@ -914,7 +914,8 @@ no id is in two repositories. Here it moves to `closed/` as `cancelled`, with wh
   there and still open here, and the same command finishes the move.
 - A moved task cannot be [reopened](#reopen) here: work on it where it is now, or move it back.
 - The tasks are written there before they are closed here. A move stopped in between leaves them in
-  both backlogs; run it again with the same options to finish it. When it stopped later, with a task
+  both backlogs; `doctor` reports `W005` when it is given both repositories, or their workspace, and
+  running the move again with the same options finishes it. When it stopped later, with a task
   in `open/` and `closed/` here, `doctor` reports `J007`, and the same command finishes it. A copy
   changed since is refused, not overwritten.
 - After a stop, a move of the same task to a third repository is refused while the copy in the
