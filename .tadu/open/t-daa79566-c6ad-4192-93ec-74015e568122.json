@@ -11,12 +11,14 @@
   "created_by": "agent:claude",
   "notes": [
     "No command moves a task between repositories. Today it takes tadu add in the target plus tadu close --resolution in the source, which gives the task a new id and leaves its notes, dates and links to be copied by hand.",
-    "The board design (docs/superpowers/specs/2026-11-04-tadu-board-design.md) already says an ID never changes when a backlog moves to another repository.",
-    "Points to settle: relations (parent, blocked_by, related) cannot cross repositories (doctor J012); category, type and milestone may not be declared in the target; source links name the repository; a stop halfway must not lose the task."
+    "Design (2026-12-26, after two outside reviews checked against the code): `tadu move ID --to PATH` writes the open task in the target and closes the source copy as cancelled with a new optional field `moved_to`: the full target id and, only when given with --label, a repository name. A name is never taken from a path or a remote, so a private one does not leak into a public backlog.",
+    "The target gets a new id, derived with stable_task_id from the source id. Keeping the id would leave two records with it: doctor reports W002 and a bare id is ambiguous in a workspace. A derived id lets a second run recognise its own target copy, so no recovery journal is needed.",
+    "Refuse in the first version: outgoing relations; open tasks of the source that have it as blocked_by or parent (a cancelled blocker makes doctor suggest moving the waiting task to pending, J014); a task that carries the mark of an adopted source; category, type or milestone not declared in the target unless given as an option; reopening a moved task.",
+    "Left out: bulk moves, moving a parent with its children, relations across repositories, relinking adopted sources, board and MCP."
   ],
   "done_when": [
-    "One command, a dry run until --write, moves an open task to another task backlog and keeps its id, notes and dates.",
-    "It refuses, naming the reason, when a relation would dangle or the target does not declare a value the task uses.",
-    "The target copy is written before the source copy is removed, and running it again finishes a move that stopped halfway."
+    "`tadu move ID --to PATH`, a dry run until --write, writes the task in the target with its state, notes and dates, and closes the source copy with `moved_to`.",
+    "Each refusal above names its reason and writes nothing.",
+    "Both backlogs are locked in one fixed order, the target is written first, and running the command again finishes a move stopped between the two writes, or refuses when either copy changed."
   ]
 }
