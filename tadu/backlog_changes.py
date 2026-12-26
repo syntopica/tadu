@@ -6,6 +6,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 
 from tadu.history_error import HistoryError
+from tadu.ordered_reads import ordered_reads
 from tadu.repository_changes import repository_changes
 from tadu.scan_problem import ScanProblem
 
@@ -26,10 +27,17 @@ def backlog_changes(
     """
     entries: list[ChangeEntry] = []
     problems: list[ScanProblem] = []
-    for repository in repositories:
+
+    def read(repository: ChangeRepository) -> list[ChangeEntry] | ScanProblem:
         try:
-            entries += repository_changes(repository, since, until)
+            return repository_changes(repository, since, until)
         except HistoryError as error:
-            problems.append(ScanProblem(repository.repository, str(error)))
+            return ScanProblem(repository.repository, str(error))
+
+    for result in ordered_reads(read, repositories):
+        if isinstance(result, ScanProblem):
+            problems.append(result)
+        else:
+            entries.extend(result)
     entries.sort(key=lambda entry: datetime.fromisoformat(entry["date"] or ""), reverse=True)
     return entries, tuple(problems)

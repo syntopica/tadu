@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING
 from tadu.build_fact_index import build_fact_index
 from tadu.build_record_index import build_record_index
 from tadu.fact_status import fact_status
+from tadu.ordered_reads import ordered_reads
 from tadu.prime_assessment_line import prime_assessment_line
 from tadu.prime_record_line import prime_record_line
 from tadu.repository_collections import repository_collections
@@ -20,8 +21,8 @@ if TYPE_CHECKING:
 def prime_fact_lines(tops: tuple[Path, ...], today: date) -> tuple[str, ...]:
     """Per collection of the checkouts `tops`, by directory: its counts and the read commands."""
     lines = []
-    for top in tops:
-        collections, _ = repository_collections(top)
+    loaded = ordered_reads(repository_collections, tops)
+    for top, (collections, _) in zip(tops, loaded, strict=True):
         index = build_fact_index(collections)
         records = build_record_index(index)
         for collection in sorted(collections, key=lambda c: c.directory):

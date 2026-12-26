@@ -9,6 +9,7 @@ from tadu.checkout_fact_findings import checkout_fact_findings
 from tadu.checkout_top import checkout_top
 from tadu.finding import Finding
 from tadu.git_refusal import git_refusal
+from tadu.ordered_reads import ordered_reads
 from tadu.relocate_findings import relocate_findings
 
 if TYPE_CHECKING:
@@ -20,18 +21,22 @@ def roots_fact_findings(paths: tuple[str, ...], today: date) -> list[Finding]:
 
     A checkout git refuses is an error: nothing says whether it holds facts.
     """
-    seen: set[Path] = set()
-    found: list[Finding] = []
+    pending: dict[Path, tuple[int, Path]] = {}
+    groups: list[tuple[Finding, ...]] = []
     for raw in paths:
         root = Path(raw)
         refusal = git_refusal(root) if root.is_dir() else None
         if refusal is not None:
             message = f"git cannot read this checkout, so its facts were not checked: {refusal}"
-            found.append(Finding("E002", "error", str(root), 0, message))
+            groups.append((Finding("E002", "error", str(root), 0, message),))
             continue
         top = checkout_top(root) if root.is_dir() else None
-        if top is None or top in seen:
-            continue
-        seen.add(top)
-        found += relocate_findings(checkout_fact_findings(top, today), root)
-    return found
+        if top is not None and top not in pending:
+            # keys: a checkout top, only added when it is not there yet
+            pending[top] = (len(groups), root)
+            groups.append(())
+    checks = ordered_reads(lambda top: checkout_fact_findings(top, today), tuple(pending))
+    for (index, root), findings in zip(pending.values(), checks, strict=True):
+        # keys: the place kept for this checkout above, filled once
+        groups[index] = relocate_findings(findings, root)
+    return [finding for group in groups for finding in group]
