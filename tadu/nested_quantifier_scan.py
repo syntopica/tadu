@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from itertools import pairwise
 from re import _constants as constants  # type: ignore[attr-defined]
 from typing import TYPE_CHECKING, Any
 
@@ -28,6 +29,15 @@ class NestedQuantifierScan:
 
     def found_in(self, tree: Any, *, inside: bool = False) -> bool:  # type: ignore[explicit-any]  # noqa: ANN401 - sre's tree
         """Whether `tree` (a parsed pattern) nests repeats; `inside` when a repeat surrounds it."""
+        if any(
+            left in _REPEATS
+            and right in _REPEATS
+            and a[1] == b[1] == constants.MAXREPEAT
+            # `a*a*`: many ways to share one run of letters, and never needed
+            and a[2].data == b[2].data
+            for (left, a), (right, b) in pairwise(tree)
+        ):
+            return True
         return any(self._item(op, av, inside=inside) for op, av in tree)
 
     def _item(self, op: object, av: Any, *, inside: bool) -> bool:  # type: ignore[explicit-any]  # noqa: ANN401

@@ -17,6 +17,18 @@ if TYPE_CHECKING:
 # a partial clone fetches what it lacks while git reads: a server that sends nothing for a minute
 # ends the command (HTTP only; ssh has its own ServerAliveInterval)
 _STALLED = {"GIT_HTTP_LOW_SPEED_LIMIT": "1", "GIT_HTTP_LOW_SPEED_TIME": "60"}
+# whatever the user's shell sets: messages in English, tadu's own pathspec signs read as such, and
+# commits as they were made (`git replace` changes the history under the same HEAD)
+_FIXED = {
+    "LC_ALL": "C",
+    "GIT_NO_REPLACE_OBJECTS": "1",
+    "GIT_LITERAL_PATHSPECS": "0",
+    "GIT_GLOB_PATHSPECS": "0",
+    "GIT_NOGLOB_PATHSPECS": "0",
+    "GIT_ICASE_PATHSPECS": "0",
+}
+# nobody can answer: no question on the terminal and no window from an askpass program
+_SILENT = {"GIT_TERMINAL_PROMPT": "0", "GIT_ASKPASS": "", "SSH_ASKPASS_REQUIRE": "never"}
 
 
 def git_process(
@@ -43,11 +55,10 @@ def git_process(
         raise HistoryError(msg)
     pipe, argv = subprocess.PIPE, (git, *args)
     # argv is git's absolute path and fixed options; data is on stdin or attached to its option
-    # LC_ALL=C: the messages tadu shows and tests are git's English ones, whatever the locale
-    added = {**_STALLED, **without_git_location(os.environ), **(env or {}), "LC_ALL": "C"}
+    added = {**_STALLED, **without_git_location(os.environ), **(env or {}), **_FIXED}
     # descriptor 0, not sys.stdin: tadu mcp wraps that object and may leave it closed
     if not os.isatty(0):
-        added["GIT_TERMINAL_PROMPT"] = "0"
+        added |= _SILENT
     try:
         return subprocess.Popen(argv, cwd=root, stdin=pipe, stdout=pipe, stderr=errors, env=added)  # noqa: S603
     except OSError as error:

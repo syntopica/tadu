@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import sys
 from dataclasses import replace
 from typing import TYPE_CHECKING
@@ -31,12 +32,16 @@ def run_list(args: argparse.Namespace, today: date) -> int:
     """Print the matching cards a page at a time; problems go to stderr and do not change the exit code."""
     done_days = history_days(today) if args.history else -1 if args.open else args.done_days
     try:
+        query = query_from_args(args)
+    except (re.error, OverflowError, RecursionError) as error:
+        print(f"tadu list: invalid --text: {error}", file=sys.stderr)
+        return 2
+    try:
         cards, problems, _ = load_cards(args_scope(args), done_days, today)
         card_filter = filter_from_args(args)
         # shortcut: the view reads the workspace file a second time; pass the loaded workspace if it grows slow.
         if args.view is not None:
             card_filter = merge_filters(list_view(args), card_filter)
-        query = query_from_args(args)
         if args.parent is not None:
             repository, parent = resolve_parent(cards, args.parent)
             query = replace(query, parent=parent, parent_repository=repository)

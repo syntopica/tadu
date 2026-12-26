@@ -12,7 +12,9 @@ if TYPE_CHECKING:
     from tadu.card import Card
 
 
-def similar_cards(cards: tuple[Card, ...], text: str, limit: int) -> tuple[tuple[float, Card], ...]:
+def similar_cards(
+    cards: tuple[Card, ...], text: str, limit: int, *, min_overlap: float = 0.0
+) -> tuple[tuple[float, Card], ...]:
     """The best `limit` cards by BM25 over title (twice), category and labels.
 
     Each comes with the share of words it has in common with the text (0 to 1), which reads
@@ -28,13 +30,16 @@ def similar_cards(cards: tuple[Card, ...], text: str, limit: int) -> tuple[tuple
     ranked = sorted(
         ((score, index) for index, score in enumerate(bm25_scores(query, documents)) if score > 0),
         key=lambda pair: -pair[0],
-    )[:limit]
+    )
     asked = set(query)
-    results = []
+    results: list[tuple[float, Card]] = []
     for _, index in ranked:
+        if len(results) >= limit:
+            break
         words = set(titles[index])
         overlap = (
             len(asked & words) / math.sqrt(len(asked) * len(words)) if asked and words else 0.0
         )
-        results.append((overlap, cards[index]))
+        if overlap >= min_overlap:
+            results.append((overlap, cards[index]))
     return tuple(results)

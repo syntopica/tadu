@@ -16,7 +16,8 @@ from tadu.write_item_cache import write_item_cache
 if TYPE_CHECKING:
     from pathlib import Path
 
-_SPEC = ("log", "-z", "--full-history", "--diff-filter=D", "--no-renames", "--name-only")
+# -m: a merge can delete too, and git shows its changes only when asked
+_SPEC = ("log", "-z", "-m", "--full-history", "--diff-filter=D", "--no-renames", "--name-only")
 
 
 def deleted_manifest_names(top: Path) -> tuple[str, ...]:
@@ -44,7 +45,7 @@ def deleted_manifest_names(top: Path) -> tuple[str, ...]:
         top,
         (*_SPEC, "--relative", "--format=", head, *since, "--", f":(glob)**/{FACT_MANIFEST}"),
     )
-    found |= {name.strip() for name in said.split("\0") if name.strip()}
+    found |= {name for name in said.split("\0") if name}
     if cache_path is not None:
         write_item_cache(cache_path, {"head": [head], "names": sorted(found)})
     return tuple(sorted(found))

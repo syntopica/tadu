@@ -19,6 +19,6 @@ def reopen_note(closed: dict[str, object], reason: str, day: str) -> list[str]:
     lines = [f"Reopened {day}: {reason}", f"- Was {was}, closed {since}."]
     lines += [f"- {name}: {task_str(closed, key)}" for key, name in CLOSING_TEXTS if key in closed]
     first, *more = task_strings(closed, "evidence") or ("",)
-    if first:
-        lines += [f"- Evidence: {first}", *(f"  {line}" if line else "" for line in more)]
+    if first or more:
+        lines += [f"- Evidence: {first}".rstrip(), *(f"  {line}" if line else "" for line in more)]
     return lines

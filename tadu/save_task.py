@@ -10,6 +10,7 @@ from tadu.new_relation_problems import new_relation_problems
 from tadu.task_command_error import TaskCommandError
 from tadu.task_location import task_location
 from tadu.task_problems import task_problems
+from tadu.todo_layout import ARCHIVE_DIR
 from tadu.without_empty_values import without_empty_values
 from tadu.write_file_atomically import write_file_atomically
 
@@ -37,6 +38,8 @@ def save_task(todo: Path, task: dict[str, object], old: TaskFile | None, *, writ
         msg = "refused, the task would be invalid: " + "; ".join(problems)
         raise TaskCommandError(msg)
     target = task_location(todo, cleaned)
+    if old and old.path.is_relative_to(todo / ARCHIVE_DIR) and cleaned.get("closed"):
+        target = old.path
     if write:
         if old is not None and not backlog_unchanged((old.path, old.text)):
             msg = f"{old.path.name}: changed since tadu read it; nothing written, run again"

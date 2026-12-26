@@ -76,3 +76,10 @@ def test_other_cases_are_none(tmp_path: Path) -> None:
     put(tmp_path, "closed", fact(A))
     put(tmp_path, "open", "[]")
     assert finished_fact_close(collection, A, "verified") is None
+
+
+def test_empty_values_a_write_leaves_out_do_not_count_as_an_edit(tmp_path: Path) -> None:
+    collection = tree(tmp_path, [])
+    put(tmp_path, "closed", fact(A))
+    put(tmp_path, "open", {**claimed(), "notes": []})
+    assert finished_fact_close(collection, A, "verified") is not None

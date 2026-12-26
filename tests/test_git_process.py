@@ -53,3 +53,26 @@ def test_a_stalled_http_server_ends_the_command(tmp_path: Path) -> None:
     with git_process(tmp_path, ("-c", shown, "shown")) as process:
         out, _ = process.communicate()
     assert out.split() == [b"1", b"60"]
+
+
+def test_the_shell_never_changes_how_git_reads_paths_or_history(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    names = [f"GIT_{kind}_PATHSPECS" for kind in ("LITERAL", "GLOB", "NOGLOB", "ICASE")]
+    for name in names:
+        monkeypatch.setenv(name, "1")
+    shown = "alias.shown=!echo " + " ".join(f"${name}" for name in names)
+    with git_process(tmp_path, ("-c", f"{shown} $GIT_NO_REPLACE_OBJECTS", "shown")) as process:
+        out, _ = process.communicate()
+    assert out.split() == [b"0", b"0", b"0", b"0", b"1"]
+
+
+def test_no_window_asks_for_a_password_where_nobody_looks(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(os, "isatty", lambda _: False)
+    monkeypatch.setenv("GIT_ASKPASS", "ask-in-a-window")
+    shown = 'alias.shown=!echo "[$GIT_ASKPASS]" $SSH_ASKPASS_REQUIRE'
+    with git_process(tmp_path, ("-c", shown, "shown")) as process:
+        out, _ = process.communicate()
+    assert out.split() == [b"[]", b"never"]

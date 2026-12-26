@@ -75,3 +75,20 @@ def test_without_a_cache_or_with_a_broken_one(
         assert deleted_manifest_names(repo) == expected
     monkeypatch.setenv("TADU_NO_CACHE", "1")
     assert deleted_manifest_names(repo) == expected
+
+
+def test_a_deletion_made_by_the_merge_itself_is_found(repo: Path) -> None:
+    git(repo, "checkout", "-q", "-b", "side")
+    commit(repo, {"b.md": "b"}, "Side")
+    git(repo, "checkout", "-q", "main")
+    commit(repo, {"a.md": "a"}, "Other")
+    git(repo, "merge", "-q", "--no-commit", "side")
+    git(repo, "rm", "-q", f"two/{NAME}")
+    git(repo, "commit", "-q", "-m", "Merge", day=9)
+    assert deleted_manifest_names(repo) == (f"one/{NAME}", f"two/{NAME}")
+
+
+def test_a_folder_that_starts_with_a_space_keeps_its_name(repo: Path) -> None:
+    commit(repo, {f" old/{NAME}": "{}"}, "Add")
+    commit(repo, {f" old/{NAME}": ""}, "Drop")
+    assert deleted_manifest_names(repo) == (f" old/{NAME}", f"one/{NAME}")

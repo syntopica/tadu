@@ -22,6 +22,8 @@ NESTED = [
     "(a|aa)+$",
     "(?:ab|ba|a)*$",
     r"(?:\w\w|ab)+",
+    "a*a*a*Z",
+    r"(\w+\w+)b",
 ]
 SAFE = [
     "(awaiting|pending|waiting for|still expect).{0,80}(letter|report)",
@@ -31,6 +33,9 @@ SAFE = [
     "(a+)?",
     "(a+){1}",
     "a+b*c?",
+    "a*b*",
+    "a++a+",
+    "a?a*",
     "(a|aa)",
     "(?>a|aa)+",
     "(?:letter |report )+",

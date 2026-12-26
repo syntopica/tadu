@@ -128,3 +128,12 @@ def test_unclassified_and_check_before(tmp_path: Path, capsys: pytest.CaptureFix
     assert (data["kind"], data["not_before"], data["check_on"]) == ("task", "2026-12-01", None)
     assert main(["list", str(root), "--kind", "unclassified", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["kind"] is None
+
+
+def test_a_text_that_is_no_pattern_exits_two(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert main(["list", str(repo(tmp_path)), "--text", "("]) == 2
+    out, err = capsys.readouterr()
+    assert out == ""
+    assert err.startswith("tadu list: invalid --text: ")

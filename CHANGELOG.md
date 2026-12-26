@@ -22,7 +22,21 @@
   server that sends nothing for a minute ends the fetch too.
 - A tripwire that repeats alternatives that can start alike, such as `(a|aa)+`, is refused (`V021`):
   it could hang `doctor`.
-- `P001` no longer reports a workflow whose `push` trigger names only release branches.
+- A tripwire that repeats the same thing twice in a row, such as `a*a*`, is refused too.
+- `P001` no longer reports a workflow whose `push` trigger names only release branches, also when
+  the trigger is written on one line, quotes its keys or leaves out branches with `!`.
+- `V007` sees a fact collection that a merge itself deleted, or whose folder starts with a space.
+  `git replace` and the `GIT_*_PATHSPECS` variables no longer change what tadu reads from git.
+- Outside a terminal git opens no password window either.
+- `next` and `ready` over many repositories no longer hold a task back for a blocker of another
+  repository with the same ID.
+- `reopen` keeps evidence whose first line is empty, `claim` refuses `assignees` that are not a
+  list instead of dropping them, and a change to an archived task leaves it in the archive.
+- `list --text` with an invalid pattern exits 2 with a message instead of a traceback.
+- `add` shows up to three similar tasks even when less similar ones rank above them.
+- `verify`, `refute` and `drop` of a fact, run again after an interruption, finish when the claimed
+  fact held empty values.
+- Two backlogs of one repository, one reached through a link, no longer share an item cache.
 - `doctor` keeps the `V007` findings it already has when git then fails on another deleted fact
   collection.
 

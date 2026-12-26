@@ -28,6 +28,5 @@ def similar_task_lines(root: Path, title: str) -> tuple[str, ...]:
     keys = short_keys(tuple(item.key for item in items))
     return tuple(
         f"similar {overlap:.2f}: {format_card_line(card, keys[card.item.key])}"
-        for overlap, card in similar_cards(cards, title, 3)
-        if overlap >= MIN_OVERLAP
+        for overlap, card in similar_cards(cards, title, 3, min_overlap=MIN_OVERLAP)
     )

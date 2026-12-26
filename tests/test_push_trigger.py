@@ -29,3 +29,9 @@ def test_the_settings_end_where_the_next_trigger_starts() -> None:
 )
 def test_a_push_without_settings(on: str) -> None:
     assert push_trigger(on) is not None
+
+
+@pytest.mark.parametrize("push", ["push", "'push'", '"push"'])
+def test_a_flow_mapping_gives_the_settings_of_its_push_alone(push: str) -> None:
+    text = f"on: {{pull_request: {{branches: [main]}}, {push}: {{branches: [release/1]}}}}\n"
+    assert push_trigger(text) == "branches: [release/1]"
