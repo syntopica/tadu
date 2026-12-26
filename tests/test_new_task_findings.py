@@ -19,7 +19,7 @@ TODAY = date(2026, 11, 16)
 def codes(root: Path, task: dict[str, object], old: dict[str, object] | None = None) -> list[str]:
     todo = root / ".tadu"
     before = read_task_file(task_location(todo, old)) if old else None
-    return [f.code for f in new_task_findings(todo, before, task, TODAY)]
+    return [f.code for f in new_task_findings(todo, (before, task), TODAY)]
 
 
 @pytest.mark.parametrize(

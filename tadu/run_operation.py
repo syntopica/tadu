@@ -11,6 +11,7 @@ from tadu.operation_argv import operation_argv
 from tadu.operation_lock import OPERATION_LOCK
 from tadu.operation_tools import operation_tools
 from tadu.operations import OPERATIONS
+from tadu.tool_call import TOOL_CALL
 from tadu.tool_params import tool_params
 
 if TYPE_CHECKING:
@@ -34,4 +35,8 @@ def run_operation(name: str, arguments: object, host: OperationHost) -> tuple[in
         return 2, "", problem
     argv = operation_argv(operation, given, host.scope)  # type: ignore[arg-type]
     with OPERATION_LOCK:
-        return captured_run(host.main, argv)
+        token = TOOL_CALL.set(True)
+        try:
+            return captured_run(host.main, argv)
+        finally:
+            TOOL_CALL.reset(token)

@@ -52,8 +52,8 @@ check in CI that every task file is in its canonical form, look for `J004` in `t
 Refusals, notes, counts, "more items follow" and repositories that could not be read go to standard
 error, so `--json` output can be piped as it is.
 
-**Which repositories.** Every command but `move`, `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
-paths (default `.`; `set`, `claim` and `reopen` take them as `--root`), or `--workspace DIR` for every
+**Which repositories.** Every command but `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
+paths (default `.`; `set`, `claim`, `reopen` and `move` take them as `--root`), or `--workspace DIR` for every
 repository of a [workspace](workspace-and-board.md); giving both exits `2`. A repository is
 named by its directory, unless another path given has a directory of the same name: then both
 are named by their full path, so `~/acme/api` and `~/globex/api` never look alike. A directory
@@ -91,7 +91,7 @@ hold, such as `日` in a Windows code page, is printed the same way, as `\u65e5`
 | `TADU_CONFIG` | the user's [config file](workspace-and-board.md#config-files), instead of `config.toml` in tadu's config directory |
 | `TADU_CACHE_DIR` | where the item cache lives (default: the system's cache directory for tadu: `$XDG_CACHE_HOME/tadu` or `~/.cache/tadu` on Linux, `~/Library/Caches/tadu` on macOS, `%LOCALAPPDATA%\tadu\Cache` on Windows) |
 | `TADU_NO_CACHE` | set to turn the item cache off |
-| `TADU_STATE_DIR` | where [`settle --write`](#settle) saves its last result (default: the system's state directory for tadu: `$XDG_STATE_HOME/tadu` or `~/.local/state/tadu` on Linux, `~/Library/Application Support/tadu` on macOS, `%LOCALAPPDATA%\tadu` on Windows) |
+| `TADU_STATE_DIR` | where [`settle --write`](#settle) saves its last result and [`move`](#move) notes where a task goes (default: the system's state directory for tadu: `$XDG_STATE_HOME/tadu` or `~/.local/state/tadu` on Linux, `~/Library/Application Support/tadu` on macOS, `%LOCALAPPDATA%\tadu` on Windows) |
 | `TADU_GITHUB_CLIENT_ID`, `TADU_GITHUB_CLIENT_SECRET` | the GitHub App of a [team board](team-board.md); the secret is read from the environment only |
 
 The item cache keeps what was parsed from each task file, outside the repository. Every run still
@@ -872,13 +872,14 @@ repository, or `--workspace` and `--repository`.
 
 ## move
 
-Move an open task to the backlog of another repository (both in format 2).
+Move open tasks to the backlog of another repository (both in format 2).
 
 ```bash
 tadu move t-8c41d2e7 --to ../shop --category orders --label shop --write
+tadu move t-8c41d2e7 t-3b52f0c9 --workspace . --repository api --to shop --write
 ```
 
-The task goes to the other backlog's `open/` with its state, notes and dates, and with a new id, so
+Each task goes to the other backlog's `open/` with its state, notes and dates, and with a new id, so
 no id is in two repositories. Here it moves to `closed/` as `cancelled`, with where it went:
 
 ```json
@@ -889,22 +890,39 @@ no id is in two repositories. Here it moves to `closed/` as `cancelled`, with wh
 }
 ```
 
-- `--to DIR` is the root of the repository that gets the task and `--root DIR` (default `.`) the
-  one it is in. The task is given by its id or a prefix of it, as [`set`](#set) takes it.
-- `--label NAME` records a name for the other repository. Without it only the new id is recorded,
+- `--to` is the repository that gets the tasks: its root, or with `--workspace` its key there, and
+  then the workspace must let you write to both. `--root DIR` (default `.`), or `--workspace` and
+  `--repository`, names the one they are in. A task is given by its id or a prefix of it, as
+  [`set`](#set) takes it.
+- With several tasks, one refused task stops them all, and nothing is written.
+- `--label NAME` records a name for the other repository. Without it only the new ids are recorded,
   so a public backlog never names a private repository by accident.
-- `--category`, `--type` and `--milestone` replace the task's own. A name the other backlog does
-  not declare is refused, with the declared ones; `--milestone ''` leaves the milestone out.
-- Relations hold only inside one backlog, so a task with `blocked_by`, `parent`, `related` or
-  another relation is refused, and so is one that an open task names in `blocked_by` or `parent`.
-  Remove the relation with [`set`](#set) first. A task linked to an [adopted](#adopt) source is
-  refused too: [`release`](#release) the source first.
+- `--category`, `--type` and `--milestone` replace those of every task given. A name the other
+  backlog does not declare is refused, with the declared ones; `--milestone ''` leaves the
+  milestone out.
+- Relations hold only inside one backlog. Those between the tasks given are kept, with the new ids,
+  and so are those to a task moved there before. A `blocked_by`, `parent`, `related` or other
+  relation to a task that stays is refused: move that task too, remove the relation with
+  [`set`](#set), or give `--drop-relations` to leave it out there (the closed task here keeps it).
+  A blocked task that would be left without a `blocked_by` needs a `blocker` first. An open task
+  that stays and names a moved one in `blocked_by` or `parent` is refused too, with or without
+  `--drop-relations`, since it would wait on a cancelled task.
+- The link of a task [adopted](#adopt) from a source follows it. Give the `--workspace` it was
+  adopted in, with `--repository` and `--to` as keys of it: `--write` then publishes the changed
+  link to the workspace's remote, as `adopt` does. When the push is refused, the task is written
+  there and still open here, and the same command finishes the move.
 - A moved task cannot be [reopened](#reopen) here: work on it where it is now, or move it back.
-- The task is written there before it is closed here. A move stopped in between leaves it in both
-  backlogs; run it again with the same options to finish it. When it stopped later, with the task
+- The tasks are written there before they are closed here. A move stopped in between leaves them in
+  both backlogs; run it again with the same options to finish it. When it stopped later, with a task
   in `open/` and `closed/` here, `doctor` reports `J007`, and the same command finishes it. A copy
   changed since is refused, not overwritten.
-- It is no MCP tool and no board call: those work on one repository.
+- After a stop, a move of the same task to a third repository is refused while the copy in the
+  second exists. tadu notes where a move goes in its state directory (`TADU_STATE_DIR`), so a move
+  stopped on another machine is not known on this one.
+- It is also an [MCP tool](agents.md#mcp-server) and a
+  [board](workspace-and-board.md#changing-items-on-the-board) action, between repositories the
+  server was started with. An adopted task moves only on the command line, and a board with
+  `--auth github` refuses every move.
 
 ## adopt
 

@@ -30,6 +30,7 @@ from tadu.run_show import run_show
 from tadu.run_similar import run_similar
 from tadu.run_sync import run_sync
 from tadu.run_task_init import run_task_init
+from tadu.run_task_move import run_task_move
 from tadu.run_urgent import run_urgent
 
 if TYPE_CHECKING:
@@ -56,6 +57,7 @@ def command_handlers(
         "set": lambda: run_set(args, today),
         "claim": lambda: claim_command(args, today),
         "reopen": lambda: run_reopen(args, today),
+        "move": lambda: run_task_move(args, today),
         "archive": lambda: run_archive(args, today),
         "fmt": lambda: run_fmt(args),
         "migrate": lambda: run_migrate(args),

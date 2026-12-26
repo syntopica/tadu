@@ -29,6 +29,7 @@ def test_every_operation_in_help_order() -> None:
         "set",
         "claim",
         "reopen",
+        "move",
         "sync",
         "init",
         "archive",

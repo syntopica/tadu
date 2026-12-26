@@ -148,7 +148,7 @@ know when to use them.
 | `--allow` | Tools |
 | --------- | ----- |
 | `read` (default) | `list`, `show`, `changes`, `ready`, `next`, `inbox`, `urgent`, `prime`, `similar`, `feed`, `doctor`; with a fact collection, also `fact_list` and `fact_show` |
-| `write` | also `add`, `close`, `reopen`, `mark`, `set` and `claim` |
+| `write` | also `add`, `close`, `reopen`, `mark`, `set`, `claim` and `move` |
 | `admin` | also `sync`, `init`, `archive`, `fmt` and `migrate` (marked destructive) |
 
 - Each tool is the command of that name, declared once: its arguments are the command's options

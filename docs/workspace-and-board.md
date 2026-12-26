@@ -249,7 +249,9 @@ tadu board --workspace . --allow write
 
 - The detail of an open item offers Start (`tadu claim` for `me`, else `mark --state
   in_progress`), Block… (asks what blocks it), Unblock, Done… (asks for the evidence), Cancel…
-  (asks why) and Edit… (priority, assignees, labels, dates, queue, estimate, a note).
+  (asks why) and Edit… (priority, assignees, labels, dates, queue, estimate, a note). A task in
+  format 2 also offers Move… ([`tadu move`](commands.md#move)) when the page may change another
+  repository in format 2; one adopted from a source moves only on the command line.
 - On the Board, drag an open card to another column: Backlog and Ready set it open in that queue,
   In progress starts it, and Blocked, Done and Cancelled open the form that asks why. Empty
   columns stay shown so a card can be dropped there. Closed items do not move.
@@ -264,7 +266,7 @@ tadu board --workspace . --allow write
   the line saying a change was made.
 
 Each change is the command of that name run with `--write`, through the same call
-[`tadu mcp`](agents.md#mcp-server) makes: `mark`, `close`, `claim` and `add` check, lock and
+[`tadu mcp`](agents.md#mcp-server) makes: `mark`, `close`, `claim`, `move` and `add` check, lock and
 refuse exactly as on the command line, and each form takes its choices from the command's own
 arguments. `--allow admin` also offers `sync`, `init`, `archive`, `fmt` and `migrate` as calls, for
 an agent or a script; the page itself has no button for them.

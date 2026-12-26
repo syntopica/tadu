@@ -11,6 +11,7 @@ from tadu.list_operation import LIST_OPERATION
 from tadu.local_operations import LOCAL_OPERATIONS
 from tadu.lookup_operations import LOOKUP_OPERATIONS
 from tadu.mark_operation import MARK_OPERATION
+from tadu.move_operation import MOVE
 from tadu.task_operations import TASK_OPERATIONS
 
 # keys: operation names are distinct literals, and test_operations lists them.
@@ -25,6 +26,7 @@ OPERATIONS = {
         CLOSE_OPERATION,
         MARK_OPERATION,
         *TASK_OPERATIONS,
+        MOVE,
         *ADMIN_OPERATIONS,
         *LOCAL_OPERATIONS,
     )

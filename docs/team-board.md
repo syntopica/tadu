@@ -395,11 +395,13 @@ In practice: someone who reaches a 100-repository workspace through their organi
 
 ## Changes are proposals
 
-A board with `--auth github` never writes the server's checkouts. When a person applies a change (add, mark, close, move and the rest; a Preview is only a dry run and never reaches GitHub), the board:
+A board with `--auth github` never writes the server's checkouts. When a person applies a change (add, mark, close and the rest; a Preview is only a dry run and never reaches GitHub), the board:
 
 1. runs the change on a temporary copy of that one repository's backlog files, so the checkout stays byte-identical, and removes the copy afterwards;
 2. compares the copy with the original and keeps the files that changed (a change that touches anything but backlog files is refused);
 3. with the person's own token, opens a **proposal**: for someone who may push to the repository, one commit on a new branch `tadu/<operation>-<random>` and a pull request against the default branch; the default branch itself is never written (unless the repository sets [`proposals`](#merge-or-commit-at-once-proposals)). For someone who may not push, an **issue** that holds the operation, its arguments and a diff, and no branch.
+
+Moving a task to another repository changes two of them, so this board does not offer it and refuses the call: run [`tadu move`](commands.md#move) where both are checked out.
 
 The answer is `proposed: <url>`, and the card changes on the board only once the pull request is merged (and the checkout pulled) or the issue is handled. GitHub names the person as the author of everything, and holds them to their own rights: if GitHub refuses a step, the person gets a short error and nothing is left half made on the server.
 

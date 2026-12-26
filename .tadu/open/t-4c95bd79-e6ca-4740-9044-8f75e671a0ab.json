@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-4c95bd79-e6ca-4740-9044-8f75e671a0ab",
+  "title": "Move several tasks at once, with their relations and adopted sources, from the board and MCP",
+  "state": "in_progress",
+  "category": "cli",
+  "type": "feature",
+  "priority": "normal",
+  "created": "2026-12-26",
+  "started": "2026-12-26",
+  "assignees": [
+    "agent:claude"
+  ],
+  "notes": [
+    "Several ids move as one group and keep the relations among them; a relation to a task that stays needs an explicit choice. The link of an adopted source follows its task. The board and MCP offer the move between repositories of their scope. A move to a third repository is refused while a stopped one left its copy in another."
+  ],
+  "done_when": [
+    "Tests cover each part, the docs match, and the gate passes"
+  ]
+}

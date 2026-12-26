@@ -67,7 +67,7 @@ def test_the_tools_follow_allow(
         assert main(["mcp", str(tmp_path), *extra]) == 0
         reply = json.loads(capsys.readouterr().out)
         names.append(len(reply["result"]["tools"]))
-    assert names == [11, 17, 22]
+    assert names == [11, 18, 23]
 
 
 def test_an_output_that_is_not_utf_8_still_gets_every_answer(tmp_path: Path) -> None:

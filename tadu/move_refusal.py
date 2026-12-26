@@ -4,40 +4,37 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from tadu.load_task_files import load_task_files
 from tadu.short_task_ids import short_task_ids
-from tadu.source_mark_pattern import SOURCE_MARK_PATTERN
+from tadu.task_problems import task_problems
 from tadu.task_relations import task_relations
-from tadu.task_strings import task_strings
-from tadu.todo_layout import OPEN_DIR
+from tadu.vocabulary_refusal import vocabulary_refusal
+from tadu.without_empty_values import without_empty_values
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
-HOLDING = ("blocked_by", "parent")
+    from tadu.move_group import MoveGroup
 
 
-def move_refusal(todo: Path, task: dict[str, object]) -> str | None:
-    """What ties the task to this repository, and how to undo it; None when nothing does.
+def move_refusal(
+    group: MoveGroup, task: dict[str, object], moved: dict[str, object], *, drop: bool
+) -> str | None:
+    """What is wrong with the task leaving as `moved`, and how to solve it; None when nothing is.
 
-    Relations hold only inside one backlog, and an adopted source is followed through the
-    task that carries its mark.
+    Relations hold only inside one backlog, so one to a task that stays is refused unless
+    `drop` leaves it out.
     """
-    short = short_task_ids(todo)
+    short = short_task_ids(group.source)
     name = short[str(task["id"])]
-    held = ", ".join(f"{key} {short.get(target, target)}" for key, target in task_relations(task))
-    if held:
-        return f"{name} has {held}: a relation cannot leave the repository; remove it with tadu set"
-    files, _ = load_task_files(todo, (OPEN_DIR,))
-    waiting = ", ".join(
-        # path-name: the file stem is the task id
-        f"{short[file.path.stem]} ({key})"
-        for file in files
-        for key, target in task_relations(file.task)
-        if key in HOLDING and target == task["id"]
+    held = ", ".join(
+        f"{key} {short.get(target, target)}"
+        for key, target in task_relations(task)
+        if target not in group.new_ids
     )
-    if waiting:
-        return f"open tasks name {name}: {waiting}; change them with tadu set first"
-    if any(SOURCE_MARK_PATTERN.fullmatch(link) for link in task_strings(task, "links")):
-        return f"{name} is linked to an adopted source; tadu release that source first"
-    return None
+    if held and not drop:
+        return (
+            f"{name} has {held}: a relation cannot leave the repository; move those tasks with it, "
+            "remove the relation with tadu set, or give --drop-relations"
+        )
+    wrong = vocabulary_refusal(group.target, moved) or "; ".join(
+        task_problems(without_empty_values(moved))
+    )
+    return f"{name}: {wrong}" if wrong else None

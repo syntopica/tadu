@@ -2,6 +2,7 @@ import { canChange } from "./can-change.js";
 import { cardActions } from "./card-actions.js";
 import { el } from "./el.js";
 import { externalLink } from "./external-link.js";
+import { moveDestinations } from "./move-destinations.js";
 import { openChange } from "./open-change.js";
 import { safeEditor } from "./safe-editor.js";
 import { safeRemote } from "./safe-remote.js";
@@ -14,7 +15,8 @@ export function detailActions(card, store) {
   const actions = el("div", "detail-actions");
   if (canChange(store.payload, card.repository)) {
     const changes = el("div", "change-actions");
-    for (const action of cardActions(card, store.payload.me, store.payload.tools)) {
+    const destinations = moveDestinations(store.payload, card.repository);
+    for (const action of cardActions(card, store.payload.me, store.payload.tools, destinations)) {
       const button = el("button", "button", action.label);
       button.type = "button";
       button.dataset.action = action.key;

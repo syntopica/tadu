@@ -717,6 +717,55 @@
       "required": [],
       "type": "object"
     },
+    "move": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "description": "category there (default: the task's own)",
+          "type": "string"
+        },
+        "drop_relations": {
+          "description": "leave out there the relations to tasks that are not moved",
+          "type": "boolean"
+        },
+        "ids": {
+          "description": "the ids of the tasks, or a unique prefix of each (10 characters or more)",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "label": {
+          "description": "a name for that repository, written in the closed tasks (default: none is written)",
+          "type": "string"
+        },
+        "milestone": {
+          "description": "milestone there (default: the task's own)",
+          "type": "string"
+        },
+        "preview": {
+          "description": "only say what would change; write nothing",
+          "type": "boolean"
+        },
+        "repository": {
+          "description": "one repository: its workspace key, or the label its items carry (the directory name, or the full path of roots that share one); a change needs it when there are several",
+          "type": "string"
+        },
+        "to": {
+          "description": "the repository that gets them: its root, or its key in the --workspace",
+          "type": "string"
+        },
+        "type": {
+          "description": "type there (default: the task's own)",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ids",
+        "to"
+      ],
+      "type": "object"
+    },
     "next": {
       "additionalProperties": false,
       "properties": {

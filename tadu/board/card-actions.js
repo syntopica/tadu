@@ -5,8 +5,9 @@ import { toolField } from "./tool-field.js";
 // spec names the operation, its fixed arguments (the card's key and
 // repository) and the fields a person fills in; one without fields applies
 // at once. Start claims the item for `me` when the workspace has one.
+// A task moves to one of `destinations` (see move-destinations.js).
 // Closed items offer nothing.
-export function cardActions(card, me, tools) {
+export function cardActions(card, me, tools, destinations = []) {
   if (!OPEN_COLUMNS.includes(card.column)) {
     return [];
   }
@@ -60,6 +61,17 @@ export function cardActions(card, me, tools) {
         field("mark", "queue", "Queue", { value: card.queue ?? "" }),
         field("mark", "estimate", "Estimate (minutes)", { value: card.estimate ?? "" }),
         field("mark", "note", "Add a note", { wide: true, hint: "A paragraph added to the item" }),
+      ],
+    }],
+    ["move", "Move…", task && destinations.length > 0, {
+      operation: "move",
+      args: { ids: [card.key], repository: card.repository },
+      fields: [
+        { ...field("move", "to", "Repository", { required: true, value: destinations[0] }), input: "select", choices: destinations, plain: true },
+        field("move", "category", "Category there", { hint: "Default: the task's own" }),
+        field("move", "type", "Type there", { hint: "Default: the task's own" }),
+        field("move", "milestone", "Milestone there", { hint: "Default: the task's own" }),
+        field("move", "label", "Name to record", { wide: true, hint: "Written in the closed task here (default: no repository is named)" }),
       ],
     }],
   ];

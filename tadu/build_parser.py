@@ -9,7 +9,6 @@ from tadu.add_check_parser import add_check_parser
 from tadu.add_config_arguments import add_config_arguments
 from tadu.add_fact_parser import add_fact_parser
 from tadu.add_finding_parser import add_finding_parser
-from tadu.add_move_parser import add_move_parser
 from tadu.add_operation_parser import add_operation_parser
 from tadu.add_source_parsers import add_source_parsers
 from tadu.intermixed_parser import IntermixedParser
@@ -30,7 +29,6 @@ def build_parser(
     commands = parser.add_subparsers(dest="command", required=True, parser_class=IntermixedParser)
     for operation in OPERATIONS.values():
         add_operation_parser(commands, operation)
-    add_move_parser(commands)
     add_source_parsers(commands)
     add_fact_parser(commands)
     add_finding_parser(commands)

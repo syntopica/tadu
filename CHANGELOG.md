@@ -4,9 +4,11 @@
 
 ### Added
 
-- `tadu move ID --to DIR` moves an open task to the backlog of another repository. The task gets a
-  new id there, and the one here is closed as cancelled with where it went in the new field
-  `moved_to`. A task tied to its repository by relations or an adopted source is refused.
+- `tadu move ID... --to REPOSITORY` moves open tasks to the backlog of another repository. Each gets
+  a new id there, and the one here is closed as cancelled with where it went in the new field
+  `moved_to`. Relations between the moved tasks are kept; one to a task that stays is refused, or
+  left out with `--drop-relations`. With `--workspace`, the link of an adopted source follows its
+  task. It is also an MCP tool and, except with `--auth github`, a board action.
 
 ### Changed
 
