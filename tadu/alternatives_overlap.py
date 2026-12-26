@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from itertools import combinations
 from re import _constants as constants  # type: ignore[attr-defined]
 from typing import Any
 
@@ -16,4 +18,9 @@ def alternatives_overlap(alternatives: list[Any]) -> bool:  # type: ignore[expli
     starts = [tuple(tree[0]) if len(tree) else (None, None) for tree in alternatives]
     if any(op is not constants.LITERAL for op, _ in starts):
         return True
-    return len({chr(code).casefold() for _, code in starts}) < len(starts)
+    # asked of `re` itself: it takes i, dotless i and dotted I for one letter, and casefold does not
+    letters = [chr(code) for _, code in starts]
+    return any(
+        re.fullmatch(re.escape(one), other, re.IGNORECASE)
+        for one, other in combinations(letters, 2)
+    )
