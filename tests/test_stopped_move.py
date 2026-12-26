@@ -47,13 +47,15 @@ def test_a_third_repository_is_refused_until_the_copy_is_solved(
     assert list(backlog_tasks(blog)) == [f"open/{NEW}.json"]
 
 
-@pytest.mark.parametrize("preview", [True, False])
+@pytest.mark.parametrize("damaged", [True, False])
 def test_a_tool_call_is_not_told_where_the_copy_is(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, preview: bool
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, damaged: bool
 ) -> None:
     api, shop, blog = stopped(tmp_path, monkeypatch)
+    if damaged:
+        (shop / ".tadu" / "open" / f"{NEW}.json").write_text("{")
     host = OperationHost(Scope((str(api), str(blog))), "write", main)
-    given = {"ids": [ID], "repository": "api", "to": "blog", "preview": preview}
+    given = {"ids": [ID], "repository": "api", "to": "blog"}
     code, out, said = run_operation("move", given, host)
     assert (code, "to another repository stopped halfway" in said) == (2, True)
     assert str(shop) not in out + said
