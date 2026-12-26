@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d96e327b-8e4c-4d37-9dc0-7d8fb5c6e392",
   "title": "Refuse a JSON array given as one value to a list field in tadu set",
-  "state": "pending",
+  "state": "done",
   "category": "cli",
   "type": "bug",
   "priority": "normal",
@@ -15,5 +15,10 @@
   ],
   "done_when": [
     "tadu set refuses a JSON array for a list field with an error that shows the working form, covered by a test."
+  ],
+  "closed": "2026-12-27",
+  "result": "Refuse a JSON array given as one value to a list field in tadu set",
+  "evidence": [
+    "dc5bca0: tadu set refuses a JSON array for a list field and shows the working form; tests/test_json_list_refusal.py"
   ]
 }
