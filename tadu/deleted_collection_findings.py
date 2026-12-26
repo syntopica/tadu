@@ -26,12 +26,12 @@ def deleted_collection_findings(
     maps every readable fact of the checkout to its file path and record: a moved collection is
     compared with the form it was verified in, so a move is no deletion but a move plus an edit
     is V007 on the live file. Shallow or unborn history gives nothing (each live collection reports V016 for
-    itself); history git cannot read gives one V016 for the checkout.
+    itself); history git cannot read gives one V016 for the checkout, after what was found before.
     """
+    found: list[Finding] = []
     try:
         if history_unavailable(top):
             return ()
-        found: list[Finding] = []
         for name in deleted_manifest_names(top):
             directory = PurePosixPath(name).parent.as_posix()
             if (top / directory / FACT_MANIFEST).exists():
@@ -52,5 +52,5 @@ def deleted_collection_findings(
             ]
     except HistoryError as error:
         message = f"git history could not be read ({error}): the history check was skipped"
-        return (Finding("V016", "warning", str(top), 0, message),)
+        found.append(Finding("V016", "warning", str(top), 0, message))
     return tuple(found)

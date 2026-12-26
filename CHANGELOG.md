@@ -8,6 +8,13 @@
   walks the whole git history on each run: it keeps what it found and reads only new commits.
 - Item cache files unused for 14 days are removed.
 
+### Fixed
+
+- Outside a terminal (`tadu mcp`, hooks, pipes) git never asks for a password when a partial clone
+  lacks an object: the command reports the failure instead of waiting for an answer.
+- `doctor` keeps the `V007` findings it already has when git then fails on another deleted fact
+  collection.
+
 ## 0.3.0
 
 ### Compatibility

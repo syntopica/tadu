@@ -11,6 +11,7 @@ from sealed_fact import sealed_fact
 
 from tadu.deleted_collection_findings import deleted_collection_findings
 from tadu.history_error import HistoryError
+from tadu.verified_history import verified_history
 
 
 def collection_repo(root: Path, where: str = "facts") -> Path:
@@ -84,6 +85,29 @@ def test_a_git_failure_is_one_v016(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     found = deleted_collection_findings(root, {})
     assert [(f.code, f.severity, f.path) for f in found] == [("V016", "warning", str(root))]
     assert "could not be read (stopped)" in found[0].message
+
+
+def test_a_later_git_failure_keeps_what_was_found(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = collection_repo(tmp_path)
+    drop(root, "facts")
+    before = deleted_collection_findings(root, {})
+
+    def broken(top: Path, directory: str) -> object:
+        if directory == "facts":
+            return verified_history(top, directory)
+        message = "stopped"
+        raise HistoryError(message)
+
+    module = "tadu.deleted_collection_findings"
+    names = ("facts/tadu-facts.json", "more/tadu-facts.json")
+    monkeypatch.setattr(f"{module}.deleted_manifest_names", lambda _: names)
+    monkeypatch.setattr(f"{module}.verified_history", broken)
+    found = deleted_collection_findings(root, {})
+    assert before
+    assert found[:-1] == before
+    assert found[-1].code == "V016"
 
 
 def test_a_deleted_manifest_paired_with_a_similar_new_one_is_still_deleted(tmp_path: Path) -> None:

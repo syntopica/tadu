@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 
@@ -34,3 +35,14 @@ def test_an_added_environment_never_changes_the_locale(tmp_path: Path) -> None:
     with git_process(tmp_path, ("rev-parse", "HEAD"), env=env) as process:
         _, err = process.communicate()
     assert b"not a git repository" in err
+
+
+@pytest.mark.parametrize(("terminal", "said"), [(True, "unset"), (False, "0")])
+def test_git_may_ask_for_a_password_only_in_a_terminal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, terminal: bool, said: str
+) -> None:
+    monkeypatch.setattr(os, "isatty", lambda _: terminal)
+    shown = "alias.shown=!echo ${GIT_TERMINAL_PROMPT-unset}"
+    with git_process(tmp_path, ("-c", shown, "shown")) as process:
+        out, _ = process.communicate()
+    assert out.decode().strip() == said
