@@ -33,4 +33,7 @@ pre-push:
       # work queues for them, it grows by load average / cores; without a load average it stays.
       run: |
         export CODEALITY_PY_TEST_BUDGET_SECONDS="${CODEALITY_PY_TEST_BUDGET_SECONDS:-$(uv run --python 3.13 python -c 'import os; print(round(60 * max(1, os.getloadavg()[0] / os.cpu_count())))' 2>/dev/null)}"
-        uv run --python 3.13 --all-extras codeality-py gate
+        uv run --python 3.13 --all-extras codeality-py gate && exit
+        # the next pytest run writes over last-run.xml, and with it the traceback of a rare failure
+        cp .pytest_cache/last-run.xml .pytest_cache/failed-push.xml
+        exit 1
