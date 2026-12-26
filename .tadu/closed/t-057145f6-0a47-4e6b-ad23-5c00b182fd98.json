@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-057145f6-0a47-4e6b-ad23-5c00b182fd98",
   "title": "Find why two git-backed link tests failed once in the push gate",
-  "state": "pending",
+  "state": "cancelled",
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
@@ -11,6 +11,10 @@
     "regression-test"
   ],
   "created": "2026-12-24",
+  "started": "2026-12-27",
+  "assignees": [
+    "agent:claude"
+  ],
   "notes": [
     "2026-12-24: in one pre-push gate with a load average near 40, tests/test_settle_races.py::test_what_the_provider_does_between_get_and_the_answer and tests/test_run_release.py::test_a_stale_clone_finds_no_active_link failed (2 failed, 3844 passed). The gate output does not keep the traceback. The five related files then passed 3 times in a row on the same commit (34 tests each). Next step: repeat them under load and keep the traceback.",
     "2026-12-26: Referenced in this checkout: `tests/test_settle_races.py`, `tests/test_run_release.py`.",
@@ -18,5 +22,7 @@
   ],
   "done_when": [
     "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
-  ]
+  ],
+  "closed": "2026-12-27",
+  "resolution": "Not reproduced, cause unknown, no code corrected. 2026-12-27, on Python 3.13: the whole suite with 48 workers at a load average near 250 passed (4526 tests), and both files with test_run_settle.py and test_publish_link.py passed 3 more times at 88 to 116 (21 tests each). Ruled out: git's automatic gc, which 8cd6f4b had already disabled at the commit that recorded the failure. Unlikely: the 60 s limit of each remote git command, as the two whole tests took 28 s and 9 s at that load. The pre-push gate now keeps the report of a failed run in .pytest_cache/failed-push.xml, where no later run writes over it. If it fails again, reopen this and read the traceback there."
 }
