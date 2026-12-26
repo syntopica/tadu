@@ -2,13 +2,17 @@
   "tadu": 2,
   "id": "t-daa79566-c6ad-4192-93ec-74015e568122",
   "title": "Add a command that moves a task to another repository's backlog",
-  "state": "pending",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "normal",
   "kind": "task",
   "created": "2026-12-26",
   "created_by": "agent:claude",
+  "started": "2026-12-26",
+  "assignees": [
+    "agent:claude"
+  ],
   "notes": [
     "No command moves a task between repositories. Today it takes tadu add in the target plus tadu close --resolution in the source, which gives the task a new id and leaves its notes, dates and links to be copied by hand.",
     "Design (2026-12-26, after two outside reviews checked against the code): `tadu move ID --to PATH` writes the open task in the target and closes the source copy as cancelled with a new optional field `moved_to`: the full target id and, only when given with --label, a repository name. A name is never taken from a path or a remote, so a private one does not leak into a public backlog.",
@@ -20,5 +24,10 @@
     "`tadu move ID --to PATH`, a dry run until --write, writes the task in the target with its state, notes and dates, and closes the source copy with `moved_to`.",
     "Each refusal above names its reason and writes nothing.",
     "Both backlogs are locked in one fixed order, the target is written first, and running the command again finishes a move stopped between the two writes, or refuses when either copy changed."
+  ],
+  "closed": "2026-12-26",
+  "result": "Add a command that moves a task to another repository's backlog",
+  "evidence": [
+    "Commit d538e39; codeality-py gate exits 0 with 100% coverage; on two scratch repositories a move killed after its first write was finished by running it again, and doctor found no error in either"
   ]
 }
