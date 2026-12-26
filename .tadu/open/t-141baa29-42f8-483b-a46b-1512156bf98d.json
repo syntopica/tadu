@@ -4,7 +4,7 @@
   "title": "Have doctor tell a move that stopped halfway",
   "state": "pending",
   "category": "cli",
-  "type": "improvement",
+  "type": "feature",
   "priority": "low",
   "kind": "later",
   "labels": [
