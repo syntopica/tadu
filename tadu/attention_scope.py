@@ -19,6 +19,6 @@ def attention_scope(
     args: argparse.Namespace, today: date
 ) -> tuple[tuple[Card, ...], tuple[ScanProblem, ...], str | None]:
     """Cards, scan problems and `--person`, else the workspace's `me`; raise WorkspaceError."""
-    cards, problems, local = load_cards(args_scope(args), 0, today)
+    cards, problems, local = load_cards(args_scope(args), -1, today)
     person = getattr(args, "person", None) or (local.me if local else None)
     return cards, problems, person

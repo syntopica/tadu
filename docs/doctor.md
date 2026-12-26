@@ -28,6 +28,9 @@ clean repository prints nothing.
 - Exit status `0` when there are no errors (warnings alone still exit `0`), `1` when at least one
   error is reported.
 - `--json` prints one JSON object per finding.
+- As text, a category or type that `tadu.json` does not declare (`J008`, `J009`) prints once per
+  backlog, naming one task and how many have it: `category 'ui' is not declared in tadu.json
+  (12 tasks, 3 open)`.
 - A file that cannot be read as UTF-8 produces an `E001` finding (`J001` for a task file), and the
   other checks and repositories still run.
 - Without paths it checks `.`. `--workspace DIR` checks the files of every repository of a
@@ -381,7 +384,7 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | J015 | warning | a pending or in-progress task waits on an open `blocked_by` task |
 | J016 | warning | a `blocked_by` task was cancelled |
 | J017 | warning | a line of a task file looks like a secret (a private key; an AWS, Google, Azure, OpenAI or Anthropic key; a GitHub, GitLab, Slack, npm, PyPI, Stripe, SendGrid, Shopify, Square, Twilio or Mailchimp token; a password in a URL; a credential assignment); the value is never printed |
-| J018 | warning | a task has been in progress longer than `stale_after_days` |
+| J018 | warning | a task in progress was first started more than `stale_after_days` ago |
 | J019 | warning | a milestone is not declared in `tadu.json` |
 | J020 | error | a relation points to the task itself |
 | J021 | warning | `duplicate_of` points to a task that is itself a duplicate |

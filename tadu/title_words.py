@@ -59,6 +59,6 @@ def title_words(text: str) -> tuple[str, ...]:
         plain = "".join(c for c in parts if not unicodedata.combining(c))
     return tuple(
         word_stem(word)
-        for word in WORD.findall(plain.lower())
+        for word in WORD.findall(plain.casefold())
         if len(word) > 1 and word not in STOP_WORDS  # single letters carry no meaning
     )

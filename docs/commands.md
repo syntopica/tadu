@@ -146,8 +146,8 @@ tadu sync . --write   # apply it
 | `--write` | apply instead of printing the diff |
 
 - A repository with `.tadu/tadu.json` gets a block that names only the task backlog (format 2);
-  any other gets the block for both formats. Both carry the v6 marker.
-- The block sits between `<!-- tadu:rule v6 -->` and `<!-- /tadu:rule -->` marker lines; only the
+  any other gets the block for both formats. Both carry the v7 marker.
+- The block sits between `<!-- tadu:rule v7 -->` and `<!-- /tadu:rule -->` marker lines; only the
   text between them changes. Markers count only as a whole line outside a fenced code block, so
   quoting them in prose or in an example is safe. A file that ends inside an open code fence is
   refused, exit `2`, as the block would become part of the code.
@@ -328,7 +328,7 @@ hard-wrapped item shows whole; a title over 160 characters is cut to 157 plus `.
 | `--project`, `--org`, `--role` | items of a workspace project, organization, or organization role |
 | `--assignee ID` | items assigned to that person |
 | `--column` | `backlog`, `ready`, `in_progress`, `blocked`, `done` or `cancelled` |
-| `--priority`, `--min-priority` | that priority, or that priority and above |
+| `--priority`, `--min-priority` | that priority, or that priority and above (`untriaged` tasks count as above normal) |
 | `--kind` | `task`, `decision`, `waiting`, `later`, or `unclassified` (no `Kind:`); a task backlog has it as its `kind` key, with `check_on` and `defer_until` for `Check on:` and `Not before:`, so all of this works the same there |
 | `--label` | items with that label |
 | `--category`, `--type` | any of the given, comma-separated |
@@ -527,7 +527,8 @@ Each change is one item in one commit, grouped by kind, with how many and who ma
 ## next, inbox, urgent
 
 Three commands answer what people ask of an agent. Each reads open items only, most pressing
-first (priority, then the earliest date, then started before ready before backlog), takes
+first (priority, then the earliest date, then started before ready before backlog; an `untriaged` task
+goes between high and normal, a `TODO.md` item without a priority last), takes
 repository paths or `--workspace` and `--json`, and prints items as `list` does. On standard
 error each says what else is open and which command lists it, so an agent that runs one finds the
 others.

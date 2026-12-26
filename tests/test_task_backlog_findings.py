@@ -107,7 +107,7 @@ def test_vocabulary_findings(tmp_path: Path) -> None:
     assert ("J010", "needs triage: priority untriaged, category general, type untriaged") in found
     assert (
         "J018",
-        "in progress for 15 days (started 2026-11-01): finish, hand over or block it",
+        "first started 15 days ago (2026-11-01) and in progress: finish, hand over or block it if nobody works on it",
     ) in found
     assert ("J011", "unknown key prority; kept, but check for a typo") in found
     assert len(found) == 6

@@ -6,8 +6,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.check_workspace_items import check_workspace_items
+from tadu.doctor_lines import doctor_lines
 from tadu.finding import Finding
-from tadu.format_finding import format_finding
 from tadu.local_today import local_today
 from tadu.newer_format_error import NewerFormatError
 from tadu.root_findings import root_findings
@@ -25,8 +25,7 @@ def run_doctor(
     workspace: str | None = None,
     today: date | None = None,
 ) -> int:
-    """Print every finding for every root; exit 1 when any is an error."""
-    failed = False
+    """Print the findings of every root (`doctor_lines`); exit 1 when any is an error."""
     findings: list[Finding] = []
     for raw in paths:
         try:
@@ -38,7 +37,6 @@ def run_doctor(
     findings += roots_fact_findings(paths, today or local_today())
     if workspace is not None and today is not None:
         findings += check_workspace_items(Path(workspace), today)
-    for finding in findings:
-        print(format_finding(finding, as_json=as_json))
-        failed = failed or finding.severity == "error"
-    return 1 if failed else 0
+    for line in doctor_lines(findings, as_json=as_json):
+        print(line)
+    return 1 if any(finding.severity == "error" for finding in findings) else 0

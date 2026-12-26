@@ -40,7 +40,8 @@ def task_vocabulary_findings(
         days = (today - date.fromisoformat(started)).days
         if days > limit:
             message = (
-                f"in progress for {days} days (started {started}): finish, hand over or block it"
+                f"first started {days} days ago ({started}) and in progress: "
+                "finish, hand over or block it if nobody works on it"
             )
             findings.append(Finding("J018", "warning", path, 0, message))
     unknown_keys = [k for k in task if k not in TASK_KEY_ORDER and not k.startswith("x-")]

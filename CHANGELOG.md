@@ -7,6 +7,13 @@
 - `doctor`, `prime`, `similar` and lists over many repositories are faster. `doctor` no longer
   walks the whole git history on each run: it keeps what it found and reads only new commits.
 - Item cache files unused for 14 days are removed.
+- `doctor` prints an undeclared category or type (`J008`, `J009`) once per backlog, with how many
+  tasks have it. `--json` still has one finding per task.
+- `J018` says when the task was first started, which is what it measures.
+- `next`, `inbox`, `urgent` and `list --min-priority` treat an `untriaged` task as the
+  specification says: between high and normal. They put it last, or left it out, before.
+- `similar`, and `add`, match more forms of a word: `update` and `updating`, `battery` and
+  `batteries`, `process` and `processes`.
 
 ### Fixed
 

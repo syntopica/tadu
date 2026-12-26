@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.day_after import day_after
 from tadu.priority_rank import priority_rank
+from tadu.todo_layout import TASK_SUFFIX
 
 if TYPE_CHECKING:
     from datetime import date
@@ -37,7 +38,7 @@ def query_matches(card: Card, query: ListQuery, today: date) -> bool:
         last_day is None or (due is not None and due <= last_day),
         query.min_priority is None
         or (
-            item.fields.priority is not None
+            (item.fields.priority is not None or item.path.endswith(TASK_SUFFIX))
             and priority_rank(item.fields.priority) <= priority_rank(query.min_priority)
         ),
     )

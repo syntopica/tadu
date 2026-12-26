@@ -3,6 +3,8 @@ from pathlib import Path
 
 import pytest
 from attention_repo import attention_repo
+from sample_task import sample_task
+from task_backlog import task_backlog
 
 from tadu.cli import main
 
@@ -68,3 +70,17 @@ def test_an_item_not_started_yet_is_counted_apart(
         "tadu next: nothing an agent can do alone; not for an agent alone: 1 deferred to a "
         "later day (`tadu list --open` lists them)\n"
     )
+
+
+def test_a_task_nobody_triaged_goes_between_high_and_normal(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    priorities = ("low", "normal", "untriaged", "high")
+    tasks = [sample_task(at, priority=name) for at, name in enumerate(priorities, 1)]
+    root = str(task_backlog(tmp_path, tasks))
+    assert main(["next", root, "--json"]) == 0
+    titles = [json.loads(line)["title"] for line in capsys.readouterr().out.splitlines()]
+    assert titles == ["Task 4", "Task 3", "Task 2", "Task 1"]
+    assert main(["list", root, "--json", "--min-priority", "normal"]) == 0
+    titles = [json.loads(line)["title"] for line in capsys.readouterr().out.splitlines()]
+    assert sorted(titles) == ["Task 2", "Task 3", "Task 4"]
