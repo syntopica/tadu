@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ae6ab655-73d9-4cdf-89c8-8211668eed22",
   "title": "Decide whether settled source links are ever retired",
-  "state": "pending",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "low",
@@ -18,5 +18,10 @@
   ],
   "done_when": [
     "Record the chosen option, who approved it and which follow-up it enables."
+  ],
+  "closed": "2026-12-26",
+  "result": "Never by themselves. Every link that was not released keeps being checked, with no expiry; tadu release is how to stop following one. If settle gets costly, first share one git reader per repository.",
+  "evidence": [
+    "Decided; the answer is the result."
   ]
 }

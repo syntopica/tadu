@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1c056558-647c-44e3-ae27-95f0757e8c25",
   "title": "Add message-like task kinds so agents can hand work to each other (idea, not started)",
-  "state": "pending",
+  "state": "cancelled",
   "category": "agent-ergonomics",
   "type": "feature",
   "priority": "low",
@@ -17,5 +17,7 @@
   ],
   "done_when": [
     "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
-  ]
+  ],
+  "closed": "2026-12-26",
+  "resolution": "Not needed: assignees, notes, next --person and claim already hand work from one agent to another."
 }

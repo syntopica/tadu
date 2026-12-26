@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-1352f2da-fc68-4c3d-98ee-f1a44b896521",
   "title": "Give child tasks hierarchical ids under their parent (needs format 3)",
-  "state": "pending",
+  "state": "cancelled",
   "category": "format",
   "type": "feature",
   "priority": "low",
@@ -19,5 +19,7 @@
   ],
   "done_when": [
     "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
-  ]
+  ],
+  "closed": "2026-12-26",
+  "resolution": "Not needed: the parent relation and list --parent already show the hierarchy, and new ids would need a format 3."
 }

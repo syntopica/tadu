@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e123e76f-28d1-443a-8842-33d76652f53f",
   "title": "Sync tasks with GitHub Issues in both directions, matched by issue URL",
-  "state": "pending",
+  "state": "cancelled",
   "category": "adoption",
   "type": "feature",
   "priority": "low",
@@ -19,5 +19,7 @@
   ],
   "done_when": [
     "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
-  ]
+  ],
+  "closed": "2026-12-26",
+  "resolution": "Not needed: nobody has shown a need for two writable copies of one task, and conflicts would cost more than the sync saves. adopt, settle and release cover linked sources."
 }

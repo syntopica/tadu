@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d9cc9151-c443-4aa8-ac58-1bae2ec5b9ca",
   "title": "Verified facts: deferred minors from the stage 1 build",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "chore",
   "priority": "low",
@@ -20,5 +20,10 @@
   ],
   "done_when": [
     "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
+  ],
+  "closed": "2026-12-26",
+  "result": "Verified facts: deferred minors from the stage 1 build",
+  "evidence": [
+    "Closing a fact again after an interruption now finishes when the claim held empty values: tadu/claimed_fact_form.py, tests/test_finished_fact_close.py. The other minors of the list are dropped: none has shown an effect in use."
   ]
 }

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-571bbb1d-04ae-4b8a-8b91-5bbd5c7bcc02",
   "title": "Build a rule-file audit that flags contradictions and near-duplicates, previews by default and backs up sources when merging",
-  "state": "pending",
+  "state": "cancelled",
   "category": "tooling",
   "type": "feature",
   "priority": "low",
@@ -18,5 +18,7 @@
   ],
   "done_when": [
     "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
-  ]
+  ],
+  "closed": "2026-12-26",
+  "resolution": "Out of scope: auditing rule files belongs to the repository that owns the guidance, not to a backlog tool."
 }
