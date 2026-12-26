@@ -254,8 +254,8 @@ is a git conflict, never a silent double claim.
 ## Doctor
 
 `tadu doctor` runs these checks on a repository with `.tadu/tadu.json`. It also runs the history index
-checks (H001 to H006) and the rule block checks (R001 to R005), and reports a file it cannot read as
-E001, or as J001 when it is a task file: [docs/doctor.md](../docs/doctor.md) lists them. Format 1's
+checks (H001 to H006), the rule block checks (R001 to R005) and the push checks (P001 and P002), and
+reports a file it cannot read as E001, or as J001 when it is a task file: [docs/doctor.md](../docs/doctor.md) lists them. Format 1's
 TODO and log checks do not apply.
 
 | code | severity | finding |

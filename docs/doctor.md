@@ -35,8 +35,8 @@ clean repository prints nothing.
   a whole (the `W` codes); `--repository KEY` only that repository's files. Giving paths and
   `--workspace` together exits `2`.
 - `doctor` also finds what a tadu command stopped halfway (see [Half-done writes](#half-done-writes)).
-- On a task backlog (format 2) `doctor` runs the `C` and `J` checks, with the history index and
-  rule block checks; the format 1 `T` and `L` checks do not apply.
+- On a task backlog (format 2) `doctor` runs the `C` and `J` checks, with the history index,
+  rule block and push (`P`) checks; the format 1 `T` and `L` checks do not apply.
 
 ## Adopt the log check
 
@@ -165,6 +165,31 @@ jobs:
     # ... the repository's existing gate job
 ```
 
+A workflow that only deploys, or whose checks no pull request requires, needs less: ignore the
+backlog in its `push` trigger. A push that also changes any other file still runs it.
+
+```yaml
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.tadu/**'
+```
+
+**Hosts that build on push** have their own setting. On Vercel, set `ignoreCommand` in
+`vercel.json`; exit status `0` skips the build. Compare with the last deployed commit, not with
+`HEAD^`: a push of several commits can end in a backlog commit. `|| exit 1` builds when Vercel has
+no earlier deployment or did not fetch its commit.
+
+```json
+{
+  "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ':(exclude).tadu' || exit 1"
+}
+```
+
+On Cloudflare Workers Builds and Pages, add `.tadu/*` to the excluded build watch paths in the
+project's build settings. `doctor` cannot see those settings, so it does not report them.
+
 Each fails only on errors. Warnings, including an outdated rule block, do not block a commit.
 
 **Keep formatters off the backlog.** tadu writes the backlog in its own layout, which a formatter
@@ -286,6 +311,15 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | D004 | warning | a document cites a stale fact |
 | D005 | error | a line matches a tripwire of a current fact of a collection that scans the file, and carries no `<!-- tadu:allow <id> -->` for it |
 | D006 | warning | a scanned file is over 2 MB, not UTF-8 text or unreadable (a symlink loop included), and was skipped |
+
+### Pushes of the backlog (P)
+
+Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both settings.
+
+| Code | Severity | Meaning |
+| ---- | -------- | ------- |
+| P001 | warning | a push that changes only `.tadu/` starts this GitHub Actions workflow: its `push` trigger has no `paths` and nothing in the file mentions `.tadu` or a backlog |
+| P002 | warning | the repository is linked to Vercel (`vercel.json` or `.vercel/project.json`) and no `vercel.json` mentions `.tadu` |
 
 ### Item fields (F)
 

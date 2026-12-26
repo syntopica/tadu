@@ -7,8 +7,10 @@ from typing import TYPE_CHECKING
 from tadu.check_history_index import check_history_index
 from tadu.check_leftover_files import check_leftover_files
 from tadu.check_old_layout import check_old_layout
+from tadu.check_push_workflows import check_push_workflows
 from tadu.check_rule_block import check_rule_block
 from tadu.check_task_backlog import check_task_backlog
+from tadu.check_vercel_build import check_vercel_build
 from tadu.doctor_checks import DOCTOR_CHECKS
 from tadu.is_task_backlog import is_task_backlog
 from tadu.lacks_todo_config import lacks_todo_config
@@ -35,6 +37,8 @@ def doctor_checks_for(root: Path) -> tuple[Callable[[Path], tuple[Finding, ...]]
             check_old_layout,
             check_history_index,
             check_rule_block,
+            check_push_workflows,
+            check_vercel_build,
             check_leftover_files,
         )
     return DOCTOR_CHECKS
