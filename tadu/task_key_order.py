@@ -41,5 +41,6 @@ TASK_KEY_ORDER = (
     "resolution",
     "superseded_by",
     "duplicate_of",
+    "moved_to",
     "files",
 )

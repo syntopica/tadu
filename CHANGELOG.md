@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- `tadu move ID --to DIR` moves an open task to the backlog of another repository. The task gets a
+  new id there, and the one here is closed as cancelled with where it went in the new field
+  `moved_to`. A task tied to its repository by relations or an adopted source is refused.
+
 ### Changed
 
 - `doctor`, `prime`, `similar` and lists over many repositories are faster. `doctor` no longer

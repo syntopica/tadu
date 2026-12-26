@@ -198,6 +198,7 @@ Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queu
 | | `tadu mark` | an item's state (blocked, open, in progress) or fields |
 | | `tadu close`, `tadu reopen` | close an item with its evidence or resolution; bring a task closed by mistake back (format 2) |
 | | `tadu set`, `tadu claim` | change a task's own keys (format 2); take an item |
+| | `tadu move` | move an open task to another repository's backlog (format 2) |
 | **Sources** | `tadu adopt`, `tadu settle`, `tadu release` | link a task to the item it came from, such as an email; complete that item when its tasks are done; give the link up |
 | **Maintain** | `tadu doctor` | check repositories against their format; never writes |
 | | `tadu archive`, `tadu fmt` | archive old closed tasks; rewrite task and fact files canonically |
@@ -208,7 +209,7 @@ Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queu
 All commands share a few rules: anything that writes is a dry run until `--write`; every command
 takes repository paths (default `.`) or `--workspace DIR`, and `--repository KEY` for one of
 them; reading commands take `--json`; `--config FILE` and `--no-config` choose which [config file](#config-file) applies; exit status `2` means the command refused and wrote
-nothing. Each is also an MCP tool and a board call with the same arguments. The [command reference](https://github.com/syntopica/tadu/blob/main/docs/commands.md) has every
+nothing. Each but `move`, which works on two repositories, is also an MCP tool and a board call with the same arguments. The [command reference](https://github.com/syntopica/tadu/blob/main/docs/commands.md) has every
 option.
 
 ## Guides

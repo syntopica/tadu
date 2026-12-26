@@ -211,7 +211,7 @@ the agent as context. It prints nothing otherwise, never blocks the tool call an
 
 A backlog change is an `Edit` or `Write` of `TODO.md`, `TODO_LOG.md`, `TODO_HISTORY_INDEX.jsonl`
 or a file of the backlog under `.tadu/` (or `todo/`, its older place); a shell command that writes one; or a `tadu close`, `reopen`, `add`, `mark`,
-`set`, `claim`, `archive`, `fmt` or `migrate` run with `--write`. Shell commands are matched as text and
+`set`, `claim`, `move`, `archive`, `fmt` or `migrate` run with `--write`. Shell commands are matched as text and
 never run.
 
 The [plugin](#skills) installs the hook. Without it, add this to `.claude/settings.json` or

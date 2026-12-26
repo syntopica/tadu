@@ -4,11 +4,11 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.changed_since_close import changed_since_close
 from tadu.closed_task import closed_task
 from tadu.held_strings import held_strings
 from tadu.task_close_conflict import task_close_conflict
 from tadu.task_command_error import TaskCommandError
-from tadu.task_field_kinds import TASK_CLOSING_KEYS
 from tadu.task_str import task_str
 from tadu.task_strings import task_strings
 
@@ -18,9 +18,6 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from tadu.task_file import TaskFile
-
-# what a close writes or may hold as closed; everything else an open copy must share
-CLOSING_KEYS = frozenset({"state", "evidence", *TASK_CLOSING_KEYS})
 
 
 def finished_task(
@@ -42,11 +39,7 @@ def finished_task(
     if not recorded.writable:
         msg = f"{where}: written by a newer tadu format; this tool will not rewrite it"
         raise TaskCommandError(msg)
-    changed = sorted(
-        key
-        for key in {*opened.task, *record} - CLOSING_KEYS
-        if opened.task.get(key) != record.get(key)
-    )
+    changed = changed_since_close(opened.task, record)
     if changed:
         msg = (
             f"{where} is the closed copy of a close that stopped halfway, and the open copy "

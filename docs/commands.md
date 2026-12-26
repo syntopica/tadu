@@ -7,7 +7,7 @@ the checks `doctor` runs, see [doctor.md](doctor.md).
 - [Conventions](#conventions)
 - Set up: [`init`](#init) · [`sync`](#sync) · [`migrate`](#migrate)
 - Read: [`list`](#list) · [`show`](#show) · [`changes`](#changes) · [`next`, `inbox`, `urgent`](#next-inbox-urgent) · [`ready`](#ready) · [`prime`](#prime) · [`similar`](#similar) · [`feed`](#feed)
-- Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`reopen`](#reopen) · [`set`](#set) · [`claim`](#claim)
+- Write: [`add`](#add) · [`mark`](#mark) · [`close`](#close) · [`reopen`](#reopen) · [`set`](#set) · [`claim`](#claim) · [`move`](#move)
 - Sources: [`adopt`](#adopt) · [`settle`](#settle) · [`release`](#release)
 - Facts: [`fact`](#fact) · [`finding`](#finding) · [`check`](#check) · [`assessment`](#assessment)
 - Maintain: [`doctor`](#doctor) · [`archive`](#archive) · [`fmt`](#fmt)
@@ -27,7 +27,7 @@ config file at all (before or after the command name). On `doctor`, `list`, `sho
 command has it. A config file that cannot be used exits `2`.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `reopen`, `set`,
-`claim`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and
+`claim`, `move`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and
 changes nothing until `--write`; as an [MCP tool](agents.md#mcp-server) or a call of the board it
 writes at once unless `preview` is true. It validates before writing, so none can produce a file `doctor` would reject,
 except `migrate`, which keeps every item and lists the tasks to fix. In a task backlog, a command
@@ -52,7 +52,7 @@ check in CI that every task file is in its canonical form, look for `J004` in `t
 Refusals, notes, counts, "more items follow" and repositories that could not be read go to standard
 error, so `--json` output can be piped as it is.
 
-**Which repositories.** Every command but `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
+**Which repositories.** Every command but `move`, `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
 paths (default `.`; `set`, `claim` and `reopen` take them as `--root`), or `--workspace DIR` for every
 repository of a [workspace](workspace-and-board.md); giving both exits `2`. A repository is
 named by its directory, unless another path given has a directory of the same name: then both
@@ -844,7 +844,7 @@ tadu set t-8c41d2e7 due=2026-11-20 "labels+=webhooks" --write
 `key=value` sets a key, `key+=v` and `key-=v` add to and remove from a list, `key=` removes the
 key. A relation can lose the id of a task that no longer exists (`J012`), but never gain one. A change
 that leaves the task as it was says so and does not write the file. Moving to `in_progress` sets
-`started` once. `set` never changes `tadu`, `id`, `started` or `closed`, and neither closes a task
+`started` once. `set` never changes `tadu`, `id`, `started`, `closed` or `moved_to`, and neither closes a task
 nor reopens one: that is `close`, so a closed task always has its proof, and [`reopen`](#reopen).
 The other keys of a closed or archived task can be corrected with it, `result` and `evidence`
 included, as long as the task stays a valid closed one.
@@ -869,6 +869,42 @@ else has in progress unless `--force`, which makes the claimer its only assignee
 claiming the same item on two branches change the same lines, so the race is a git conflict,
 never a silent double claim. The key is as [`mark`](#mark) takes it; `--root DIR` names the
 repository, or `--workspace` and `--repository`.
+
+## move
+
+Move an open task to the backlog of another repository (both in format 2).
+
+```bash
+tadu move t-8c41d2e7 --to ../shop --category orders --label shop --write
+```
+
+The task goes to the other backlog's `open/` with its state, notes and dates, and with a new id, so
+no id is in two repositories. Here it moves to `closed/` as `cancelled`, with where it went:
+
+```json
+"resolution": "Moved to shop.",
+"moved_to": {
+  "task": "t-3f0b7c52-6d1e-4a94-8b27-0c9de4f1a683",
+  "repository": "shop"
+}
+```
+
+- `--to DIR` is the root of the repository that gets the task and `--root DIR` (default `.`) the
+  one it is in. The task is given by its id or a prefix of it, as [`set`](#set) takes it.
+- `--label NAME` records a name for the other repository. Without it only the new id is recorded,
+  so a public backlog never names a private repository by accident.
+- `--category`, `--type` and `--milestone` replace the task's own. A name the other backlog does
+  not declare is refused, with the declared ones; `--milestone ''` leaves the milestone out.
+- Relations hold only inside one backlog, so a task with `blocked_by`, `parent`, `related` or
+  another relation is refused, and so is one that an open task names in `blocked_by` or `parent`.
+  Remove the relation with [`set`](#set) first. A task linked to an [adopted](#adopt) source is
+  refused too: [`release`](#release) the source first.
+- A moved task cannot be [reopened](#reopen) here: work on it where it is now, or move it back.
+- The task is written there before it is closed here. A move stopped in between leaves it in both
+  backlogs; run it again with the same options to finish it. When it stopped later, with the task
+  in `open/` and `closed/` here, `doctor` reports `J007`, and the same command finishes it. A copy
+  changed since is refused, not overwritten.
+- It is no MCP tool and no board call: those work on one repository.
 
 ## adopt
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from tadu.actor_pattern import ACTOR_PATTERN
+from tadu.check_moved_to import check_moved_to
 from tadu.check_task_actor import check_task_actor
 from tadu.check_task_date import check_task_date
 from tadu.check_task_estimate import check_task_estimate
@@ -59,5 +60,6 @@ TASK_VALUE_CHECKS = {
     "resolution": check_task_text,
     "superseded_by": check_task_id,
     "duplicate_of": check_task_id,
+    "moved_to": check_moved_to,
     "files": list_check(lambda item: bool(item.strip()), "paths"),
 }

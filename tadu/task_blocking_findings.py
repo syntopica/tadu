@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.finding import Finding
+from tadu.moved_to_text import moved_to_text
 from tadu.open_blockers import open_blockers
 from tadu.task_states import OPEN_TASK_STATES
 from tadu.task_str import task_str
@@ -25,11 +26,12 @@ def task_blocking_findings(file: TaskFile, by_id: dict[str, TaskFile]) -> tuple[
         other = by_id[target].task if target in by_id else {}
         if task_str(other, "state") == "cancelled":
             kept = task_str(other, "superseded_by") or task_str(other, "duplicate_of")
-            hint = (
-                f"; it was replaced by {kept}, block on that instead"
-                if kept
-                else "; decide whether this task still applies"
-            )
+            moved = moved_to_text(other)
+            hint = "; decide whether this task still applies"
+            if kept:
+                hint = f"; it was replaced by {kept}, block on that instead"
+            elif moved:
+                hint = f"; it was moved to {moved}, say in blocker what this task waits for"
             findings.append(
                 Finding("J016", "warning", path, 0, f"blocked_by {target} was cancelled{hint}")
             )

@@ -19,15 +19,15 @@ def two_copies_advice(opened: TaskFile, closed: TaskFile, todo: Path) -> str | N
     if opened.path.parent != todo / OPEN_DIR:
         return None
     task_id = short_task_id(todo, closed.path.stem)  # path-name: the file stem is the task id
+    folder = closed.path.parent.relative_to(todo).as_posix()
+    stopped, command = "close", f"close --id {task_id}"
     if stopped_reopen_reason(opened.task, closed.task) is not None:
-        folder = closed.path.parent.relative_to(todo).as_posix()
-        return (
-            f"a reopen that stopped halfway leaves the task in open/ and {folder}/: "
-            f"run tadu reopen {task_id} again to finish it"
-        )
-    if closed.path.parent != todo / CLOSED_DIR:
+        stopped, command = "reopen", f"reopen {task_id}"
+    elif folder != CLOSED_DIR:
         return None
+    elif "moved_to" in closed.task:
+        stopped, command = "move", f"move {task_id} --to <the same repository>"
     return (
-        "a close that stopped halfway leaves the task in open/ and closed/: "
-        f"run tadu close --id {task_id} again to finish it"
+        f"a {stopped} that stopped halfway leaves the task in open/ and {folder}/: "
+        f"run tadu {command} again to finish it"
     )

@@ -20,6 +20,10 @@ def task_rule_problems(task: dict[str, object]) -> tuple[str, ...]:
         problems.append("a blocked task needs blocker or blocked_by")
     if state in OPEN_TASK_STATES:
         problems += [f"an open task cannot have {key}" for key in TASK_CLOSING_KEYS if key in task]
-    if "duplicate_of" in task and state != "cancelled":
-        problems.append("duplicate_of is only for a cancelled task")
+    if state != "cancelled":
+        problems += [
+            f"{key} is only for a cancelled task"
+            for key in ("duplicate_of", "moved_to")
+            if key in task
+        ]
     return tuple(problems)

@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 def closed_copy(todo: Path, opened: TaskFile) -> TaskFile | None:
     """The closed/ file of a task in open/: there when a close stopped before deleting it.
 
-    TaskCommandError when a stopped reopen left it: only running that again finishes it.
+    TaskCommandError when a stopped reopen or move left it: only running that again finishes it.
     """
     if opened.path.parent != todo / OPEN_DIR:
         return None
@@ -29,7 +29,7 @@ def closed_copy(todo: Path, opened: TaskFile) -> TaskFile | None:
     if not path.is_file():
         return None
     closed = read_named_task(path)
-    if stopped_reopen_reason(opened.task, closed.task) is not None:
+    if "moved_to" in closed.task or stopped_reopen_reason(opened.task, closed.task) is not None:
         # path-name: the file stem is the task id
         msg = f"{short_task_id(todo, path.stem)}: {two_copies_advice(opened, closed, todo)}"
         raise TaskCommandError(msg)

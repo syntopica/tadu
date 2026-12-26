@@ -12,6 +12,7 @@ from pathlib import Path
 import jsonschema
 from hypothesis import given
 from hypothesis import strategies as st
+from sample_task import sample_id, sample_task
 
 from tadu.task_problems import task_problems
 from tadu.todo_config_problems import todo_config_problems
@@ -71,6 +72,12 @@ VALUES: st.SearchStrategy[object] = st.sampled_from(
         {"by": "month"},
         {"v1": {"title": "Launch"}},
         {"v1": {"due": "2026-02-30"}},
+        {"task": "t-00000000-0000-4000-8000-000000000000"},
+        {"task": "t-00000000-0000-4000-8000-000000000000", "repository": "shop"},
+        {"task": "t-00000000-0000-4000-8000-000000000000", "repository": " "},
+        {"task": "t-00000000-0000-4000-8000-000000000000", "path": "x"},
+        {"task": "t-1"},
+        {"repository": "shop"},
     ]
 )
 
@@ -119,3 +126,18 @@ def test_the_real_files_are_valid_by_both() -> None:
     assert all(task_validator.is_valid(t) and not task_problems(t) for t in TASKS)
     assert jsonschema.Draft202012Validator(CONFIG_SCHEMA).is_valid(CONFIG)
     assert not todo_config_problems(CONFIG)
+
+
+def test_moved_to_is_read_alike_in_every_state() -> None:
+    validator = jsonschema.Draft202012Validator(TASK_SCHEMA)
+    new = sample_id(2)
+    values: list[object] = [{"task": new}, {"task": new, "repository": "shop"}, "x", {}]
+    values += [{"task": "t-1"}, {"task": new, "repository": " "}, {"task": new, "path": "x"}]
+    tasks = [
+        sample_task(1, state, moved_to=value)
+        for state in ("pending", "done", "cancelled")
+        for value in values
+    ]
+    valid = [task for task in tasks if not task_problems(task)]
+    assert valid == [task for task in tasks if validator.is_valid(task)]
+    assert [task["moved_to"] for task in valid] == values[:2]

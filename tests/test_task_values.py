@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from sample_task import sample_task
+from sample_task import sample_id, sample_task
 
 from tadu.canonical_task_text import canonical_task_text
 from tadu.check_task_date import check_task_date
@@ -58,6 +58,17 @@ def test_dates_and_lines() -> None:
         ("category", "ci-portability", ["CI", "-x", 1]),
         ("created_by", "agent:claude", ["Ana Smith", "agent:", 7]),
         ("estimate", 90, [0, -1, True, 1_000_000_000, "90"]),
+        (
+            "moved_to",
+            {"task": sample_id(2), "repository": "shop"},
+            [
+                "shop",
+                {},
+                {"task": "t-1"},
+                {"task": sample_id(2), "repository": " "},
+                {"task": sample_id(2), "path": "x"},
+            ],
+        ),
         ("notes", ["a", "", "```sh", "b"], [[], "a", ["a\nb"], [1], [""], ["", " "]]),
     ],
 )
@@ -109,6 +120,10 @@ def test_state_rules() -> None:
         "an open task cannot have closed",
         "an open task cannot have duplicate_of",
         "duplicate_of is only for a cancelled task",
+    )
+    assert task_rule_problems({"state": "pending", "moved_to": {}}) == (
+        "an open task cannot have moved_to",
+        "moved_to is only for a cancelled task",
     )
 
 

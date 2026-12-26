@@ -62,7 +62,7 @@ leaves behind. Each file is replaced by renaming a complete temporary copy over 
 ever half written, but a command that writes two files can stop between them:
 
 - a close in `TODO.md` and `TODO_LOG.md` (`T005`);
-- a close or a reopen of a task, in `open/` and `closed/` (`J007`);
+- a close, a reopen or a move of a task, in `open/` and `closed/` (`J007`);
 - a migration that left `TODO.md` or `TODO_LOG.md` beside `.tadu/` (`C004`);
 - a `tadu migrate --recover` that did not finish (`C005`);
 - an `archive` that left tasks due to move (`C006`);
@@ -373,7 +373,7 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | J004 | warning | a task file is not in canonical form; `tadu fmt` rewrites it |
 | J005 | error | a task file's name differs from its id; commands refuse to change it, as they would write over the file of that id |
 | J006 | error | a task file is outside `open/`, `closed/` and `archive/`, where no command reads it, a task is in the wrong folder for its state, or its archive year or month is wrong (the message names the right one) |
-| J007 | error | two task files have the same id; in `open/` and `closed/`, a close or a reopen stopped halfway: the message says which to run again |
+| J007 | error | two task files have the same id; in `open/` and `closed/`, a close, a reopen or a move stopped halfway: the message says which to run again |
 | J008 | warning | a category is not declared in `tadu.json` |
 | J009 | warning | a type is not declared in `tadu.json` |
 | J010 | warning | an open task needs triage: priority `untriaged`, category `general` or type `untriaged` |
@@ -382,7 +382,7 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | J013 | error | `blocked_by` relations form a cycle |
 | J014 | warning | a blocked task's `blocked_by` tasks are all closed and it has no `blocker` |
 | J015 | warning | a pending or in-progress task waits on an open `blocked_by` task |
-| J016 | warning | a `blocked_by` task was cancelled |
+| J016 | warning | a `blocked_by` task was cancelled; the message names the task that replaced it, or where it was moved |
 | J017 | warning | a line of a task file looks like a secret (a private key; an AWS, Google, Azure, OpenAI or Anthropic key; a GitHub, GitLab, Slack, npm, PyPI, Stripe, SendGrid, Shopify, Square, Twilio or Mailchimp token; a password in a URL; a credential assignment); the value is never printed |
 | J018 | warning | a task in progress was first started more than `stale_after_days` ago |
 | J019 | warning | a milestone is not declared in `tadu.json` |

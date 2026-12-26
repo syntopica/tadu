@@ -111,6 +111,7 @@ left out, never written as `null`, `""` or `[]`; any other key keeps its value, 
 | `resolution` | one line | cancelled | why it no longer applies |
 | `superseded_by` | task id | | what replaced it, usually on a cancelled task |
 | `duplicate_of` | task id | cancelled only | closed as a duplicate of this task |
+| `moved_to` | object | cancelled only | where `tadu move` took it: `task`, the id it has in the other backlog, and optionally `repository`, a one-line name for it; no other key |
 | `files` | paths | | files the work touched |
 | `x-...` | anything | | team extensions, kept untouched |
 
@@ -127,8 +128,8 @@ a list with no line of text is refused, so blank evidence is no evidence.
 
 **Rules tied to the state.** `done` needs `closed`, `result` and `evidence`; `cancelled` needs
 `closed` and `resolution`; `blocked` needs `blocker`, `blocked_by` or both. An open task has none
-of `closed`, `result`, `resolution`, `superseded_by`, `duplicate_of`, and only a cancelled task has
-`duplicate_of`. Every other combination is valid and kept: `evidence` on an open task, `result` or
+of `closed`, `result`, `resolution`, `superseded_by`, `duplicate_of`, `moved_to`, and only a cancelled
+task has `duplicate_of` or `moved_to`. Every other combination is valid and kept: `evidence` on an open task, `result` or
 `evidence` on a cancelled one, `resolution` or `superseded_by` on a done one.
 
 **Form.** The same task always gives the same bytes: canonical key order, unknown keys after the
@@ -233,7 +234,8 @@ of a `later` task or an agent's own `direction`, is written, and the command nam
 | `tadu mark (--id ID \| --match TEXT) ...` | changes an open task as `set` does, with the options format 1 has; `--state open` is an older name of `pending`, and `--state blocked` takes `--note` as the `blocker` |
 | `tadu claim ID --as WHO` | sets the assignee, `in_progress` and `started` at once; refused for a blocked, deferred or closed task, or one someone else has in progress (`--force` takes it over) |
 | `tadu close --id ID --evidence E` | appends `closed`, `result` (default: the title) and `evidence`, moves the file to `closed/`, reports the tasks that waited on it; `--resolution R`, `--duplicate-of ID` or `--superseded-by ID` cancel instead. Run again on a task a stopped close left in `open/` and `closed/`, it finishes that close: the closed file is kept and gains only new evidence. `--decided ANSWER` closes a task of kind `decision` as done: the answer is its `result` |
-| `tadu reopen ID --reason WHY` | brings a done or cancelled task back to `open/` as `pending`; its `closed`, `result`, `evidence`, `resolution`, `superseded_by` and `duplicate_of` move to the end of its `notes`, after the day and the reason. Run again on a task a stopped reopen left in two folders, it finishes that reopen |
+| `tadu reopen ID --reason WHY` | brings a done or cancelled task back to `open/` as `pending`; its `closed`, `result`, `evidence`, `resolution`, `superseded_by` and `duplicate_of` move to the end of its `notes`, after the day and the reason. Run again on a task a stopped reopen left in two folders, it finishes that reopen. A task that was moved is refused |
+| `tadu move ID --to DIR` | writes an open task to the backlog of another repository under a new id, derived from the old one, then closes it here as `cancelled` with `moved_to`; `--label NAME` records a name for that repository, and without it none is written. Refused for a task with relations, one an open task names in `blocked_by` or `parent`, one linked to an adopted source, and one whose category, type or milestone the other backlog does not declare (`--category`, `--type`, `--milestone` replace them). Run again after a stop, it finishes that move |
 | `tadu archive` | applies the archive policy, moving files unchanged |
 | `tadu fmt` | rewrites files that are not in canonical form |
 | `tadu list`, `show`, `ready`, `similar`, `feed`, `board` | read both formats |
@@ -244,7 +246,7 @@ of a `later` task or an agent's own `direction`, is written, and the command nam
 | `tadu mcp`, `tadu hook` | the commands as MCP tools; the checks and the briefing as hooks of an agent client |
 | `tadu show ID --history` | each change git recorded to the task, in every folder it was in, and before a migration to the Markdown item it came from |
 
-`tadu set` never changes `tadu`, `id`, `started` or `closed`, and does not close or reopen a task:
+`tadu set` never changes `tadu`, `id`, `started`, `closed` or `moved_to`, and does not close or reopen a task:
 that is `tadu close`, so a closed task always has its proof, and `tadu reopen`. It does change the
 other keys of a closed or archived task, its `result` and `evidence` included, so a mistake in the
 record can be corrected; the result must still be a valid closed task, and git keeps what it said

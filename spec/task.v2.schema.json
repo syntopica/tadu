@@ -202,6 +202,22 @@
       "description": "Closed as a duplicate of this task (state cancelled). Set by tadu close --duplicate-of; tadu show lists, for a task, its duplicates.",
       "$ref": "#/$defs/id"
     },
+    "moved_to": {
+      "description": "Where the task went when tadu move took it to another repository's backlog (state cancelled): the id it has there and, only when one was given, a name for that repository.",
+      "type": "object",
+      "properties": {
+        "task": {
+          "$ref": "#/$defs/id"
+        },
+        "repository": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "task"
+      ],
+      "additionalProperties": false
+    },
     "files": {
       "description": "Repository paths the work touched.",
       "type": "array",
@@ -313,6 +329,11 @@
               "required": [
                 "duplicate_of"
               ]
+            },
+            {
+              "required": [
+                "moved_to"
+              ]
             }
           ]
         }
@@ -322,6 +343,20 @@
       "if": {
         "required": [
           "duplicate_of"
+        ]
+      },
+      "then": {
+        "properties": {
+          "state": {
+            "const": "cancelled"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "moved_to"
         ]
       },
       "then": {

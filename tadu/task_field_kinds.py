@@ -17,5 +17,12 @@ TASK_LIST_KEYS = (
 )
 TASK_ID_KEYS = ("parent", "discovered_from", "superseded_by", "duplicate_of")
 TASK_ID_LIST_KEYS = ("blocked_by", "related")
-TASK_CLOSING_KEYS = ("closed", "result", "resolution", "superseded_by", "duplicate_of")
-TASK_MANAGED_KEYS = ("tadu", "id", "started", "closed")
+TASK_CLOSING_KEYS = (
+    "closed",
+    "result",
+    "resolution",
+    "superseded_by",
+    "duplicate_of",
+    "moved_to",
+)
+TASK_MANAGED_KEYS = ("tadu", "id", "started", "closed", "moved_to")

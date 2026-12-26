@@ -12,6 +12,7 @@ DATED_COMMANDS = {
     "set": "run_set",
     "claim": "claim_command",
     "reopen": "run_reopen",
+    "move": "run_task_move",
     "close": "close_command",
     "mark": "mark_command",
     "archive": "run_archive",

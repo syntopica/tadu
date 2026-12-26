@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.closed_task_refusal import closed_task_refusal
 from tadu.locate_task import locate_task
 from tadu.read_named_task import read_named_task
 from tadu.short_task_id import short_task_id
@@ -37,4 +38,6 @@ def reopen_source(todo: Path, key: str, reason: str) -> tuple[TaskFile, TaskFile
         # path-name: the file stem is the task id
         msg = f"{short_task_id(todo, file.path.stem)} is {file.task['state']}, not closed"
         raise TaskCommandError(msg)
+    if "moved_to" in file.task:
+        raise TaskCommandError(closed_task_refusal(todo, file.task))
     return file, None

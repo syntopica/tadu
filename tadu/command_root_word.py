@@ -3,14 +3,14 @@
 from __future__ import annotations
 
 ROOT_FIRST = ("close", "add", "mark", "archive", "fmt", "migrate")
-ROOT_OPTION = ("set", "claim", "reopen")
+ROOT_OPTION = ("set", "claim", "reopen", "move")
 
 
 def command_root_word(words: list[str]) -> str | None:
     """The root a `tadu` write command names in its words, or None.
 
     That is the positional root after close, add, mark, archive, fmt or migrate, or the --root value of
-    set, claim or reopen. None means the command works in the current directory.
+    set, claim, reopen or move. None means the command works in the current directory.
     """
     for index in range(len(words) - 1):
         if words[index] != "tadu":
