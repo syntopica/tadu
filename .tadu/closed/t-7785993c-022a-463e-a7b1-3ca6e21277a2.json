@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-7785993c-022a-463e-a7b1-3ca6e21277a2",
   "title": "Bound git's own fetches when history is read in a partial clone",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "low",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
+  ],
+  "closed": "2026-12-26",
+  "result": "Bound git's own fetches when history is read in a partial clone",
+  "evidence": [
+    "git_process turns prompts off unless standard input is a terminal, so a password prompt keeps working there, and passes GIT_HTTP_LOW_SPEED_LIMIT=1 and GIT_HTTP_LOW_SPEED_TIME=60. Checked with git ls-remote against a server that never answers and a 3 s limit: it ended after 3.1 s. A stalled ssh connection has no limit from tadu, as docs/commands.md says."
   ]
 }

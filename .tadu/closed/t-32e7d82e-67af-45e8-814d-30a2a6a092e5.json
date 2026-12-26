@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-32e7d82e-67af-45e8-814d-30a2a6a092e5",
   "title": "Delete the local backup branch left by the history rewrite",
-  "state": "pending",
+  "state": "cancelled",
   "category": "general",
   "type": "chore",
   "priority": "low",
@@ -17,5 +17,7 @@
   ],
   "done_when": [
     "Record the chosen option, who approved it and which follow-up it enables."
-  ]
+  ],
+  "closed": "2026-12-26",
+  "resolution": "Nothing left to decide: git branch -a on 2026-12-26 shows no backup/pre-history-rewrite-2026-12-12, locally or on the remote."
 }

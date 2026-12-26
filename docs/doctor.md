@@ -299,7 +299,7 @@ V015 those in `assessments/`. `doctor` does not report what models object to: se
 | V018 | error | the same fact is in `open/` and `closed/`: a close stopped halfway; run it again |
 | V019 | error | a checkable quote is not found in its document, or not on its page; a warning while the fact is claimed, as V008 and V020 are |
 | V020 | error | an evidence path escapes its root |
-| V021 | error | a tripwire is not a valid pattern, or repeats a group that holds a repeat (`(a+)+$`) and could hang the scan |
+| V021 | error | a tripwire is not a valid pattern, or repeats a group that holds a repeat (`(a+)+$`) or alternatives that can start alike (`(a\|aa)+`), and could hang the scan |
 | N001 | error | a finding rests on a fact that was superseded (the message names its current successor), retracted, refuted or dropped; run `tadu finding review`, change the finding or correct it |
 | N002 | warning | a finding rests on a fact past its review date |
 | N003 | error | a claimed fact or a check changed since the finding was last reviewed |

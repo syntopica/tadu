@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4f4842be-8fc7-470d-a781-274238d5db88",
   "title": "Keep the gate's pytest run clear of its 60 s budget",
-  "state": "pending",
+  "state": "done",
   "category": "general",
   "type": "chore",
   "priority": "normal",
@@ -30,5 +30,10 @@
   "done_when": [
     "Record the input, the expected result and the actual result for the named check.",
     "Run the same gate on an idle host and under ordinary load. Record elapsed time against 60 seconds along with worker count and the slowest cases."
+  ],
+  "closed": "2026-12-26",
+  "result": "Keep the gate's pytest run clear of its 60 s budget",
+  "evidence": [
+    "Free host: the gate's pytest stage in CI for bae80eb took 31.6 s (3.13), 34.9 s (3.14) and 52.6 s (3.12) against 60 s. Loaded Mac, 16 cores and 16 workers: 60.22 s at load 89 to 105, and 75.88 s in the pre-push gate, which passed. lefthook.yml now multiplies the 60 s by load average over cores and leaves 60 s when cores are free. Slowest cases: test_settle_races (4.4 to 7.9 s) and test_facts_acceptance (7.8 s)."
   ]
 }

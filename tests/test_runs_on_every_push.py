@@ -27,6 +27,7 @@ def test_a_backlog_push_starts_it(on: str) -> None:
         "on: pull_request",
         "on:\n  workflow_dispatch:\n  schedule:\n    - cron: '0 4 * * *'",
         "on:\n  push:\n    tags: ['v*']",
+        "on:\n  push:\n    branches: [release/2026-12-24]",
         "on:\n  push:\n    branches: [main]\n    paths:\n      - apps/crm/**",
         "on:\n  push:\n    branches: [main]\n    paths-ignore:\n      - '.tadu/**'",
     ],

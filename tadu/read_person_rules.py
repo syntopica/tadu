@@ -34,7 +34,9 @@ def read_person_rules(
         else:
             try:
                 if has_nested_quantifier(match):
-                    problems.append(f"{key}: a repeated group holds a repeat and can hang")
+                    problems.append(
+                        f"{key}: a repeated group can match a text in several ways and can hang"
+                    )
                     continue
                 rules.append(PersonRule(re.compile(match), tuple(named)))
             except (re.error, OverflowError) as error:

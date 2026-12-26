@@ -892,8 +892,8 @@ of the real write.
 In a partial clone (`git clone --filter=blob:none`), `adopt`, `settle` and `release` fetch the few
 files they need from the remote, with a limit of 60 seconds for each and without asking for a
 password. A file that cannot be fetched is an error, never read as one that is not there. The
-commands that read history (`show --history`, `changes`, `doctor`) leave the fetching to git, which
-has no time limit; it may ask for a password in a terminal, and never in `tadu mcp`, a hook or a
+commands that read history (`show --history`, `changes`, `doctor`) leave the fetching to git. It
+stops when an HTTP server sends nothing for a minute, and has no limit over ssh. It may ask for a password in a terminal, and never in `tadu mcp`, a hook or a
 pipe.
 
 With `--write` it writes the task first, then commits the link on the workspace's remote branch and

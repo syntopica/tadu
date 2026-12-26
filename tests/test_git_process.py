@@ -46,3 +46,10 @@ def test_git_may_ask_for_a_password_only_in_a_terminal(
     with git_process(tmp_path, ("-c", shown, "shown")) as process:
         out, _ = process.communicate()
     assert out.decode().strip() == said
+
+
+def test_a_stalled_http_server_ends_the_command(tmp_path: Path) -> None:
+    shown = "alias.shown=!echo $GIT_HTTP_LOW_SPEED_LIMIT $GIT_HTTP_LOW_SPEED_TIME"
+    with git_process(tmp_path, ("-c", shown, "shown")) as process:
+        out, _ = process.communicate()
+    assert out.split() == [b"1", b"60"]

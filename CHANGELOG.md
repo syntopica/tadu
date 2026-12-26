@@ -11,7 +11,11 @@
 ### Fixed
 
 - Outside a terminal (`tadu mcp`, hooks, pipes) git never asks for a password when a partial clone
-  lacks an object: the command reports the failure instead of waiting for an answer.
+  lacks an object: the command reports the failure instead of waiting for an answer. An HTTP
+  server that sends nothing for a minute ends the fetch too.
+- A tripwire that repeats alternatives that can start alike, such as `(a|aa)+`, is refused (`V021`):
+  it could hang `doctor`.
+- `P001` no longer reports a workflow whose `push` trigger names only release branches.
 - `doctor` keeps the `V007` findings it already has when git then fails on another deleted fact
   collection.
 

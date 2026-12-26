@@ -6,14 +6,15 @@
   "category": "bugs",
   "type": "bug",
   "priority": "normal",
-  "kind": "task",
+  "kind": "later",
   "labels": [
     "regression-test"
   ],
   "created": "2026-12-24",
   "notes": [
     "2026-12-24: in one pre-push gate with a load average near 40, tests/test_settle_races.py::test_what_the_provider_does_between_get_and_the_answer and tests/test_run_release.py::test_a_stale_clone_finds_no_active_link failed (2 failed, 3844 passed). The gate output does not keep the traceback. The five related files then passed 3 times in a row on the same commit (34 tests each). Next step: repeat them under load and keep the traceback.",
-    "2026-12-26: Referenced in this checkout: `tests/test_settle_races.py`, `tests/test_run_release.py`."
+    "2026-12-26: Referenced in this checkout: `tests/test_settle_races.py`, `tests/test_run_release.py`.",
+    "2026-12-26: both files repeated 25 times with 8 workers at a load average near 70: 200 passed, not reproduced. A possible cause, not proven, is git's automatic gc, which the test git config has disabled since 8cd6f4b of 2026-12-24. Every pytest run now writes .pytest_cache/last-run.xml. Next step, only if it fails again: read the traceback there before running pytest again."
   ],
   "done_when": [
     "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."

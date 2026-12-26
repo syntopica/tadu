@@ -14,6 +14,10 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
     from pathlib import Path
 
+# a partial clone fetches what it lacks while git reads: a server that sends nothing for a minute
+# ends the command (HTTP only; ssh has its own ServerAliveInterval)
+_STALLED = {"GIT_HTTP_LOW_SPEED_LIMIT": "1", "GIT_HTTP_LOW_SPEED_TIME": "60"}
+
 
 def git_process(
     root: Path,
@@ -40,7 +44,7 @@ def git_process(
     pipe, argv = subprocess.PIPE, (git, *args)
     # argv is git's absolute path and fixed options; data is on stdin or attached to its option
     # LC_ALL=C: the messages tadu shows and tests are git's English ones, whatever the locale
-    added = {**without_git_location(os.environ), **(env or {}), "LC_ALL": "C"}
+    added = {**_STALLED, **without_git_location(os.environ), **(env or {}), "LC_ALL": "C"}
     # descriptor 0, not sys.stdin: tadu mcp wraps that object and may leave it closed
     if not os.isatty(0):
         added["GIT_TERMINAL_PROMPT"] = "0"
