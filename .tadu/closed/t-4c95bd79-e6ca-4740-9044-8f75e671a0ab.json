@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-4c95bd79-e6ca-4740-9044-8f75e671a0ab",
   "title": "Move several tasks at once, with their relations and adopted sources, from the board and MCP",
-  "state": "in_progress",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "normal",
@@ -16,5 +16,10 @@
   ],
   "done_when": [
     "Tests cover each part, the docs match, and the gate passes"
+  ],
+  "closed": "2026-12-26",
+  "result": "Move several tasks at once, with their relations and adopted sources, from the board and MCP",
+  "evidence": [
+    "Commit 7bc13a1: 100% coverage, the board and accessibility audits in Chromium pass, and moves tried by hand on the command line, over MCP and from the board"
   ]
 }
