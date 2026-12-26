@@ -9,6 +9,7 @@ from tadu.moved_copy import moved_copy
 from tadu.parse_json import parse_json
 from tadu.short_task_id import short_task_id
 from tadu.stopped_move_path import stopped_move_path
+from tadu.tool_call import TOOL_CALL
 
 if TYPE_CHECKING:
     from tadu.move_group import MoveGroup
@@ -18,6 +19,7 @@ def stopped_move_refusal(group: MoveGroup, task_id: str) -> str | None:
     """How to solve a copy that an earlier move, to a third backlog, left there; None without one.
 
     The state file is this machine's alone, so a move stopped on another one is not known here.
+    A tool call is not told where the copy is: that backlog may be outside the server's scope.
     """
     try:
         saved = parse_json(stopped_move_path(group.source, task_id).read_text(encoding="utf-8"))
@@ -29,7 +31,11 @@ def stopped_move_refusal(group: MoveGroup, task_id: str) -> str | None:
     copy = moved_copy(Path(to), group.new_ids[task_id])
     if copy is None:
         return None
-    return (
-        f"a move of {short_task_id(group.source, task_id)} to {Path(to).parent} stopped halfway: "
+    where = str(Path(to).parent)
+    solve = (
         f"finish it with that repository as --to, or delete {copy.path} to move the task elsewhere"
     )
+    if TOOL_CALL.get():
+        where = "another repository"
+        solve = "run tadu move on the command line, which says how to solve it"
+    return f"a move of {short_task_id(group.source, task_id)} to {where} stopped halfway: {solve}"

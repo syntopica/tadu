@@ -401,7 +401,7 @@ A board with `--auth github` never writes the server's checkouts. When a person 
 2. compares the copy with the original and keeps the files that changed (a change that touches anything but backlog files is refused);
 3. with the person's own token, opens a **proposal**: for someone who may push to the repository, one commit on a new branch `tadu/<operation>-<random>` and a pull request against the default branch; the default branch itself is never written (unless the repository sets [`proposals`](#merge-or-commit-at-once-proposals)). For someone who may not push, an **issue** that holds the operation, its arguments and a diff, and no branch.
 
-Moving a task to another repository changes two of them, so this board does not offer it and refuses the call: run [`tadu move`](commands.md#move) where both are checked out.
+Moving a task to another repository changes two of them, so this board does not offer it and refuses the call, a preview included: run [`tadu move`](commands.md#move) where both are checked out.
 
 The answer is `proposed: <url>`, and the card changes on the board only once the pull request is merged (and the checkout pulled) or the issue is handled. GitHub names the person as the author of everything, and holds them to their own rights: if GitHub refuses a step, the person gets a short error and nothing is left half made on the server.
 

@@ -76,7 +76,8 @@ def test_the_board_moves_a_task(tmp_path: Path) -> None:
     assert list(backlog_tasks(shop)) == [NEW]
 
 
-def test_a_team_board_refuses_it(tmp_path: Path) -> None:
+@pytest.mark.parametrize("preview", [True, False])
+def test_a_team_board_refuses_it(tmp_path: Path, *, preview: bool) -> None:
     api, shop = workspace(tmp_path)
     before = backlog_tasks(api)
     file = tmp_path / "tadu-workspace.toml"
@@ -88,6 +89,8 @@ def test_a_team_board_refuses_it(tmp_path: Path) -> None:
         fake_github({"bo": {"acme/api", "acme/shop"}}) as github,
         serve_team_board(tmp_path, github, allow="write") as board,
     ):
-        said = answer(operate(board, "move", CALL, sign_in_as(board, "bo")))
+        call = CALL | {"preview": preview}
+        said = answer(operate(board, "move", call, sign_in_as(board, "bo")))
     assert (said["code"], "a move changes two repositories" in str(said["errors"])) == (2, True)
+    assert str(tmp_path) not in str(said)
     assert (backlog_tasks(api), backlog_tasks(shop)) == (before, {})

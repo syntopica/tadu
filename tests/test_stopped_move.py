@@ -9,6 +9,9 @@ from task_backlog import task_backlog
 from two_backlogs import backlog_tasks, two_backlogs
 
 from tadu.cli import main
+from tadu.operation_host import OperationHost
+from tadu.run_operation import run_operation
+from tadu.scope import Scope
 from tadu.stable_task_id import stable_task_id
 
 ID = sample_id(1)
@@ -42,6 +45,18 @@ def test_a_third_repository_is_refused_until_the_copy_is_solved(
     copy.unlink()
     assert move(api, blog) == 0
     assert list(backlog_tasks(blog)) == [f"open/{NEW}.json"]
+
+
+@pytest.mark.parametrize("preview", [True, False])
+def test_a_tool_call_is_not_told_where_the_copy_is(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, preview: bool
+) -> None:
+    api, shop, blog = stopped(tmp_path, monkeypatch)
+    host = OperationHost(Scope((str(api), str(blog))), "write", main)
+    given = {"ids": [ID], "repository": "api", "to": "blog", "preview": preview}
+    code, out, said = run_operation("move", given, host)
+    assert (code, "to another repository stopped halfway" in said) == (2, True)
+    assert str(shop) not in out + said
 
 
 def test_the_same_repository_finishes_it_and_forgets(
