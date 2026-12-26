@@ -41,7 +41,8 @@ tadu = ["rule_block_v7.md", "rule_block_v7_tasks.md", "board/*.html", "board/*.j
 [tool.pytest.ini_options]
 # -n auto: the tests run in parallel on every core (pytest-xdist); -n 0 runs them in one process.
 # worksteal: an idle worker takes tests from a busy one; the slow git tests sit in a few files.
-addopts = "-ra --strict-markers --strict-config -n auto --dist worksteal -m 'not crash and not node and not live'"
+# junitxml: the gate prints only the end of the output; the failures of the last run stay here.
+addopts = "-ra --junitxml=.pytest_cache/last-run.xml --strict-markers --strict-config -n auto --dist worksteal -m 'not crash and not node and not live'"
 # Only a failed test keeps its files: keeping three whole runs makes every run delete about
 # 30,000 directories one by one.
 tmp_path_retention_policy = "failed"

@@ -29,4 +29,8 @@ pre-push:
       run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
     2-gate:
       exclude: "{docs/{audits,specs,superpowers}/**,.tadu/**,TODO_HISTORY_INDEX.jsonl}"
-      run: uv run --python 3.13 --all-extras codeality-py gate
+      # The 60 s test budget of codeality-py.toml is for a machine with free cores. When other
+      # work queues for them, it grows by load average / cores; without a load average it stays.
+      run: |
+        export CODEALITY_PY_TEST_BUDGET_SECONDS="${CODEALITY_PY_TEST_BUDGET_SECONDS:-$(uv run --python 3.13 python -c 'import os; print(round(60 * max(1, os.getloadavg()[0] / os.cpu_count())))' 2>/dev/null)}"
+        uv run --python 3.13 --all-extras codeality-py gate
