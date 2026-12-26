@@ -7,10 +7,17 @@
   "type": "bug",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "created": "2026-12-24",
   "created_by": "agent:lane",
   "notes": [
     "adopt, settle and release fetch a missing object once within 60 s and never prompt. show --history, changes and the seal checks of doctor still leave it to git, which in a partial clone fetches each missing object by itself, without a time limit, and may ask for a password. In tadu mcp or a hook nobody can answer.",
-    "Decide first whether a password prompt in a terminal should keep working; GIT_TERMINAL_PROMPT=0 only for mcp and the hook would leave it."
+    "Decide first whether a password prompt in a terminal should keep working; GIT_TERMINAL_PROMPT=0 only for mcp and the hook would leave it.",
+    "2026-12-26: Possible starting point in the checkout: `tests/partial_clone.py`."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

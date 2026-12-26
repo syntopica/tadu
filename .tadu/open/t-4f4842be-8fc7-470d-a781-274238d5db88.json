@@ -7,6 +7,9 @@
   "type": "chore",
   "priority": "normal",
   "kind": "task",
+  "labels": [
+    "validation"
+  ],
   "created": "2026-12-13",
   "started": "2026-12-24",
   "assignees": [
@@ -20,6 +23,12 @@
     "Reopened 2026-12-26: 2026-12-26: the gate's pytest run took 118 s against its 60 s budget while pushing the move to .tadu/ from a Mac with a load average of 120 to 170, so the push failed there although every test passed. The same commits passed on an idle Mac and in CI. Smallest next step: judge the budget by CPU time, or relax it when the load average is far above the core count.",
     "- Was done, closed 2026-12-24.",
     "- Result: Keep the gate's pytest run clear of its 60 s budget",
-    "- Evidence: Commit 8cd6f4b: one parser per process (1804 builds took 99 worker-seconds), --dist worksteal, a test git config without fsync, gc and sample hooks. Same machine under heavy background load: gate pytest 112.8 s before, 77.9 to 84.0 s after; time spent in tests of 50 ms or more went from 508 to 376 worker-seconds. The pre-push gate is skipped when a push has only docs/audits, docs/specs, docs/superpowers or the backlog, checked with lefthook 2.3.3 in a scratch repository. A machine this loaded still passes 60 s; no quiet-machine run was possible."
+    "- Evidence: Commit 8cd6f4b: one parser per process (1804 builds took 99 worker-seconds), --dist worksteal, a test git config without fsync, gc and sample hooks. Same machine under heavy background load: gate pytest 112.8 s before, 77.9 to 84.0 s after; time spent in tests of 50 ms or more went from 508 to 376 worker-seconds. The pre-push gate is skipped when a push has only docs/audits, docs/specs, docs/superpowers or the backlog, checked with lefthook 2.3.3 in a scratch repository. A machine this loaded still passes 60 s; no quiet-machine run was possible.",
+    "2026-12-26: Referenced changes present in local history: `8cd6f4b`, `b7a38f6`. Referenced in this checkout: `codeality-py.toml`.",
+    "2026-12-26: efb08a7 reopened this after the parser optimization. The recorded 77.9–84.0 seconds still exceeds the gate budget."
+  ],
+  "done_when": [
+    "Record the input, the expected result and the actual result for the named check.",
+    "Run the same gate on an idle host and under ordinary load. Record elapsed time against 60 seconds along with worker count and the slowest cases."
   ]
 }

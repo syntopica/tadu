@@ -7,10 +7,17 @@
   "type": "feature",
   "priority": "low",
   "kind": "later",
+  "labels": [
+    "deferred-review"
+  ],
   "created": "2026-11-19",
   "notes": [
     "Archive keeps everything; this would add a short digest for agents to read instead.",
     "2026-11-22: tadu prime now prints a compact session context; a digest of old closed tasks would extend it rather than add a new command.",
-    "2026-11-24 audit: not done. tadu prime prints open/next/waiting/urgent counts only; no digest of closed tasks in code (grep digest finds nothing). Still low priority later. Smallest next step: decide a cap (e.g. last N closed titles) and add it to prime output."
+    "2026-11-24 audit: not done. tadu prime prints open/next/waiting/urgent counts only; no digest of closed tasks in code (grep digest finds nothing). Still low priority later. Smallest next step: decide a cap (e.g. last N closed titles) and add it to prime output.",
+    "2026-12-26: Next check from the existing record: decide a cap (e.g."
+  ],
+  "done_when": [
+    "Revisit only when the recorded trigger occurs. Document the outcome or the explicit decision to retire this request."
   ]
 }

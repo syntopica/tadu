@@ -7,8 +7,15 @@
   "type": "chore",
   "priority": "low",
   "kind": "decision",
+  "labels": [
+    "decision-record"
+  ],
   "created": "2026-12-12",
   "notes": [
-    "Local branch backup/pre-history-rewrite-2026-12-12 holds the pre-rewrite history; it is not on the remote and has no unique work. Owner to confirm deletion: git branch -D backup/pre-history-rewrite-2026-12-12."
+    "Local branch backup/pre-history-rewrite-2026-12-12 holds the pre-rewrite history; it is not on the remote and has no unique work. Owner to confirm deletion: git branch -D backup/pre-history-rewrite-2026-12-12.",
+    "2026-12-26: Keep the choice separate from implementation. Capture any cost, access or timing constraint that rules out an option."
+  ],
+  "done_when": [
+    "Record the chosen option, who approved it and which follow-up it enables."
   ]
 }

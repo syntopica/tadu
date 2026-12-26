@@ -7,8 +7,15 @@
   "type": "bug",
   "priority": "normal",
   "kind": "task",
+  "labels": [
+    "regression-test"
+  ],
   "created": "2026-12-24",
   "notes": [
-    "2026-12-24: in one pre-push gate with a load average near 40, tests/test_settle_races.py::test_what_the_provider_does_between_get_and_the_answer and tests/test_run_release.py::test_a_stale_clone_finds_no_active_link failed (2 failed, 3844 passed). The gate output does not keep the traceback. The five related files then passed 3 times in a row on the same commit (34 tests each). Next step: repeat them under load and keep the traceback."
+    "2026-12-24: in one pre-push gate with a load average near 40, tests/test_settle_races.py::test_what_the_provider_does_between_get_and_the_answer and tests/test_run_release.py::test_a_stale_clone_finds_no_active_link failed (2 failed, 3844 passed). The gate output does not keep the traceback. The five related files then passed 3 times in a row on the same commit (34 tests each). Next step: repeat them under load and keep the traceback.",
+    "2026-12-26: Referenced in this checkout: `tests/test_settle_races.py`, `tests/test_run_release.py`."
+  ],
+  "done_when": [
+    "Replay the reported case and a nearby working case. Record the corrected result and confirm the working case still passes."
   ]
 }
