@@ -93,7 +93,7 @@ pip refuses any file whose hash differs, so nothing is resolved fresh at install
 
 ```bash
 python3 -m venv ~/.local/share/tadu && ~/.local/share/tadu/bin/pip install --require-hashes \
-  -r https://github.com/syntopica/tadu/releases/download/v0.2.0/tadu-requirements.txt
+  -r https://github.com/syntopica/tadu/releases/download/v0.3.0/tadu-requirements.txt
 ~/.local/share/tadu/bin/tadu --version
 ```
 

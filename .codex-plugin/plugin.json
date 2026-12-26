@@ -1,6 +1,6 @@
 {
   "name": "tadu",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Review and maintain repository backlogs with bounded live context.",
   "skills": "./skills",
   "mcpServers": {

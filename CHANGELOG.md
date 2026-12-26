@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.3.0
+
 ### Compatibility
 
 - The task backlog is in `.tadu/` instead of `todo/`, and its history index is
