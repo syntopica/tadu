@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, cast
 from tadu.cache_directory import cache_directory
 from tadu.item_cache_file import item_cache_file
 from tadu.item_cache_settings import RACY_NANOSECONDS
+from tadu.mark_cache_used import mark_cache_used
 from tadu.read_item_cache import read_item_cache
 from tadu.reusable_payload import reusable_payload
 from tadu.scan_task_folder import scan_task_folder
@@ -54,4 +55,6 @@ def cached_payloads(
     changed = stored.keys() != old.keys() or any(stored[n] is not old[n] for n in stored)
     if cache_path is not None and changed:
         write_item_cache(cache_path, stored)
+    elif cache_path is not None:
+        mark_cache_used(cache_path)
     return found

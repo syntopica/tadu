@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.archive_findings import archive_findings
 from tadu.checked_task_files import checked_task_files
+from tadu.declared_vocabulary import declared_vocabulary
 from tadu.is_valid_task_file import is_valid_task_file
 from tadu.migration_state_findings import migration_state_findings
 from tadu.same_id_finding import same_id_finding
@@ -30,6 +31,7 @@ def task_backlog_findings(root: Path, today: date) -> tuple[Finding, ...]:
     """Configuration, unreadable files, each file, duplicate ids, then relations and the archive."""
     todo = todo_folder(root)
     config_findings, config = todo_config_findings(todo)
+    declared = declared_vocabulary(config)
     findings = list(config_findings)
     findings += stray_task_findings(todo)
     by_id: dict[str, TaskFile] = {}
@@ -48,7 +50,7 @@ def task_backlog_findings(root: Path, today: date) -> tuple[Finding, ...]:
             valid.append(file)
             location = task_location_finding(file, todo)
             findings += [location] if location else []
-            findings += task_vocabulary_findings(file, config, today)
+            findings += task_vocabulary_findings(file, config, declared, today)
             findings += task_contradiction_findings(file, todo, today)
     findings += task_set_findings(tuple(valid), by_id)
     findings += archive_findings(tuple(valid), todo, config, today)

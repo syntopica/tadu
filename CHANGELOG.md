@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Changed
+
+- `doctor`, `prime`, `similar` and lists over many repositories are faster. `doctor` no longer
+  walks the whole git history on each run: it keeps what it found and reads only new commits.
+- Item cache files unused for 14 days are removed.
+
 ## 0.3.0
 
 ### Compatibility

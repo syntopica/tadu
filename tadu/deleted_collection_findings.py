@@ -5,12 +5,12 @@ from __future__ import annotations
 from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
+from tadu.deleted_manifest_names import deleted_manifest_names
 from tadu.fact_layout import FACT_MANIFEST
 from tadu.finding import Finding
 from tadu.history_error import HistoryError
 from tadu.history_offenders import history_offenders
 from tadu.history_unavailable import history_unavailable
-from tadu.run_git import run_git
 from tadu.verified_history import verified_history
 
 if TYPE_CHECKING:
@@ -28,16 +28,12 @@ def deleted_collection_findings(
     is V007 on the live file. Shallow or unborn history gives nothing (each live collection reports V016 for
     itself); history git cannot read gives one V016 for the checkout.
     """
-    spec = ("log", "-z", "--full-history", "--diff-filter=D", "--no-renames", "--name-only")
     try:
         if history_unavailable(top):
             return ()
-        names = run_git(
-            top, (*spec, "--relative", "--format=", "HEAD", "--", f":(glob)**/{FACT_MANIFEST}")
-        )
         found: list[Finding] = []
-        for name in sorted({n for n in names.split("\0") if n.strip()}):
-            directory = PurePosixPath(name.strip()).parent.as_posix()
+        for name in deleted_manifest_names(top):
+            directory = PurePosixPath(name).parent.as_posix()
             if (top / directory / FACT_MANIFEST).exists():
                 continue
             first, history = verified_history(top, directory)

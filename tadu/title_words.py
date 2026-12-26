@@ -53,7 +53,10 @@ def title_words(text: str) -> tuple[str, ...]:
     A word is a run of letters and digits of any script; its accents are dropped, as people often
     leave them out.
     """
-    plain = "".join(c for c in unicodedata.normalize("NFKD", text) if not unicodedata.combining(c))
+    plain = text
+    if not text.isascii():  # ASCII has no accents, and the loop is slow over a whole backlog
+        parts = unicodedata.normalize("NFKD", text)
+        plain = "".join(c for c in parts if not unicodedata.combining(c))
     return tuple(
         word_stem(word)
         for word in WORD.findall(plain.lower())

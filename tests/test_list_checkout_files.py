@@ -15,3 +15,9 @@ def test_tracked_untracked_and_deleted_files_but_not_ignored(tmp_path: Path) -> 
 
 def test_outside_git(tmp_path: Path) -> None:
     assert list_checkout_files(tmp_path) == ()
+
+
+def test_only_what_a_pathspec_matches(tmp_path: Path) -> None:
+    root = git_repo(tmp_path)
+    commit(root, {"a.md": "a", "b.txt": "b", "in/a.md": "a"}, "first")
+    assert sorted(list_checkout_files(root, ":(glob)**/a.md")) == ["a.md", "in/a.md"]

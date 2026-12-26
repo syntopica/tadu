@@ -48,7 +48,7 @@ def test_manifest_stale_evidence_and_file_findings_sorted(repo: Path) -> None:
 def test_the_checkout_is_listed_once(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     listed: list[Path] = []
 
-    def listing(top: Path) -> tuple[str, ...]:
+    def listing(top: Path, _pathspec: str) -> tuple[str, ...]:
         listed.append(top)
         return ("facts/tadu-facts.json",)
 

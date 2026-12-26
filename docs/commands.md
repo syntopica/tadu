@@ -97,7 +97,9 @@ hold, such as `日` in a Windows code page, is printed the same way, as `\u65e5`
 The item cache keeps what was parsed from each task file, outside the repository. Every run still
 checks each file's size, inode and timestamps and rebuilds only what changed, so an edit, a
 `git checkout` or a pull is always seen; files changed in the last two seconds are re-read until
-they are older. It holds plain JSON, never code; delete it at any time.
+they are older. It also remembers, per checkout, which fact collections git history deleted, so
+`doctor` reads only the commits added since. Files unused for 14 days are removed. It holds plain
+JSON, never code; delete it at any time.
 
 ---
 

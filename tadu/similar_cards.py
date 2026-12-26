@@ -19,11 +19,11 @@ def similar_cards(cards: tuple[Card, ...], text: str, limit: int) -> tuple[tuple
     the same across queries, unlike the BM25 score.
     """
     query = title_words(text)
+    titles = tuple(title_words(card.item.title) for card in cards)
     documents = tuple(
-        title_words(
-            f"{c.item.title} {c.item.title} {c.item.extras.category or ''} {' '.join(c.item.fields.labels)}"
-        )
-        for c in cards
+        titles[index] * 2
+        + title_words(f"{c.item.extras.category or ''} {' '.join(c.item.fields.labels)}")
+        for index, c in enumerate(cards)
     )
     ranked = sorted(
         ((score, index) for index, score in enumerate(bm25_scores(query, documents)) if score > 0),
@@ -32,7 +32,7 @@ def similar_cards(cards: tuple[Card, ...], text: str, limit: int) -> tuple[tuple
     asked = set(query)
     results = []
     for _, index in ranked:
-        words = set(title_words(cards[index].item.title))
+        words = set(titles[index])
         overlap = (
             len(asked & words) / math.sqrt(len(asked) * len(words)) if asked and words else 0.0
         )

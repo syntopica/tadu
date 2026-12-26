@@ -5,6 +5,8 @@ of 27,500 tasks (bench/format-study/bench_tadu.py, scale L).
 """
 
 import re
+import subprocess
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -57,3 +59,8 @@ def test_closing_one_item_of_a_long_log_prints_a_short_diff(
     printed = capsys.readouterr().out
     assert "Ship the thing" in printed
     assert len(printed.splitlines()) < 40
+
+
+def test_a_command_does_not_load_the_windows_lock() -> None:
+    code = "import sys, tadu.cli; sys.exit('filelock' in sys.modules)"
+    assert subprocess.run([sys.executable, "-c", code], check=False).returncode == 0  # noqa: S603

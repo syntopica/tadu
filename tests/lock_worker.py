@@ -8,6 +8,8 @@ import sys
 import time
 from pathlib import Path
 
+import filelock  # noqa: F401 - it picks its kind of lock on import, before fcntl is hidden
+
 from tadu.backlog_lock import backlog_lock
 
 

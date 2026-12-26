@@ -5,9 +5,8 @@ from __future__ import annotations
 from datetime import date
 from typing import TYPE_CHECKING
 
-from tadu.config_names import config_names
 from tadu.finding import Finding
-from tadu.task_defaults import DEFAULT_TASK_TYPES, STALE_AFTER_DAYS, UNKNOWN_CATEGORY, UNKNOWN_TYPE
+from tadu.task_defaults import STALE_AFTER_DAYS, UNKNOWN_CATEGORY, UNKNOWN_TYPE
 from tadu.task_key_order import TASK_KEY_ORDER
 from tadu.task_states import OPEN_TASK_STATES
 from tadu.task_str import task_str
@@ -17,25 +16,17 @@ if TYPE_CHECKING:
 
 
 def task_vocabulary_findings(
-    file: TaskFile, config: dict[str, object], today: date
+    file: TaskFile, config: dict[str, object], declared: dict[str, frozenset[str]], today: date
 ) -> tuple[Finding, ...]:
     """Undeclared category, type or milestone, triage left to do, stale work, unknown keys.
 
-    What tadu.json declares is left out when it could not be read (an empty config) or names no
-    category: its own finding says so, and every task would repeat it.
+    `declared` is the declared_vocabulary of `config`, made once for all the tasks of a backlog.
     """
     task, path = file.task, str(file.path)
-    types = config_names(config, "types") or frozenset(DEFAULT_TASK_TYPES)
-    declared = {
-        "category": config_names(config, "categories") | {UNKNOWN_CATEGORY},
-        "type": types | {UNKNOWN_TYPE},
-        "milestone": config_names(config, "milestones"),
-    }
     codes = {"category": "J008", "type": "J009", "milestone": "J019"}
     findings = [
         Finding(codes[key], "warning", path, 0, f"{key} {value!r} is not declared in tadu.json")
         for key, names in declared.items()
-        if config and (key != "category" or config_names(config, "categories"))
         if (value := task_str(task, key)) is not None and value not in names
     ]
     state = task_str(task, "state")

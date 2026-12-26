@@ -13,13 +13,14 @@ if TYPE_CHECKING:
 _LISTING = ("ls-files", "--cached", "--others", "--exclude-standard", "-z")
 
 
-def list_checkout_files(top: Path) -> tuple[str, ...]:
+def list_checkout_files(top: Path, pathspec: str = ".") -> tuple[str, ...]:
     """The POSIX paths git lists under `top`: tracked or not yet, ignored ones left out.
 
-    `()` when `top` is not under git. A tracked file deleted from disk is still listed.
+    Only those `pathspec` matches, when it is given.     `()` when `top` is not under git. A
+    tracked file deleted from disk is still listed.
     """
     try:
-        listed = run_git(top, _LISTING).split("\0")
+        listed = run_git(top, (*_LISTING, "--", pathspec)).split("\0")
     except HistoryError:
         return ()
     return tuple(n for n in listed if n)

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.canonical_task_text import canonical_task_text
 from tadu.checked_task_files import checked_task_files
+from tadu.declared_vocabulary import declared_vocabulary
 from tadu.is_valid_task_file import is_valid_task_file
 from tadu.task_contradiction_findings import task_contradiction_findings
 from tadu.task_file import TaskFile
@@ -33,6 +34,7 @@ def new_task_findings(
         task_location(todo, cleaned), canonical_task_text(cleaned), cleaned, writable=True
     )
     config = todo_config_findings(todo)[1]
+    declared = declared_vocabulary(config)
     by_id: dict[str, TaskFile] = {}
     if task_relations(cleaned):
         # keys: duplicate ids are reported by doctor
@@ -44,7 +46,7 @@ def new_task_findings(
             return own
         return (
             *own,
-            *task_vocabulary_findings(file, config, today),
+            *task_vocabulary_findings(file, config, declared, today),
             *task_contradiction_findings(file, todo, today),
             *task_relation_findings(file, by_id),
         )

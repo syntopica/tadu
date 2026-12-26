@@ -8,9 +8,6 @@ import os
 from pathlib import Path
 from typing import TYPE_CHECKING
 
-from filelock import FileLock
-from platformdirs import user_cache_dir
-
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
@@ -26,6 +23,10 @@ def backlog_lock(root: Path) -> Iterator[None]:
     try:
         import fcntl  # noqa: PLC0415 - POSIX only
     except ImportError:
+        # here, not at the top: every command would pay for them, and only Windows uses them
+        from filelock import FileLock  # noqa: PLC0415
+        from platformdirs import user_cache_dir  # noqa: PLC0415
+
         directory = Path(user_cache_dir("tadu", appauthor=False)) / "locks"
         # writes: the user's private lock directory, never inside the repository.
         directory.mkdir(parents=True, exist_ok=True)

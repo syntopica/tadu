@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from pathlib import PurePosixPath
-
 from tadu.todo_layout import TODO_DIRS
 
 
@@ -12,7 +10,10 @@ def task_todo_folder(path: str) -> str:
 
     The nearest folder with either name; a path outside one gives its own folder.
     """
-    file = PurePosixPath(path)
-    # path-name: the todo folder, whichever depth of open/, closed/ or archive/ holds the file
-    found = next((folder for folder in file.parents if folder.name in TODO_DIRS), file.parent)
-    return found.as_posix()
+    # strings, not paths: `tadu changes` asks for every file of every commit
+    folders = path.split("/")[:-1]
+    for depth in range(len(folders), 0, -1):
+        # path-name: the todo folder, whichever depth of open/, closed/ or archive/ holds the file
+        if folders[depth - 1] in TODO_DIRS:
+            return "/".join(folders[:depth])
+    return "/".join(folders) or "."
