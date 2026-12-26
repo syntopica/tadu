@@ -17,11 +17,15 @@ UNLINKED = (
 )
 
 
+def team_argv(workspace: Path) -> list[str]:
+    return ["board", "--workspace", str(workspace), "--port", "0", "--auth", "github"]
+
+
 def test_prints_the_public_url_and_warns_of_unlinked_repositories(
     tmp_path: Path, serving: list[ThreadingHTTPServer], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    argv = ["board", "--workspace", str(team_workspace(tmp_path)), "--port", "0"]
-    assert main([*argv, "--auth", "github", "--public-url", "https://board.example.com/"]) == 0
+    argv = team_argv(team_workspace(tmp_path))
+    assert main([*argv, "--public-url", "https://board.example.com/"]) == 0
     captured = capsys.readouterr()
     assert captured.out == "https://board.example.com/\n"
     assert captured.err == PROXIED + UNLINKED.format("notes") + UNLINKED.format("site")
@@ -35,9 +39,9 @@ def test_prints_the_public_url_and_warns_of_unlinked_repositories(
 def test_a_board_in_a_subfolder_prints_it_and_answers_its_host(
     tmp_path: Path, serving: list[ThreadingHTTPServer], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    argv = ["board", "--workspace", str(board_workspace(tmp_path)), "--port", "0"]
+    argv = team_argv(board_workspace(tmp_path))
     url = ["--public-url", "https://MyDomain.com/tadu/", "--proxy-hops", "1"]
-    assert main([*argv, "--auth", "github", *url]) == 0
+    assert main([*argv, *url]) == 0
     assert capsys.readouterr().out == "https://mydomain.com/tadu/\n"
     state = serving[0].RequestHandlerClass.state  # type: ignore[attr-defined]
     assert "mydomain.com" in state.allowed_hosts
@@ -47,8 +51,8 @@ def test_a_board_in_a_subfolder_prints_it_and_answers_its_host(
 def test_default_public_url_is_the_bound_address(
     tmp_path: Path, serving: list[ThreadingHTTPServer], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    argv = ["board", "--workspace", str(board_workspace(tmp_path)), "--port", "0"]
-    assert main([*argv, "--auth", "github"]) == 0
+    argv = team_argv(board_workspace(tmp_path))
+    assert main(argv) == 0
     port = serving[0].server_address[1]
     captured = capsys.readouterr()
     assert captured.out == f"http://127.0.0.1:{port}/\n"
@@ -58,8 +62,8 @@ def test_default_public_url_is_the_bound_address(
 def test_an_open_address_without_https_is_warned_about(
     tmp_path: Path, serving: list[ThreadingHTTPServer], capsys: pytest.CaptureFixture[str]
 ) -> None:
-    argv = ["board", "--workspace", str(board_workspace(tmp_path)), "--port", "0"]
-    assert main([*argv, "--auth", "github", "--host", "0.0.0.0"]) == 0  # noqa: S104
+    argv = team_argv(board_workspace(tmp_path))
+    assert main([*argv, "--host", "0.0.0.0"]) == 0  # noqa: S104
     port = serving[0].server_address[1]
     assert capsys.readouterr().err.splitlines()[:2] == [
         (
@@ -69,7 +73,7 @@ def test_an_open_address_without_https_is_warned_about(
         "tadu board: warning: the session cookie travels unencrypted; serve the board over https",
     ]
     public = ["--public-url", "https://board.example.com"]
-    assert main([*argv, "--auth", "github", "--host", "0.0.0.0", *public]) == 0  # noqa: S104
+    assert main([*argv, "--host", "0.0.0.0", *public]) == 0  # noqa: S104
     port = serving[1].server_address[1]
     assert capsys.readouterr().err.splitlines()[:2] == [
         (

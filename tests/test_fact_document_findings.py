@@ -9,6 +9,7 @@ from sample_fact_tree import A, B, C, D, fact, tree
 from tadu.build_fact_index import build_fact_index
 from tadu.fact_collection import FactCollection
 from tadu.fact_document_findings import fact_document_findings
+from tadu.fact_index import FactIndex
 
 E = "f-eeeeeeee-0000-4000-8000-000000000005"
 F = "f-ffffffff-0000-4000-8000-000000000006"
@@ -105,6 +106,11 @@ def test_citations_and_tripwires(repo: tuple[Path, tuple[FactCollection, ...]]) 
     assert "stale trip" in messages[("cites.md", 8)]
 
 
+def docs_index(folder: Path) -> FactIndex:
+    folder.mkdir()
+    return build_fact_index((replace(tree(folder, [fact(A)]), scan=("docs/*.md",)),))
+
+
 def test_ambiguous_and_unknown_citations_and_markers(
     repo: tuple[Path, tuple[FactCollection, ...]],
 ) -> None:
@@ -122,8 +128,7 @@ def test_a_file_over_2_mb_is_d006_unread(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "r")
     commit(root, {"docs/ok.md": "x"}, "one")
     (root / "docs/big.md").write_bytes(b"x" * 3_000_000)
-    (tmp_path / "f").mkdir()
-    index = build_fact_index((replace(tree(tmp_path / "f", [fact(A)]), scan=("docs/*.md",)),))
+    index = docs_index(tmp_path / "f")
     found = fact_document_findings(root, index, TODAY)
     assert [(Path(f.path).name, f.code, f.severity) for f in found] == [
         ("big.md", "D006", "warning")
@@ -143,8 +148,7 @@ def test_a_symlink_loop_and_an_unreadable_file_are_d006(tmp_path: Path) -> None:
     commit(root, {"docs/ok.md": "x", "docs/closed.md": "x"}, "one")
     (root / "docs/loop.md").symlink_to("loop.md")
     (root / "docs/closed.md").chmod(0)
-    (tmp_path / "f").mkdir()
-    index = build_fact_index((replace(tree(tmp_path / "f", [fact(A)]), scan=("docs/*.md",)),))
+    index = docs_index(tmp_path / "f")
     try:
         found = fact_document_findings(root, index, TODAY)
     finally:
@@ -161,8 +165,7 @@ def test_a_symlink_loop_between_two_documents_is_d006(tmp_path: Path) -> None:
     commit(root, {"docs/ok.md": "x"}, "one")
     (root / "docs/a.md").symlink_to("b.md")
     (root / "docs/b.md").symlink_to("a.md")
-    (tmp_path / "f").mkdir()
-    index = build_fact_index((replace(tree(tmp_path / "f", [fact(A)]), scan=("docs/*.md",)),))
+    index = docs_index(tmp_path / "f")
     found = fact_document_findings(root, index, TODAY)
     assert [(Path(f.path).name, f.code) for f in found] == [("a.md", "D006"), ("b.md", "D006")]
 

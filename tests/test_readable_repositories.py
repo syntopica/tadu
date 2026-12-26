@@ -15,6 +15,7 @@ from tadu.signed_out_error import SignedOutError
 from tadu.workspace import Workspace
 
 LIST = "GET /api/user/repos?per_page=100&page=1"
+SHOP_AND_VAULT = (frozenset({"shop", "vault"}), None)
 ANA = BoardSession("s-tok-ana", "ana", 10**12, "tok-ana")
 
 
@@ -65,7 +66,7 @@ def test_access_given_shows_at_the_next_list(workspace: Workspace) -> None:
         github.readable["ana"].add("acme/vault")
         assert seen(sign_in, ANA, workspace, 1.0)[0] == {"shop"}
         later = seen(sign_in, ANA, workspace, ACCESS_SECONDS)
-        assert later == (frozenset({"shop", "vault"}), None)
+        assert later == SHOP_AND_VAULT
 
 
 def test_access_taken_away_hides_within_the_list_time(workspace: Workspace) -> None:
@@ -90,8 +91,7 @@ def test_a_public_repository_in_no_list_is_asked_about(workspace: Workspace) -> 
 def test_pages_are_all_read(workspace: Workspace, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("tadu.listed_repositories.LIST_PAGE_SIZE", 1)
     with fake_github({"ana": {"acme/shop", "acme/vault", "acme/zoo"}}) as github:
-        found = seen(github.sign_in(), ANA, workspace, 0.0)
-        assert found == (frozenset({"shop", "vault"}), None)
+        assert seen(github.sign_in(), ANA, workspace, 0.0) == SHOP_AND_VAULT
         assert sorted(github.requests) == [
             f"GET /api/user/repos?per_page=1&page={page}" for page in (1, 2, 3)
         ]
@@ -103,8 +103,7 @@ def test_a_list_too_long_gives_way_to_single_checks(
     monkeypatch.setattr("tadu.listed_repositories.LIST_PAGE_SIZE", 1)
     monkeypatch.setattr("tadu.listed_repositories.LIST_PAGE_LIMIT", 2)
     with fake_github({"ana": {"acme/shop", "acme/vault", "acme/zoo"}}) as github:
-        found = seen(github.sign_in(), ANA, workspace, 0.0)
-        assert found == (frozenset({"shop", "vault"}), None)
+        assert seen(github.sign_in(), ANA, workspace, 0.0) == SHOP_AND_VAULT
         assert github.requests[0] == "GET /api/user/repos?per_page=1&page=1"
         assert github.repository_requests() == ["acme/shop", "acme/vault"]
 
