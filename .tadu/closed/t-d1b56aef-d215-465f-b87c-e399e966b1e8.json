@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-d1b56aef-d215-465f-b87c-e399e966b1e8",
   "title": "Decide which image GitHub shows when the repository is shared",
-  "state": "pending",
+  "state": "done",
   "category": "release",
   "type": "chore",
   "priority": "normal",
@@ -12,5 +12,10 @@
   "notes": [
     "GitHub makes one from the name and description. A custom one can only be uploaded by hand in Settings. Four of the eight compared projects have one.",
     "Recommendation: upload the board's image from docs/images once the README has it."
+  ],
+  "closed": "2026-12-27",
+  "result": "A purpose-made 1280x640 image, docs/images/social-preview.png, uploaded in the repository settings",
+  "evidence": [
+    "Decided; the answer is the result."
   ]
 }
