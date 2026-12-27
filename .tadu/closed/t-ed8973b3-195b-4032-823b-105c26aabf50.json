@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ed8973b3-195b-4032-823b-105c26aabf50",
   "title": "Publish the changelog section as the notes of a GitHub release",
-  "state": "pending",
+  "state": "done",
   "category": "release",
   "type": "feature",
   "priority": "normal",
@@ -17,5 +17,10 @@
     "The GitHub release shows the changelog section of its version",
     "Version headings carry dates",
     "A tag without a changelog section stops the release before PyPI"
+  ],
+  "closed": "2026-12-27",
+  "result": "A release takes its notes from its section of the changelog, whose headings have dates; a tag without one stops before PyPI",
+  "evidence": [
+    "tests/test_changelog_section.py; publish.yml runs release/changelog_section.sh before the gate and the upload"
   ]
 }

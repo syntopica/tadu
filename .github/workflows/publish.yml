@@ -29,6 +29,10 @@ jobs:
       - name: Check the tag matches the project version
         run: test "v$(uv version --short)" = "$GITHUB_REF_NAME"
 
+      # Before anything is published: a release without notes stops here.
+      - name: Take the notes of the release from the changelog
+        run: release/changelog_section.sh "${GITHUB_REF_NAME#v}" > "$RUNNER_TEMP/notes.md"
+
       - name: Run the quality gate
         run: |
           uv sync --locked
@@ -46,9 +50,10 @@ jobs:
       - name: Publish to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
 
-      - name: Attach the hashed requirements to the GitHub release
+      - name: Create the GitHub release with its notes and the hashed requirements
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
           gh release create "$GITHUB_REF_NAME" requirements/*.txt
-          --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes
+          --repo "$GITHUB_REPOSITORY" --verify-tag --title "tadu ${GITHUB_REF_NAME#v}"
+          --notes-file "$RUNNER_TEMP/notes.md"

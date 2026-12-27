@@ -1,0 +1,2 @@
+# The tests need files the archive does not have; a clone has everything.
+prune tests

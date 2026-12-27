@@ -2,7 +2,7 @@
 # repository, so it runs regardless of which files the commit touches.
 - id: tadu-doctor
   name: tadu doctor
-  description: Check TODO.md, TODO_LOG.md, the history index and the rule block against the tadu format.
+  description: Check the backlog (.tadu/, or TODO.md and TODO_LOG.md) and the agent instructions.
   entry: tadu doctor .
   language: python
   pass_filenames: false

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-fe3049c0-9a66-4833-ab89-0a744383bae9",
   "title": "Complete the package's PyPI page",
-  "state": "pending",
+  "state": "done",
   "category": "release",
   "type": "chore",
   "priority": "high",
@@ -16,5 +16,10 @@
   "done_when": [
     "Description, keywords, classifiers and links for documentation, changelog and issues",
     "The sdist holds what is needed to build, and no broken tests"
+  ],
+  "closed": "2026-12-27",
+  "result": "Description, keywords, classifiers and links in the metadata; the source archive no longer carries tests that cannot run",
+  "evidence": [
+    "uv build, twine check and the file list of both archives"
   ]
 }

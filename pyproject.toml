@@ -1,10 +1,26 @@
 [project]
 name = "tadu"
 version = "0.3.0"
-description = "A repository backlog agents keep: TODO.md, TODO_LOG.md and a history index, with a checker and a rule updater"
+description = "A task backlog that lives in your git repository, as files that people and coding agents read and change from the command line, an MCP server or a kanban board"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.12"
+keywords = ["agents", "backlog", "cli", "coding-agents", "developer-tools", "git", "kanban", "mcp", "task-manager", "todo"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: MacOS",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Bug Tracking",
+  "Topic :: Software Development :: Version Control :: Git",
+]
 dependencies = [
   "filelock>=3.16",
   "platformdirs>=4.3",
@@ -23,13 +39,17 @@ github = [
 
 [project.urls]
 Homepage = "https://github.com/syntopica/tadu"
+Documentation = "https://github.com/syntopica/tadu/blob/main/docs/guides.md"
+Repository = "https://github.com/syntopica/tadu"
 Issues = "https://github.com/syntopica/tadu/issues"
+Changelog = "https://github.com/syntopica/tadu/blob/main/CHANGELOG.md"
+Security = "https://github.com/syntopica/tadu/security/policy"
 
 [project.scripts]
 tadu = "tadu.cli:main"
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
