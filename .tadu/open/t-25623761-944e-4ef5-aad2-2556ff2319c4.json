@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-25623761-944e-4ef5-aad2-2556ff2319c4",
+  "title": "tadu show --history ends in a traceback when --since is after --until",
+  "state": "pending",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "Reproduced on 1.0.0, new since 0.3.0: exit 1 and a ValueError traceback; without --history it prints the message and exits 2, as docs/stability.md says. In run_show.py 'args.history or ...' skips the check inside the try."
+  ],
+  "done_when": [
+    "Both forms print the message and exit 2, with a test"
+  ]
+}

@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-5acb4bff-289c-48e9-a826-3526bf56932d",
   "title": "Delete the archive/* tags on GitHub, or keep them?",
-  "state": "pending",
+  "state": "done",
   "category": "release",
   "type": "chore",
   "priority": "normal",
@@ -11,5 +11,10 @@
   "notes": [
     "13 public tags (archive/bot-*, archive/mini-main) keep the heads of old branches. They sit next to the releases in the tag list and mean nothing to a user.",
     "Recommendation: delete them on GitHub and keep the local copies. It can wait: they do not affect the release."
+  ],
+  "closed": "2026-12-27",
+  "result": "Keep them: they hold 14 commits that are in no release and not in main, and five closed tasks name them",
+  "evidence": [
+    "Decided; the answer is the result."
   ]
 }

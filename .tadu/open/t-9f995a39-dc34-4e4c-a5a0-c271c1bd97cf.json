@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-9f995a39-dc34-4e4c-a5a0-c271c1bd97cf",
+  "title": "tadu migrate reads fields and log bullets inside a code block of an item",
+  "state": "pending",
+  "category": "bugs",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "Reproduced on 1.0.0. In an item with a fenced block that holds '- Files: a,b', that line leaves the block and becomes the task's files; list and doctor read it as text. Seen in take_log_bullets.py and read_v1_continuation.py."
+  ],
+  "done_when": [
+    "A fenced block of an item reaches the notes line by line, for every field and bullet name, and a test covers it"
+  ]
+}

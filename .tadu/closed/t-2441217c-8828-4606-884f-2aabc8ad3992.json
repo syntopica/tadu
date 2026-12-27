@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-2441217c-8828-4606-884f-2aabc8ad3992",
   "title": "Decide whether to protect main with a ruleset",
-  "state": "pending",
+  "state": "done",
   "category": "release",
   "type": "chore",
   "priority": "normal",
@@ -12,5 +12,10 @@
   "notes": [
     "Today anyone with write access can force-push or delete main. Options: (a) block force pushes and deletion only; (b) also require the Quality checks and pull requests, which ends direct pushes to main; (c) nothing.",
     "Recommendation: (a). It changes nothing in the daily work."
+  ],
+  "closed": "2026-12-27",
+  "result": "Block force pushes and deletion of main only, with no bypass. Active on GitHub as the ruleset 'Protect main history'",
+  "evidence": [
+    "Decided; the answer is the result."
   ]
 }
