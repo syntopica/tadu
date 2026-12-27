@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/syntopica/tadu/main/docs/images/hero.png" width="100%" alt="A robot picks up findings that were getting lost in chat windows and turns them into task cards on a board"></p>
+
 # tadu
 
 **Keep track of the work your coding agents find, finish and leave for later.**
@@ -22,6 +24,8 @@ what they find and carry on, and the next session, another agent or you can pick
 Each task is a small file next to the code, so git keeps its history and you review it in a pull
 request. You and your agents share the same tasks through the command line, an MCP server and a
 kanban board. Nothing is hosted, and there is no account to create.
+
+<p align="center"><img src="https://raw.githubusercontent.com/syntopica/tadu/main/docs/images/how-it-works.png" width="100%" alt="How tadu works: an agent finds a bug, records it in the repository, an agent or a person picks it up and closes it with evidence, and the next one starts"></p>
 
 ## Install
 
