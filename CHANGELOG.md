@@ -16,6 +16,8 @@
 
 ### Added
 
+- [What stays stable](docs/stability.md) says what a 1.x release will not break, how something is
+  retired and how long `TODO.md` backlogs are supported.
 - `tadu move ID... --to REPOSITORY` moves open tasks to the backlog of another repository. Each gets
   a new id there, and the one here is closed as cancelled with where it went in the new field
   `moved_to`. Relations between the moved tasks are kept; one to a task that stays is refused, or
@@ -72,7 +74,7 @@
 - `set` refuses a JSON array for a list field. It stored the array as one entry and dropped the
   entries the field held.
 
-## 0.3.0
+## 0.3.0 (2026-12-26)
 
 ### Compatibility
 
@@ -326,7 +328,7 @@
 pattern that does the same for a push or pull request, with a job-level `if` so required
 checks still report. tadu's own CI uses it.
 
-## 0.2.0
+## 0.2.0 (2026-11-22)
 
 ### Compatibility
 

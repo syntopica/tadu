@@ -20,7 +20,6 @@
     "AGENTS.md",
     "tadu/rule_block_v7_tasks.md",
     "skills/*/references/**",
-    "docs/superpowers/**",
     "docs/snippets/**",
     "bench/format-study/textdb.py"
   ]

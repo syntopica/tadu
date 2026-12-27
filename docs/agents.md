@@ -3,35 +3,6 @@
 tadu is built so that a coding agent keeps the backlog as carefully as a person would. There are
 four ways to connect one; use any of them, or all.
 
-## Codex quick start
-
-Install the CLI and the native plugin:
-
-```bash
-uv tool install --force 'git+https://github.com/syntopica/tadu.git'
-codex plugin marketplace add https://github.com/syntopica/tadu.git --json
-codex plugin add tadu@tadu --json
-tadu sync . --write
-```
-
-For a local checkout, use its directory instead of the marketplace URL. Review and trust the plugin's two hook commands in Codex, then open a new agent. The plugin bundles a read-only MCP server and the current create, review and work skills; no separate MCP registration or manual skill copy is needed. Disable older standalone copies of the same skills to avoid conflicting guidance.
-
-Ask “review pending tasks” or “revisa las tareas pendientes”. The prompt hook recognizes the backlog request and supplies the equivalent of `tadu prime .`: live counts, at most five next tasks and the workflow. It stays silent for unrelated requests or directories without a backlog. The review skill uses that snapshot directly and queries individual details only when needed. Reviewing does not authorize executing tasks or sending messages.
-
-Without a plugin, start consultation with `tadu prime .`. For a structured inventory use `tadu list --open --json --compact --limit 20`, then `tadu show KEY` for details. Full `list --json` keeps its existing raw-text contract.
-
-The native hooks call `tadu hook codex`. The prompt handler reads only the nearest backlog. The post-tool handler recognizes shell writes and patch headers and reports doctor errors without applying changes. Hooks never call a model or external service. The CLI must remain on Codex's PATH.
-
-The adapter follows the [native hook payload](https://learn.chatgpt.com/docs/hooks#posttooluse): shell tools arrive as `Bash`, and patch text as `apply_patch` with `tool_input.command`. Direct tool argument shapes are accepted for compatibility too.
-
-Native runtime acceptance, after installation and hook trust:
-
-```bash
-TADU_TEST_CODEX=1 uv run pytest -n 0 -q tests/test_codex_native.py
-```
-
-Set `TADU_CODEX_PROJECT=/absolute/project/path` to check another project. This starts a fresh app server, checks trusted hooks and bundled skills, and calls the read-only MCP `prime` tool in an ephemeral thread. It does not run a model turn. The final conversational acceptance is a new agent receiving the original backlog request.
-
 | Way | What the agent gets | Set up |
 | --- | ------------------- | ------ |
 | [The rule block](#the-rule-block) | instructions in `AGENTS.md` or `CLAUDE.md`: how to add, work and close items | `tadu sync . --write` |
@@ -231,6 +202,27 @@ The [plugin](#skills) installs the hook. Without it, add this to `.claude/settin
   }
 }
 ```
+
+## Codex plugin
+
+Install the CLI and the native plugin:
+
+```bash
+uv tool install tadu
+codex plugin marketplace add syntopica/tadu
+codex plugin add tadu@tadu
+tadu sync . --write
+```
+
+For a local checkout, use its directory instead of the marketplace URL. Review and trust the plugin's two hook commands in Codex, then open a new agent. The plugin bundles a read-only MCP server and the current create, review and work skills; no separate MCP registration or manual skill copy is needed. Disable older standalone copies of the same skills to avoid conflicting guidance.
+
+Ask "review pending tasks", in English or Spanish. The prompt hook recognizes the backlog request and supplies the equivalent of `tadu prime .`: live counts, at most five next tasks and the workflow. It stays silent for unrelated requests or directories without a backlog. The review skill uses that snapshot directly and queries individual details only when needed. Reviewing does not authorize executing tasks or sending messages.
+
+Without a plugin, start consultation with `tadu prime .`. For a structured inventory use `tadu list --open --json --compact --limit 20`, then `tadu show KEY` for details. Full `list --json` keeps its existing raw-text contract.
+
+The native hooks call `tadu hook codex`. The prompt handler reads only the nearest backlog. The post-tool handler recognizes shell writes and patch headers and reports doctor errors without applying changes. Hooks never call a model or external service. The CLI must remain on Codex's PATH.
+
+The adapter follows the [native hook payload](https://learn.chatgpt.com/docs/hooks#posttooluse): shell tools arrive as `Bash`, and patch text as `apply_patch` with `tool_input.command`. Direct tool argument shapes are accepted for compatibility too.
 
 ## Skills
 

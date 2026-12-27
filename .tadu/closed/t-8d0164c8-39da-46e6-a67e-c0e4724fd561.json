@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8d0164c8-39da-46e6-a67e-c0e4724fd561",
   "title": "Remove finished internal designs from the public documentation",
-  "state": "pending",
+  "state": "done",
   "category": "documentation",
   "type": "chore",
   "priority": "normal",
@@ -16,5 +16,10 @@
   "done_when": [
     "The designs are gone and no tracked file points at them",
     "Anything only they explained is in docs/ or spec/"
+  ],
+  "closed": "2026-12-27",
+  "result": "The designs, the design brief and the emulator script are gone; the user documentation already covered them",
+  "evidence": [
+    "git grep finds their paths only in closed tasks and in .gitleaksignore, which names old commits; every relative link in the documentation resolves"
   ]
 }

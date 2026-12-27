@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-ff6b589a-1a29-4dba-a8fe-904a62f5682a",
   "title": "Write what 1.0 promises to keep stable and how something is retired",
-  "state": "pending",
+  "state": "done",
   "category": "compatibility",
   "type": "docs",
   "priority": "high",
@@ -18,5 +18,10 @@
   "done_when": [
     "docs/stability.md lists the stable and unstable surfaces, the deprecation steps and the support of format 1",
     "README links it"
+  ],
+  "closed": "2026-12-27",
+  "result": "docs/stability.md lists what 1.x keeps, what it does not, how something is retired and the support of format 1",
+  "evidence": [
+    "docs/stability.md, linked from README.md, CONTRIBUTING.md and CHANGELOG.md"
   ]
 }

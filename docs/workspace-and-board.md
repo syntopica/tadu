@@ -607,5 +607,3 @@ tadu board --workspace /srv/team-workspace --port 9000     # one of them overrid
 - A file that cannot be used (unknown table or key, a value the flag would refuse, a missing file
   named by `--config` or `$TADU_CONFIG`) stops the command with exit `2`, naming the file, the
   table and the key. A value is checked when a command that uses it runs.
-
-The design brief of the page is in [ui-brief.md](ui-brief.md).

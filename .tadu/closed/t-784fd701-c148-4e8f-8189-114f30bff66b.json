@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-784fd701-c148-4e8f-8189-114f30bff66b",
   "title": "Rewrite the README for someone who has never seen tadu",
-  "state": "pending",
+  "state": "done",
   "category": "documentation",
   "type": "docs",
   "priority": "high",
@@ -17,5 +17,10 @@
     "The first screen has the proposal, live badges, install, an example with a task backlog and the board's image",
     "Every link works on GitHub and on PyPI",
     "Every command in it was run"
+  ],
+  "closed": "2026-12-27",
+  "result": "New README with proposal, live badges, install, board image and a task-backlog example; the guides moved to docs/guides.md",
+  "evidence": [
+    "Every command was run in a trial repository and both plugins installed in empty profiles; every link and anchor resolves and PyPI's renderer keeps the image"
   ]
 }

@@ -793,7 +793,7 @@ No model API or subagent was available, so the assistant that built tadu ran bot
 To limit the bias: a **new seed** (`gen.py --seed 20261117`, so no answer counts seen earlier applied),
 the truth file unopened until scoring, work only inside each prepared workspace
 (`live_eval.py prepare --arm prose|tadu2`), and every tool call through
-[`results/live/ag.py`](results/live/ag.py), which applies Claude Code's limits and counts the tokens
+a small script that applies Claude Code's limits and counts the tokens
 received. Answers were scored by `live_eval.py score`. Logs, notes and answers: [`results/live/`](results/live/).
 
 | M: 600 open / 6,000 closed | recall | precision | tool calls | tokens received | extra work by the agent |

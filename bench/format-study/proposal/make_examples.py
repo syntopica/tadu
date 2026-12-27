@@ -123,9 +123,7 @@ TASKS = [
             "created": "2026-11-04",
             "blocker": "The owner's decision: local-only versus a shared server with auth, and the write path for people who do not use agents.",
             "unblock": "The owner states, for the first company workspace, who uses the board and with what rights.",
-            "notes": [
-                "The read-only first version in docs/superpowers/specs/2026-11-04-tadu-board-design.md does not depend on it."
-            ],
+            "notes": ["The read-only first version does not depend on it."],
         },
         False,
     ),

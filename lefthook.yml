@@ -1,6 +1,6 @@
 # Affected tests run only for code changes; docs and backlog commits skip them.
-# The full gate runs once before a push, and CI keeps it too. A push of only the design
-# documents or this backlog skips it; the other docs are tested.
+# The full gate runs once before a push, and CI keeps it too. A push of only this
+# backlog skips it; the docs are tested.
 pre-commit:
   piped: true
   commands:
@@ -32,7 +32,7 @@ pre-push:
     1-secrets:
       run: gitleaks git --no-banner --redact --log-opts="HEAD --branches --not --remotes=origin"
     2-gate:
-      exclude: "{docs/{specs,superpowers}/**,.tadu/**,TODO_HISTORY_INDEX.jsonl}"
+      exclude: "{.tadu/**,TODO_HISTORY_INDEX.jsonl}"
       # The 60 s test budget of codeality-py.toml is for a machine with free cores. When other
       # work queues for them, it grows by load average / cores; without a load average it stays.
       run: |

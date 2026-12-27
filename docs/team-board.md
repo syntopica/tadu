@@ -134,7 +134,7 @@ proxy_hops = 1
 # idle_timeout = "8h"
 ```
 
-Values are checked as the flags are, and a bad one stops the board with the file, table and key named. `--auth token` on the command line turns such a board into the single-person one for that run, dropping the file's `public_url`, `sign_in_limit`, `proxy_hops` and `idle_timeout`. The client ID and secret stay in the environment. A user config file (`~/.config/tadu/config.toml`, or `--config FILE`) takes the same `[board]` table, below the local file; `--no-config` ignores both. See the README's [Config file](https://github.com/syntopica/tadu/blob/main/README.md#config-file) section.
+Values are checked as the flags are, and a bad one stops the board with the file, table and key named. `--auth token` on the command line turns such a board into the single-person one for that run, dropping the file's `public_url`, `sign_in_limit`, `proxy_hops` and `idle_timeout`. The client ID and secret stay in the environment. A user config file (`~/.config/tadu/config.toml`, or `--config FILE`) takes the same `[board]` table, below the local file; `--no-config` ignores both. See the README's [Config file](guides.md#config-file) section.
 
 The board prints the public URL (`https://board.example.com/`) and, on standard error, one line per request and any warning (see [Troubleshooting](#troubleshooting)). It refuses to start (exit `2`) when the workspace does not load, when either variable is missing, when `--public-url` is given without `--auth github`, or when `tadu-workspace.github-ids.json` cannot be read.
 
