@@ -165,7 +165,7 @@ def test_fmt_and_set_refuse_a_file_changed_since_it_was_read(
     root = task_backlog(tmp_path, [sample_task(1)])
     messy = root / ".tadu" / "open" / f"{sample_id(1)}.json"
     messy.write_text(json.dumps(dict(reversed(sample_task(1).items()))))
-    monkeypatch.setattr("tadu.run_fmt.backlog_unchanged", lambda *_: False)
+    monkeypatch.setattr("tadu.fmt_task_files.backlog_unchanged", lambda *_: False)
     monkeypatch.setattr("tadu.write_task_file.backlog_unchanged", lambda *_: False)
     assert main(["fmt", str(root), "--write"]) == 2
     assert main(["set", sample_id(1), "priority=high", "--root", str(root), "--write"]) == 2

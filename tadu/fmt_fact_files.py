@@ -10,24 +10,24 @@ from tadu.fact_fmt_text import fact_fmt_text
 from tadu.fmt_record_files import fmt_record_files
 from tadu.read_fact_files import read_fact_files
 from tadu.repository_collections import repository_collections
+from tadu.require_unlinked_collection import require_unlinked_collection
 from tadu.rewrite_fact_file import rewrite_fact_file
 
 if TYPE_CHECKING:
     from pathlib import Path
 
 
-def fmt_fact_files(top: Path, *, write: bool, held: Path | None = None) -> tuple[Path, ...]:
+def fmt_fact_files(top: Path, *, write: bool) -> tuple[Path, ...]:
     """The fact, finding, check and assessment files rewritten (or, without `write`, that would be).
 
-    It writes under each collection's lock, as every command that saves a record does; `held` is
-    the directory whose lock the caller has already. FactWriteError when a file changed while tadu
-    worked. Only a file whose normal form, so its seal, stays the same is rewritten.
+    It writes under each collection's lock, as every command that saves a record does, one
+    at a time. FactWriteError when a file changed while tadu worked, or is reached through a link.
+    Only a file whose normal form, so its seal, stays the same is rewritten.
     """
     done: list[Path] = []
     for collection in repository_collections(top)[0]:
-        free = held is None or not collection.directory.samefile(held)
-        lock = backlog_lock(collection.directory) if write and free else contextlib.nullcontext()
-        with lock:
+        require_unlinked_collection(collection)
+        with backlog_lock(collection.directory) if write else contextlib.nullcontext():
             for file in read_fact_files(collection):
                 if file.data is None:
                     continue

@@ -45,5 +45,5 @@ SERVER_COMMANDS = {
     "board": "run_board",
     "mcp": "run_mcp",
 }
-# Commands that change a backlog hold its lock while they run.
-LOCKED_COMMANDS = frozenset({"set", "reopen", "archive", "fmt", "migrate"})
+# Commands that hold the lock of the backlog they change while they run.
+LOCKED_COMMANDS = frozenset({"set", "reopen", "archive", "migrate"})

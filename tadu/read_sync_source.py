@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING
 
 from tadu.has_malformed_rule_markers import has_malformed_rule_markers
 from tadu.read_text_exact import read_text_exact
-from tadu.resolve_inside_root import resolve_inside_root
+from tadu.sync_target_refusal import sync_target_refusal
 from tadu.unreadable_file_error import UnreadableFileError
 
 if TYPE_CHECKING:
@@ -16,10 +16,10 @@ if TYPE_CHECKING:
 
 def read_sync_source(candidate: Path, root: Path) -> tuple[Path, str] | None:
     """The resolved target and its text, or None after reporting why sync must refuse."""
-    target = resolve_inside_root(candidate, root)
-    if target is None:
-        print(f"{candidate}: refusing to write outside {root}", file=sys.stderr)
+    if refusal := sync_target_refusal(candidate, root):
+        print(refusal, file=sys.stderr)
         return None
+    target = candidate.resolve()
     try:
         before = read_text_exact(target) if target.is_file() else ""
     except UnreadableFileError as error:

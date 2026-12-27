@@ -396,3 +396,4 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | J024 | error | an open task labelled `direction` has a `created_by` that starts with `agent:`; only a person declares a direction |
 | J025 | warning | an open task labelled `direction` has no `done_when` |
 | J026 | warning | an open task labelled `auto-ready` has a `parent` that is not an open direction, no `parent`, or no backticked command in `done_when` |
+| J027 | error | a symbolic link is, or is inside, the backlog folder; no command changes the backlog until what it points to replaces it |

@@ -21,7 +21,7 @@ def scan_task_folder(folder: Path, prefix: str = "") -> dict[str, os.stat_result
 
     One stat per file is what lets the item cache prove an entry is still current. A file another
     command moved meanwhile is left out; a link to nothing has the status of the link, and
-    reading it says what is wrong.
+    reading it says what is wrong. A folder reached through a link is not entered.
     """
     found: dict[str, os.stat_result] = {}
     try:
@@ -37,8 +37,9 @@ def scan_task_folder(folder: Path, prefix: str = "") -> dict[str, os.stat_result
         if status is None:
             continue
         if stat.S_ISDIR(status.st_mode):
-            # path-name: entries of one folder, joined into a path relative to the backlog root
-            found.update(scan_task_folder(folder / entry.name, name + "/"))
+            if not entry.is_symlink():
+                # path-name: entries of one folder, joined into a path relative to the root
+                found.update(scan_task_folder(folder / entry.name, name + "/"))
         # path-name: entries of one folder, joined into a path relative to the backlog root
         elif entry.name.endswith(TASK_SUFFIX):
             # keys: relative paths inside one backlog root, unique

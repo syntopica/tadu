@@ -19,6 +19,7 @@ from tadu.source_mark_pattern import SOURCE_MARK_PATTERN
 from tadu.task_command_error import TaskCommandError
 from tadu.task_strings import task_strings
 from tadu.tool_call import TOOL_CALL
+from tadu.unmarked_link_tasks import unmarked_link_tasks
 from tadu.workspace_repository import workspace_repository
 
 if TYPE_CHECKING:
@@ -64,6 +65,13 @@ def plan_link_move(group: MoveGroup, args: argparse.Namespace) -> LinkMove | Non
         msg = (
             f"{named} is linked to an adopted source, and no link of this workspace names it: "
             "give the --workspace it was adopted in"
+        )
+        raise TaskCommandError(msg)
+    if unmarked := unmarked_link_tasks(group, move):
+        named = ", ".join(short_task_id(group.source, task_id) for task_id in unmarked)
+        msg = (
+            f"{named} lacks the urn:uuid: link its source link expects: bring this backlog up to "
+            "date with its remote, or put the link back with tadu set"
         )
         raise TaskCommandError(msg)
     links = tuple(

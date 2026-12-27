@@ -110,6 +110,15 @@ how something is retired and how long `TODO.md` backlogs are supported.
   commands and `fact source` refuse a list field that holds something else instead of replacing it.
 - `reopen` refuses a task whose `result` or other closing field is not text. It dropped the value.
 - `mark --note` takes a note such as `[2]`.
+- The commands of a task backlog and of a fact collection refuse a folder that is a symbolic link or has
+  one inside, and `doctor` reports it as `J027`. They wrote to what the link pointed to, outside the
+  repository or in a backlog that another command had locked.
+- `sync` and `init` refuse an instruction file that is, or points to, a file of the backlog, and a
+  dangling symlink. They put the rule block in `tadu.json`, or wrote a file elsewhere in the repository.
+- Two `fmt` commands no longer wait for each other forever. `fmt` holds the lock of the backlog, then that
+  of each fact collection, one at a time.
+- `move` refuses an adopted task without the mark its source link expects, and stops when the link was
+  changed or removed meanwhile. It moved the task, or put back a link somebody had deleted.
 
 ## 0.3.0 (2026-12-26)
 

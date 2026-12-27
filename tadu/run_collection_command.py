@@ -13,6 +13,7 @@ from tadu.fact_error_status import fact_error_status
 from tadu.fact_scope import fact_scope
 from tadu.fact_usage_error import FactUsageError
 from tadu.fact_write_error import FactWriteError
+from tadu.require_unlinked_collection import require_unlinked_collection
 from tadu.run_command import run_command
 from tadu.unreadable_file_error import UnreadableFileError
 
@@ -32,6 +33,8 @@ def run_collection_command(args: argparse.Namespace, group: str, name: str, runn
         if name in ("list", "show", "cite", "brief"):
             return run_command(runner, args, fact_checkout(Path(args.dir)))
         collection = fact_scope(args.dir)
+        if "write" in args:
+            require_unlinked_collection(collection)
         with (
             backlog_lock(collection.directory)
             if getattr(args, "write", False)

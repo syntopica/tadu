@@ -36,7 +36,9 @@ that adds, changes or closes a task also says on standard error, dry run include
 `tadu add: note: tadu doctor will report J008: category 'nope' is not declared in tadu.json`. The
 change is still made, and the exit status does not change. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
-directory (POSIX) while they read and write, so two of them never interleave. A command stopped
+directory (POSIX) while they read and write, so two of them never interleave. They refuse a backlog
+folder that is a symbolic link or has one inside, since what it points to may belong to another
+repository, with a lock of its own; so do the commands of a fact collection. A command stopped
 halfway (Ctrl-C, a killed process, a crash) leaves a state `doctor` reports, and running the same
 command again finishes it (see [Half-done writes](doctor.md#half-done-writes)).
 
@@ -125,7 +127,8 @@ tadu init --format 1 --write   # format 1: TODO.md, TODO_LOG.md and the rule blo
 prints one line per file and the next command to run. An existing backlog file is left untouched,
 so it also completes a half-adopted repository; an existing rule block is updated as `sync` would.
 A directory or a dangling symlink in place of a file is refused before anything is written, with
-exit status `2`, and so is `--format 2` where there is a `TODO.md`: [`migrate`](#migrate) converts it.
+exit status `2`, and so are a `.tadu/` that is a symbolic link, an instruction file that is or points
+to a file of the backlog, and `--format 2` where there is a `TODO.md`: [`migrate`](#migrate) converts it.
 
 `init` writes no history index and claims no history coverage. To recover the open work buried in
 past agent conversations instead, use the `tadu-create` [skill](agents.md#skills).

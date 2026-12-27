@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.current_source_link import current_source_link
 from tadu.history_error import HistoryError
 from tadu.publish_link import publish_link
 from tadu.relinked_source import relinked_source
@@ -28,8 +29,8 @@ def publish_link_move(move: LinkMove) -> None:
             publish_link(
                 move.workspace,
                 # the link as the remote has it now: it may have changed since it was planned
-                lambda links, name=link.name, planned=link: relinked_source(  # type: ignore[misc]
-                    next((one for one in links if one.name == name), planned), move
+                lambda links, planned=link: relinked_source(  # type: ignore[misc]
+                    current_source_link(links, planned, move), move
                 ),
                 _MESSAGE,
             )
