@@ -23,7 +23,7 @@ def legacy_report(root: Path) -> str:
         (name, first, lines)
         for name, text in v1_texts(root).items()
         if name != "TODO.md"
-        for first, lines, _ in log_runs(text.splitlines())
+        for first, lines, _ in log_runs(name, text.splitlines())
     ]
     if not runs:
         return ""

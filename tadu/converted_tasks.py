@@ -28,6 +28,6 @@ def converted_tasks(texts: dict[str, str]) -> list[tuple[dict[str, object], str 
     loose: list[tuple[dict[str, object], str | None, bool]] = [
         (loose_text_task(name, *run), None, True)
         for name, text in texts.items()
-        for run in log_runs(text.splitlines())
+        for run in log_runs(name, text.splitlines())
     ]
     return distinct_categories(found) + loose

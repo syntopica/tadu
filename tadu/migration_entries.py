@@ -24,8 +24,8 @@ def migration_entries(
     entries: list[tuple[dict[str, object], str, str, int]] = []
     seen: set[object] = set()
     for name, lines in files:
-        for number, (block, section) in enumerate(v1_item_blocks(lines)):
-            task, shown = v1_task(block, section, f"{name}:{number}")
+        for number, (block, section, prose) in enumerate(v1_item_blocks(name, lines)):
+            task, shown = v1_task(block, section, f"{name}:{number}", prose)
             if task["id"] in seen:
                 task["id"] = stable_task_id(f"{name}:{number}", str(task["title"]), "repeated id")
             seen.add(task["id"])

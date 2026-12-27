@@ -69,7 +69,7 @@ def test_blocks_are_split_at_headings_and_entries_and_keep_fences() -> None:
         "## Archive",
         "Prose of a section without entries.",
     ]
-    assert log_runs(lines) == [
+    assert log_runs("TODO_LOG.md", lines) == [
         (3, lines[3:7], "2025-05"),
         (7, lines[7:9], "2025-05"),
         (10, lines[10:12], "2025-05"),

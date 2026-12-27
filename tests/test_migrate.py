@@ -163,7 +163,7 @@ def test_helpers() -> None:
         "## ",
         "- [ ] Open.",
     ]
-    assert [(block[0], section) for block, section in v1_item_blocks(lines)] == [
+    assert [(block[0], section) for block, section, _ in v1_item_blocks("TODO_LOG.md", lines)] == [
         ("- [x] 2026-01-01 — Done.", None),
         ("- [ ] Open.", None),
     ]

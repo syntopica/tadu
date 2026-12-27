@@ -97,7 +97,8 @@ def test_every_word_of_every_line_is_kept(
         f"{name}:{number}: {line}"
         for name, text in (("TODO.md", todo), ("TODO_LOG.md", log))
         for number, line in enumerate(text.splitlines(), start=1)
-        if not DATE_HEADING.fullmatch(line) and words(line) - held - MARKUP
+        if not (name == "TODO_LOG.md" and DATE_HEADING.fullmatch(line))
+        and words(line) - held - MARKUP
     ]
     assert lost == []
 

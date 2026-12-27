@@ -16,7 +16,7 @@ SHOWN = 20
 
 def unplaced_report(root: Path) -> str:
     """What to print about the text of TODO.md outside its items; empty when there is none."""
-    runs = log_runs(read_text_exact(root / "TODO.md").splitlines())
+    runs = log_runs("TODO.md", read_text_exact(root / "TODO.md").splitlines())
     if not runs:
         return ""
     found = [f"  TODO.md:{first + 1}: {lines[0].strip()}" for first, lines, _ in runs]

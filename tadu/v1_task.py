@@ -26,13 +26,14 @@ CATEGORY = re.compile(r"^\*\*([^*\n]+):\*\* ")
 
 
 def v1_task(
-    block: tuple[str, ...], section: str | None, source: str
+    block: tuple[str, ...], section: str | None, source: str, prose: tuple[str, ...] = ()
 ) -> tuple[dict[str, object], str]:
     """The task and the display name of its category (the **Category:** prefix, else the section).
 
     Unknown values get the defaults: category general, type untriaged, priority untriaged. An
     item without a valid ID gets a stable one derived from `source` (file and position) and its title.
-    A field format 2 has no key for stays in the notes as its line (see v1_field_keys).
+    A field format 2 has no key for stays in the notes as its line (see v1_field_keys). A task
+    has no key for the section's prose, so it opens the notes, as text whatever it says.
     """
     match = ITEM_STATE_PATTERN.match(block[0])
     marker, day, text = match.groups() if match else (" ", None, block[0])
@@ -55,6 +56,7 @@ def v1_task(
     blocker = unblock = ""
     if state == "blocked" and notes:
         blocker, unblock, notes = split_blocker(notes)
+    notes = [*prose, *([""] if prose and notes else []), *notes]
     undated = [UNDATED] if state in ("done", "cancelled") and not day else []
     # the section's name, when the item's own category hides it
     hidden = [f"Section: {section}"] if section and section.lower() != shown.lower() else []

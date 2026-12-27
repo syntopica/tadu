@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 
+from tadu.fenced_lines import fenced_lines
 from tadu.file_v1_paragraph import file_v1_paragraph
 from tadu.take_log_bullets import take_log_bullets
 from tadu.v1_item_parts import V1ItemParts
@@ -21,13 +22,14 @@ def read_v1_continuation(lines: tuple[str, ...]) -> V1ItemParts:
     `- Evidence:`. A lone field line right under the item's first line counts too. Only the
     first line of a name is a field, as the format 1 spec says; a repeat stays text, after a
     line repeating the first, so the notes show every value given. Wrapping,
-    lists and code blocks stay exactly as written: each line becomes one element.
+    lists and code blocks stay exactly as written: each line becomes one element. A blank line
+    in a fenced block ends no paragraph, and nothing in the block is a field or a bullet.
     """
     parts = V1ItemParts()
     paragraphs: list[list[str]] = [[]]
-    for line in lines:
-        if line.strip():
-            paragraphs[-1].append(line)
+    for line, fenced in zip(lines, fenced_lines(list(lines)), strict=True):
+        if line.strip() or fenced:
+            paragraphs[-1].append(line if line.strip() else "")
         else:
             paragraphs.append([])
     for number, paragraph in enumerate(paragraphs):

@@ -18,7 +18,7 @@ def recovered_ids(texts: dict[str, str]) -> dict[str, str]:
     lost: dict[str, str] = {}
     for name, text in texts.items():
         lines = text.splitlines()
-        for number, (block, section) in enumerate(v1_item_blocks(lines)):
+        for number, (block, section, _) in enumerate(v1_item_blocks(name, lines)):
             source = f"{name}:{number}"
             real = str(v1_task(block, section, source)[0]["id"])
             bare = tuple(

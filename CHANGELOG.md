@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.1 (2026-12-27)
+
+### Fixed
+
+- `tadu migrate` makes a year heading of `TODO.md`, such as `## 2024`, the category of its tasks. It
+  took the heading for a year of the log: the tasks went to General and the heading was lost, as was a
+  `### 2025-05` in `TODO.md`, without a word in the plan.
+- `tadu migrate` copies a fenced code block of an item into the task's notes as it is written. A line in
+  the block that looks like a field or a log bullet, such as `- Files: a.py`, left it and became a value
+  of the task, and several blank lines became one.
+- `tadu migrate` keeps the text a section holds before its first item as text. A `Priority: high` there
+  replaced the item's own priority, and the text became the blocker of a blocked item.
+- `tadu show --history` with a `--since` after its `--until` prints the reason and exits `2`. It ended in
+  a traceback.
+
 ## 1.0.0 (2026-12-27)
 
 The first stable release: no 1.x release will break the commands, their exit statuses, the `--json`

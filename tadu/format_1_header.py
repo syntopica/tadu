@@ -15,7 +15,8 @@ def format_1_header(texts: dict[str, str]) -> dict[str, list[str]]:
     header: dict[str, list[str]] = {}
     for name, text in texts.items():
         lines = text.splitlines()
-        shown = [index for index in range(v1_layout(lines).header_end) if lines[index].strip()]
+        header_end = v1_layout(name, lines).header_end
+        shown = [index for index in range(header_end) if lines[index].strip()]
         if shown:
             # keys: a file name appears once in texts
             header[name] = lines[shown[0] : shown[-1] + 1]

@@ -215,7 +215,8 @@ tadu migrate --write    # write .tadu/, then remove the converted files (git kee
   line of a name counts. Each one lands in the task key that holds it: `Kind:` is `kind`,
   `Check on:` is `check_on` and `Not before:` is `defer_until`. What no key can hold stays in the
   task's notes as its own line: a value that does not parse, a repeated field and `Queue: ready`
-  on an item that is not pending.
+  on an item that is not pending. A fenced code block goes to the notes line by line: a line in it
+  that looks like a field or a `- Files:` bullet is text.
 - A migration never drops text. A block of `TODO.md` outside every item (text after an item, a
   `###` subsection, a section without items) becomes a pending task holding the block whole in
   its notes, untriaged, for a person to sort or merge; the plan lists each block with its file
@@ -224,9 +225,12 @@ tadu migrate --write    # write .tadu/, then remove the converted files (git kee
   its notes; only what is sure becomes a key: the title is its heading (or first line), and
   `closed` the day its heading gives (a month or a year gives its first day, and the note says so,
   as it does that the log recorded no state or evidence). The plan lists these blocks.
-- The category of a task is the item's `**Category:**`, else its `##` section. An item whose own
-  category differs from its section keeps the section's name in its notes, as `Section: Launch week`.
-  Two names that make one slug, such as `C#` and `C++`, stay two categories: `c` and `c-2`.
+- The category of a task is the item's `**Category:**`, else its `##` section. A year, such as
+  `## 2024`, is a section in `TODO.md` and only a date in the log. Text between a section's heading
+  and its first item opens the notes of that item's task, and no line of it is read as a field.
+  An item whose own category differs from its section keeps the section's name in its notes, as
+  `Section: Launch week`. Two names that make one slug, such as `C#` and `C++`, stay two
+  categories: `c` and `c-2`.
 - A `Depends on:` that says more than its task ids stays in the notes whole, besides giving
   `blocked_by`, and an entry without a closing day says in its notes that it is closed on the
   migration day.
