@@ -3,13 +3,13 @@ operator restarts one: sessions and ids persist in the workspace between runs.
 """
 
 import secrets
-import socket
 import threading
 from dataclasses import replace
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from fake_github import FakeGithub
+from free_port import free_port
 
 from tadu.allowed_hosts import allowed_hosts
 from tadu.board_http_server import BoardHttpServer
@@ -31,9 +31,7 @@ class LiveBoard:
     ) -> None:
         self.workspace, self.github, self.path = workspace, github, path
         self.idle_timeout = idle_timeout or IDLE_TIMEOUT_SECONDS
-        with socket.socket() as probe:
-            probe.bind(("127.0.0.1", 0))
-            self.port: int = probe.getsockname()[1]
+        self.port = free_port()
         self.server: ThreadingHTTPServer | None = None
         self.thread: threading.Thread | None = None
         self.token = ""

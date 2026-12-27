@@ -61,13 +61,6 @@ class RunningBoard:
         return send_request((str(address), port), method, path, headers)
 
 
-def free_port() -> int:
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 0))
-        port: int = probe.getsockname()[1]
-        return port
-
-
 def second_loopback() -> str:
     """127.0.0.2, a loopback address other than the default one; skip where it is none.
 

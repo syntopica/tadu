@@ -7,7 +7,8 @@ from pathlib import Path
 
 import pytest
 from board_checks import check_board
-from board_run import RunningBoard, Settings, add_table, board_workspace, free_port, second_loopback
+from board_run import RunningBoard, Settings, add_table, board_workspace, second_loopback
+from free_port import free_port
 
 from tadu.cli import main
 

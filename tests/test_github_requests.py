@@ -1,7 +1,6 @@
-import socket
-
 import pytest
 from fake_github import FakeGithub, fake_github
+from free_port import free_port
 
 from tadu.conditional_get import conditional_get
 from tadu.exchange_github_code import exchange_github_code
@@ -13,12 +12,6 @@ from tadu.repository_status import repository_status
 from tadu.signed_out_error import SignedOutError
 from tadu.token_access import TokenAccess
 from tadu.token_grant import TokenGrant
-
-
-def free_port() -> int:
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 0))
-        return int(probe.getsockname()[1])
 
 
 def test_call_reads_json_and_the_headers() -> None:
