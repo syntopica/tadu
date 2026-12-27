@@ -91,7 +91,7 @@ github = "ana-acme"
 
 `tadu-workspace.local.toml` on the server says where each checkout is, as usual. Its `me` and `editor_url` are not used by a board that signs people in: `me` comes from the login, and editor links are left out because they would point into the server's disk.
 
-People who can push to a repository decide what its files hold, so the board reads nothing outside a checkout for them: a repository whose backlog is, or holds, a symbolic link that leads out of it is not shown (an integrity notice says so), and the `evidence_roots` of a fact collection are not read.
+People who can push to a repository decide what its files hold, so the board reads nothing outside a checkout for them: a repository whose backlog is, or holds, a symbolic link that leads out of it is not shown (an integrity notice says so), a fact collection or a record file reached through such a link is left out, and the `evidence_roots` of a fact collection are not read.
 
 ### Keep the checkouts current
 

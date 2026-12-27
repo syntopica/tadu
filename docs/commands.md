@@ -46,10 +46,14 @@ command again finishes it (see [Half-done writes](doctor.md#half-done-writes)).
 **Exit status.** `0` on success. `1` when `doctor` found an error (format 1 `add`, `mark`,
 `claim` and `close` run it after writing and exit with its status), or `show` found no item or could not read
 its history. `2` when the command refuses: invalid input, a target it will not
-touch, or a change that would break the format; nothing is written then. So an item nobody has is `1`
+touch, or a change that would break the format; nothing is written then. The exceptions are a command
+that writes several files or publishes one ([`move`](#move), [`adopt`](#adopt), [`fmt`](#fmt)) and a disk
+that fails or refuses during a write: part of the change can be done, the message says which file
+failed, and running the same command again finishes it. So an item nobody has is `1`
 for `show`, which found nothing, and `2` for a command that was to change it or list its children.
-A dry run exits as the write would, but does not say by its status that something would change: to
-check in CI that every task file is in its canonical form, look for `J004` in `tadu doctor`.
+A dry run is refused as the write would be. It does not run `doctor`, so in format 1 it can exit `0`
+where the write makes the change and then exits `1`. Its status does not say that something would
+change: to check in CI that every task file is in its canonical form, look for `J004` in `tadu doctor`.
 
 **Output.** What a command was asked for, and what a write did or would do, goes to standard output.
 Refusals, notes, counts, "more items follow" and repositories that could not be read go to standard
@@ -81,8 +85,9 @@ or tasks of `.tadu/closed/` and `.tadu/archive/`. Cancelled items are hidden unl
 
 **Output.** Lines for people, `--json` for one JSON object per item (the keys are in the
 [format 1 spec](../spec/todo-format-v1.md#tadu-list---json)). Add `--compact` to omit the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
-its shortest unique id prefix (`t-8c41d2e7`), and any command takes such a prefix of at least 10
-characters; an ambiguous prefix is refused with the candidates listed. A control character in stored text is
+its shortest unique id prefix (`t-8c41d2e7`), unique among all the tasks read from, closed and archived
+ones too, and any command takes such a prefix of at least 10 characters; an ambiguous prefix is refused
+with the candidates listed. A control character in stored text is
 printed as `\u001b`, in lines and in JSON alike, so a record cannot send a sequence to the terminal. A character the output's encoding cannot
 hold, such as `日` in Latin-1, is printed the same way, as `\u65e5`. On Windows, output sent to a file or a program is
 UTF-8, unless `PYTHONIOENCODING` names another encoding.
@@ -114,7 +119,12 @@ Start a backlog in a repository that has none.
 ```bash
 tadu init                 # print the plan
 tadu init --write         # a task backlog: .tadu/tadu.json and the rule block
-tadu init --format 1 --write   # format 1: TODO.md, TODO_LOG.md and the rule block
+```
+
+For a `TODO.md` backlog instead, in a repository that has neither:
+
+```bash
+tadu init --format 1 --write   # TODO.md, TODO_LOG.md and the rule block
 ```
 
 | Option | Meaning |
@@ -128,8 +138,9 @@ tadu init --format 1 --write   # format 1: TODO.md, TODO_LOG.md and the rule blo
 prints one line per file and the next command to run. An existing backlog file is left untouched,
 so it also completes a half-adopted repository; an existing rule block is updated as `sync` would.
 A directory or a dangling symlink in place of a file is refused before anything is written, with
-exit status `2`, and so are a `.tadu/` that is a symbolic link, an instruction file that is or points
-to a file of the backlog, and `--format 2` where there is a `TODO.md`: [`migrate`](#migrate) converts it.
+exit status `2`. So are a `.tadu/` that is a symbolic link, an instruction file that is or points
+to a file of the backlog, `--format 2` where there is a `TODO.md` ([`migrate`](#migrate) converts it), `--format 1` where there is a
+task backlog, and a backlog written by a newer tadu.
 
 `init` writes no history index and claims no history coverage. To recover the open work buried in
 past agent conversations instead, use the `tadu-create` [skill](agents.md#skills).
@@ -357,7 +368,8 @@ hard-wrapped item shows whole; a title over 160 characters is cut to 157 plus `.
 
 A closed child follows `--done-days`, `--history` and `--open` like any other item, so
 `tadu list --parent ID --history --include-cancelled` lists every child a task ever had. A prefix
-that names no task or several exits `2`; a full id with no children prints nothing.
+that names no task or several exits `2`; a full id is taken as given, so one with no children, or that no
+task has, prints nothing.
 
 **Order and paging.** `--sort file|priority|due|closed` orders the items. At most `--limit` print
 (default 100, `0` for all), from `--offset`; when more match, a note on standard error says how
@@ -391,7 +403,7 @@ status `1` when no item has the key, or a prefix matches several tasks.
 A closed item is found however long ago it closed. When the key names nothing among the open items and
 those of the last `--done-days` days, `show` reads every closed item, and then the relations and the
 short ids cover them all. Otherwise a closed item outside those days is not listed as pointing at this
-one, and a prefix is only compared with the items read; `--history` reads everything.
+one; `--history` reads everything. A prefix is always compared with every task, open, closed and archived.
 
 ### History
 
@@ -450,9 +462,10 @@ Each filter implies `--history`, and they combine:
   `labels`, `file` (where the item is), and any other field or task key; `assignee` and `label`
   name the list fields. A Markdown item's other lines are the field `text`; a task's `notes`,
   `done_when` and `evidence` lines are fields of those names. `--field` repeats, or takes a
-  comma-separated list.
+  comma-separated list. `not_before` is another name of a task's `defer_until`.
 - `--since` and `--until` keep the commits from and up to those days, both included, by the
-  commit's own day (its author date where it was made). Uncommitted changes count as today.
+  commit's own day (its author date where it was made). Uncommitted changes count as today. A first day
+  after the last exits `2`.
 - `--author TEXT` keeps the commits whose author name contains the text, in any case;
   uncommitted changes have no author and are left out.
 
@@ -877,9 +890,9 @@ tadu claim t-8c41d2e7 --as agent:claude --write
 ```
 
 It refuses a blocked, deferred (`defer_until`, `Not before:`) or closed item, and one someone
-else has in progress unless `--force`, which makes the claimer its only assignee. Two agents
-claiming the same item on two branches change the same lines, so the race is a git conflict,
-never a silent double claim. The key is as [`mark`](#mark) takes it; `--root DIR` names the
+else has in progress unless `--force`, which makes the claimer its only assignee. A claim checks the
+current backlog, so agents on different branches can still claim the same item; what they wrote may
+need resolving when the branches merge. The key is as [`mark`](#mark) takes it; `--root DIR` names the
 repository, or `--workspace` and `--repository`.
 
 ## move
@@ -1145,7 +1158,7 @@ standard input and output: the reading ones by default, and the writing ones wit
 (or `admin`, as for `board`). Takes repository paths or `--workspace`. Tool calls ignore config
 files (they run with `--no-config`). When a checkout of the scope holds a fact collection it also
 offers the read-only tools `fact_list` (`current`, `stale`, `claimed`, `topic`, `subject`) and
-`fact_show` (`id`). They read the checkouts of the scope, whatever the working directory, and ignore
+`fact_show` (`id`), both with `repository` to read the checkout of one. They read the checkouts of the scope, whatever the working directory, and ignore
 config files: `fact_list` joins the output of every checkout, `fact_show` answers from the one
 checkout that holds the id. See
 [agents.md](agents.md#mcp-server).
@@ -1159,7 +1172,8 @@ default `facts`). Every subcommand that changes files is a dry run until `--writ
 the format refused the change, exit 2 a usage or scope error (no git checkout, no manifest, an
 unknown or ambiguous id, a newer format).
 
-- `fact init` creates an empty manifest.
+- `fact init` creates an empty manifest. A place `doctor` would report (`K002`), such as inside another
+  collection, `.tadu/`, or a directory that holds a backlog, exits 2.
 - `fact add --topic T --subject S --predicate P --value V --as-of DATE --title T --statement LINE
   --by WHO [--supersedes ID] [--source-kind KIND source options]` writes a `claimed` fact. It prints
   the facts with the same subject and predicate first. `--value` is read by the predicate's type.
@@ -1171,7 +1185,8 @@ unknown or ambiguous id, a newer format).
 - `fact set ID key=value ...` changes keys of a claimed fact. A list takes one text or a JSON
   array, and money is written `12.50 EUR`.
 - `fact check ID` prints one line per source (index, kind, hash, quote, reason, problem code) and
-  writes nothing.
+  writes nothing. It exits 1 when `fact verify` would refuse a source: its file differs, is missing or is
+  outside its root, or the quote is not in it.
 - `fact verify ID --by PERSON` seals a claimed fact and moves it to `closed/`. It re-runs the checks
   and refuses (exit 1) when a document's hash differs (V008), its file is missing or outside its
   root (V009, V020) or its quote is not found (V019), when the fact has no source, when PERSON is

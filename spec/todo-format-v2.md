@@ -121,7 +121,7 @@ U+2029.
 
 **Markdown lines.** `notes`, `done_when` and `evidence` store Markdown as an array with one line
 per element, `""` for a blank line, read back with `"\n".join(...)`. Any Markdown round-trips,
-lists and fenced code included. Two branches that edit different lines merge, where a single
+lists and fenced code included. Two branches that edit lines apart from each other merge, where a single
 string with `\n` escapes would conflict. The writer trims blank lines at the start and the end;
 a list with no line of text is refused, so blank evidence is no evidence.
 
@@ -132,7 +132,8 @@ task has `duplicate_of` or `moved_to`. Every other combination is valid and kept
 `evidence` on a cancelled one, `resolution` or `superseded_by` on a done one.
 
 **Form.** The same task always gives the same bytes: canonical key order, unknown keys after the
-known ones and `x-` keys last, both sorted by name, two-space indent, one array element per line,
+known ones and `x-` keys last, both sorted by name, the keys inside a value (an `x-` object, `moved_to`)
+in the order they were written, two-space indent, one array element per line,
 UTF-8, final newline; a checkout may turn the LF line endings into CRLF. JSON nested deeper than 200 levels is not read, whatever key holds it.
 Nor is a file that gives a key twice, as a merge that keeps both sides of a conflict can: a rewrite
 would drop one of the two values. Nor one with half of a surrogate pair (an escape such as `\ud800`
@@ -212,7 +213,8 @@ carry them (J024 to J026).
 
 Files store the full id, 122 random bits, generated on any branch without coordination; short
 stored ids would collide (with 8 hex digits, a 10% chance at 30,000 tasks). Commands show the
-shortest unique prefix of at least 10 characters, `t-` and 8 hex digits (`t-8c41d2e7`), and accept one. A prefix that
+shortest unique prefix of at least 10 characters, `t-` and 8 hex digits (`t-8c41d2e7`), and accept one. It is
+unique among the tasks of every folder, closed and archived ones too. A prefix that
 matches several tasks is refused with the candidates listed, never guessed. Two branches creating
 the same id would create the same file: git reports the conflict and doctor reports J007.
 
@@ -253,8 +255,8 @@ command names the finding.
 that is `tadu close`, so a closed task always has its proof, and `tadu reopen`. It does change the
 other keys of a closed or archived task, its `result` and `evidence` included, so a mistake in the
 record can be corrected; the result must still be a valid closed task, and git keeps what it said
-before. Two agents claiming the same task on two branches change the same lines, so the claim race
-is a git conflict, never a silent double claim.
+before. A claim checks the current backlog. Agents on different branches can still claim the same task.
+Conflicting assignments may require resolution when the branches merge.
 
 ## Doctor
 

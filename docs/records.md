@@ -81,9 +81,10 @@ tadu finding add --topic equipment --subject heater-repair --strength firm \
   --fact f-9c67e1bd --check c-ee416c52 --by agent:reader --write
 ```
 
-**The task** that follows from it:
+**The task** that follows from it (`tadu init` creates the backlog that holds it, once):
 
 ```bash
+tadu init --write
 tadu add --title "Ask for a price to repair the heater" --category general --write
 ```
 

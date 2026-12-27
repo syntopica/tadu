@@ -28,7 +28,7 @@ def run_prime(args: argparse.Namespace, today: date) -> int:
         print(f"tadu prime: {error}", file=sys.stderr)
         return 2
     tasks = any(is_task_backlog(root) for root in scope_roots(args_scope(args)).values())
-    print(prime_briefing(cards, person, today, tasks=tasks))
+    print(prime_briefing(cards, person, today, scope=args_scope(args), tasks=tasks))
     for line in prime_fact_lines(scope_checkouts(args_scope(args)), today):
         print(line)
     print_problems("prime", problems)

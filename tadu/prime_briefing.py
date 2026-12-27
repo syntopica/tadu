@@ -10,19 +10,25 @@ from tadu.inbox_cards import inbox_cards
 from tadu.next_cards import next_cards
 from tadu.open_cards import open_cards
 from tadu.prime_workflow import prime_workflow
-from tadu.short_keys import short_keys
+from tadu.scope_short_keys import scope_short_keys
 from tadu.urgent_cards import urgent_cards
 
 if TYPE_CHECKING:
     from datetime import date
 
     from tadu.card import Card
+    from tadu.scope import Scope
 
 
-def prime_briefing(cards: tuple[Card, ...], person: str | None, today: date, *, tasks: bool) -> str:
-    """Show at most five next tasks, the counts and the workflow, `tasks` for a task backlog's."""
+def prime_briefing(  # noqa: PLR0913 - what one briefing is made of
+    cards: tuple[Card, ...], person: str | None, today: date, *, scope: Scope, tasks: bool
+) -> str:
+    """Show at most five next tasks, the counts and the workflow, `tasks` for a task backlog's.
+
+    `scope` is what the cards were loaded from.
+    """
     chosen = next_cards(cards, person, today)
-    keys = short_keys(tuple(card.item.key for card in cards))
+    keys = scope_short_keys(scope, cards)
     shown = 5
     lines = [
         f"Open: {counted(len(open_cards(cards)), 'item')}.",

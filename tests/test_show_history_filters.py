@@ -55,3 +55,14 @@ def test_a_bad_day_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]
         main(["show", ID, str(shop(tmp_path)), "--since", "soon"])
     assert stop.value.code == 2
     assert "--since" in capsys.readouterr().err
+
+
+def test_a_first_day_after_the_last_is_refused(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root = shop(tmp_path)
+    days = ["--since", "2026-11-03", "--until", "2026-11-02"]
+    assert main(["show", ID, str(root), *days]) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == "tadu show: since 2026-11-03 is after until 2026-11-02\n"

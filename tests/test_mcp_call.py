@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from changes_repo import changes_repo
@@ -113,3 +114,14 @@ def test_a_change_written_before_doctor_finds_errors_is_no_tool_error(tmp_path: 
     report = mcp_call("doctor", {}, scope)
     assert report["isError"] is False
     assert " error T003 " in text(report)
+
+
+def test_a_json_answer_is_a_block_of_its_own(tmp_path: Path) -> None:
+    root = task_backlog(tmp_path / "shop", [sample_task(n) for n in (1, 2)])
+    scope = host((str(root),))
+    paged = mcp_call("list", {"json": True, "limit": 1}, scope)["content"]
+    assert isinstance(paged, list)
+    assert json.loads(paged[0]["text"])["key"].startswith("t-")
+    assert "--offset" in paged[1]["text"]
+    empty = mcp_call("list", {"json": True, "text": "nothing"}, scope)["content"]
+    assert empty == [{"type": "text", "text": ""}]

@@ -88,3 +88,15 @@ def test_bad_arguments_and_a_scope_without_a_checkout_are_errors(
     }
     nothing = fact_tool_call("fact_list", {}, host(tmp_path))
     assert (nothing["isError"], text(nothing)) == (True, "no fact collection in scope")
+
+
+def test_one_repository_of_several(repo: Path, tmp_path: Path) -> None:
+    other = Path(shutil.copytree(repo, tmp_path / "other"))
+    both = host(repo, other)
+    for name in ("other", str(other)):
+        shown = fact_tool_call("fact_show", {"id": FACT_ID, "repository": name}, both)
+        assert (shown["isError"], FACT_ID in text(shown)) == (False, True)
+        assert text(fact_tool_call("fact_list", {"repository": name}, both)).count(FACT_ID) == 1
+    unknown = fact_tool_call("fact_list", {"repository": "none"}, both)
+    assert unknown["isError"] is True
+    assert text(unknown).startswith("no repository none; give --repository as one of: ")

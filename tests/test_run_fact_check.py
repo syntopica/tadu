@@ -21,7 +21,7 @@ def test_each_source_is_printed_and_nothing_is_written(
     assert capsys.readouterr().out == "0 document hash=ok quote=found reason='' code=-\n"
     assert path.read_text() == before
     (directory / "p.txt").write_text("changed")
-    main(["fact", "check", path.stem, "--dir", str(directory)])
+    assert main(["fact", "check", path.stem, "--dir", str(directory)]) == 1
     assert "hash=differs quote=missing" in capsys.readouterr().out
     assert path.read_text() == before
 

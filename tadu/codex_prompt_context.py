@@ -22,8 +22,9 @@ def codex_prompt_context(payload: dict[str, object]) -> str | None:
     if root is None:
         return None
     today = datetime.now(UTC).astimezone().date()
-    cards, problems, _ = load_cards(Scope((str(root),)), -1, today)
-    briefing = prime_briefing(cards, None, today, tasks=is_task_backlog(root))
+    scope = Scope((str(root),))
+    cards, problems, _ = load_cards(scope, -1, today)
+    briefing = prime_briefing(cards, None, today, scope=scope, tasks=is_task_backlog(root))
     warning = "\nSome backlog files could not be read; run `tadu doctor .`." if problems else ""
     return (
         "Tadu backlog context (read-only snapshot, equivalent to `tadu prime .`).\n"

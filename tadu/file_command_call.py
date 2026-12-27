@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.agent_file import agent_file
-from tadu.init_format import init_format
 
 if TYPE_CHECKING:
     import argparse
@@ -22,9 +21,7 @@ def file_command_call(
         runner = "run_sync"
         options["adopt_legacy"] = args.adopt_legacy
         file = agent_file(args.file, args.agent)
-    elif init_format(args.format, args.path) == "2":
-        runner = "run_task_init"
     else:
-        runner = "run_init"
-        options["today"] = today
+        runner = "start_backlog"
+        options |= {"given": args.format, "today": today}
     return runner, (args.path, file), options

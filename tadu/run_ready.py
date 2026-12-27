@@ -11,7 +11,7 @@ from tadu.load_cards import load_cards
 from tadu.print_card_lines import print_card_lines
 from tadu.print_problems import print_problems
 from tadu.ready_cards import ready_cards
-from tadu.short_keys import short_keys
+from tadu.scope_short_keys import scope_short_keys
 from tadu.workspace_error import WorkspaceError
 
 if TYPE_CHECKING:
@@ -26,7 +26,7 @@ def run_ready(args: argparse.Namespace, today: date) -> int:
     except WorkspaceError as error:
         print(f"tadu ready: {error}", file=sys.stderr)
         return 2
-    keys = short_keys(tuple(card.item.key for card in cards))
+    keys = scope_short_keys(args_scope(args), cards)
     shown, note = card_page(
         ready_cards(cards, today, with_deferred_children=args.with_deferred_children),
         args.offset,

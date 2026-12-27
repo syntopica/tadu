@@ -111,7 +111,7 @@ A repository keeps its backlog in one of two formats:
 | Closed work | `TODO_LOG.md`, old years in `docs/todo-log/YYYY.md` | `.tadu/closed/`, old tasks in `.tadu/archive/` |
 | Settings | — | `.tadu/tadu.json`: categories, types, milestones, policies |
 | Start one | `tadu init --format 1 --write` | `tadu init --write` |
-| Best for | a small backlog people also edit by hand | everything else; it merges without conflicts between branches |
+| Best for | a small backlog people also edit by hand | everything else; branches that change different tasks merge without conflicts |
 | Spec | [todo-format-v1.md](../spec/todo-format-v1.md) | [todo-format-v2.md](../spec/todo-format-v2.md) |
 
 The reading commands, `doctor`, `add` and `close` work with both; `tadu migrate` converts format 1
@@ -188,8 +188,9 @@ tadu init --file CLAUDE.local.md --write
 
 `add`, `list`, `claim`, `close` and `doctor` work as usual. What reads git history has nothing
 to read: `tadu changes` and an item's history stay empty, and nothing is backed up or shared
-by a push. `tadu doctor` warns that the repository has no AGENTS.md or CLAUDE.md when the
-project has neither.
+by a push. `tadu doctor` looks for the rule block in the project's `AGENTS.md` or `CLAUDE.md`, not in
+`CLAUDE.local.md`: it warns when the project has neither, and reports `R003` when the one it has holds no
+block. That finding is expected here. Leave the shared file as it is, and read the rest of the report.
 
 ## Work across repositories
 

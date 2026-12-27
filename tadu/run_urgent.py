@@ -5,11 +5,12 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING
 
+from tadu.args_scope import args_scope
 from tadu.attention_scope import attention_scope
 from tadu.day_after import day_after
 from tadu.print_problems import print_problems
 from tadu.print_sections import print_sections
-from tadu.short_keys import short_keys
+from tadu.scope_short_keys import scope_short_keys
 from tadu.urgent_cards import urgent_cards
 from tadu.workspace_error import WorkspaceError
 
@@ -26,7 +27,7 @@ def run_urgent(args: argparse.Namespace, today: date) -> int:
         print(f"tadu urgent: {error}", file=sys.stderr)
         return 2
     found = urgent_cards(cards, today, args.days)
-    keys = short_keys(tuple(card.item.key for card in cards))
+    keys = scope_short_keys(args_scope(args), cards)
     print_sections(found, keys, as_json=args.json)
     if not found:
         horizon = day_after(today, args.days).isoformat()

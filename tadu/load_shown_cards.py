@@ -8,6 +8,7 @@ from tadu.args_scope import args_scope
 from tadu.cards_by_key import cards_by_key
 from tadu.history_days import history_days
 from tadu.load_cards import load_cards
+from tadu.scope_task_ids import scope_task_ids
 
 if TYPE_CHECKING:
     import argparse
@@ -23,11 +24,18 @@ def load_shown_cards(
 ) -> tuple[tuple[Card, ...], tuple[ScanProblem, ...], LocalConfig | None]:
     """What load_cards gives for the --done-days window, or for all days with `history`.
 
-    When the key names nothing in the window, everything ever closed is read, so an item closed
-    long ago is found too.
+    When the key names nothing in the window, or a prefix also names a task left out of it,
+    everything ever closed is read: an item closed long ago is found, and makes a prefix ambiguous.
     """
-    everything = history_days(today)
-    loaded = load_cards(args_scope(args), everything if history else args.done_days, today)
-    if history or cards_by_key(loaded[0], args.key):
+    scope, everything = args_scope(args), history_days(today)
+    loaded = load_cards(scope, everything if history else args.done_days, today)
+    if history:
         return loaded
-    return load_cards(args_scope(args), everything, today)
+    found = {card.item.key for card in cards_by_key(loaded[0], args.key)}
+    # an id that is a whole key names one task, whatever else starts with it
+    prefix = args.key.rpartition(":")[2]
+    if found and (found == {prefix} or not prefix.startswith("t-")):
+        return loaded
+    if found and all(i in found for i in scope_task_ids(scope) if i.startswith(prefix)):
+        return loaded
+    return load_cards(scope, everything, today)

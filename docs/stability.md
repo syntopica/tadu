@@ -7,13 +7,17 @@ only on the first list keeps working with every later 1.x release.
 
 - **Commands and options**: their names, what they mean and their defaults, and the `TADU_*`
   environment variables of the [command reference](commands.md).
-- **Exit statuses**: `0`, `1` and `2`, as each command documents them.
-- **JSON output** (`--json`): the keys, the type of their values and what they mean.
+- **Exit statuses**: `0`, `1` and `2`, as each command documents them. A command that exits `2` has
+  written nothing, with the exceptions the [command reference](commands.md#conventions) names.
+- **JSON output** (`--json`): the keys, the type of their values, what they mean and
+  [how it is framed](#how-json-is-framed).
 - **Task format 2** ([spec](../spec/todo-format-v2.md)) and **facts format 1**
   ([spec](../spec/facts-format.md)): files any 1.x release writes are read by every later one.
 - **Workspace and config files** with `version = 1`
   ([workspace](workspace-and-board.md), [config](workspace-and-board.md#config-files)).
 - **MCP tools**: their names, their arguments and the access level (`--allow`) each needs.
+- **Providers** ([sources](workspace-and-board.md#sources)): version 1 of the protocol tadu speaks with a
+  provider's program, the `[providers]` table that names it, and version 1 of the files in `source-links/`.
 - **Finding codes** of [`doctor`](doctor.md#finding-codes): a code keeps its meaning and is never
   given to another problem.
 
@@ -22,11 +26,19 @@ task, a tool, a finding code. So ignore the JSON keys you do not know. A new che
 specs already forbid can be an error; any other new check starts as a warning, and warnings do not
 change `doctor`'s exit status.
 
+### How JSON is framed
+
+- **One object per line**, and nothing when nothing is found: `list`, `ready`, `next`, `inbox`, `urgent`,
+  `similar`, `changes`, `doctor`, `settle`, and `feed`, which always prints JSON.
+- **One object**: `show`, with `--history` too, `adopt`, `release`, and `assessment list`, whose keys are `groups` (the size of
+  each) and `records`.
+- **One array**: `fact list`, `check list` and `finding list`.
+
 ## Not stable
 
 These can change in any release:
 
-- the text written for people: messages, notes, help, the layout of lines without `--json`, and
+- the text written for people: messages (`message` in `doctor --json` too), notes, help, the layout of lines without `--json`, and
   the order and score of what `similar` finds;
 - the board's page and its HTTP calls;
 - the Python modules: tadu is a command, not a library;

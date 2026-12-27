@@ -535,7 +535,7 @@ Cancelled cards are hidden unless asked for.
 ## `tadu list --json`
 
 `tadu list` prints one line per card, or with `--json` one JSON object per line
-with exactly these keys:
+with these keys (a later release may add others):
 
 | Key | Content |
 | --- | ------- |

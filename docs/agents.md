@@ -129,7 +129,7 @@ know when to use them.
   `fields`, `events`), `key` for `id` and `id` for `key`; one text given for a list is a list of
   it. A call runs the command itself, so a tool
   answers exactly as the command line does, checks included; a refused call comes back as a tool
-  error with the command's message. A change that was written is never a tool error, even when
+  error with the command's message. A change that was written whole is never a tool error, even when
   `tadu doctor`, run after it, finds errors in the backlog (exit `1`), and neither is doctor's own
   report, so an agent does not make the same change twice. [commands.md](commands.md) has every option.
 - The server reads the repository it starts in, the roots it is given, or `--workspace DIR`.
@@ -143,6 +143,9 @@ know when to use them.
   server's own `--workspace` can still come from a config file's `[mcp]` table.
 - A change writes at once, as the command with `--write`; with `preview` true it only says what
   it would change. Items are named by `id` (the key `list` and `show` give) or `match`.
+- With `json` true, and always for `feed`, the first text of the answer is the JSON alone, empty when
+  nothing was found; notes and errors come as a second text.
+- With a fact collection, `fact_list` and `fact_show` take `repository` too.
 - A server that does not offer a tool was started read-only. The usage note tells the agent to
   say what it would change instead; start it with `--allow write` to let it change items. A
   repository whose workspace [`access`](workspace-and-board.md#who-may-change-what) is `read`

@@ -7,11 +7,10 @@ from typing import TYPE_CHECKING
 from tadu.check_source import check_source
 from tadu.fact_write_error import FactWriteError
 from tadu.is_filled_text import is_filled_text
+from tadu.refused_source_codes import REFUSED_SOURCE_CODES
 
 if TYPE_CHECKING:
     from tadu.fact_collection import FactCollection
-
-_REFUSED = ("V008", "V009", "V019", "V020")
 
 
 def verify_fact_sources(collection: FactCollection, fact: dict[str, object]) -> list[object]:
@@ -31,7 +30,7 @@ def verify_fact_sources(collection: FactCollection, fact: dict[str, object]) -> 
             out.append(source)
             continue
         found = check_source(collection, source)
-        if found.problem_code in _REFUSED:
+        if found.problem_code in REFUSED_SOURCE_CODES:
             problems.append(f"sources[{index}]: {found.problem_code} {found.message}")
         hashed = source.get("kind") == "document" or (
             source.get("kind") == "ruling" and is_filled_text(source.get("sha256"))

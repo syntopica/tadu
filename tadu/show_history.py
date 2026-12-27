@@ -6,6 +6,7 @@ import json
 import sys
 from typing import TYPE_CHECKING
 
+from tadu.args_scope import args_scope
 from tadu.card_history import card_history
 from tadu.card_json import card_json
 from tadu.card_root import card_root
@@ -15,6 +16,7 @@ from tadu.history_filter_from_args import history_filter_from_args
 from tadu.history_json import history_json
 from tadu.history_lines import history_lines
 from tadu.reverse_relation_lines import reverse_relation_lines
+from tadu.scope_short_keys import scope_short_keys
 
 if TYPE_CHECKING:
     import argparse
@@ -53,7 +55,8 @@ def show_history(
         shown = {**card_json(card), "history": history, "shallow": shallow}
         print(json.dumps(shown, ensure_ascii=False))
         return 0
-    print("\n".join((card.item.text, *reverse_relation_lines(card, cards))))
+    keys = scope_short_keys(args_scope(args), cards)
+    print("\n".join((card.item.text, *reverse_relation_lines(card, cards, keys))))
     for entry in history:
         print("\n" + "\n".join(history_lines(entry)))
     return 0

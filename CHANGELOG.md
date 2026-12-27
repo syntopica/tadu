@@ -20,6 +20,14 @@ how something is retired and how long `TODO.md` backlogs are supported.
   repository that has one stays on it.
 - On Windows, output sent to a file or a program is UTF-8 instead of the system's code page, which made
   `--json` with an accented letter invalid. `PYTHONIOENCODING` still chooses another encoding.
+- `tadu fact check` exits `1` when `fact verify` would refuse a source. It always exited `0`.
+- `tadu init --format 1` is refused where there is a task backlog, and `tadu fact init` in a place
+  `doctor` would report as `K002`.
+- A pattern of `person_rules` in `tadu-facts.json` with a repeated group that can match one text in several
+  ways, such as `(a|aa)+`, is refused as `K001`, because it can hang, and the collection is not read until
+  it is changed. Run `tadu doctor` with the new version once; here `a+` matches the same text.
+- An MCP tool called with `json` true answers with the JSON alone as its first text, and with notes and
+  errors in a second one. They came joined.
 
 ### Added
 
@@ -32,6 +40,7 @@ how something is retired and how long `TODO.md` backlogs are supported.
   writes the slug declared under that name, else `launch-week`, and says which.
 - `tadu board` in a repository shows its backlog, without a `tadu-workspace.toml`. `--workspace` takes
   such a directory too, here and in every other command.
+- The MCP tools `fact_list` and `fact_show` take `repository`.
 - `doctor` reports a `tadu move` that stopped before closing the task (`W005`) when it is given both
   repositories, or their workspace.
 
@@ -145,6 +154,19 @@ how something is retired and how long `TODO.md` backlogs are supported.
 - `--not-before` and `--defer-until` given together with different days are refused. The last one won.
 - `tadu doctor` over several repositories reports one with tasks in both `.tadu/` and `todo/` as `C009`.
   It used `C007`, which means a newer format.
+- On a team board, a fact collection or record file reached through a symbolic link that leads out of the
+  checkout is left out. The board showed it.
+- The short id a command prints, and the prefix it takes, is unique among open, closed and archived tasks.
+  A prefix unique among the open ones could name an archived one to another command.
+- `tadu init` refuses a backlog written by a newer tadu whatever `--format` says, and holds the lock of
+  the other commands that write.
+- A file or folder the system refuses to read or write ends a command with one line and exit `2`, instead
+  of a traceback.
+- The agent hooks recognize a tadu command that has `--config` or `--no-config` before its name.
+- `tadu show --field not_before` finds the changes of a task's `defer_until`.
+- `tadu show` with a `--since` later than its `--until` exits `2`, as `changes` does. It printed no changes.
+- The documentation said that git reports two agents claiming one task on two branches as a conflict. That
+  is not guaranteed, and it says so now.
 
 ## 0.3.0 (2026-12-26)
 

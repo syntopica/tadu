@@ -19,8 +19,8 @@ from tadu.print_card_lines import print_card_lines
 from tadu.print_problems import print_problems
 from tadu.query_from_args import query_from_args
 from tadu.resolve_parent import resolve_parent
+from tadu.scope_short_keys import scope_short_keys
 from tadu.select_cards import select_cards
-from tadu.short_keys import short_keys
 from tadu.workspace_error import WorkspaceError
 
 if TYPE_CHECKING:
@@ -43,13 +43,13 @@ def run_list(args: argparse.Namespace, today: date) -> int:
         if args.view is not None:
             card_filter = merge_filters(list_view(args), card_filter)
         if args.parent is not None:
-            repository, parent = resolve_parent(cards, args.parent)
+            repository, parent = resolve_parent(cards, args.parent, args_scope(args))
             query = replace(query, parent=parent, parent_repository=repository)
     except (ListParentError, WorkspaceError) as error:
         print(f"tadu list: {error}", file=sys.stderr)
         return 2
     selected = select_cards(cards, card_filter, query, today)
-    keys = short_keys(tuple(card.item.key for card in cards))
+    keys = scope_short_keys(args_scope(args), cards)
     shown, note = card_page(selected, query.offset, query.limit)
     print_card_lines(shown, keys, as_json=args.json, compact=args.compact)
     if note:

@@ -6,13 +6,14 @@ import json
 import sys
 from typing import TYPE_CHECKING
 
+from tadu.args_scope import args_scope
 from tadu.attention_scope import attention_scope
 from tadu.card_json import card_json
 from tadu.format_card_line import format_card_line
 from tadu.next_cards import next_cards
 from tadu.next_summary import next_summary
 from tadu.print_problems import print_problems
-from tadu.short_keys import short_keys
+from tadu.scope_short_keys import scope_short_keys
 from tadu.workspace_error import WorkspaceError
 
 if TYPE_CHECKING:
@@ -28,7 +29,7 @@ def run_next(args: argparse.Namespace, today: date) -> int:
         print(f"tadu next: {error}", file=sys.stderr)
         return 2
     chosen = next_cards(cards, person, today)
-    keys = short_keys(tuple(card.item.key for card in cards))
+    keys = scope_short_keys(args_scope(args), cards)
     for card in chosen:
         print(
             json.dumps(card_json(card), ensure_ascii=False)

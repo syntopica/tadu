@@ -14,6 +14,7 @@ from tadu.changes_lines import changes_lines
 from tadu.filter_changes import filter_changes
 from tadu.history_filter_from_args import history_filter_from_args
 from tadu.print_problems import print_problems
+from tadu.scope_task_ids import scope_task_ids
 from tadu.workspace_error import WorkspaceError
 
 if TYPE_CHECKING:
@@ -41,6 +42,6 @@ def run_changes(args: argparse.Namespace, today: date) -> int:
         for entry in entries:
             print(json.dumps(entry, ensure_ascii=False))
     else:
-        print("\n".join(changes_lines(entries, since, until)))
+        print("\n".join(changes_lines(entries, since, until, scope_task_ids(args_scope(args)))))
     print_problems("changes", (*unreadable, *problems))
     return 0

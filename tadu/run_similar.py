@@ -12,7 +12,7 @@ from tadu.format_card_line import format_card_line
 from tadu.history_days import history_days
 from tadu.load_cards import load_cards
 from tadu.print_problems import print_problems
-from tadu.short_keys import short_keys
+from tadu.scope_short_keys import scope_short_keys
 from tadu.similar_cards import similar_cards
 from tadu.workspace_error import WorkspaceError
 
@@ -34,7 +34,7 @@ def run_similar(args: argparse.Namespace, today: date) -> int:
         print(f"tadu similar: {error}", file=sys.stderr)
         return 2
     pool = tuple(card for card in cards if card.item.state in " ~!") if args.open else cards
-    keys = short_keys(tuple(card.item.key for card in cards))
+    keys = scope_short_keys(args_scope(args), cards)
     for overlap, card in similar_cards(pool, args.text, args.limit):
         print(
             json.dumps(card_json(card) | {"overlap": round(overlap, 2)}, ensure_ascii=False)

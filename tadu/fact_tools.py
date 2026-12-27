@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+_REPOSITORY = {
+    "type": "string",
+    "description": "read only the checkout of this repository: its key or full path",
+}
 FACT_TOOLS: dict[str, dict[str, object]] = {
     "fact_list": {
         "name": "fact_list",
@@ -14,6 +18,7 @@ FACT_TOOLS: dict[str, dict[str, object]] = {
                 "claimed": {"type": "boolean", "description": "only claimed facts"},
                 "topic": {"type": "string", "description": "only this topic"},
                 "subject": {"type": "string", "description": "only this subject"},
+                "repository": _REPOSITORY,
             },
             "required": [],
             "additionalProperties": False,
@@ -30,7 +35,10 @@ FACT_TOOLS: dict[str, dict[str, object]] = {
         "description": "Show one fact, its chain and the documents that cite it.",
         "inputSchema": {
             "type": "object",
-            "properties": {"id": {"type": "string", "description": "fact id or unique prefix"}},
+            "properties": {
+                "id": {"type": "string", "description": "fact id or unique prefix"},
+                "repository": _REPOSITORY,
+            },
             "required": ["id"],
             "additionalProperties": False,
         },

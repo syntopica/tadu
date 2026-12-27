@@ -20,8 +20,7 @@ if TYPE_CHECKING:
 def run_claim(args: argparse.Namespace, today: date) -> int:
     """Take a task: the assignee, in_progress and started in one change; exit 2 when refused.
 
-    Two agents claiming the same task on two branches change the same lines, so git reports a
-    conflict instead of merging a double claim.
+    The claim checks the current backlog: agents on two branches can still take the same task.
     """
     try:
         todo = task_backlog_dir(args.path)

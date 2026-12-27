@@ -26,3 +26,9 @@ def test_no_root_named() -> None:
     assert command_root_word(["tadu", "add", "--title", "x"]) is None
     assert command_root_word(["git", "status"]) is None
     assert command_root_word(["tadu"]) is None
+
+
+def test_config_options_around_the_command() -> None:
+    assert command_root_word(["tadu", "--no-config", "close", "/r", "--write"]) == "/r"
+    assert command_root_word(["tadu", "--config", "c", "add", "--no-config", "/r"]) == "/r"
+    assert command_root_word(["tadu", "--no-config"]) is None

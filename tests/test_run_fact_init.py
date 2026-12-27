@@ -54,3 +54,23 @@ def test_losing_the_race_to_create_the_manifest_is_exit_two(
     err = capsys.readouterr().err
     assert err.count("\n") == 1
     assert "tadu-facts.json already exists" in err
+
+
+@pytest.mark.parametrize(
+    ("place", "said"),
+    [
+        ("facts/more", "inside the collection at facts"),
+        (".tadu/facts", "inside .tadu/"),
+        (".", "facts/tadu-facts.json would be inside the collection at ."),
+    ],
+)
+def test_a_place_doctor_would_refuse_gets_no_manifest(
+    fact_repo: Path, place: str, said: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (fact_repo / ".tadu").mkdir(exist_ok=True)
+    (fact_repo / ".tadu" / "tadu.json").write_text('{"tadu": 2}')
+    main(["fact", "init", "--dir", str(fact_repo / "facts"), "--write"])
+    for write in ([], ["--write"]):
+        assert main(["fact", "init", "--dir", str(fact_repo / place), *write]) == 2
+        assert said in capsys.readouterr().err
+    assert not (fact_repo / place / "tadu-facts.json").exists()

@@ -46,4 +46,4 @@ SERVER_COMMANDS = {
     "mcp": "run_mcp",
 }
 # Commands that hold the lock of the backlog they change while they run.
-LOCKED_COMMANDS = frozenset({"set", "reopen", "archive", "migrate"})
+LOCKED_COMMANDS = frozenset({"set", "reopen", "archive", "migrate", "init"})

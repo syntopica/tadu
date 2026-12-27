@@ -6,10 +6,12 @@ import json
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from tadu.collection_placement_problems import collection_placement_problems
 from tadu.create_file_exclusively import create_file_exclusively
 from tadu.fact_checkout import fact_checkout
 from tadu.fact_layout import FACT_MANIFEST
 from tadu.fact_usage_error import FactUsageError
+from tadu.find_fact_manifests import find_fact_manifests
 from tadu.print_fact_saved import print_fact_saved
 
 if TYPE_CHECKING:
@@ -19,11 +21,18 @@ if TYPE_CHECKING:
 def run_fact_init(args: argparse.Namespace) -> int:
     """Create an empty manifest, named after the directory; FactUsageError outside git."""
     directory = Path(args.dir)
-    fact_checkout(directory)
+    top = fact_checkout(directory).resolve()
     manifest = directory / FACT_MANIFEST
     if manifest.exists():
         msg = f"{manifest} already exists"
         raise FactUsageError(msg)
+    held = find_fact_manifests(top)
+    known = collection_placement_problems(top, held)
+    placed = (*held, directory.resolve() / FACT_MANIFEST)
+    for path, problem in collection_placement_problems(top, placed):
+        if (path, problem) not in known:
+            msg = f"{directory}: no collection can be there: {path.relative_to(top)} would be {problem}"
+            raise FactUsageError(msg)
     empty = {
         "tadu": 2,
         "record": "fact",

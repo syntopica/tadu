@@ -24,6 +24,9 @@ def test_close_with_write_and_leading_cd() -> None:
     assert TADU_WRITE_PATTERN.search("tadu move t-1 --to ../shop --write")
     assert TADU_WRITE_PATTERN.search("tadu mark --id t-1 --state blocked --note n --write")
     assert not TADU_WRITE_PATTERN.search("tadu list --json")
+    assert TADU_WRITE_PATTERN.search("tadu --no-config close --match a --write")
+    assert TADU_WRITE_PATTERN.search("tadu --config 'my file' add --title a --write")
+    assert not TADU_WRITE_PATTERN.search("tadu --config=c list --write")
     match = LEADING_CD_PATTERN.match("cd ~/repo && tadu close")
     assert match is not None
     assert match.group(1) == "~/repo"
