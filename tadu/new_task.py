@@ -22,8 +22,7 @@ def new_task(args: argparse.Namespace, today: date, todo: Path) -> dict[str, obj
     """A pending task (blocked when it is blocked by other tasks) with a fresh UUID4 id.
 
     Relation ids may be given as unique prefixes; they are stored in full. created_by is
-    --created-by, else $TADU_ACTOR. The format 1 spellings are the same keys: --not-before is
-    defer_until, and the comma lists of --labels and --assignees join --label and --assignee.
+    --created-by, else $TADU_ACTOR.
     """
     blocked_by = resolve_task_ids(todo, args.blocked_by)
     # keys: the two fixed relation names
@@ -45,7 +44,7 @@ def new_task(args: argparse.Namespace, today: date, todo: Path) -> dict[str, obj
         "created": today.isoformat(),
         "created_by": task_creator(args.created_by),
         "due": args.due,
-        "defer_until": args.defer_until or args.not_before,
+        "defer_until": args.defer_until,
         "check_on": args.check_on,
         "queue": args.queue,
         "assignees": unique_in_order(list_values(args.assignees)),

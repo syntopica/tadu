@@ -65,7 +65,9 @@ SCENARIOS = (
         markdown,
         same("mark", "--match", "Fix", "--state", "blocked", "--note", "x", "--write"),
     ),
-    Scenario("v1 mark open", blocked, same("mark", "--match", "Fix", "--state", "open", "--write")),
+    Scenario(
+        "v1 mark pending", blocked, same("mark", "--match", "Fix", "--state", "pending", "--write")
+    ),
     Scenario("v1 close", markdown, same("close", "--match", "Fix the header", *EVIDENCE)),
     Scenario(
         "v1 close finishing a stopped one",

@@ -1,7 +1,7 @@
 import { cardActions } from "./card-actions.js";
 
 // The change a card dropped on a board column asks for: Backlog and Ready
-// set the state open with the queue, In progress starts it, and Blocked,
+// set the state pending with the queue, In progress starts it, and Blocked,
 // Done and Cancelled open the form that asks why. Null for its own column,
 // or for a card that offers no change.
 export function columnChange(card, column, me, tools) {
@@ -13,9 +13,9 @@ export function columnChange(card, column, me, tools) {
   const move = (title, args) => ({ title: `${title}: ${card.title}`, operation: "mark", args: { ...target, ...args }, fields: [] });
   switch (column) {
     case "backlog":
-      return move("Back to the backlog", { state: "open", ...(card.queue === "ready" ? { queue: "backlog" } : {}) });
+      return move("Back to the backlog", { state: "pending", ...(card.queue === "ready" ? { queue: "backlog" } : {}) });
     case "ready":
-      return move("Ready", { state: "open", queue: "ready" });
+      return move("Ready", { state: "pending", queue: "ready" });
     case "in_progress":
       return move("In progress", { state: "in_progress" });
     case "blocked":

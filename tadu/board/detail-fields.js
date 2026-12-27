@@ -40,7 +40,7 @@ export function detailFields(card) {
     ...detailField("Labels", "tag", labels.length > 0 ? labels : none),
     ...detailField("Due", "calendar", card.due ?? none),
     ...(item ? detailField("Check on", "clock", card.check_on ?? none) : []),
-    ...(item ? detailField("Not before", "calendar", card.not_before ?? none) : []),
+    ...(item ? detailField("Not before", "calendar", card.defer_until ?? none) : []),
   );
   const grid = el("div", "fields-grid");
   grid.append(left, right);

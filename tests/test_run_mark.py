@@ -29,10 +29,10 @@ def test_block_then_reopen(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -
     assert mark(root, "--state", "blocked", "--note", "Blocked on the decision.", "--write") == 0
     text = (root / "TODO.md").read_text()
     assert "- [!] Fix payments.\n\n  Priority: urgent\n\n  Blocked on the decision.\n\n" in text
-    assert mark(root, "--state", "open", "--write") == 0
+    assert mark(root, "--state", "pending", "--write") == 0
     assert "- [ ] Fix payments." in (root / "TODO.md").read_text()
     capsys.readouterr()
-    assert mark(root, "--state", "open") == 0
+    assert mark(root, "--state", "pending") == 0
     assert capsys.readouterr().out == f"{root}/TODO.md:6: nothing to change\n"
 
 
@@ -40,9 +40,9 @@ def test_block_then_reopen(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -
     ("argv", "message"),
     [
         (["--state", "blocked"], "--state blocked needs a --note naming the blocker"),
-        (["--state", "open", "--note", " "], "arguments must not be blank"),
-        (["--state", "open", "--note", "a\nb"], "arguments must be single lines"),
-        (["--state", "open", "--note", "Due: 2026-01-01"], "a note cannot start like a field"),
+        (["--state", "pending", "--note", " "], "arguments must not be blank"),
+        (["--state", "pending", "--note", "a\nb"], "arguments must be single lines"),
+        (["--state", "pending", "--note", "Due: 2026-01-01"], "a note cannot start like a field"),
     ],
 )
 def test_refused_arguments(
@@ -55,12 +55,12 @@ def test_refused_arguments(
 def test_refused_targets(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    assert mark(tmp_path / "none", "--state", "open") == 2
+    assert mark(tmp_path / "none", "--state", "pending") == 2
     assert capsys.readouterr().err == f"tadu mark: {tmp_path / 'none'}: not a directory\n"
-    assert mark(tmp_path, "--state", "open") == 2
+    assert mark(tmp_path, "--state", "pending") == 2
     assert "missing; start the backlog with `tadu init`" in capsys.readouterr().err
     root = repo(tmp_path)
-    assert main(["mark", str(root), "--match", "Fix", "--state", "open"]) == 2
+    assert main(["mark", str(root), "--match", "Fix", "--state", "pending"]) == 2
     assert "2 open items match 'Fix'" in capsys.readouterr().err
     monkeypatch.setattr("tadu.plan_mark.introduced_errors", lambda *_: ["T003"])
     assert mark(root, "--state", "in_progress", "--write") == 2

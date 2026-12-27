@@ -36,7 +36,7 @@ def test_every_fact() -> None:
         "assignees": "ana, bob",
         "due": "2026-12-01",
         "check_on": "2026-11-20",
-        "not_before": "2026-11-10",
+        "defer_until": "2026-11-10",
         "labels": "csv, export",
         "queue": "ready",
         "kind": "task",

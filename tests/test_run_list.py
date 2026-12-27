@@ -125,7 +125,7 @@ def test_unclassified_and_check_before(tmp_path: Path, capsys: pytest.CaptureFix
     assert capsys.readouterr().out == "shop:TODO.md:3 [backlog/later] - Look again.\n"
     assert main(["list", str(root), "--kind", "task", "--json"]) == 0
     data = json.loads(capsys.readouterr().out)
-    assert (data["kind"], data["not_before"], data["check_on"]) == ("task", "2026-12-01", None)
+    assert (data["kind"], data["defer_until"], data["check_on"]) == ("task", "2026-12-01", None)
     assert main(["list", str(root), "--kind", "unclassified", "--json"]) == 0
     assert json.loads(capsys.readouterr().out)["kind"] is None
 

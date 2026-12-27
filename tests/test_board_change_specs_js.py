@@ -101,7 +101,7 @@ def test_card_actions_by_state_and_format() -> None:
             ["assignees", ""],
             ["labels", "ux"],
             ["due", ""],
-            ["not_before", ""],
+            ["defer_until", ""],
             ["kind", ""],
             ["check_on", ""],
             ["queue", ""],
@@ -119,7 +119,7 @@ def test_card_actions_by_state_and_format() -> None:
             "Add a note",
         ],
         "startAlone": {"id": "k1", "repository": "shop", "state": "in_progress"},
-        "unblock": {"id": "t-1", "repository": "tasks", "state": "open"},
+        "unblock": {"id": "t-1", "repository": "tasks", "state": "pending"},
     }
 
 
@@ -157,7 +157,7 @@ def test_columns_ask_for_their_change() -> None:
     const { columnChange } = await load("column-change.js");
     const { newItemSpec } = await load("new-item-spec.js");
     const card = { key: "k1", repository: "shop", title: "Fix it", column: "ready", queue: "ready", path: "TODO.md",
-      priority: null, assignees: [], labels: [], due: null, not_before: null, kind: null, check_on: null, estimate: null };
+      priority: null, assignees: [], labels: [], due: null, defer_until: null, kind: null, check_on: null, estimate: null };
     const change = (column, from = card) => {
       const spec = columnChange(from, column, "ana", PAYLOAD.tools);
       return spec && [spec.operation, spec.args, spec.fields.map((f) => f.name)];
@@ -178,7 +178,7 @@ def test_columns_ask_for_their_change() -> None:
     target = {"id": "k1", "repository": "shop"}
     assert shown == {
         "columns": [
-            ["mark", target | {"state": "open", "queue": "backlog"}, []],
+            ["mark", target | {"state": "pending", "queue": "backlog"}, []],
             None,
             ["mark", target | {"state": "in_progress"}, []],
             ["mark", target | {"state": "blocked"}, ["note"]],
@@ -186,7 +186,7 @@ def test_columns_ask_for_their_change() -> None:
             ["close", target, ["resolution"]],
             None,
         ],
-        "fromBacklog": ["mark", target | {"state": "open"}, []],
+        "fromBacklog": ["mark", target | {"state": "pending"}, []],
         "closed": None,
         "item": [
             "add",

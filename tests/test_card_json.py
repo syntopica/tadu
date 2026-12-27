@@ -1,13 +1,16 @@
+import re
 from dataclasses import replace
+from pathlib import Path
 
 from card_samples import sample_card
 
 from tadu.card import Card
 from tadu.card_json import card_json
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 KEYS = [
     *("key", "stable", "repository", "path", "line", "end_line", "state", "column"),
-    *("title", "text", "day", "priority", "assignees", "due", "check_on", "not_before"),
+    *("title", "text", "day", "priority", "assignees", "due", "check_on"),
     *("labels", "queue", "kind", "estimate"),
     *("category", "type", "milestone", "defer_until", "started", "relations"),
     *("project", "organizations", "problems", "editor_url", "remote_url"),
@@ -33,3 +36,10 @@ def test_absent_dates_are_null() -> None:
     item = replace(card.item, day=None, fields=replace(card.item.fields, due=None))
     data = card_json(Card(item, "shop", "backlog", None, (), None, None))
     assert (data["day"], data["due"], data["project"]) == (None, None, None)
+
+
+def test_the_format_documents_exactly_these_keys() -> None:
+    spec = (REPO_ROOT / "spec" / "todo-format-v1.md").read_text(encoding="utf-8")
+    table = spec.split("## `tadu list --json`")[1].split("\nFilters:")[0]
+    rows = [line.split("|")[1] for line in table.splitlines() if line.startswith("| `")]
+    assert sorted(re.findall("`([a-z_]+)`", " ".join(rows))) == sorted(KEYS)

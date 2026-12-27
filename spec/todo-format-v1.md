@@ -544,16 +544,16 @@ with exactly these keys:
 | `repository` | the repository key, or the directory name for a plain path |
 | `path` | the file, relative to the repository |
 | `line`, `end_line` | first line of the item and end of its span |
-| `state` | the marker character: space, `~`, `!`, `x` or `-` |
+| `state` | `pending`, `in_progress`, `blocked`, `done` or `cancelled` |
 | `column` | one of the columns above |
 | `title`, `text` | the first paragraph without its marker, and the full item text |
 | `day` | the date before the title, or `null` |
-| `priority`, `due`, `check_on`, `not_before`, `estimate` | the field value, or `null` |
+| `priority`, `due`, `check_on`, `defer_until`, `estimate` | the field value, or `null`; `defer_until` is `Not before:` |
 | `queue` | `backlog` or `ready`, `backlog` when absent |
 | `kind` | `task`, `decision`, `waiting` or `later`, `null` when absent (unclassified) |
 | `assignees`, `labels` | lists |
 | `category` | format 1: the `**Category:**` prefix as a slug; format 2: the `category` field; or `null` |
-| `type`, `milestone`, `defer_until`, `started` | format 2 field values, or `null` |
+| `type`, `milestone`, `started` | format 2 field values, or `null` |
 | `relations` | format 2: a list of `{"kind": ..., "key": ...}` such as `blocked_by` |
 | `project` | the project key, or `null` |
 | `organizations` | a list of `{"role": ..., "org": ...}` |

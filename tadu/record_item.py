@@ -24,7 +24,7 @@ Shape = tuple[
     tuple[list[str], str, int | None, str | None, str | None, str | None],
     list[tuple[int, str]],
     tuple[str | None, str | None, str | None],
-    tuple[str | None, str | None, list[tuple[str, str]]],
+    tuple[str | None, list[tuple[str, str]]],
 ]
 
 
@@ -39,7 +39,7 @@ def record_item(record: object) -> BacklogItem:
         a,
         b,
     )
-    (category, task_type, milestone), (defer_until, started, relations) = c, d
+    (category, task_type, milestone), (started, relations) = c, d
     return BacklogItem(
         key=key,
         stable=stable,
@@ -67,7 +67,6 @@ def record_item(record: object) -> BacklogItem:
             category,
             task_type,
             milestone,
-            text_day(defer_until),
             text_day(started),
             tuple((kind, target) for kind, target in relations) if relations else (),
         ),

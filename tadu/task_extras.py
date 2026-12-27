@@ -19,6 +19,5 @@ class TaskExtras:
     category: str | None = None
     task_type: str | None = None
     milestone: str | None = None
-    defer_until: date | None = None
     started: date | None = None
     relations: tuple[tuple[str, str], ...] = ()

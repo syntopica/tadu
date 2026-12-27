@@ -2,12 +2,6 @@
 
 from __future__ import annotations
 
-STATES = {
-    "pending": "pending",
-    "open": "pending",
-    "in_progress": "in_progress",
-    "blocked": "blocked",
-}
 KEYS = {
     "Kind": "kind",
     "Priority": "priority",
@@ -29,7 +23,7 @@ def mark_task_changes(
     Blocked takes the note as its `blocker`; leaving blocked drops the blocker; any other note
     is added to the notes.
     """
-    changes = [f"state={STATES[state]}"] if state is not None else []
+    changes = [f"state={state}"] if state is not None else []
     if state is not None and state != "blocked":
         changes.append("blocker=")
     if note is not None:

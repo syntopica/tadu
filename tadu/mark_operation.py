@@ -13,13 +13,11 @@ from tadu.shared_params import ITEM_ID, ITEM_MATCH
 MARK_OPERATION = Operation(
     "mark",
     "set one open item's state or fields: blocked with the blocker named (such as a "
-    "decision added for a person), open again once unblocked, or in_progress",
+    "decision added for a person), pending again once unblocked, or in_progress",
     (
         ITEM_ID,
         ITEM_MATCH,
-        Param(
-            "state", "choice", "new state (open is the older name of pending)", tuple(MARK_STATES)
-        ),
+        Param("state", "choice", "new state", tuple(MARK_STATES)),
         Param("kind", "choice", "set the kind (TODO.md: Kind:)", KINDS),
         Param("priority", "choice", "set the priority", PRIORITIES),
         Param(
@@ -37,9 +35,10 @@ MARK_OPERATION = Operation(
             metavar="YYYY-MM-DD",
         ),
         Param(
-            "not_before",
+            "defer_until",
             "text",
-            "set Not before: (format 2: defer_until), YYYY-MM-DD",
+            "set the day before which it cannot start, YYYY-MM-DD (TODO.md: Not before:)",
+            flags=("--defer-until", "--not-before"),
             metavar="YYYY-MM-DD",
         ),
         Param(

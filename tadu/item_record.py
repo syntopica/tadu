@@ -35,7 +35,6 @@ def item_record(item: BacklogItem) -> list[object]:
         [[problem.line, problem.message] for problem in item.problems],
         [extras.category, extras.task_type, extras.milestone],
         [
-            iso_date(extras.defer_until),
             iso_date(extras.started),
             [list(r) for r in extras.relations],
         ],

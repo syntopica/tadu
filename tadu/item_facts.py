@@ -28,7 +28,7 @@ def item_facts(item: BacklogItem | None) -> dict[str, str | None]:
         "assignees": ", ".join(fields.assignees) if fields else None,
         "due": iso_date(fields.due) if fields else None,
         "check_on": iso_date(fields.check_on) if fields else None,
-        "not_before": iso_date(fields.not_before) if fields else None,
+        "defer_until": iso_date(fields.not_before) if fields else None,
         "labels": ", ".join(fields.labels) if fields else None,
         "queue": fields.queue if fields and fields.queue != "backlog" else None,
         "kind": fields.kind if fields else None,

@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+### Compatibility
+
+- `state` in the output of `list --json`, `show`, `next`, `inbox`, `urgent`, `similar` and `feed` is
+  `pending`, `in_progress`, `blocked`, `done` or `cancelled`. It was the marker character of a
+  `TODO.md` item, also for tasks.
+- The first day an item can start is `defer_until` in every output, and `not_before` is gone from it.
+  It is the MCP argument of `add` and `mark` too; a call with `not_before` and the option
+  `--not-before` still work.
+- `mark --state open` is refused: the name is `pending`.
+
 ### Added
 
 - `tadu move ID... --to REPOSITORY` moves open tasks to the backlog of another repository. Each gets

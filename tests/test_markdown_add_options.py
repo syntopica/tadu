@@ -44,10 +44,6 @@ def test_task_backlog_options_survive_a_later_migration(
             ["--parent", UID, "--discovered-from", UID, "--related", UID, "--created-by", "ana"],
             "a TODO.md backlog takes no --parent, --discovered-from, --created-by, --related",
         ),
-        (
-            ["--not-before", "2026-01-01", "--defer-until", "2026-02-01"],
-            "--not-before and --defer-until are the same day here; give one",
-        ),
         (["--blocked-by", "t-55161023"], "--blocked-by t-55161023: give the whole task id"),
     ],
 )

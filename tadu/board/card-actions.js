@@ -19,7 +19,7 @@ export function cardActions(card, me, tools, destinations = []) {
     : { operation: "mark", args: { ...target, state: "in_progress" }, fields: [] };
   const actions = [
     ["start", "Start", card.column !== "in_progress" && card.column !== "blocked", start],
-    ["unblock", "Unblock", card.column === "blocked", { operation: "mark", args: { ...target, state: "open" }, fields: [] }],
+    ["unblock", "Unblock", card.column === "blocked", { operation: "mark", args: { ...target, state: "pending" }, fields: [] }],
     ["block", "Block…", card.column !== "blocked", {
       operation: "mark",
       args: { ...target, state: "blocked" },
@@ -50,9 +50,9 @@ export function cardActions(card, me, tools, destinations = []) {
         field("mark", "assignees", "Assignees", { value: card.assignees.join(", "), hint: "Person ids, comma-separated" }),
         field("mark", "labels", "Labels", { value: card.labels.join(", "), hint: "Comma-separated" }),
         field("mark", "due", "Due", { input: "date", value: card.due ?? "" }),
-        field("mark", "not_before", task ? "Defer until" : "Not before", {
+        field("mark", "defer_until", task ? "Defer until" : "Not before", {
           input: "date",
-          value: (task ? card.defer_until : card.not_before) ?? "",
+          value: card.defer_until ?? "",
         }),
         ...(task ? [] : [
           field("mark", "kind", "Kind", { value: card.kind ?? "" }),

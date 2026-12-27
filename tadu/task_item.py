@@ -49,7 +49,6 @@ def task_item(file: TaskFile, root: Path) -> BacklogItem:
         category=task_str(task, "category"),
         task_type=task_str(task, "type"),
         milestone=task_str(task, "milestone"),
-        defer_until=task_date(task, "defer_until"),
         started=task_date(task, "started"),
         relations=task_relations(task),
     )

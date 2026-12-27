@@ -10,19 +10,14 @@ ADD_FIELD_PARAMS = (
     Param(
         "defer_until",
         "text",
-        "not before this day, YYYY-MM-DD (format 1: Not before)",
+        "it cannot start before this day, YYYY-MM-DD (TODO.md: Not before:)",
+        flags=("--defer-until", "--not-before"),
         metavar="YYYY-MM-DD",
     ),
     Param(
         "check_on",
         "text",
         "YYYY-MM-DD, when to look at it again",
-        metavar="YYYY-MM-DD",
-    ),
-    Param(
-        "not_before",
-        "text",
-        "YYYY-MM-DD, it cannot start before this day (the same as --defer-until)",
         metavar="YYYY-MM-DD",
     ),
     Param(

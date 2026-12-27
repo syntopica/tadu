@@ -8,7 +8,7 @@ MARK_FIELDS = (
     ("Assignees", "assignees"),
     ("Due", "due"),
     ("Check on", "check_on"),
-    ("Not before", "not_before"),
+    ("Not before", "defer_until"),
     ("Labels", "labels"),
     ("Queue", "queue"),
     ("Estimate", "estimate"),

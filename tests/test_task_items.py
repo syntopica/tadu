@@ -40,7 +40,7 @@ def test_task_item_fields(tmp_path: Path) -> None:
     assert (item.fields.estimate, item.fields.queue, item.fields.labels) == (30, "ready", ("mcp",))
     assert item.extras.category == "core"
     assert (item.extras.task_type, item.extras.milestone) == ("feature", "v1")
-    assert item.extras.defer_until == date(2026, 11, 18)
+    assert item.fields.not_before == date(2026, 11, 18)
     assert item.extras.started == date(2026, 11, 2)
     assert [kind for kind, _ in item.extras.relations] == ["blocked_by", "related"]
     assert item.problems == ()

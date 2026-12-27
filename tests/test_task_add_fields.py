@@ -35,10 +35,6 @@ def test_kind_check_on_and_the_format_1_spellings_are_kept(
     ("options", "refusal"),
     [
         (["--no-id"], "a task backlog takes no --no-id"),
-        (
-            ["--not-before", "2026-01-01", "--defer-until", "2026-02-01"],
-            "--not-before and --defer-until set the same key and differ; give one",
-        ),
         (["--check-on", "tomorrow"], "refused, the task would be invalid: check_on must be a"),
     ],
 )
@@ -49,11 +45,3 @@ def test_an_option_the_task_cannot_hold_is_refused(
     assert main(["add", str(root), "--title", "Something", *options, "--write"]) == 2
     assert capsys.readouterr().err.startswith(f"tadu add: {refusal}")
     assert not (root / ".tadu" / "open").exists()
-
-
-def test_the_same_day_twice_is_one_day(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
-    root = task_backlog(tmp_path, [])
-    days = ["--not-before", "2026-01-01", "--defer-until", "2026-01-01"]
-    assert main(["add", str(root), "--title", "Something", *days, "--write"]) == 0
-    capsys.readouterr()
-    assert added(root)["defer_until"] == "2026-01-01"

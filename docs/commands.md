@@ -655,7 +655,7 @@ a new `ID:` unless `--no-id`, then the fields given, then one paragraph per `--n
 | `--kind` | `Kind:` — `task`, `decision`, `waiting` or `later` |
 | `--priority` | `Priority:` — `urgent`, `high`, `normal` or `low` |
 | `--assignee` | `Assignees:` — person ids; repeat or comma-separate (also spelled `--assignees`) |
-| `--due`, `--check-on`, `--not-before` | `Due:`, `Check on:`, `Not before:` — `YYYY-MM-DD` |
+| `--due`, `--check-on`, `--defer-until` | `Due:`, `Check on:`, `Not before:` — `YYYY-MM-DD` (`--defer-until` is also spelled `--not-before`) |
 | `--label` | `Labels:` — slugs; repeat or comma-separate (also spelled `--labels`) |
 | `--queue` | `Queue:` — `backlog` or `ready` |
 | `--estimate` | `Estimate:` — minutes |
@@ -666,10 +666,8 @@ written. A `TODO.md` with irregular line endings or an unclosed fence is refused
 change that would give `doctor` an error. The write is atomic, under an exclusive lock on the
 repository (the same as `close`), and only when the file did not change since it was read.
 
-The options of a task backlog are accepted in their format 1 spelling: `--label` and `--assignee`
-join `Labels:` and `Assignees:`, `--defer-until` is `Not before:`, each `--done-when` is a
-`Done when:` paragraph and `--blocked-by` (whole task ids) a `Depends on:` paragraph, as
-`tadu migrate` reads them back. `--type`, `--milestone`, `--parent`, `--discovered-from`,
+Of the options of a task backlog, each `--done-when` is a `Done when:` paragraph and `--blocked-by`
+(whole task ids) a `Depends on:` paragraph, as `tadu migrate` reads them back. `--type`, `--milestone`, `--parent`, `--discovered-from`,
 `--created-by`, `--related` and `--link` have no place in `TODO.md` and are refused, never dropped.
 
 **On a task backlog (format 2)** `add` first shows similar open and closed tasks, then writes
@@ -682,10 +680,7 @@ tadu add --title "Reject duplicate webhook deliveries" --category billing --type
 `--category` and `--type` take slugs declared in `tadu.json` (`general` and `untriaged` are
 always allowed), `--priority` also takes `untriaged`, and `--milestone`, `--due`, `--defer-until`,
 `--queue`, `--estimate`, `--parent` and `--discovered-from` set the keys of those names.
-`--kind` and `--check-on` are stored as `kind` and `check_on`, and the format 1 spellings work
-too: `--not-before` is `defer_until`, and the comma lists of `--labels` and `--assignees` join the
-repeated ones. An option the task cannot hold is refused (`--no-id`, or `--not-before` and
-`--defer-until` on different days), never dropped. These
+`--kind` and `--check-on` are stored as `kind` and `check_on`. `--no-id` is refused. These
 options take one value each time and repeat for more: `--label` and `--assignee` (a person id or
 `agent:<name>`; both also comma-separate), `--blocked-by`, `--related`, `--note` (one Markdown
 line; `""` is a blank line), `--done-when` and `--link`. Task ids may be unique prefixes.
@@ -705,10 +700,10 @@ tadu mark --id t-8c41d2e7 --kind decision --priority high --write
   more will do), or the `k-` key `list --json` gives over the same repositories. `--match TEXT`
   picks the one open item whose first line (a task's title) contains it instead. No match or
   more than one exits `2` and lists the candidates.
-- `--state` is `blocked` (`[!]`), `pending` (`[ ]`; `open` is its older name and still works) or
-  `in_progress` (`[~]`); it is optional when a field is given. `--note` adds a paragraph at the end
+- `--state` is `blocked` (`[!]`), `pending` (`[ ]`) or `in_progress` (`[~]`); it is optional when a
+  field is given. `--note` adds a paragraph at the end
   of the item, and blocking needs one, since a blocked item names its blocker.
-- `--kind`, `--priority`, `--assignees`, `--due`, `--check-on`, `--not-before`, `--labels`,
+- `--kind`, `--priority`, `--assignees`, `--due`, `--check-on`, `--defer-until`, `--labels`,
   `--queue` and `--estimate` set fields, checked as `add` checks them. An existing field line is
   replaced in place; a missing one is added as the item's last paragraph. A field cannot be
   cleared this way.
@@ -716,7 +711,7 @@ tadu mark --id t-8c41d2e7 --kind decision --priority high --write
   `add`.
 - On a task backlog the mark becomes [`set`](#set) changes of the open task: `blocked` takes the
   note as its `blocker` and leaving blocked drops it, another note is added to the notes, and
-  `--not-before` sets `defer_until`. `--kind` and `--check-on` set the `kind` and `check_on` keys;
+  the fields set the keys of those names;
   use `set` for the task's other keys, such as its type.
 
 ## close

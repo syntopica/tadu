@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.iso_date import iso_date
+from tadu.state_names import STATE_NAMES
 
 if TYPE_CHECKING:
     from tadu.card import Card
@@ -20,7 +21,7 @@ def card_json(card: Card) -> dict[str, object]:
         "path": item.path,
         "line": item.line,
         "end_line": item.end_line,
-        "state": item.state,
+        "state": STATE_NAMES[item.state],
         "column": card.column,
         "title": item.title,
         "text": item.text,
@@ -29,7 +30,6 @@ def card_json(card: Card) -> dict[str, object]:
         "assignees": list(fields.assignees),
         "due": iso_date(fields.due),
         "check_on": iso_date(fields.check_on),
-        "not_before": iso_date(fields.not_before),
         "labels": list(fields.labels),
         "queue": fields.queue,
         "kind": fields.kind,
@@ -37,7 +37,7 @@ def card_json(card: Card) -> dict[str, object]:
         "category": extras.category,
         "type": extras.task_type,
         "milestone": extras.milestone,
-        "defer_until": iso_date(extras.defer_until),
+        "defer_until": iso_date(fields.not_before),
         "started": iso_date(extras.started),
         "relations": [{"kind": kind, "key": key} for kind, key in extras.relations],
         "project": card.project,
