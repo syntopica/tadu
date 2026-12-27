@@ -1,6 +1,6 @@
 # Affected tests run only for code changes; docs and backlog commits skip them.
-# The full gate runs once before a push, and CI keeps it too. No check reads the design
-# documents or this backlog, so a push of only those skips it; the other docs are tested.
+# The full gate runs once before a push, and CI keeps it too. A push of only the design
+# documents or this backlog skips it; the other docs are tested.
 pre-commit:
   piped: true
   commands:
@@ -16,6 +16,10 @@ pre-commit:
       glob: "*.{py,toml,lock,cfg,ini,json,yml,yaml}"
       exclude: "{docs/**,.tadu/**,TODO_HISTORY_INDEX.jsonl}"
       run: uv run codeality-py affected
+    # The backlog is public: a commit of only tasks still checks them for private data.
+    5-backlog:
+      glob: ".tadu/**"
+      run: uv run pytest -q -n 0 --no-cov tests/test_backlog_privacy.py
 
 commit-msg:
   commands:

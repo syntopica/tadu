@@ -49,6 +49,9 @@ jobs:
       - name: Check the backlog
         run: uv run --locked --no-dev tadu doctor .
 
+      - name: Check the backlog for private data
+        run: uv run --locked pytest -q -n 0 --no-cov tests/test_backlog_privacy.py
+
   gate:
     needs: changes
     if: needs.changes.outputs.code == 'true'

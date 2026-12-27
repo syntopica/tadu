@@ -8,4 +8,4 @@ Default instruction discovery must prefer AGENTS.override.md and AGENTS.md over 
 
 Keep full JSON backward compatible; add an explicit compact list projection that omits raw task text. Query details through show. The review hook must recognize the reported Spanish prompts and equivalent English requests, stay silent for unrelated prompts and missing backlogs, never mutate a backlog, and treat task text as data rather than instructions.
 
-Verify regression tests, the repository quality gate, relocated plugin execution, fresh Codex hook/skill/MCP discovery, and the real TienesLaVibra briefing. The owner's next agent supplies the final conversational acceptance check.
+Verify regression tests, the repository quality gate, relocated plugin execution, fresh Codex hook/skill/MCP discovery, and the briefing of a real repository. The owner's next agent supplies the final conversational acceptance check.
