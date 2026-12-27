@@ -6,6 +6,8 @@ from sample_task import sample_id, sample_task
 from task_backlog import task_backlog
 
 from tadu.cli import main
+from tadu.save_task import save_task
+from tadu.task_command_error import TaskCommandError
 
 
 def test_a_change_to_an_archived_task_leaves_it_in_the_archive(tmp_path: Path) -> None:
@@ -32,3 +34,12 @@ def test_the_file_of_another_task_is_never_replaced(
     assert closed.read_text() == "not a task"
     assert task.exists()
     assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("write", [False, True])
+def test_a_new_task_never_takes_the_place_of_a_file(tmp_path: Path, *, write: bool) -> None:
+    root = task_backlog(tmp_path, [sample_task(1)])
+    before = (root / ".tadu" / "open" / f"{sample_id(1)}.json").read_text()
+    with pytest.raises(TaskCommandError, match="already exists; nothing written"):
+        save_task(root / ".tadu", {**sample_task(1), "title": "Other"}, None, write=write)
+    assert (root / ".tadu" / "open" / f"{sample_id(1)}.json").read_text() == before

@@ -34,3 +34,11 @@ def test_a_file_moved_meanwhile_is_left_out(
     (tmp_path / "gone.json").touch()
     monkeypatch.setattr("tadu.scan_task_folder.entry_status", lambda _: None)
     assert scan_task_folder(tmp_path) == {}
+
+
+def test_a_folder_reached_through_a_link_is_not_entered(tmp_path: Path) -> None:
+    (tmp_path / "outside").mkdir()
+    (tmp_path / "outside" / "t-1.json").touch()
+    (tmp_path / "open").mkdir()
+    (tmp_path / "open" / "linked").symlink_to(tmp_path / "outside")
+    assert scan_task_folder(tmp_path / "open") == {}

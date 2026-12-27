@@ -74,3 +74,11 @@ def test_a_place_doctor_would_refuse_gets_no_manifest(
         assert main(["fact", "init", "--dir", str(fact_repo / place), *write]) == 2
         assert said in capsys.readouterr().err
     assert not (fact_repo / place / "tadu-facts.json").exists()
+
+
+def test_a_problem_that_was_there_before_stops_no_new_collection(fact_repo: Path) -> None:
+    for place in ("facts", "facts/more"):
+        (fact_repo / place).mkdir(parents=True, exist_ok=True)
+        (fact_repo / place / "tadu-facts.json").write_text("{}")
+    assert main(["fact", "init", "--dir", str(fact_repo / "other"), "--write"]) == 0
+    assert (fact_repo / "other" / "tadu-facts.json").is_file()

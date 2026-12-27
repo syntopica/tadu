@@ -79,3 +79,28 @@ def test_an_unfinished_merge_of_the_log_is_refused(
         task_backlog(root, [])
     assert main(["migrate", str(root), "--write"]) == 2
     assert "finish the merge first" in capsys.readouterr().err
+
+
+def test_an_empty_folder_waiting_for_the_backlog_is_used(tmp_path: Path) -> None:
+    git_repo(tmp_path)
+    commit(tmp_path, {"TODO.md": TODO}, "Start")
+    (tmp_path / ".tadu").mkdir()
+    assert main(["migrate", str(tmp_path), "--write"]) == 0
+    assert len(list((tmp_path / ".tadu" / "open").glob("*.json"))) == 1
+    assert not (tmp_path / "TODO.md").exists()
+
+
+def test_an_empty_folder_waiting_for_the_whole_of_todo_is_used(tmp_path: Path) -> None:
+    root = legacy_backlog(tmp_path, [sample_task(1)])
+    (root / ".tadu").mkdir()
+    assert main(["migrate", str(root), "--write"]) == 0
+    assert len(list((root / ".tadu" / "open").glob("*.json"))) == 1
+    assert not (root / "todo").exists()
+
+
+def test_the_history_index_goes_with_the_backlog(tmp_path: Path) -> None:
+    git_repo(tmp_path)
+    commit(tmp_path, {"TODO.md": TODO, "TODO_HISTORY_INDEX.jsonl": "{}\n"}, "Start")
+    assert main(["migrate", str(tmp_path), "--write"]) == 0
+    assert (tmp_path / ".tadu" / "history-index.jsonl").read_text() == "{}\n"
+    assert not (tmp_path / "TODO_HISTORY_INDEX.jsonl").exists()
