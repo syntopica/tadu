@@ -33,7 +33,7 @@ stale wording in place. Closed entries do not accumulate in the active backlog.
 ```
 
 For partial coverage add one short sentence naming what was unavailable. A
-backlog started without a history audit, as `tadu init` writes it, replaces the
+backlog started without a history audit, as `tadu init --format 1` writes it, replaces the
 first quoted paragraph with one line saying it is the project's active backlog
 and claims no coverage. No executive summary. An empty or whitespace-only `TODO.md` does not satisfy the
 format and is an error.

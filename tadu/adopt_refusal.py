@@ -7,7 +7,6 @@ from typing import TYPE_CHECKING
 from tadu.adopt_params import ADOPT_PARAMS
 from tadu.adopt_repository_refusal import adopt_repository_refusal
 from tadu.split_source import split_source
-from tadu.task_add_refusal import task_add_refusal
 
 if TYPE_CHECKING:
     import argparse
@@ -30,4 +29,4 @@ def adopt_refusal(
         return f"--task names a task that exists, so it takes no {', '.join(given)}"
     if name not in providers:
         return f"no provider {name} in [providers] of your config.toml"
-    return adopt_repository_refusal(args.repository, workspace, local) or task_add_refusal(args)
+    return adopt_repository_refusal(args.repository, workspace, local)

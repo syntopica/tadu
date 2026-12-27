@@ -108,7 +108,7 @@ The development version installs from git:
 In a git repository:
 
 ```bash
-tadu init --write          # TODO.md, TODO_LOG.md and the agent rule block in AGENTS.md
+tadu init --write          # .tadu/tadu.json and the agent rule block in AGENTS.md
 tadu add --title "Reject duplicate webhook deliveries" --category Checkout --kind task --write
 tadu list                  # what is open
 tadu next                  # what an agent can do now, alone
@@ -181,7 +181,7 @@ Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queu
 
 | | Command | Does |
 | - | ------- | ---- |
-| **Set up** | `tadu init` | start a backlog (`--format 2` for task files) |
+| **Set up** | `tadu init` | start a backlog of task files (`--format 1` for `TODO.md`) |
 | | `tadu sync` | write or update the agent rule block in `AGENTS.md` or `CLAUDE.md` |
 | | `tadu migrate` | convert format 1 to format 2 |
 | **Read** | `tadu list` | items as lines or JSON, with filters for agents |
@@ -335,7 +335,7 @@ personal instruction file ignored the same way:
 
 ```bash
 printf '.tadu/\nCLAUDE.local.md\n' >> .git/info/exclude
-tadu init --format 2 --file CLAUDE.local.md --write
+tadu init --file CLAUDE.local.md --write
 ```
 
 `add`, `list`, `claim`, `close` and `doctor` work as usual. What reads git history has nothing

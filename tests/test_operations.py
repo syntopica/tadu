@@ -1,7 +1,5 @@
-import argparse
-
 from tadu.access_levels import ACCESS_LEVELS
-from tadu.command_handlers import command_handlers
+from tadu.command_runners import DATED_COMMANDS, PLAIN_COMMANDS, SERVER_COMMANDS
 from tadu.operations import OPERATIONS
 from tadu.param_aliases import param_aliases
 from tadu.target_params import target_params
@@ -42,8 +40,8 @@ def test_every_operation_in_help_order() -> None:
 
 
 def test_each_operation_has_a_command() -> None:
-    handlers = command_handlers(argparse.Namespace(), None, lambda _argv: 0)  # type: ignore[arg-type]
-    assert set(handlers) == set(OPERATIONS)
+    runners = {**DATED_COMMANDS, **PLAIN_COMMANDS, **SERVER_COMMANDS}
+    assert set(OPERATIONS) - set(runners) == {"sync", "init", "hook"}
 
 
 def test_arguments_are_well_formed() -> None:

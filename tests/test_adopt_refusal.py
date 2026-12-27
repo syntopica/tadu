@@ -18,7 +18,7 @@ PROVIDERS = {"mail": Provider("mail", ("/bin/mail",), ())}
 
 
 def refusal(**given: object) -> str | None:
-    args = Namespace(source="mail:a", repository="shop", task=None, no_id=False)
+    args = Namespace(source="mail:a", repository="shop", task=None)
     for param in ADOPT_PARAMS:
         setattr(args, param.name, None)
     for key, value in given.items():

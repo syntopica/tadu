@@ -39,7 +39,7 @@ def close_by_id(repo: Path, proof: str) -> list[str]:
 
 
 SCENARIOS = (
-    Scenario("v1 init", nothing, same("init", "--write")),
+    Scenario("v1 init", nothing, same("init", "--format", "1", "--write")),
     Scenario(
         "v1 sync",
         lambda repo: (repo / "AGENTS.md").write_text("# Agents\n"),
@@ -90,7 +90,7 @@ SCENARIOS = (
     ),
     Scenario("v1 migrate", with_history, same("migrate", "--write")),
     Scenario("migrate a rich backlog", rich, same("migrate", "--write")),
-    Scenario("v2 init", nothing, same("init", "--format", "2", "--write")),
+    Scenario("v2 init", nothing, same("init", "--write")),
     Scenario(
         "v2 add",
         tasks,

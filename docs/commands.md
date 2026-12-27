@@ -109,21 +109,22 @@ Start a backlog in a repository that has none.
 
 ```bash
 tadu init                 # print the plan
-tadu init --write         # format 1: TODO.md, TODO_LOG.md and the rule block
-tadu init --format 2 --write   # a task backlog: .tadu/tadu.json and the rule block
+tadu init --write         # a task backlog: .tadu/tadu.json and the rule block
+tadu init --format 1 --write   # format 1: TODO.md, TODO_LOG.md and the rule block
 ```
 
 | Option | Meaning |
 | ------ | ------- |
-| `--format {1,2}` | `1`: `TODO.md` and `TODO_LOG.md` (default); `2`: a task backlog, one JSON file per task |
+| `--format {1,2}` | `2`: a task backlog, one JSON file per task (default); `1`: `TODO.md` and `TODO_LOG.md` (default where `TODO.md` is the backlog) |
 | `--file FILE` | instruction file for the rule block (default `AGENTS.md`, else `CLAUDE.md`) |
 | `--write` | apply instead of printing the diff |
 
-`init` adds the rule block (as [`sync`](#sync) does), then creates `TODO.md` with the state legend
-and `TODO_LOG.md` with a log marker dated today. An existing `TODO.md` or `TODO_LOG.md` is left
-untouched, so it also completes a half-adopted repository; an existing rule block is updated as
-`sync` would. A directory or a dangling symlink in place of either file is refused before
-anything is written, with exit status `2`.
+`init` adds the rule block (as [`sync`](#sync) does), then creates `.tadu/tadu.json`, or in format 1
+`TODO.md` with the state legend and `TODO_LOG.md` with a log marker dated today. With `--write` it
+prints one line per file and the next command to run. An existing backlog file is left untouched,
+so it also completes a half-adopted repository; an existing rule block is updated as `sync` would.
+A directory or a dangling symlink in place of a file is refused before anything is written, with
+exit status `2`, and so is `--format 2` where there is a `TODO.md`: [`migrate`](#migrate) converts it.
 
 `init` writes no history index and claims no history coverage. To recover the open work buried in
 past agent conversations instead, use the `tadu-create` [skill](agents.md#skills).

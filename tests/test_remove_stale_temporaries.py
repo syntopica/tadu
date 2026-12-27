@@ -82,10 +82,10 @@ def test_init_run_again_clears_what_a_killed_init_left(
 ) -> None:
     markdown, tasks = tmp_path / "markdown", tmp_path / "tasks"
     markdown.mkdir()
-    assert main(["init", str(markdown), "--write"]) == 0
+    assert main(["init", str(markdown), "--format", "1", "--write"]) == 0
     left = aged(markdown / ".TODO_LOG.md.k2_9xq0a.tmp")
     clean_stale_temporaries.cache_clear()  # as a new process, or a minute later, would find it
-    assert main(["init", str(markdown), "--write"]) == 0
+    assert main(["init", str(markdown), "--format", "1", "--write"]) == 0
     assert not left.exists()
     tasks.mkdir()
     assert main(["init", str(tasks), "--format", "2", "--write"]) == 0

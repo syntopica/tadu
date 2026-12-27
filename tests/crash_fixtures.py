@@ -24,13 +24,13 @@ def task_id(repo: Path, title: str) -> str:
 
 
 def markdown(repo: Path) -> None:
-    run(repo, "init", "--write")
+    run(repo, "init", "--format", "1", "--write")
     run(repo, "add", "--title", "Fix the header logo", "--write")
     run(repo, "add", "--title", "Second thing", "--write")
 
 
 def tasks(repo: Path) -> None:
-    run(repo, "init", "--format", "2", "--write")
+    run(repo, "init", "--write")
     for title in ("Fix the header logo", "Second thing"):
         run(repo, "add", "--title", title, "--priority", "normal", "--write")
 
@@ -89,7 +89,7 @@ def movable(repo: Path) -> None:
     first, second = (task_id(repo, title) for title in ("Fix the header logo", "Second thing"))
     run(repo, "set", second, f"blocked_by+={first}", "--write")
     (repo / "shop").mkdir()
-    run(repo / "shop", "init", "--format", "2", "--write")
+    run(repo / "shop", "init", "--write")
 
 
 def markdown_split(repo: Path) -> None:

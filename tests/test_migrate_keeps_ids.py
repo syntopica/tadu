@@ -23,7 +23,7 @@ def task_files(root: Path) -> dict[str, dict[str, object]]:
 def test_a_closed_item_keeps_its_id_and_what_depends_on_it_still_finds_it(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    assert main(["init", str(tmp_path), "--write"]) == 0
+    assert main(["init", str(tmp_path), "--format", "1", "--write"]) == 0
     assert main(["add", str(tmp_path), "--title", "Fix the header", "--write"]) == 0
     fixed = read_open_items(tmp_path, ".", "")[0].fields.id
     assert fixed is not None

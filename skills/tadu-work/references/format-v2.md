@@ -227,7 +227,7 @@ of a `later` task or an agent's own `direction`, is written, and the command nam
 
 | command | what it does |
 |---|---|
-| `tadu init --format 2` | creates `.tadu/tadu.json` and the agent rule block |
+| `tadu init` | creates `.tadu/tadu.json` and the agent rule block |
 | `tadu migrate` | converts `TODO.md`, `TODO_LOG.md` and the log's archived years (`docs/todo-log/YYYY.md`) into task files, then removes them (git keeps their history); run beside a task backlog with them still there, it completes the migration and removes them; moves a task backlog from `todo/` to `.tadu/`; `--recover` brings back, from that history, what an older tadu's migrate lost |
 | `tadu add --title T --category C --type Y --priority P` | shows similar open and closed tasks first, then writes `open/<id>.json` with `created` and, when `--created-by` or `$TADU_ACTOR` names the actor, `created_by`; `--kind K` and `--check-on D` set `kind` and `check_on`, `--defer-until D` (or `--not-before D`) sets `defer_until`, and an option the task cannot hold is refused |
 | `tadu set ID key=value ...` | changes fields; `key+=v` and `key-=v` for lists, `key=` to remove; moving to `in_progress` sets `started` once |

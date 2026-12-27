@@ -33,9 +33,9 @@ ADMIN_OPERATIONS = (
             Param(
                 "format",
                 "choice",
-                "1: TODO.md and TODO_LOG.md (default); 2: a task backlog, one JSON file per task",
+                "2: a task backlog, one JSON file per task (default); 1: TODO.md and TODO_LOG.md "
+                "(default where TODO.md is the backlog)",
                 ("1", "2"),
-                default="1",
             ),
         ),
         access="admin",

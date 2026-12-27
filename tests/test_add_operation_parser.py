@@ -95,7 +95,7 @@ def test_set_and_claim_take_roots_as_an_option() -> None:
 
 
 def test_admin_and_local_commands() -> None:
-    assert (parse("init", "--write").paths, parse("init").format) == ([], "1")
+    assert (parse("init", "--write").paths, parse("init").format) == ([], None)
     sync = parse("sync", "r", "--adopt-legacy")
     assert (sync.paths, sync.file, sync.adopt_legacy) == (["r"], None, True)
     board = parse("board", "--workspace", "w")

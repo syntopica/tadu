@@ -53,7 +53,7 @@ date:
 ```
 
 Entries dated on or after that day then need proof and a missing line is an error; older entries
-are legacy and are not checked. `tadu init` writes the marker with the day it runs.
+are legacy and are not checked. `tadu init --format 1` writes the marker with the day it runs.
 
 ## Half-done writes
 

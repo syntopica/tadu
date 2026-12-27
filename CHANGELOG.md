@@ -11,6 +11,8 @@
   It is the MCP argument of `add` and `mark` too; a call with `not_before` and the option
   `--not-before` still work.
 - `mark --state open` is refused: the name is `pending`.
+- `tadu init` starts a task backlog (`.tadu/`, format 2). `--format 1` starts a `TODO.md`, and a
+  repository that has one stays on it.
 
 ### Added
 
@@ -27,6 +29,7 @@
 - `doctor`, `prime`, `similar` and lists over many repositories are faster. `doctor` no longer
   walks the whole git history on each run: it keeps what it found and reads only new commits.
 - Item cache files unused for 14 days are removed.
+- `tadu init --write` prints one line per file and the next command, instead of the whole rule block.
 - `doctor` prints an undeclared category or type (`J008`, `J009`) once per backlog, with how many
   tasks have it. `--json` still has one finding per task.
 - `J018` says when the task was first started, which is what it measures.

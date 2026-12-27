@@ -28,7 +28,6 @@ def add_source_parsers(commands: argparse._SubParsersAction[IntermixedParser]) -
     for param in ADOPT_PARAMS:
         names, options = param_arguments(param)
         adopt.add_argument(*names, **options)  # type: ignore[arg-type]
-    adopt.set_defaults(no_id=False)
     release = commands.add_parser("release", help="stop following a source and leave it as it is")
     release.add_argument("source", metavar="SOURCE", help="PROVIDER:ID, as it was adopted")
     settle = commands.add_parser("settle", help="complete the sources whose tasks are done")

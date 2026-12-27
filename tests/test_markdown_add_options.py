@@ -13,7 +13,7 @@ UID = "t-55161023-f3a9-43a3-94df-589ca752fa13"
 def test_task_backlog_options_survive_a_later_migration(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
-    assert main(["init", str(tmp_path), "--write"]) == 0
+    assert main(["init", str(tmp_path), "--format", "1", "--write"]) == 0
     options = ["--labels", "a, b", "--label", "c", "--assignees", "ana", "--assignee", "bot"]
     options += ["--defer-until", "2026-12-01", "--done-when", "CSV imports"]
     options += ["--done-when", "no duplicates", "--blocked-by", UID, "--note", "Context."]
