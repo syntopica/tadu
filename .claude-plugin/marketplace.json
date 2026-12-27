@@ -7,7 +7,7 @@
       "name": "tadu",
       "source": ".",
       "description": "Keep a repository backlog agents work through: create it from history, execute it, check it.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "license": "MIT",
       "keywords": ["todo", "backlog", "agents"]
     }

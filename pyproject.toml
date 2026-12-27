@@ -1,6 +1,6 @@
 [project]
 name = "tadu"
-version = "1.0.0"
+version = "1.0.1"
 description = "A git-backed task tracker for people and coding agents, with a command line, an MCP server and a local kanban board"
 readme = "README.md"
 license = "MIT"
