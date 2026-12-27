@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-import re
-
 from tadu.category_prefix_pattern import CATEGORY_PREFIX_PATTERN
+from tadu.name_slug import name_slug
 
 
 def title_category(title: str) -> str | None:
@@ -12,4 +11,4 @@ def title_category(title: str) -> str | None:
     match = CATEGORY_PREFIX_PATTERN.match(title)
     if match is None:
         return None
-    return re.sub(r"[^a-z0-9]+", "-", match.group(0)[2:-4].lower()).strip("-") or None
+    return name_slug(match.group(0)[2:-4]) or None

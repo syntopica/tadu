@@ -22,7 +22,7 @@ def add_operation_parser(
     Positionals keep their order: the operation's (such as a key), then the repository roots.
     Arguments sharing `exclusive` form one mutually exclusive group.
     """
-    parser = commands.add_parser(operation.name, help=operation.help)
+    parser = commands.add_parser(operation.name, help=operation.help, description=operation.help)
     groups: dict[str, argparse._ActionsContainer] = {}
     for param in (*operation.params, *target_params(operation)):
         group = param.exclusive or param.section

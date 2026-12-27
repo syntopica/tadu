@@ -5,6 +5,7 @@ from __future__ import annotations
 import uuid
 from typing import TYPE_CHECKING
 
+from tadu.given_category import given_category
 from tadu.list_values import list_values
 from tadu.resolve_task_ids import resolve_task_ids
 from tadu.task_creator import task_creator
@@ -35,7 +36,7 @@ def new_task(args: argparse.Namespace, today: date, todo: Path) -> dict[str, obj
         "id": f"t-{uuid.uuid4()}",
         "title": args.title,
         "state": "blocked" if blocked_by else "pending",
-        "category": args.category or UNKNOWN_CATEGORY,
+        "category": given_category(todo, args.category) if args.category else UNKNOWN_CATEGORY,
         "type": args.type or UNKNOWN_TYPE,
         "priority": args.priority or UNKNOWN_PRIORITY,
         "kind": args.kind,

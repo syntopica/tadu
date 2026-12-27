@@ -679,7 +679,8 @@ tadu add --title "Reject duplicate webhook deliveries" --category billing --type
 ```
 
 `--category` and `--type` take slugs declared in `tadu.json` (`general` and `untriaged` are
-always allowed), `--priority` also takes `untriaged`, and `--milestone`, `--due`, `--defer-until`,
+always allowed), and `--category` also takes a category's name: `--category "Launch week"` writes
+the slug `tadu.json` declares under that name, else `launch-week`, and says so. `--priority` also takes `untriaged`, and `--milestone`, `--due`, `--defer-until`,
 `--queue`, `--estimate`, `--parent` and `--discovered-from` set the keys of those names.
 `--kind` and `--check-on` are stored as `kind` and `check_on`. `--no-id` is refused. These
 options take one value each time and repeat for more: `--label` and `--assignee` (a person id or

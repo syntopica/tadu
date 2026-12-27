@@ -7,6 +7,7 @@ import re
 from tadu.is_category_prefix import is_category_prefix
 from tadu.item_state_pattern import ITEM_STATE_PATTERN
 from tadu.legacy_closing_fields import legacy_closing_fields
+from tadu.name_slug import name_slug
 from tadu.open_bullet_notes import open_bullet_notes
 from tadu.read_v1_continuation import read_v1_continuation
 from tadu.split_blocker import split_blocker
@@ -74,7 +75,7 @@ def v1_task(
         "id": stable_task_id(source, title),
         "title": title.rstrip("."),
         "state": state,
-        "category": re.sub(r"[^a-z0-9]+", "-", shown.lower()).strip("-") or UNKNOWN_CATEGORY,
+        "category": name_slug(shown) or UNKNOWN_CATEGORY,
         "priority": fields.get("Priority", UNKNOWN_PRIORITY),
         "due": fields.get("Due"),
         "assignees": [a.strip() for a in fields.get("Assignees", "").split(",") if a.strip()],

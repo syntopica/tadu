@@ -23,10 +23,21 @@ def build_parser(
 
     `tadu` and every command take `--config` and `--no-config`.
     """
-    parser = argparse.ArgumentParser(prog="tadu", description=description)
+    parser = argparse.ArgumentParser(
+        prog="tadu",
+        usage="tadu COMMAND [options]",
+        description=description,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     parser.add_argument("--version", action=VersionAction)
     add_config_arguments(parser)
-    commands = parser.add_subparsers(dest="command", required=True, parser_class=IntermixedParser)
+    commands = parser.add_subparsers(
+        dest="command",
+        required=True,
+        prog="tadu",
+        parser_class=IntermixedParser,
+        help=argparse.SUPPRESS,  # the description lists them, in groups
+    )
     for operation in OPERATIONS.values():
         add_operation_parser(commands, operation)
     add_source_parsers(commands)

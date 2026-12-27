@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-7f7d9f83-cc77-4dd0-9b80-fa7798ce461a",
   "title": "Open the board of one repository without a workspace file",
-  "state": "pending",
+  "state": "in_progress",
   "category": "board",
   "type": "feature",
   "priority": "high",
@@ -10,6 +10,10 @@
   "milestone": "v1-0",
   "created": "2026-12-27",
   "created_by": "agent:maintainer",
+  "started": "2026-12-27",
+  "assignees": [
+    "agent:maintainer"
+  ],
   "notes": [
     "`tadu board` needs --workspace and a tadu-workspace.toml, so a new user cannot see the board in the first minute."
   ],

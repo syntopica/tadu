@@ -21,6 +21,8 @@
   `moved_to`. Relations between the moved tasks are kept; one to a task that stays is refused, or
   left out with `--drop-relations`. With `--workspace`, the link of an adopted source follows its
   task. It is also an MCP tool and, except with `--auth github`, a board action.
+- `add` and `set` take a category by its name in a task backlog too: `--category "Launch week"`
+  writes the slug declared under that name, else `launch-week`, and says which.
 - `doctor` reports a `tadu move` that stopped before closing the task (`W005`) when it is given both
   repositories, or their workspace.
 
@@ -29,6 +31,8 @@
 - `doctor`, `prime`, `similar` and lists over many repositories are faster. `doctor` no longer
   walks the whole git history on each run: it keeps what it found and reads only new commits.
 - Item cache files unused for 14 days are removed.
+- `tadu --help` says what tadu is for, the first commands to run and every command in its group;
+  `tadu` alone prints it too. A command's own help says what the command does.
 - `tadu init --write` prints one line per file and the next command, instead of the whole rule block.
 - `doctor` prints an undeclared category or type (`J008`, `J009`) once per backlog, with how many
   tasks have it. `--json` still has one finding per task.

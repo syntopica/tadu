@@ -6,6 +6,7 @@ import sys
 
 from tadu.dispatch import dispatch
 from tadu.escape_controls import escape_controls
+from tadu.main_help import main_help
 from tadu.newer_format_error import NewerFormatError
 from tadu.read_arguments import read_arguments
 from tadu.two_backlogs_error import TwoBacklogsError
@@ -15,12 +16,13 @@ from tadu.unreadable_file_error import UnreadableFileError
 def main(argv: list[str] | None = None) -> int:
     """Parse the command line and dispatch to one command, importing only what it runs.
 
-    Options the command line leaves out come from config files; one that cannot be used
+    Without a command it prints the help. Options the command line leaves out come from config files; one that cannot be used
     stops the command, exit 2, as does a backlog written in a newer format or one that cannot be read (the hook
     still exits 0, so it never blocks a tool call).
     """
     try:
-        args = read_arguments(argv, __doc__)
+        words = sys.argv[1:] if argv is None else argv
+        args = read_arguments(words or ["--help"], main_help())
         return args if isinstance(args, int) else dispatch(args, main)
     except UnicodeEncodeError:
         message = (

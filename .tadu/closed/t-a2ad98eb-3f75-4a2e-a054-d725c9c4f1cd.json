@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-a2ad98eb-3f75-4a2e-a054-d725c9c4f1cd",
   "title": "Group the commands in tadu --help and show it when tadu runs without a command",
-  "state": "pending",
+  "state": "done",
   "category": "cli",
   "type": "feature",
   "priority": "high",
@@ -16,5 +16,10 @@
   "done_when": [
     "tadu without arguments prints the help",
     "The help opens with what tadu is for, groups the commands and shows the first three to run"
+  ],
+  "closed": "2026-12-27",
+  "result": "Group the commands in tadu --help and show it when tadu runs without a command",
+  "evidence": [
+    "tadu alone prints the grouped help with the first three commands, exit 0; tests/test_main_help.py"
   ]
 }

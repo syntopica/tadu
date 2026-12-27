@@ -73,6 +73,7 @@ ignore = [
 "tadu/save_move_start.py" = ["T201"]
 "tadu/adopt_source.py" = ["T201"]
 "tadu/print_new_task_findings.py" = ["T201"]
+"tadu/given_category.py" = ["T201"]
 "tadu/print_source.py" = ["T201"]
 "tadu/publish_adoption.py" = ["T201"]
 "tadu/run_adopt.py" = ["T201"]
