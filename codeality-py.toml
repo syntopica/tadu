@@ -7,8 +7,9 @@ test-roots = ["tests"]
 import-package = "tadu"
 respect-gitignore = true
 coverage-threshold = 100
-# The suite is 2000+ tests (about 40 s with coverage on one machine): raised on purpose from 10 s.
-test-budget-seconds = 60
+# The suite is 4800+ tests: raised on purpose from 10 s. The same code takes from 30 s to 63 s
+# on GitHub's runners, so a lower limit fails a run in which every test passed.
+test-budget-seconds = 90
 
 [limits]
 max-file-lines = 80
