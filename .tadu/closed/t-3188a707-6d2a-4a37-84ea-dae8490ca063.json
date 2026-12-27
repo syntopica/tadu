@@ -14,6 +14,6 @@
   "closed": "2026-11-28",
   "result": "Roll out rule block v6 to the repositories of the workspace",
   "evidence": [
-    "Rule block v6 synced and pushed in 86 repositories of the workspace, its own included (commit 'chore(todo): update the tadu rule to v6'); euromillones committed locally (no remote); verticagtm and clawd-pet ignore their instruction file; the three detached intelifactu worktrees and the third-party mcp/browser-tools-mcp were left on v5. Wiki pins tadu skills at 393514e (54d93402a)."
+    "Rule block v6 synced and pushed in 86 repositories of the workspace, its own included (commit 'chore(todo): update the tadu rule to v6'); one committed locally (no remote); two ignore their instruction file; three detached worktrees and one third-party checkout were left on v5. Wiki pins tadu skills at 393514e (54d93402a)."
   ]
 }

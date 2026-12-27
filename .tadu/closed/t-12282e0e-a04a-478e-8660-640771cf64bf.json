@@ -16,7 +16,7 @@
     "agent:lane"
   ],
   "notes": [
-    "Needed by syntopica/bot directed work discovery (bot docs/superpowers/specs/2026-12-01-directed-work-discovery-design.md): bot lists the children of an owner direction to decide whether discovery may run."
+    "Needed by the directed work discovery of a private program: it lists the children of an owner direction to decide whether discovery may run."
   ],
   "done_when": [
     "tadu list --parent <id> --json prints exactly the open and closed children of that task (with --open, only open ones), covered by a test"

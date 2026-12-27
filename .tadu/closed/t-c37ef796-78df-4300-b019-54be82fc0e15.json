@@ -12,6 +12,6 @@
   "closed": "2026-11-05",
   "result": "Six deferred board v0 rough edges fixed and reviewed, plus display truncation for long paragraph titles.",
   "evidence": [
-    "commits 6729e6a..1769b33 (title paragraph, F003, path resolution, W001 open-only, port 80 Host, per-module tests, display truncation); full codeality-py gate passes with 678 tests at 100% coverage; tadu doctor reports no F003 on atrium, busirocket and bot"
+    "commits 6729e6a..1769b33 (title paragraph, F003, path resolution, W001 open-only, port 80 Host, per-module tests, display truncation); full codeality-py gate passes with 678 tests at 100% coverage; tadu doctor reports no F003 on three other repositories"
   ]
 }

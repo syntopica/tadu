@@ -9,11 +9,11 @@
   "created": "2026-11-17",
   "discovered_from": "t-545ee282-0a29-4572-8159-d612fe4984b2",
   "notes": [
-    "Observed 2026-11-17 migrating teleporte-web (commit d405b1a4): for `- [ ] **Lead:** text` items under `## Section`, migrate used the bold lead as the category and only the rest of the first source line as the title, so titles read \"with the\", \"every\", \"saved views and a\" and about 98 one-item categories appeared. The text before the line break was lost from the notes, notes kept the source indentation, and the files were not in `tadu fmt` form (J004).",
-    "Evidence: teleporte-web commit 87824a2f repaired 216 items with a script; compare `git show d405b1a4^:TODO.md` with the migrated `todo/open/*.json`.",
+    "Observed 2026-11-17 migrating a large repository (commit d405b1a4): for `- [ ] **Lead:** text` items under `## Section`, migrate used the bold lead as the category and only the rest of the first source line as the title, so titles read \"with the\", \"every\", \"saved views and a\" and about 98 one-item categories appeared. The text before the line break was lost from the notes, notes kept the source indentation, and the files were not in `tadu fmt` form (J004).",
+    "Evidence: its commit 87824a2f repaired 216 items with a script; compare `git show d405b1a4^:TODO.md` with the migrated `todo/open/*.json`.",
     "Smallest next step: a migrate fixture with a `**Lead:** text` item that wraps onto three lines under a `##` heading, asserting title = lead, category = section slug, full text in notes, and doctor clean.",
     "",
-    "Second case, 2026-11-17, nubenode (commit e94f215): migrate also dropped (a) wrapped continuation lines that start at column 0 inside an item, (b) `- Evidence:` sub-bullets of open items, (c) section prose between a heading and its first item. A shingle comparison found 178 of 1,912 TODO.md lines and 625 of 5,511 TODO_LOG.md lines lost or mostly lost; one closed task kept 4% of its text. Repaired in nubenode commit f5755f0 by rebuilding notes from the source with wrapped lines joined."
+    "Second case, 2026-11-17, another repository (commit e94f215): migrate also dropped (a) wrapped continuation lines that start at column 0 inside an item, (b) `- Evidence:` sub-bullets of open items, (c) section prose between a heading and its first item. A shingle comparison found 178 of 1,912 TODO.md lines and 625 of 5,511 TODO_LOG.md lines lost or mostly lost; one closed task kept 4% of its text. Repaired in its commit f5755f0 by rebuilding notes from the source with wrapped lines joined."
   ],
   "closed": "2026-11-17",
   "result": "A long or bracketed bold lead becomes the title, the section the category; wrapped unindented lines and open-item bullets are kept.",

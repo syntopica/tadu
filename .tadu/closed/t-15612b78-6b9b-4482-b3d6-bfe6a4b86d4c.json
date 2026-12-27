@@ -13,7 +13,7 @@
     "agent:lane"
   ],
   "notes": [
-    "2026-12-07 mintedassets: 'tadu close --id <decision> --resolution \"Owner decided: ...\"' stored state=cancelled, so a made decision reads as dropped. Re-closing with --evidence fails: 'is already cancelled'; 'tadu set state=done' refuses ('use tadu close'). No reopen command exists, and editing task files by hand is forbidden. Smallest next step: add 'tadu reopen ID' (back to pending), and for kind=decision document --evidence as the decided outcome or add --decided."
+    "2026-12-07, another repository: 'tadu close --id <decision> --resolution \"Owner decided: ...\"' stored state=cancelled, so a made decision reads as dropped. Re-closing with --evidence fails: 'is already cancelled'; 'tadu set state=done' refuses ('use tadu close'). No reopen command exists, and editing task files by hand is forbidden. Smallest next step: add 'tadu reopen ID' (back to pending), and for kind=decision document --evidence as the decided outcome or add --decided."
   ],
   "closed": "2026-12-24",
   "result": "Let a decision be closed as decided, and let a wrongly closed item be reopened",
