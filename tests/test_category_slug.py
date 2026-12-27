@@ -7,7 +7,7 @@ from task_backlog import task_backlog
 from tadu.category_slug import category_slug
 from tadu.cli import main
 
-CONFIG = {"tadu": 2, "categories": {"general": "General", "web": "Launch Week"}}
+CONFIG = {"tadu": 2, "categories": {"general": "General", "web": "Launch Week", "ops": "Support"}}
 
 
 @pytest.mark.parametrize(
@@ -18,6 +18,8 @@ CONFIG = {"tadu": 2, "categories": {"general": "General", "web": "Launch Week"}}
         (" launch week", "web"),
         ("Front end / CSS", "front-end-css"),
         ("***", "***"),
+        ("support", "ops"),
+        ("general", "general"),
     ],
 )
 def test_a_category_is_found_by_its_name(tmp_path: Path, given: str, slug: str) -> None:

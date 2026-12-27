@@ -496,8 +496,8 @@ port = 8123
   (`file`, `format`), `list` (`workspace`, `done_days`, `view`, `json`, `sort`,
   `limit`), `show` (`workspace`, `done_days`, `json`), `ready` (`workspace`,
   `json`, `limit`), `next` and `inbox` (`workspace`, `json`), `urgent`
-  (`workspace`, `json`, `days`), `similar` (`workspace`, `limit`), `feed`
-  (`workspace`, `done_days`), `board` (`workspace`, `host`, `port`,
+  (`workspace`, `json`, `days`), `prime` (`workspace`), `similar` (`workspace`,
+  `limit`), `feed` (`workspace`, `done_days`), `board` (`workspace`, `host`, `port`,
   `done_days`, `auth`, `public_url`, `sign_in_limit`, `proxy_hops`,
   `idle_timeout`) and `mcp`
   (`workspace`). `[defaults]` takes any of them and gives it to every command

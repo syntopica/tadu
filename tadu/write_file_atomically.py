@@ -5,6 +5,7 @@ from __future__ import annotations
 import stat
 from typing import TYPE_CHECKING
 
+from tadu.sync_directory import sync_directory
 from tadu.write_temp_sibling import write_temp_sibling
 
 if TYPE_CHECKING:
@@ -27,4 +28,5 @@ def write_file_atomically(target: Path, text: str) -> None:
     except BaseException:
         temporary.unlink(missing_ok=True)
         raise
+    sync_directory(target.parent)
     remove_stale_temporaries(target.parent, REPOSITORY_TEMPORARY)

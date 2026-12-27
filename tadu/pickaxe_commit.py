@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from tadu.git_log_format import GIT_LOG_FORMAT
+from tadu.git_log_format import GIT_LOG_FORMAT, LOG_ENCODING
 from tadu.parse_git_log import parse_git_log
 from tadu.run_git import run_git
 
@@ -35,6 +35,6 @@ def pickaxe_commit(
     long log. The text is attached to its `-S`, so it can never be read as an option. The
     commit comes without its files.
     """
-    args = ("log", f"-S{text}", *OPTIONS, "--no-show-signature", GIT_LOG_FORMAT)
+    args = ("log", f"-S{text}", *OPTIONS, "--no-show-signature", LOG_ENCODING, GIT_LOG_FORMAT)
     found = parse_git_log(run_git(root, args, "\n".join((*tips, "--", *pathspecs, ""))))
     return found[0] if found else None

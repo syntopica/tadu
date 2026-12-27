@@ -55,4 +55,7 @@ def test_hints_follow_the_access() -> None:
 def test_a_member_of_a_group_is_not_required_alone() -> None:
     close = operation_tool(OPERATIONS["close"])["inputSchema"]
     assert close["required"] == []  # type: ignore[index]
+    assert "Give exactly one of `id`, `match`." in str(
+        operation_tool(OPERATIONS["close"])["description"]
+    )
     assert {"id", "match", "evidence", "resolution"} <= set(close["properties"])  # type: ignore[index]

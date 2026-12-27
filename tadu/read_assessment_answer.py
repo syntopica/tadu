@@ -29,10 +29,11 @@ def read_assessment_answer(file: str) -> dict[str, object]:
     FactWriteError when it is not a JSON object or holds a key outside the form: an answer must
     not arrive with its own settlement.
     """
-    text = sys.stdin.read() if file == "-" else read_text_exact(Path(file))
     try:
+        # bytes, not sys.stdin's text: on Windows that is read in the system's code page
+        text = sys.stdin.buffer.read().decode() if file == "-" else read_text_exact(Path(file))
         answer = parse_strict_json(text)
-    except ValueError as error:  # ValueError includes StrictJsonError
+    except ValueError as error:  # ValueError includes StrictJsonError and bad UTF-8
         msg = f"answer: not the JSON form of tadu assessment brief: {error}"
         raise FactWriteError((msg,)) from error
     if not isinstance(answer, dict):

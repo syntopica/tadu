@@ -37,6 +37,9 @@ def write_migration(
         # writes: the staging folder this run made, of a text that is no longer the backlog's
         shutil.rmtree(staging, ignore_errors=True)
         return False
+    if (root / TODO_DIR).is_dir():
+        # writes: the empty .tadu/ migration_refusal lets pass, which Windows renames nothing onto
+        (root / TODO_DIR).rmdir()
     # writes: the staged .tadu/ into place, whole; migration_refusal found none there
     staging.replace(root / TODO_DIR)
     apply_backlog_move(root, plan_index_move(root, root / TODO_DIR))

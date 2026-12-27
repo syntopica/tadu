@@ -77,6 +77,8 @@ def test_a_named_file_must_exist(tmp_path: Path, capsys: pytest.CaptureFixture[s
     missing = tmp_path / "nope.toml"
     assert main(["--config", str(missing), "list"]) == 2
     assert capsys.readouterr().err.startswith(f"tadu: {missing}: ")
+    assert main(["fmt", str(tmp_path), "--config", str(missing)]) == 2
+    assert capsys.readouterr().err.startswith(f"tadu: {missing}: ")
 
 
 def test_the_environment_names_a_file_that_must_exist(

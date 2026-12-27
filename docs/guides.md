@@ -188,15 +188,16 @@ tadu init --file CLAUDE.local.md --write
 
 `add`, `list`, `claim`, `close` and `doctor` work as usual. What reads git history has nothing
 to read: `tadu changes` and an item's history stay empty, and nothing is backed up or shared
-by a push. `tadu doctor` looks for the rule block in the project's `AGENTS.md` or `CLAUDE.md`, not in
+by a push. `tadu doctor` looks for the rule block in the project's `AGENTS.override.md`,
+`AGENTS.md` or `CLAUDE.md`, not in
 `CLAUDE.local.md`: it warns when the project has neither, and reports `R003` when the one it has holds no
 block. That finding is expected here. Leave the shared file as it is, and read the rest of the report.
 
 ## Work across repositories
 
 A workspace is a `tadu-workspace.toml` listing repositories and people, plus an untracked
-`tadu-workspace.local.toml` saying where each is checked out. Every command then takes
-`--workspace DIR`, and `tadu board --workspace DIR` serves a kanban page with Next, Urgent,
+`tadu-workspace.local.toml` saying where each is checked out. The backlog
+commands then take `--workspace DIR`, and `tadu board --workspace DIR` serves a kanban page with Next, Urgent,
 Changes and Doctor views, where an item's detail also shows its history and relations. With
 `--allow write` the page changes items too: buttons in the detail, drag and drop between
 columns, and New item, each previewed first; a repository can stay read-only with

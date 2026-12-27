@@ -1,6 +1,6 @@
-from tadu.git_log_format import GIT_LOG_FORMAT, RECORD, UNIT
+from tadu.git_log_format import GIT_LOG_FORMAT, LOG_ENCODING
 
 
-def test_a_record_per_commit_with_separated_fields() -> None:
-    assert (RECORD, UNIT) == ("\x1e", "\x1f")
-    assert GIT_LOG_FORMAT == "--format=\x1e%H\x1f%P\x1f%aI\x1f%an\x1f%s"
+def test_nul_separated_fields_in_utf_8() -> None:
+    assert GIT_LOG_FORMAT == "--format=%H%x00%P%x00%aI%x00%an%x00%s"
+    assert LOG_ENCODING == "--encoding=UTF-8"

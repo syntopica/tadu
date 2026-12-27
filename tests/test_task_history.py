@@ -62,6 +62,34 @@ def test_uncommitted_move_deletion_and_a_mode_change(tmp_path: Path) -> None:
     ]
 
 
+def test_restored_but_not_committed(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "shop")
+    commit_task(root, ("open",), TASK, "Add")
+    commit(root, {f".tadu/open/{NAME}": ""}, "Delete by mistake")
+    (root / ".tadu/open").mkdir(exist_ok=True)
+    (root / ".tadu/open" / NAME).write_text(canonical_task_text(TASK))
+    assert summary(history(root, "open")) == [
+        (None, None, f".tadu/open/{NAME}"),
+        ("Add", None, f".tadu/open/{NAME}"),
+    ]
+
+
+def test_one_of_two_copies_deleted(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "shop")
+    commit_task(root, ("open",), TASK, "Add")
+    commit(root, {f".tadu/closed/{NAME}": canonical_task_text(TASK)}, "Copy")
+    commit(root, {f".tadu/closed/{NAME}": ""}, "Drop the copy")
+    assert [e.commit.subject for e in history(root, "open") if e.commit] == ["Copy", "Add"]
+
+
+def test_archived_and_reopened_without_a_note(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "shop")
+    done = sample_task(1, "done")
+    commit_task(root, ("archive/2025/03",), done, "Archive")
+    commit_task(root, ("open", "archive/2025/03"), TASK, "Reopen")
+    assert [e.commit.subject for e in history(root, "open") if e.commit] == ["Reopen", "Archive"]
+
+
 def test_a_repository_without_commits(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "shop")
     (root / ".tadu/open").mkdir(parents=True)

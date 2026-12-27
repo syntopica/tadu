@@ -18,14 +18,18 @@ HOLDING = ("blocked_by", "parent")
 def waiting_refusal(group: MoveGroup) -> str | None:
     """The open tasks that stay and wait on, or belong to, one that leaves; None without any.
 
-    A task whose move already closed it here holds nothing: that move only has to finish.
+    An open task that cannot be read may be one of them. A task whose move already closed it here holds nothing: that move only has to finish.
     """
     leaving = {task_id for task_id, (_, recorded) in group.found.items() if recorded is None}
     short = short_task_ids(group.source)
+    files, unreadable = load_task_files(group.source, (OPEN_DIR,))
+    if unreadable:
+        path, reason = unreadable[0]
+        return f"{path}: {reason}; repair it first, as it may wait on a task that leaves"
     waiting = [
         # path-name: the file stem is the task id
         (target, f"{short[file.path.stem]} ({key})")
-        for file in load_task_files(group.source, (OPEN_DIR,))[0]
+        for file in files
         for key, target in task_relations(file.task)
         if key in HOLDING and target in leaving and file.task["id"] not in group.found
     ]

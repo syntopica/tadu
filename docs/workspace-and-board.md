@@ -95,7 +95,7 @@ then reloads; after a restart, whose token is new, it clears itself and asks for
 
 Its options (`--host`, `--port`, `--done-days`, `--allow` and, for a team, `--auth`, `--public-url`,
 `--sign-in-limit`, `--idle-timeout` and `--proxy-hops`) are in the
-[command reference](commands.md#board), and each can be set in a [config file](#config-files); Done from the last, under Display, changes the Done
+[command reference](commands.md#board), and each but `--allow` can be set in a [config file](#config-files); Done from the last, under Display, changes the Done
 window on the page, and `--allow` is explained in [Changing items on the board](#changing-items-on-the-board).
 
 Without `--port` the board listens on a port derived from the path of the workspace or repository (40000 to 49999), so
@@ -340,7 +340,8 @@ tadu board --workspace . --auth github --port 8123 --public-url https://board.ex
 ```
 
 - Register a GitHub App whose callback URL is the public URL plus `/auth/callback` and which needs
-  no permission beyond the default read-only Metadata, and install it on the organizations that
+  no permission beyond the default read-only Metadata (a board started with `--allow write` needs
+  [more](team-board.md)), and install it on the organizations that
   own the repositories. An OAuth App works too, but must ask for the `repo` scope, which allows
   writing.
 - Every workspace repository needs a `remote` on `github.com`; one without is shown to nobody, and
@@ -582,6 +583,7 @@ tadu board --workspace /srv/team-workspace --port 9000     # one of them overrid
   | `[ready]` | `workspace`, `json`, `limit` |
   | `[next]`, `[inbox]` | `workspace`, `json` |
   | `[urgent]` | `workspace`, `json`, `days` |
+  | `[prime]` | `workspace` |
   | `[similar]` | `workspace`, `limit` |
   | `[feed]` | `workspace`, `done_days` |
   | `[doctor]` | `workspace`, `json` |
@@ -606,4 +608,5 @@ tadu board --workspace /srv/team-workspace --port 9000     # one of them overrid
   description says.
 - A file that cannot be used (unknown table or key, a value the flag would refuse, a missing file
   named by `--config` or `$TADU_CONFIG`) stops the command with exit `2`, naming the file, the
-  table and the key. A value is checked when a command that uses it runs.
+  table and the key. A file named by `--config` is checked by every command, the others when a
+  command that can take something from them runs.

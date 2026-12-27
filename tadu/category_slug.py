@@ -15,12 +15,10 @@ if TYPE_CHECKING:
 
 
 def category_slug(todo: Path, given: str) -> str:
-    """A slug as it is; else the category tadu.json declares under that name; else the name's slug.
+    """A declared slug; else the one category declared under that name; else the text's own slug.
 
     What no slug can be made of is returned as given, for the task's own check to refuse.
     """
-    if LABEL_PATTERN.match(given):
-        return given
     try:
         declared = read_todo_config(todo).get("categories")
     except (TaskFileError, UnreadableFileError):
@@ -28,4 +26,6 @@ def category_slug(todo: Path, given: str) -> str:
     names = declared if isinstance(declared, dict) else {}
     wanted = given.strip().casefold()
     named = (slug for slug, name in names.items() if str(name).strip().casefold() == wanted)
-    return next(named, None) or name_slug(given) or given
+    if given not in names and (slug := next(named, None)):
+        return str(slug)
+    return given if LABEL_PATTERN.match(given) else name_slug(given) or given

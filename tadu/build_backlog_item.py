@@ -35,7 +35,7 @@ def build_backlog_item(
         state=match.group(1),
         day=parse_item_day(match.group(2)),
         title=title,
-        text="\n".join(lines[first:end]),
+        text="\n".join(lines[first:end]).removeprefix("\ufeff"),
         fields=fields,
         problems=problems,
         extras=TaskExtras(category=title_category(title)),

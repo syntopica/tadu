@@ -1,5 +1,6 @@
 """The acceptance tests of the design: nothing else moves, stale readings, no verifying or running."""
 
+import io
 import json
 from pathlib import Path
 
@@ -123,13 +124,13 @@ def test_no_command_runs_what_a_record_says(repo: Path) -> None:
 def test_the_form_comes_back_from_standard_input(
     repo: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    class Answer:
-        def read(self) -> str:
-            return json.dumps(filled(repo, B, model=""))
-
-    monkeypatch.setattr("sys.stdin", Answer())
+    answer = json.dumps(filled(repo, B, model="", reason=["Año"]), ensure_ascii=False).encode()
     base = ("assessment", "add", "--answer", "-", "--by", "owner", "--new-maker", "--write")
+    # as Windows gives it: a code page that is not the bytes' encoding
+    monkeypatch.setattr("sys.stdin", io.TextIOWrapper(io.BytesIO(answer), encoding="cp1252"))
     assert said(repo, *base)[0] == 1
+    monkeypatch.setattr("sys.stdin", io.TextIOWrapper(io.BytesIO(answer), encoding="cp1252"))
     assert said(repo, *base, "--model", "web-labs/chat")[0] == 0
+    assert "Año" in said(repo, "assessment", "show", B)[1]
     assert "web-labs/chat agree 95%" in said(repo, "assessment", "show", B)[1]
     assert set(form(repo, B)) >= {"of", "seen", "assessed"}

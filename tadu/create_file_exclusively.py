@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.leftover_patterns import REPOSITORY_TEMPORARY
 from tadu.remove_stale_temporaries import remove_stale_temporaries
+from tadu.sync_directory import sync_directory
 from tadu.write_temp_sibling import write_temp_sibling
 
 if TYPE_CHECKING:
@@ -23,4 +24,5 @@ def create_file_exclusively(target: Path, text: str, *, mode: int | None = None)
         target.hardlink_to(temporary)
     finally:
         temporary.unlink(missing_ok=True)
+    sync_directory(target.parent)
     remove_stale_temporaries(target.parent, REPOSITORY_TEMPORARY)

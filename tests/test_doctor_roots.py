@@ -10,6 +10,7 @@ from tadu.workspace_error import WorkspaceError
 def test_roots_as_given_or_the_current_directory(tmp_path: Path) -> None:
     assert doctor_roots(Scope()) == (".",)
     assert doctor_roots(Scope(("a", "b"))) == ("a", "b")
+    assert doctor_roots(Scope(("a", "./a", "b", "a"))) == ("a", "b")
     assert doctor_roots(Scope((str(tmp_path / "a"), "b"), repository="a")) == (str(tmp_path / "a"),)
 
 

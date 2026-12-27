@@ -1,7 +1,6 @@
-from datetime import date
 from pathlib import Path
 
-from git_repo import commit, git_repo
+from git_repo import commit, git, git_repo
 
 from tadu.git_log_commits import git_log_commits
 
@@ -24,10 +23,11 @@ def test_repository_without_commits(tmp_path: Path) -> None:
     assert git_log_commits(git_repo(tmp_path / "shop"), (":(literal)TODO.md",)) == ()
 
 
-def test_since_stops_at_earlier_commits(tmp_path: Path) -> None:
+def test_subjects_git_would_write_otherwise(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "shop")
-    commit(root, {"TODO.md": "- [ ] A.\n"}, "One")
-    commit(root, {"TODO.md": "- [ ] B.\n"}, "Two")
-    commit(root, {"TODO.md": "- [ ] C.\n"}, "Three")
-    found = git_log_commits(root, (":(literal)TODO.md",), since=date(2026, 11, 2))
-    assert [c.subject for c in found] == ["Three", "Two"]
+    commit(root, {"TODO.md": "- [ ] A.\n"}, "Café \x1e \x1f")
+    commit(root, {"TODO.md": "- [ ] B.\n"}, ":100644 colon")
+    git(root, "config", "i18n.logOutputEncoding", "ISO-8859-1")
+    found = git_log_commits(root, (":(literal)TODO.md",))
+    assert [c.subject for c in found] == [":100644 colon", "Café \x1e \x1f"]
+    assert [len(c.files) for c in found] == [1, 1]

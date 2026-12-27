@@ -106,7 +106,8 @@ argument-hint: [repository-or-scope]
      Reconcile a documented existing convention deliberately and say what was
      normalized rather than mixing conventions.
 6. Add the rule block to the canonical instruction source identified in step 1.
-   `tadu sync` defaults to `AGENTS.md`, then `CLAUDE.md`, and cannot see a
+   `tadu sync` defaults to `AGENTS.override.md`, then `AGENTS.md`, then
+   `CLAUDE.md`, and cannot see a
    generated or imported source, so pass the file explicitly:
    1. Run `tadu sync <repo> --file <canonical source>` as a dry run and read the
       diff.

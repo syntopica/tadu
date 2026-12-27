@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.group_rule import group_rule
 from tadu.param_property import param_property
 from tadu.tool_params import tool_params
 
@@ -14,12 +15,17 @@ if TYPE_CHECKING:
 def operation_tool(operation: Operation) -> dict[str, object]:
     """Name, description, input schema and hints: only admin operations are destructive.
 
-    An argument is required when it is required on its own, not as one of a group.
+    An argument is required when it is required on its own. A group of which only one may be
+    given is said in the description, since model APIs refuse `oneOf` at the top of a schema.
     """
     params = tool_params(operation)
+    # keys: each group once, in order
+    groups = dict.fromkeys(param.exclusive for param in params if param.exclusive)
+    rules = [group_rule(params, group) for group in groups]
+    text = operation.describe or operation.help
     return {
         "name": operation.name,
-        "description": operation.describe or operation.help,
+        "description": f"{text.rstrip('.')}. {' '.join(rules)}" if rules else text,
         "inputSchema": {
             "type": "object",
             # keys: argument names are unique within an operation; test_operations checks it.

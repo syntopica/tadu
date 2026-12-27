@@ -22,13 +22,15 @@ def apply_config(
 
     `args.option_sources` then says where each option that is not a default came from:
     COMMAND_LINE, or the path of a config file. With `--no-config`, no file is read.
-    ConfigError for a file that cannot be used.
+    ConfigError for a file that cannot be used,
+    which one named by `--config` is for every command, whatever it takes from it.
     """
     skip = getattr(args, "no_config", False)
     if skip and hasattr(args, "config"):
         msg = "give --config or --no-config, not both"
         raise ConfigError(msg)
-    values = {} if skip or not slots else config_values(args, slots, environ)
+    wanted = bool(slots) or hasattr(args, "config")
+    values = config_values(args, slots, environ) if wanted and not skip else {}
     sources: dict[str, str] = {}
     for key, slot in slots.items():
         if hasattr(args, slot.action.dest):

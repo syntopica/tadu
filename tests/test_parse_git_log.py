@@ -8,7 +8,7 @@ DATE = "2026-11-01T09:00:00+00:00"
 
 
 def header(sha: str, parents: str, subject: str) -> str:
-    return f"\x1e{sha}\x1f{parents}\x1f{DATE}\x1fAna\x1f{subject}\0"
+    return f"{sha}\0{parents}\0{DATE}\0Ana\0{subject}\0"
 
 
 def test_commits_with_files_and_a_merge() -> None:
@@ -17,7 +17,7 @@ def test_commits_with_files_and_a_merge() -> None:
         + f"\0::100644 100644 100644 {A} {B} {C} MM\0TODO.md\0"
         + header(S2, S1, "Close")
         + f"\n:100644 000000 {A} {Z} D\0TODO.md\0:000000 100644 {Z} {B} A\0TODO_LOG.md\0"
-        + header(S1, "", "Start \x1f odd")
+        + header(S1, "", "Start \x1e\x1f odd")
         + f"\n:000000 100644 {Z} {A} A\0TODO.md\0"
     )
     merge, close, start = parse_git_log(output)
@@ -28,7 +28,7 @@ def test_commits_with_files_and_a_merge() -> None:
         GitFileChange("TODO.md", (A,), Z),
         GitFileChange("TODO_LOG.md", (Z,), B),
     )
-    assert (start.parents, start.subject) == ((), "Start \x1f odd")
+    assert (start.parents, start.subject) == ((), "Start \x1e\x1f odd")
 
 
 def test_nothing() -> None:

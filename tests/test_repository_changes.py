@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from build_changes_repo import ID, OTHER
 from changes_repo import changes_repo
-from git_repo import commit, git_repo
+from git_repo import commit, git, git_repo
 from sample_task import sample_task
 
 from tadu.canonical_task_text import canonical_task_text
@@ -65,6 +65,16 @@ def test_tasks_and_the_commit_that_migrated_them(tmp_path: Path) -> None:
         ("2026-11-02", "migrated", ID),
         ("2026-11-01", "created", ID),
     ]
+
+
+def test_a_commit_dated_long_before_or_after_it_was_authored(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "shop")
+    commit(root, {"TODO.md": f"- [ ] A.\n\n  ID: {ID}\n"}, "Add")
+    commit(root, {"README.md": "Hi\n"}, "Other work")
+    git(root, "commit", "--amend", "--allow-empty", "-qm", "Late", "--date=2026-11-20T09:00:00Z")
+    commit(root, {"TODO.md": f"- [ ] B.\n\n  ID: {ID}\n"}, "Change")
+    git(root, "commit", "--amend", "-qm", "Clock", "--date=2026-11-25T09:00:00Z", day=1)
+    assert events(root, date(2026, 11, 25), date(2026, 11, 25)) == [("2026-11-25", "changed", ID)]
 
 
 def test_outside_git(tmp_path: Path) -> None:

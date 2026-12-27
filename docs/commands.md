@@ -22,9 +22,10 @@ marks them `format 1:` or `format 2:`.
 **Config files.** Options you would give every time can live in a [config
 file](workspace-and-board.md#config-files); a flag on the command line always wins. Every command
 takes `--config FILE`, to read that file instead of the user's, and `--no-config`, to read no
-config file at all (before or after the command name). On `doctor`, `list`, `show`, `ready`,
-`next`, `inbox`, `urgent` and `similar`, `--no-json` turns off a `json = true` a file set; no other
-command has it. A config file that cannot be used exits `2`.
+config file at all, before or after the command name. A record command takes them before its
+subcommand: `tadu fact --no-config list`. `--no-json` turns off a `json = true` a file set, on every
+command here with `--json` but the record commands. A config file that cannot be used exits `2`; one
+named with `--config` is read and checked even by a command that takes nothing from it.
 
 **Dry run first.** Every command that writes (`init`, `sync`, `add`, `mark`, `close`, `reopen`, `set`,
 `claim`, `move`, `adopt`, `settle`, `release`, `archive`, `fmt`, `migrate`) prints what it would change and
@@ -59,7 +60,8 @@ change: to check in CI that every task file is in its canonical form, look for `
 Refusals, notes, counts, "more items follow" and repositories that could not be read go to standard
 error, so `--json` output can be piped as it is.
 
-**Which repositories.** Every command but `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
+**Which repositories.** The record commands (`fact`, `check`, `finding`, `assessment`) work on the collections of one
+checkout, chosen with `--dir`. Every other command but `adopt`, `settle`, `release`, `board`, `mcp` and `hook` takes repository roots as
 paths (default `.`; `set`, `claim`, `reopen` and `move` take them as `--root`), or `--workspace DIR` for every
 repository of a [workspace](workspace-and-board.md); giving both exits `2`. A repository is
 named by its directory, unless another path given has a directory of the same name: then both
@@ -70,7 +72,8 @@ not change the exit status.
 **One repository.** `--repository KEY` names one of them: its workspace key, the name its items
 carry, or its full path. A reading command then reads only it. A writing command changes exactly
 one repository: the only one given, or the one `--repository` names; with several and none named
-it exits `2` and lists them. Through a workspace, a change also needs the repository's
+it exits `2` and lists them. `show` and `list --parent` also take a task as `repository:id`, the way
+`list` prints it; a command that changes a task takes its id alone. Through a workspace, a change also needs the repository's
 [`access`](workspace-and-board.md#who-may-change-what) to allow it.
 
 **Same everywhere.** Every command here but `adopt`, `settle` and `release`, which run programs and use the
@@ -83,8 +86,8 @@ names (`--due-before` is `due_before`), checked the same way, since both run the
 (`docs/todo-log/YYYY.md`) dated on or after that day and not before the log's `tadu:log` marker,
 or tasks of `.tadu/closed/` and `.tadu/archive/`. Cancelled items are hidden unless asked for.
 
-**Output.** Lines for people, `--json` for one JSON object per item (the keys are in the
-[format 1 spec](../spec/todo-format-v1.md#tadu-list---json)). Add `--compact` to omit the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
+**Output of the reading commands.** Lines for people, `--json` for one JSON object per item (the keys are in the
+[format 1 spec](../spec/todo-format-v1.md#tadu-list---json)). `prime` prints text only and `feed` JSON only. `list --compact` omits the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
 its shortest unique id prefix (`t-8c41d2e7`), unique among all the tasks read from, closed and archived
 ones too, and any command takes such a prefix of at least 10 characters; an ambiguous prefix is refused
 with the candidates listed. A control character in stored text is
@@ -130,7 +133,7 @@ tadu init --format 1 --write   # TODO.md, TODO_LOG.md and the rule block
 | Option | Meaning |
 | ------ | ------- |
 | `--format {1,2}` | `2`: a task backlog, one JSON file per task (default); `1`: `TODO.md` and `TODO_LOG.md` (default where `TODO.md` is the backlog) |
-| `--file FILE` | instruction file for the rule block (default `AGENTS.md`, else `CLAUDE.md`) |
+| `--file FILE` | instruction file for the rule block (default `AGENTS.override.md`, then `AGENTS.md`, then `CLAUDE.md`) |
 | `--write` | apply instead of printing the diff |
 
 `init` adds the rule block (as [`sync`](#sync) does), then creates `.tadu/tadu.json`, or in format 1
@@ -173,7 +176,7 @@ tadu sync . --write   # apply it
   `GEMINI.md`, `copilot` is `.github/copilot-instructions.md` and `cursor` is
   `.cursor/rules/tadu.mdc`, created with `alwaysApply: true` front matter so the rule loads in
   every chat. Missing folders are created on `--write`. `--file` and `--agent` together are
-  refused; `--agent` wins over a `file` set in a config file or a tool call. `doctor` checks only `AGENTS.md` or `CLAUDE.md`, so run `sync --agent NAME --write`
+  refused; `--agent` wins over a `file` set in a config file. `doctor` checks only `AGENTS.override.md`, `AGENTS.md` or `CLAUDE.md`, the first there is, so run `sync --agent NAME --write`
   again after upgrading tadu. [agents.md](agents.md#other-agents) says which agent reads what.
 - The write goes to a temporary file in the same directory that then replaces the target, and
   only when the file still holds what `sync` read: an edit made meanwhile is kept and `sync` exits
@@ -761,7 +764,7 @@ tadu close --match "Fix the header" --evidence "tests/test_header.py passes" --r
 | `--id KEY` | the item's key, as [`mark`](#mark) takes it |
 | `--match TEXT` | the one open item whose first line (format 2: title) contains it |
 | `--evidence TEXT` | close as done (`[x]`) with this `Evidence:` |
-| `--decided ANSWER` | format 2: close a decision as done, with the answer as its result |
+| `--decided ANSWER` | format 2: close a decision as done, with the answer as its result (its evidence then only says so: "Decided; the answer is the result.") |
 | `--resolution TEXT` | close as cancelled (`[-]`) with this `Resolution:` |
 | `--duplicate-of ID` | format 2: cancel as a duplicate of that task |
 | `--superseded-by ID` | format 2: cancel as replaced by that task |
@@ -1145,9 +1148,9 @@ tadu board --workspace ~/work   # the ones of another directory
 | `--sign-in-limit LIMIT` | with `--auth github`: sign-ins started or finished per address (default `10/minute`; such as `5/minute;50/hour`, or `off`); beyond it `429` with `Retry-After` |
 | `--idle-timeout TIME` | with `--auth github`: how long an unused session lasts (default 14 days; such as `8h`) |
 | `--proxy-hops N` | with `--auth github`: read the client's address from this many trusted reverse proxies (default 0) |
-| `--allow` | what the page may do: `read` (default), `write` (add, mark, close, set and claim items) or `admin` (also `sync`, `init`, `archive`, `fmt` and `migrate`) |
+| `--allow` | what the page may do: `read` (default), `write` (add, mark, close, reopen, set, claim and move items) or `admin` (also `sync`, `init`, `archive`, `fmt` and `migrate`) |
 
-Each option can also be set in a [config file](workspace-and-board.md#config-files)
+Each option but `--allow` can also be set in a [config file](workspace-and-board.md#config-files)
 (`[board]`); `--public-url`, `--sign-in-limit`, `--proxy-hops` and `--idle-timeout` need
 `--auth github`, and a config file that sets them without it stops the board, naming the file.
 

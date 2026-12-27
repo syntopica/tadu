@@ -80,7 +80,7 @@ tadu sync . --file CLAUDE.md --write
 If `AGENTS.override.md` exists, target it for Codex instead. `doctor` checks the default target; explicit secondary targets need their own `sync --file FILE` check.
 
 A Cursor repository that has both `AGENTS.md` and `.cursor/rules/tadu.mdc` gives the agent the block
-twice; keep one. `doctor` checks only `AGENTS.md` or `CLAUDE.md`: after upgrading tadu, run each
+twice; keep one. `doctor` checks only the default target: after upgrading tadu, run each
 `sync --agent` again.
 
 ### An agent working alone
@@ -127,7 +127,8 @@ know when to use them.
   option is a list), with the same choices and help. Common other names are accepted too:
   another spelling of the option (`assignee`, `label`, `as`), a plural (`notes`, `links`,
   `fields`, `events`), `key` for `id` and `id` for `key`; one text given for a list is a list of
-  it. A call runs the command itself, so a tool
+  it. Of arguments that exclude each other, such as `id` and `match` of `close`, the tool's
+  description says how many to give. A call runs the command itself, so a tool
   answers exactly as the command line does, checks included; a refused call comes back as a tool
   error with the command's message. A change that was written whole is never a tool error, even when
   `tadu doctor`, run after it, finds errors in the backlog (exit `1`), and neither is doctor's own
@@ -142,7 +143,8 @@ know when to use them.
   are ignored, so a tool does what its description says whatever settings a person keeps. The
   server's own `--workspace` can still come from a config file's `[mcp]` table.
 - A change writes at once, as the command with `--write`; with `preview` true it only says what
-  it would change. Items are named by `id` (the key `list` and `show` give) or `match`.
+  it would change. Items are named by `id` (the key `list` and
+  `show` give, without the repository in front) or `match`.
 - With `json` true, and always for `feed`, the first text of the answer is the JSON alone, empty when
   nothing was found; notes and errors come as a second text.
 - With a fact collection, `fact_list` and `fact_show` take `repository` too.

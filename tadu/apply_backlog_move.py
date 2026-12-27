@@ -21,6 +21,9 @@ def apply_backlog_move(root: Path, plan: BacklogMove) -> None:
     for source, target in plan.renames:
         # writes: a folder of .tadu/ for the file that goes in it
         target.parent.mkdir(parents=True, exist_ok=True)
+        if target.is_dir():
+            # writes: an empty folder the plan lets pass, which Windows renames nothing onto
+            target.rmdir()
         # writes: a backlog file or folder to its place in .tadu/, which the plan found free
         source.rename(target)
     for path in plan.drops:

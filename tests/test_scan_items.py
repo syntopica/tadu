@@ -73,3 +73,10 @@ def test_an_item_not_kept_is_not_built_but_still_counts_for_keys() -> None:
     assert [item.line for item in recent] == [2]
     assert recent[0].key == everything[1].key
     assert recent[0].key != everything[0].key
+
+
+def test_a_byte_order_mark_hides_no_item(tmp_path: Path) -> None:
+    (tmp_path / "TODO.md").write_bytes(b"\xef\xbb\xbf- [ ] First.\n- [ ] Second.\n")
+    items = read_open_items(tmp_path, ".", "shop")
+    assert [item.title for item in items] == ["First.", "Second."]
+    assert not items[0].text.startswith("\ufeff")

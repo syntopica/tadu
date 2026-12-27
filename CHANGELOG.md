@@ -167,6 +167,27 @@ how something is retired and how long `TODO.md` backlogs are supported.
 - `tadu show` with a `--since` later than its `--until` exits `2`, as `changes` does. It printed no changes.
 - The documentation said that git reports two agents claiming one task on two branches as a conflict. That
   is not guaranteed, and it says so now.
+- `tadu changes` places a commit by the day its author wrote it, as `show --history` does. A commit
+  whose committer date is days before its author date could be left out of the period.
+- `show --history` follows a task into `.tadu/archive/` and back whatever its notes say, tells of a
+  file brought back and not committed yet, and reads subjects with control characters and
+  repositories that log in another encoding. Each of these lost or garbled events.
+- A `TODO.md` that starts with a byte order mark lost its first item in every command, `migrate`
+  included, which then removed the file. The item is read now.
+- `tadu move` refuses while an open task of the source cannot be read, naming the file, as that task
+  may wait on one that leaves. It moved without a word.
+- A file named with `--config` is read and checked by every command. A missing or invalid one was
+  ignored by the commands that take no option from it.
+- A category given by its name is found even when the name could be a slug itself: with
+  `"ops": "Support"` declared, `support` is written as `ops`. It was stored as `support`, undeclared.
+- A command that changes a task and is given `shop:t-8c41d2e7` says to give the id alone with
+  `--repository`. It said the id was too short.
+- `tadu doctor` given one directory twice checks it once.
+- The MCP tools say in their description which arguments exclude each other, such as `id` and `match`
+  of `close`. A model learned it from the refusal.
+- `tadu assessment add --answer -` reads UTF-8 on Windows too, whatever the system's code page.
+- After a file is moved into place its directory is flushed as well, so a power failure does not undo
+  the move after the old copy is gone. On Windows, an empty `.tadu/` no longer stops `migrate`.
 
 ## 0.3.0 (2026-12-26)
 
