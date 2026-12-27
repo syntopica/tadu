@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from tadu.fact_source_from_args import fact_source_from_args
 from tadu.fact_target import fact_target
 from tadu.fact_write_error import FactWriteError
+from tadu.held_entries import held_entries
 from tadu.placed_source import placed_source
 from tadu.print_fact_saved import print_fact_saved
 from tadu.save_fact import save_fact
@@ -26,8 +27,7 @@ def run_fact_source(args: argparse.Namespace, collection: FactCollection) -> int
         )
         raise FactWriteError((msg,))
     source = fact_source_from_args(args, args.source_kind, collection)
-    current = fact.get("sources")
-    sources = placed_source(current if isinstance(current, list) else [], source, args.replace)
+    sources = placed_source(held_entries(fact, "sources"), source, args.replace)
     path = save_fact(
         collection, {**fact, "sources": sources}, previous=previous, write=args.write, before=before
     )

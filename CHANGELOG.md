@@ -102,6 +102,14 @@ how something is retired and how long `TODO.md` backlogs are supported.
 - The `fact` commands refuse a fact in a file with the name of another, which they used to write over.
 - `set` refuses a JSON array for a list field. It stored the array as one entry and dropped the
   entries the field held.
+- `set` takes one link or path at a time for `links` and `files`, as `add` does. It cut one with a comma
+  in two.
+- A task file with `NaN`, `Infinity` or a number with more digits than tadu can write back is an error
+  (`J001`) and no command changes it. `fmt` rounded the number, or wrote a file that is not JSON.
+- `check set` and `finding set` refuse `key+=` and `key-=` without a text, which emptied the list. These
+  commands and `fact source` refuse a list field that holds something else instead of replacing it.
+- `reopen` refuses a task whose `result` or other closing field is not text. It dropped the value.
+- `mark --note` takes a note such as `[2]`.
 
 ## 0.3.0 (2026-12-26)
 

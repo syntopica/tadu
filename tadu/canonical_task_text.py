@@ -21,4 +21,4 @@ def canonical_task_text(task: dict[str, object]) -> str:
     )
     # keys: JSON object keys of one task, unique by construction
     ordered = {key: cleaned[key] for key in (*known, *unknown)}
-    return json.dumps(ordered, indent=2, ensure_ascii=False) + "\n"
+    return json.dumps(ordered, indent=2, ensure_ascii=False, allow_nan=False) + "\n"

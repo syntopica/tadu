@@ -136,7 +136,8 @@ known ones and `x-` keys last, both sorted by name, two-space indent, one array 
 UTF-8, final newline; a checkout may turn the LF line endings into CRLF. JSON nested deeper than 200 levels is not read, whatever key holds it.
 Nor is a file that gives a key twice, as a merge that keeps both sides of a conflict can: a rewrite
 would drop one of the two values. Nor one with half of a surrogate pair (an escape such as `\ud800`
-alone), which UTF-8 cannot hold.
+alone), which UTF-8 cannot hold. Nor one with `NaN` or `Infinity`, which are not JSON, or a number a
+64-bit float does not hold exactly as written, such as one of 25 decimals: keep it as text.
 There is no `updated` field: every parallel edit would conflict on it, and git already records it;
 `tadu show ID --history` reads it there.
 

@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.change_record_list import change_record_list
 from tadu.fact_write_error import FactWriteError
+from tadu.held_entries import held_entries
 from tadu.parse_fact_list import parse_fact_list
 from tadu.parse_record_change import parse_record_change
 
@@ -34,16 +35,17 @@ def change_record(
         if key not in kind.lists and sign != "=":
             msg = f"{key}: holds one value, so only {key}=value works"
             raise FactWriteError((msg,))
+        if not text and sign != "=":
+            msg = f"{key}: {sign} needs a text; {key}= removes every entry"
+            raise FactWriteError((msg,))
         if not text:
             changed.pop(key, None)
         elif key in kind.lists:
             texts = [str(t) for t in parse_fact_list(key, text)]
             full = texts if sign == "-=" else [resolve(key, t) for t in texts]
-            items = changed.get(key)
+            items = [] if sign == "=" else held_entries(changed, key)
             # keys: a later word about the same key builds on the earlier one
-            changed[key] = change_record_list(
-                items if isinstance(items, list) else [], key, sign, full
-            )
+            changed[key] = change_record_list(items, key, sign, full)
         else:
             # keys: a later word about the same key replaces the earlier one
             changed[key] = resolve(key, text)

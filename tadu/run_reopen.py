@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+from tadu.check_closing_texts import check_closing_texts
 from tadu.held_strings import held_strings
 from tadu.is_task_backlog import is_task_backlog
 from tadu.print_new_task_findings import print_new_task_findings
@@ -44,6 +45,7 @@ def run_reopen(args: argparse.Namespace, today: date) -> int:
         closed, opened = reopen_source(todo, args.id, reason)
         for key in ("notes", "evidence"):
             held_strings(closed.task, key)  # refuses a value the notes could not keep whole
+        check_closing_texts(closed.task)
         task = opened.task if opened else reopened_task(closed.task, reason, today.isoformat())
         name = short_task_id(todo, str(task["id"]))
         where = save_task(todo, task, closed, write=args.write, copy=opened)
