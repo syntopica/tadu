@@ -43,11 +43,18 @@ def test_an_edit_made_during_the_write_is_kept(
 ) -> None:
     old, target = held(tmp_path / "open" / "t.json", "a"), tmp_path / "closed" / "t.json"
 
-    def edited_meanwhile(path: Path, text: str) -> None:
-        create_file_exclusively(path, text)
+    def edited_meanwhile(path: Path, text: str, *, mode: int | None = None) -> None:
+        create_file_exclusively(path, text, mode=mode)
         old.path.write_text("edited")
 
     monkeypatch.setattr(tadu.write_task_file, "create_file_exclusively", edited_meanwhile)
     with pytest.raises(TaskCommandError, match="both are kept, merge them by hand"):
         write_task_file(target, "c", old, None)
     assert (old.path.read_text(), target.read_text()) == ("edited", "c")
+
+
+def test_a_task_that_changes_folder_keeps_its_mode(tmp_path: Path) -> None:
+    old, target = held(tmp_path / "open" / "t.json", "a"), tmp_path / "closed" / "t.json"
+    old.path.chmod(0o600)
+    write_task_file(target, "b", old, None)
+    assert target.stat().st_mode & 0o777 == 0o600

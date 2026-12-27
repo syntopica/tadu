@@ -11,6 +11,8 @@ extra=${1:+--extra $1}
 uv export --frozen --no-default-groups $extra --no-emit-project --no-header --format requirements.txt
 printf 'tadu==%s' "$version"
 for file in dist/tadu-"$version"-py3-none-any.whl dist/tadu-"$version".tar.gz; do
-  printf ' \\\n    --hash=sha256:%s' "$(sha256sum "$file" | cut -d' ' -f1)"
+  # on its own line, so a missing file stops the script before it prints an empty hash
+  sum=$(sha256sum "$file")
+  printf ' \\\n    --hash=sha256:%s' "${sum%% *}"
 done
 printf '\n'

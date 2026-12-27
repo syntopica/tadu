@@ -12,6 +12,7 @@ from tadu.board_path import board_path
 from tadu.board_post_paths import POST_PATHS
 from tadu.client_address import client_address
 from tadu.cookie_name import cookie_name
+from tadu.hide_server_paths import hide_server_paths
 from tadu.host_refusal import host_refusal
 from tadu.into_subfolder import into_subfolder
 from tadu.json_error import json_error
@@ -103,11 +104,12 @@ class TeamBoardHandler(BoardHandler):
         """421 for another Host, 403 for another page's request; else the route's answer.
 
         The 403 is cross_site_refusal's: the data or the session asked for by a page that
-        is not the board's.
+        is not the board's. A JSON answer never names the server's directories.
         """
         refusal = host_refusal(self.state.allowed_hosts, self.headers, self.sign_in, self.path)
         if refusal is not None:
             send_board_response(self, refusal)
             return
         answer = route(request_cookies(self.headers.get("Cookie")))
-        send_board_response(self, answer.response, *answer.headers)
+        response = hide_server_paths(answer.response, self.state.workspace)
+        send_board_response(self, response, *answer.headers)

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 from http import HTTPStatus
 from typing import TYPE_CHECKING
 from urllib.parse import parse_qs
@@ -10,6 +9,7 @@ from urllib.parse import parse_qs
 from tadu.board_payload import board_payload
 from tadu.json_error import json_error
 from tadu.json_response import json_response
+from tadu.tell_operator import tell_operator
 from tadu.workspace_error import WorkspaceError
 
 if TYPE_CHECKING:
@@ -51,7 +51,7 @@ def board_cards(
     except WorkspaceError as error:
         if narrow is None:
             return json_error(HTTPStatus.INTERNAL_SERVER_ERROR, str(error))
-        (sys.__stderr__ or sys.stderr).write(f"tadu board: {error}\n")
+        tell_operator(f"tadu board: {error}")
         message = "the workspace does not load; the board's operator can see why"
         return json_error(HTTPStatus.INTERNAL_SERVER_ERROR, message)
     return json_response(HTTPStatus.OK, payload)

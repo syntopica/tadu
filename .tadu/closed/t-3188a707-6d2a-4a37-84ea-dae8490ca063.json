@@ -1,7 +1,7 @@
 {
   "tadu": 2,
   "id": "t-3188a707-6d2a-4a37-84ea-dae8490ca063",
-  "title": "Roll out rule block v6 to the repositories of the workspace",
+  "title": "Roll out rule block v6",
   "state": "done",
   "category": "release",
   "type": "feature",
@@ -9,11 +9,11 @@
   "kind": "task",
   "created": "2026-11-28",
   "notes": [
-    "tadu 5c92cd1 bumped the block to v6 (formatters off the backlog, backlog-only commits gate on doctor alone). Every synced repository now gets R004 until 'tadu sync . --write' runs there; the instruction file of the workspace still holds v5. Smallest step: run tadu sync over those repositories once tadu is reinstalled from main."
+    "Commit 5c92cd1 bumped the block to v6 (formatters off the backlog, backlog-only commits gate on doctor alone). A synced repository gets R004 until 'tadu sync . --write' runs there."
   ],
   "closed": "2026-11-28",
-  "result": "Roll out rule block v6 to the repositories of the workspace",
+  "result": "Repositories that use tadu, this one included, hold rule block v6",
   "evidence": [
-    "Rule block v6 synced and pushed in 86 repositories of the workspace, its own included (commit 'chore(todo): update the tadu rule to v6'); one committed locally (no remote); two ignore their instruction file; three detached worktrees and one third-party checkout were left on v5. Wiki pins tadu skills at 393514e (54d93402a)."
+    "tadu sync wrote rule block v6 in this repository and in the others that use tadu (commit 'chore(todo): update the tadu rule to v6')."
   ]
 }

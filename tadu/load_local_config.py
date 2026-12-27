@@ -26,7 +26,8 @@ def load_local_config(directory: Path, workspace: Workspace) -> LocalConfig:
     """Parse the local file; a missing file gives an empty configuration.
 
     A repository that stands for a workspace (lone_backlog) is its own checkout.
-    While a signed-in person's call runs (see SIGNED_IN_LOGIN), `me` is that person.
+    While a signed-in person's call runs (see SIGNED_IN_LOGIN), `me` is that person, and
+    there are no editor links, which would name this machine's directories.
     """
     if lone_backlog(directory):
         # keys: a lone backlog is a workspace of one repository
@@ -42,10 +43,7 @@ def load_local_config(directory: Path, workspace: Workspace) -> LocalConfig:
         msg = f"me: unknown person {me}"
         raise WorkspaceError(msg)
     login = SIGNED_IN_LOGIN.get()
+    editor_url = optional_text(data, "local", "editor_url")
     if login is not None:
-        me = github_person(workspace, login)
-    return LocalConfig(
-        parse_paths(data.get("paths"), directory, workspace),
-        me,
-        optional_text(data, "local", "editor_url"),
-    )
+        me, editor_url = github_person(workspace, login), None
+    return LocalConfig(parse_paths(data.get("paths"), directory, workspace), me, editor_url)

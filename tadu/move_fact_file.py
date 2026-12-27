@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import stat
 from typing import TYPE_CHECKING
 
 from tadu.backlog_unchanged import backlog_unchanged
@@ -17,13 +18,13 @@ def move_fact_file(previous: Path, before: str, target: Path, text: str) -> None
     """Create `target`, unless a stopped move did, then delete `previous`.
 
     The old file goes last, so a crash keeps the fact, and only while it still holds `before`,
-    the text the command read. FactWriteError when it changed.
+    the text the command read. The new file keeps its mode. FactWriteError when it changed.
     """
     if not backlog_unchanged((previous, before)):
         msg = f"{previous}: changed while tadu worked; nothing written, run again"
         raise FactWriteError((msg,))
     if not target.exists():
-        create_file_exclusively(target, text)
+        create_file_exclusively(target, text, mode=stat.S_IMODE(previous.stat().st_mode))
     if not holds_text(previous, before):
         msg = f"{previous}: changed while {target} was written; both are kept, merge them by hand"
         raise FactWriteError((msg,))

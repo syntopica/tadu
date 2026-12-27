@@ -91,6 +91,8 @@ github = "ana-acme"
 
 `tadu-workspace.local.toml` on the server says where each checkout is, as usual. Its `me` and `editor_url` are not used by a board that signs people in: `me` comes from the login, and editor links are left out because they would point into the server's disk.
 
+People who can push to a repository decide what its files hold, so the board reads nothing outside a checkout for them: a repository whose backlog is, or holds, a symbolic link that leads out of it is not shown (an integrity notice says so), and the `evidence_roots` of a fact collection are not read.
+
 ### Keep the checkouts current
 
 The board reads the files of the checkouts as they are on the server, at every page load. To follow GitHub, update them on a schedule, for example with a systemd timer or cron job running `git -C /srv/checkouts/shop pull --ff-only` for each repository. The server's own git credentials (a machine user or deploy keys) need read access to every repository; that does not widen what anyone sees, since the board checks each person's own access.
@@ -363,7 +365,7 @@ If the file cannot be read when the board starts, the board warns, starts withou
 ## What people see
 
 - **The sign-in page** at the board's address, with one button, Sign in with GitHub. GitHub asks them once to authorize the app; after that, signing in is a redirect.
-- **The board**, as `tadu board` shows it, cut to the repositories they can read: projects keep only those repositories, organizations of no visible project are left out, and so are saved views that name a hidden project or organization. Cards have no editor link.
+- **The board**, as `tadu board` shows it, cut to the repositories they can read: projects keep only those repositories, organizations of no visible project are left out, and so are saved views that name a hidden project or organization. Cards have no editor link, and a message that would name a directory of the server names the repository instead.
 - **Their login and Sign out** at the foot of the sidebar (on a phone, under More). Signing out ends the session on the server, not only in the browser, and every other tab of the board in that browser goes to the sign-in page at once.
 - **My work** is theirs when their `[[person]]` has their `github` login. Without it, My work asks them to have the login added.
 - **Integrity notices** that never name a hidden repository:
@@ -403,7 +405,7 @@ A board with `--auth github` never writes the server's checkouts. When a person 
 
 Moving a task to another repository changes two of them, so this board does not offer it and refuses the call, a preview included: run [`tadu move`](commands.md#move) where both are checked out.
 
-The answer is `proposed: <url>`, and the card changes on the board only once the pull request is merged (and the checkout pulled) or the issue is handled. GitHub names the person as the author of everything, and holds them to their own rights: if GitHub refuses a step, the person gets a short error and nothing is left half made on the server.
+The answer is `proposed: <url>`, and the card changes on the board only once the pull request is merged (and the checkout pulled) or the issue is handled. GitHub names the person as the author of everything, and holds them to their own rights: if GitHub refuses a step, the person gets a short error and nothing is left half made on the server. Before it creates anything the board checks that the name still leads to the repository it shows ([Repository ids](#repository-ids-tadu-workspacegithub-idsjson)), and a merge takes only the commit the board made.
 
 The pull request is built from the repository as GitHub holds it, so **the server's checkout must match the target branch** (the default branch unless the repository sets [`branch`](#several-branches)). Before anything is created, the board compares the blobs of the backlog files on that branch with the checkout's; when they differ it answers HTTP 409 (`the repository changed since the board last read it; refresh and try again`) and creates nothing. Keep the checkouts current (see [Keep the checkouts current](#keep-the-checkouts-current)); a checkout on another branch or with local edits will refuse every proposal. Only repositories with a GitHub remote can receive a proposal.
 
@@ -469,8 +471,8 @@ The page and the server:
 
 - Without a session, `/` is the sign-in page and `/api/cards` answers `401`; the per-run token of the single-person board is not accepted. Scripts and the stylesheet hold no data and need no session.
 - An open page checks every 30 seconds, while it is visible, that it may still show what it shows: `GET /api/session` answers `200` with the seconds left while the session lives, and `401` once it has ended. The check reads no backlog, asks GitHub nothing and does not push the session's end back, so a page left open does not keep a session alive; after activity on the page the check is a `POST`, which does. Passed checks are not logged.
-- The only requests that are not GET are the POSTs that sign out and that report activity; every other method answers `405`.
-- Only the board's own page may load the cards, check the session or sign out. `SameSite=Lax` keeps the cookie off requests from other sites, but not from other origins of the same site (a sibling subdomain, another port), so the board also refuses, with `403`, such a request whose `Sec-Fetch-Site` is not `same-origin` or whose `Origin` is not the board's: no sibling page can sign someone out, keep their session alive or make the board ask GitHub. (In a subfolder, the host's other pages are the same origin; see [A subfolder of another site](#a-subfolder-of-another-site).)
+- The only requests that are not GET are the POSTs that sign out, that report activity and that call a tadu operation (`/api/op/<operation>`, see [Changes are proposals](#changes-are-proposals)); every other method answers `405`.
+- Only the board's own page may load the cards, check the session or sign out. `SameSite=Lax` keeps the cookie off requests from other sites, but not from other origins of the same site (a sibling subdomain, another port), so the board also refuses, with `403`, such a request whose `Sec-Fetch-Site` is not `same-origin` or whose `Origin` is not the board's, `https://` or `http://` included: no sibling page can sign someone out, keep their session alive or make the board ask GitHub. (In a subfolder, the host's other pages are the same origin; see [A subfolder of another site](#a-subfolder-of-another-site).)
 - Starting and finishing a sign-in is limited per address (10 a minute each by default, `--sign-in-limit`), so nobody can make the board hammer GitHub's token endpoint or its sessions file; see [Rate limits](#rate-limits).
 - The `Host` check, the security headers (a Content-Security-Policy, `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy` and `Cross-Origin-Resource-Policy: same-origin`, `Cache-Control: no-store`) and the escaping of item text are those of `tadu board`; behind https the board also sends `Strict-Transport-Security`. The request log holds the method, the path without its query string and the status, characters that are not printable escaped: never a code, a state or a cookie. A client that drops its connection leaves no traceback in the log.
 
@@ -486,7 +488,7 @@ The page and the server:
 - **Rate limits are per address and in memory.** A restart starts them over, and an office behind one address shares one limit (10 sign-ins a minute by default: raise `--sign-in-limit` for a very large one). Behind a proxy they need `--proxy-hops`.
 - **Anyone can sign in.** There is no allow-list of people or organizations; a stranger sees only the workspace's public repositories, whose files are public anyway, with their projects and the saved views, and someone who reads none of them sees an empty board.
 - **`me` follows the login.** If a login is given up and taken by someone else, the new owner becomes `me` for the person configured with it. That changes only which items are called theirs, never what they may see.
-- **The OAuth App scope.** An OAuth App's `repo` scope allows writing; the board never writes to GitHub, and it keeps those tokens only sealed by each person's cookie, but whoever holds a cookie holds that access through the board's GitHub checks.
+- **The OAuth App scope.** An OAuth App's `repo` scope allows writing to every repository of the person. The board writes nothing to GitHub unless it was started with `--allow write`, and then only the [proposals](#changes-are-proposals) the person makes. It keeps those tokens only sealed by each person's cookie, but whoever holds a cookie holds that access through the board's GitHub checks.
 - **Sessions last while they are used.** Someone who keeps using the board stays signed in until GitHub stops renewing their token (6 months after they authorized the app; never for an OAuth App, whose tokens do not expire); a stolen cookie lasts as long, unless the person signs out or revokes the app. There is no absolute session lifetime.
 - **Saved views are per browser.** Saved views, starred and recent scopes are kept in each browser's storage, as on the single-person board.
 

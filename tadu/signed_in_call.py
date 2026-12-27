@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 import time
 from http import HTTPStatus
 from typing import TYPE_CHECKING
@@ -13,6 +12,7 @@ from tadu.load_workspace import load_workspace
 from tadu.readable_repositories import readable_repositories
 from tadu.signed_in_login import SIGNED_IN_LOGIN
 from tadu.team_call import team_call
+from tadu.tell_operator import tell_operator
 from tadu.visible_repositories import VISIBLE_REPOSITORIES
 from tadu.workspace_error import WorkspaceError
 
@@ -42,7 +42,7 @@ def signed_in_call(
         try:
             workspace = load_workspace(state.workspace)
         except WorkspaceError as error:
-            (sys.__stderr__ or sys.stderr).write(f"tadu board: {error}\n")
+            tell_operator(f"tadu board: {error}")
             message = "the workspace does not load; the board's operator can see why"
             return json_error(HTTPStatus.INTERNAL_SERVER_ERROR, message)
         readable = readable_repositories(sign_in, session, workspace, time.time()).readable

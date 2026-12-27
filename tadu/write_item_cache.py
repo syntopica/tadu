@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import json
 import os
+import secrets
 from typing import TYPE_CHECKING
 
 from tadu.item_cache_settings import ITEM_CACHE_VERSION
@@ -18,16 +19,20 @@ if TYPE_CHECKING:
 
 
 def write_item_cache(path: Path, entries: Mapping[str, Sequence[object]]) -> None:
-    """Replace the cache file in one step; a cache that cannot be written is simply skipped."""
+    """Replace the cache file in one step; a cache that cannot be written is simply skipped.
+
+    It holds task text, so only this user can read it, whatever the repository's own modes.
+    """
     # path-name: a temporary name next to the one cache file
-    temporary = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    temporary = path.with_name(f"{path.name}.{secrets.token_hex(4)}.tmp")
     try:
         # writes: a derived, git-ignored cache; it is replaced in one step and a failed write is skipped
-        path.parent.mkdir(parents=True, exist_ok=True)
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         # writes: a derived, git-ignored cache; it is replaced in one step and a failed write is skipped
-        temporary.write_text(
-            json.dumps({"version": ITEM_CACHE_VERSION, "entries": entries}), encoding="utf-8"
-        )
+        descriptor = os.open(temporary, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        # writes: the descriptor just created
+        with os.fdopen(descriptor, "w", encoding="utf-8") as handle:
+            handle.write(json.dumps({"version": ITEM_CACHE_VERSION, "entries": entries}))
         # writes: a derived, git-ignored cache; it is replaced in one step and a failed write is skipped
         temporary.replace(path)
         remove_stale_temporaries(path.parent, CACHE_TEMPORARY)

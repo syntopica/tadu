@@ -119,6 +119,21 @@ how something is retired and how long `TODO.md` backlogs are supported.
   of each fact collection, one at a time.
 - `move` refuses an adopted task without the mark its source link expects, and stops when the link was
   changed or removed meanwhile. It moved the task, or put back a link somebody had deleted.
+- `migrate` and `migrate --recover` refuse a `.tadu/` that is a symbolic link.
+- A board people sign in to does not show a repository whose backlog is, or holds, a symbolic link that
+  leads out of its checkout, and reads no `evidence_roots`. Someone who could push to one repository
+  could read other files of the server.
+- Its answers name a repository where they named a directory of the server. The details of an internal
+  failure go to the server's own log. They could reach the person who made the request.
+- It makes a proposal only while the repository's name on GitHub still leads to the repository it shows,
+  and merges only the commit it made. A name that had changed hands got the proposal, and a commit pushed
+  to the branch meanwhile was merged with it.
+- It refuses a request from its own address over `http://` when it is served over `https://`.
+- A rewritten or moved task, fact or instruction file keeps its permissions, and a new file has those the
+  umask gives. A file only its owner could read became readable by everyone.
+- Only its owner can read the item cache.
+- tadu reads the real history of a repository that uses `git replace`, `migrate --recover` included, and
+  the `GIT_*` variables of a hook no longer lead it to another repository.
 
 ## 0.3.0 (2026-12-26)
 

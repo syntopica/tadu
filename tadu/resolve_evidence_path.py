@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 
 from tadu.evidence_error import EvidenceError
 from tadu.resolved_path import resolved_path
+from tadu.signed_in_login import SIGNED_IN_LOGIN
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,6 +24,8 @@ def resolve_evidence_path(
         root = collection.evidence_roots.get(str(name))
         if root is None:
             msg = f"evidence root {name} is not defined"
+            if SIGNED_IN_LOGIN.get() is not None:
+                msg = f"evidence root {name} is not read on a board people sign in to"
             raise EvidenceError("V009", msg)  # noqa: EM101 - a code, not a message
         base = collection.directory / root
     base = resolved_path(base, "V009", "evidence root")

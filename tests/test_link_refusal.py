@@ -33,8 +33,10 @@ def test_the_first_link_is_named_from_the_root(tmp_path: Path) -> None:
         ["fmt", "{root}"],
         ["archive", "{root}"],
         ["init", "{root}"],
+        ["migrate", "{root}"],
+        ["migrate", "{root}", "--recover"],
     ],
-    ids=lambda argv: argv[0],
+    ids=" ".join,
 )
 def test_no_command_writes_through_a_linked_folder(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], argv: list[str]
@@ -43,6 +45,8 @@ def test_no_command_writes_through_a_linked_folder(
     root = tmp_path / "linked"
     root.mkdir()
     (root / ".tadu").symlink_to(real / ".tadu")
+    if argv[0] == "migrate":
+        (root / "TODO.md").write_text("# TODO\n\n## Core\n\n- [ ] **New** - here\n")
     before = {path: path.read_bytes() for path in real.rglob("*") if path.is_file()}
     command = [part.replace("{root}", str(root)) for part in argv]
     for options in ([], ["--write"]):

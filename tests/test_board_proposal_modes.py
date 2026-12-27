@@ -22,7 +22,8 @@ def test_merge_mode_opens_the_pull_request_and_merges_it(
     assert kinds[-2] == "pulls"
     assert kinds[-1].startswith("PUT pulls/")
     (merge,) = [body for tail, _, _, body in github.git.created if tail.startswith("PUT ")]
-    assert merge == {"merge_method": "squash"}
+    (branch,) = [body for tail, _, _, body in github.git.created if tail == "git/refs"]
+    assert merge == {"merge_method": "squash", "sha": branch["sha"]}  # what was proposed, no more
 
 
 def test_merge_mode_leaves_the_pull_request_open_when_github_refuses_to_merge(

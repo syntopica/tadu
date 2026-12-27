@@ -46,10 +46,11 @@ def propose_call(
         if code == INTERNAL_ERROR:
             errors = f"tadu {name}: internal error\n"
         if code in (0, 1) and changes:
+            entry = target.entry
             request = ProposalRequest(
-                session.login, name, arguments, changes, target.proposals, target.branch
+                session.login, name, arguments, changes, entry.proposals, entry.branch
             )
-            output = propose_changes(sign_in, session.token, target.name, request) + "\n"
+            output = propose_changes(sign_in, session.token, target, request) + "\n"
     except ProposalError as error:
         if error.status == HTTPStatus.CONFLICT:
             return json_error(HTTPStatus.CONFLICT, str(error))

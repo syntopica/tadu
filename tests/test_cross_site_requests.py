@@ -88,3 +88,11 @@ def test_behind_https_browsers_are_told_to_keep_to_it(
         serve_team_board(team_workspace(tmp_path_factory.mktemp("plain")), github) as plain,
     ):
         assert "Strict-Transport-Security" not in call(plain, "GET", "/").headers
+
+
+def test_the_same_host_over_http_is_another_origin(board: BoardServer) -> None:
+    ana = sign_in_as(board, "Ana-Dev", "/tadu")
+    plain = {"Cookie": ana, "Origin": OWN.replace("https:", "http:")}
+    for path in ("/tadu/api/session", "/tadu/auth/logout"):
+        assert ask(board, "POST", path, plain).status == 403
+    assert call(board, "GET", "/tadu/api/session", ana).status == 200

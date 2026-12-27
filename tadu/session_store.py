@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import secrets
-import sys
 import threading
 import time
 from typing import TYPE_CHECKING
@@ -16,6 +15,7 @@ from tadu.save_sessions import save_sessions
 from tadu.seal_session import seal_session
 from tadu.session_id import session_id
 from tadu.sign_in_settings import IDLE_TIMEOUT_SECONDS
+from tadu.tell_operator import tell_operator
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -111,9 +111,9 @@ class SessionStore:
             self._text = save_sessions(self._path, self._text, self._sessions)
         except OSError as error:
             if not self._failing:
-                sys.stderr.write(
+                tell_operator(
                     f"tadu board: warning: cannot save sessions ({error}); "
-                    "they last until the board restarts\n"
+                    "they last until the board restarts"
                 )
             self._failing = True
         else:

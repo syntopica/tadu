@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import stat
 from typing import TYPE_CHECKING
 
 from tadu.backlog_unchanged import backlog_unchanged
@@ -20,7 +21,7 @@ def write_task_file(target: Path, text: str, old: TaskFile | None, copy: TaskFil
     """Replace the file read as `old` or `copy` when it is `target`, else create `target`.
 
     Each file is checked against the text read just before it is replaced or removed, so an edit
-    made meanwhile is kept and reported.
+    made meanwhile is kept and reported. A task that changes file keeps the file's mode.
     """
     read = [file for file in (old, copy) if file is not None]
     for file in read:
@@ -33,7 +34,8 @@ def write_task_file(target: Path, text: str, old: TaskFile | None, copy: TaskFil
         write_file_atomically(target, text)
     else:
         try:
-            create_file_exclusively(target, text)
+            mode = stat.S_IMODE(read[0].path.stat().st_mode) if read else None
+            create_file_exclusively(target, text, mode=mode)
         except FileExistsError as error:
             msg = f"{target}: another file appeared there; nothing written, run again"
             raise TaskCommandError(msg) from error

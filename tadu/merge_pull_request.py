@@ -20,14 +20,14 @@ def merge_pull_request(
 ) -> tuple[str, bool | None]:
     """The address of the pull request, and whether it was merged (squashed) into `default`.
 
-    A merge GitHub refuses (a required review, a check, a protected branch) leaves the pull
-    request open for review. None when GitHub answered neither the merge nor whether it was made. The
+    Only the commit made here is merged: GitHub refuses when the branch has moved since. A merge
+    it refuses (a required review, a check, a protected branch) leaves the pull request open. None when GitHub answered neither the merge nor whether it was made. The
     pull request's own errors are raised as create_pull raises them.
     """
-    pull = create_pull(api, default, request)
+    pull, commit = create_pull(api, default, request)
     number = pull.get("number")
     try:
-        api.put(f"/pulls/{number}/merge", {"merge_method": "squash"})
+        api.put(f"/pulls/{number}/merge", {"merge_method": "squash", "sha": commit})
     except UnansweredError:
         return proposal_field(pull, "html_url"), was_merged(api, number) or None
     except ProposalError:

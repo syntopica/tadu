@@ -14,8 +14,10 @@ if TYPE_CHECKING:
     from tadu.repository_api import RepositoryApi
 
 
-def create_pull(api: RepositoryApi, default: str, request: ProposalRequest) -> dict[str, object]:
-    """GitHub's answer for a pull request from a new branch `tadu/<operation>-<random>`.
+def create_pull(
+    api: RepositoryApi, default: str, request: ProposalRequest
+) -> tuple[dict[str, object], str]:
+    """GitHub's answer for a pull request from a new branch `tadu/<operation>-<random>`, and its commit.
 
     The branch holds one commit of the changes (see create_commit) cut from the head of
     `default`, which is never written. ProposalError as create_commit raises it.
@@ -23,7 +25,7 @@ def create_pull(api: RepositoryApi, default: str, request: ProposalRequest) -> d
     commit = create_commit(api, default, request)
     branch = f"tadu/{request.operation}-{secrets.token_hex(4)}"
     api.post("/git/refs", {"ref": f"refs/heads/{branch}", "sha": commit})
-    return api.post(
+    pull = api.post(
         "/pulls",
         {
             "title": proposal_title(request.operation, request.arguments),
@@ -32,3 +34,4 @@ def create_pull(api: RepositoryApi, default: str, request: ProposalRequest) -> d
             "body": proposal_body(request, issue=False),
         },
     )
+    return pull, commit

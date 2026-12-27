@@ -6,7 +6,7 @@ import os
 import subprocess
 from typing import TYPE_CHECKING
 
-from tadu.without_git_location import without_git_location
+from tadu.git_environment import git_environment
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -23,7 +23,7 @@ def git_output(root: Path, *args: str) -> bytes | None:
         done = subprocess.run(  # noqa: S603 - git from PATH, tadu's own fixed arguments
             ["git", "-C", str(root), *args],  # noqa: S607
             capture_output=True,
-            env=without_git_location(os.environ),
+            env=git_environment(silent=not os.isatty(0)),
             check=False,
         )
     except OSError:

@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 
 from tadu.answer_signed_in import answer_signed_in
 from tadu.board_cards import board_cards
+from tadu.signed_in_login import SIGNED_IN_LOGIN
 from tadu.signed_in_view import signed_in_view
 
 if TYPE_CHECKING:
@@ -32,6 +33,10 @@ def signed_in_cards(
         def narrow(workspace: Workspace, local: LocalConfig) -> PayloadView:
             return signed_in_view(sign_in, session, workspace, local)
 
-        return board_cards(state, query, today, narrow)
+        person = SIGNED_IN_LOGIN.set(session.login)
+        try:
+            return board_cards(state, query, today, narrow)
+        finally:
+            SIGNED_IN_LOGIN.reset(person)
 
     return answer_signed_in(sign_in, cookie, cards)

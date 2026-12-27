@@ -7,6 +7,7 @@ from sample_fact_collection import sample_fact_collection
 from tadu.evidence_error import EvidenceError
 from tadu.fact_collection import FactCollection
 from tadu.resolve_evidence_path import resolve_evidence_path
+from tadu.signed_in_login import SIGNED_IN_LOGIN
 
 
 def _collection(tmp_path: Path, roots: dict[str, Path] | None = None) -> FactCollection:
@@ -82,3 +83,13 @@ def test_a_path_that_cannot_be_resolved_is_v020(
 ) -> None:
     monkeypatch.setattr(Path, "resolve", _failing_resolve(tmp_path.resolve() / "loop"))
     assert _code(_collection(tmp_path), {"path": "loop"}) == "V020"
+
+
+def test_a_signed_in_person_is_told_the_root_is_not_read(tmp_path: Path) -> None:
+    person = SIGNED_IN_LOGIN.set("ana")
+    try:
+        with pytest.raises(EvidenceError, match="not read on a board people sign in to") as raised:
+            resolve_evidence_path(_collection(tmp_path), {"root": "arc", "path": "a.txt"})
+    finally:
+        SIGNED_IN_LOGIN.reset(person)
+    assert raised.value.code == "V009"

@@ -2,14 +2,13 @@
 
 from __future__ import annotations
 
-import os
 import shutil
 from typing import TYPE_CHECKING
 
+from tadu.git_environment import git_environment
 from tadu.history_error import HistoryError
 from tadu.program_error import ProgramError
 from tadu.run_program import run_program
-from tadu.without_git_location import without_git_location
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -30,7 +29,7 @@ def run_remote_git(root: Path, args: tuple[str, ...], *, seconds: float = 60) ->
         msg = "git is not installed"
         raise HistoryError(msg)
     # no GIT_SSH_COMMAND: it would override the user's core.sshCommand
-    env = {**without_git_location(os.environ), "LC_ALL": "C", "GIT_TERMINAL_PROMPT": "0"}
+    env = git_environment(silent=True)
     try:
         done = run_program((git, *args), root, seconds=seconds, limit=_OUTPUT_LIMIT, env=env)
     except ProgramError as error:

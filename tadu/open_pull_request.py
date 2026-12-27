@@ -19,4 +19,5 @@ def open_pull_request(api: RepositoryApi, default: str, request: ProposalRequest
     never written. The changes are first compared with the files GitHub holds there: any that
     differ raise ProposalError with status CONFLICT, and nothing is created.
     """
-    return proposal_field(create_pull(api, default, request), "html_url")
+    pull, _ = create_pull(api, default, request)
+    return proposal_field(pull, "html_url")

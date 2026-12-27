@@ -79,6 +79,14 @@ def test_recent_files_are_read_but_not_cached(tmp_path: Path, private_item_cache
 
 
 @pytest.mark.usefixtures("trusting")
+def test_only_its_owner_reads_the_cache(tmp_path: Path, private_item_cache: Path) -> None:
+    private_item_cache.rmdir()
+    titles(shop(tmp_path))
+    assert private_item_cache.stat().st_mode & 0o777 == 0o700
+    assert {file.stat().st_mode & 0o777 for file in private_item_cache.iterdir()} == {0o600}
+
+
+@pytest.mark.usefixtures("trusting")
 def test_a_damaged_or_foreign_cache_is_ignored(tmp_path: Path, private_item_cache: Path) -> None:
     root = shop(tmp_path)
     titles(root)

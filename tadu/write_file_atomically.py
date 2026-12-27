@@ -20,7 +20,7 @@ def write_file_atomically(target: Path, text: str) -> None:
     A symbolic link stays one: the file it leads to is replaced. Temporary files that earlier writes were killed before renaming are removed afterwards.
     """
     target = target.resolve()
-    mode = stat.S_IMODE(target.stat().st_mode) if target.exists() else 0o644
+    mode = stat.S_IMODE(target.stat().st_mode) if target.exists() else None
     temporary = write_temp_sibling(target, text, mode)
     try:
         temporary.replace(target)

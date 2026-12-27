@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import sys
 from datetime import UTC, datetime
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler
@@ -17,6 +16,7 @@ from tadu.board_route import board_route
 from tadu.json_error import json_error
 from tadu.request_token import request_token
 from tadu.send_board_response import send_board_response
+from tadu.tell_operator import tell_operator
 
 if TYPE_CHECKING:
     from tadu.board_state import BoardState
@@ -96,4 +96,4 @@ class BoardHandler(BaseHTTPRequestHandler):
         path = getattr(self, "path", "").partition("?")[0]
         line = f"{self.command} {path} {format % args}"
         escaped = "".join(c if c.isprintable() else f"\\x{ord(c):02x}" for c in line)
-        (sys.__stderr__ or sys.stderr).write(escaped + "\n")
+        tell_operator(escaped)

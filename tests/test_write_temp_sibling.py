@@ -26,3 +26,15 @@ def test_a_failed_write_leaves_nothing_behind(
     with pytest.raises(OSError, match="disk full"):
         write_temp_sibling(tmp_path / "a.md", "text", 0o644)
     assert list(tmp_path.iterdir()) == []
+
+
+@pytest.mark.parametrize(("mode", "expected"), [(None, 0o600), (0o644, 0o644)])
+def test_a_private_umask_holds_only_without_a_mode(
+    tmp_path: Path, mode: int | None, expected: int
+) -> None:
+    before = os.umask(0o077)
+    try:
+        temporary = write_temp_sibling(tmp_path / "a.md", "text", mode)
+    finally:
+        os.umask(before)
+    assert stat.S_IMODE(temporary.stat().st_mode) == expected

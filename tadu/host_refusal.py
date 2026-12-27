@@ -22,4 +22,5 @@ def host_refusal(
     if headers.get("Host") not in allowed_hosts:
         status = HTTPStatus.MISDIRECTED_REQUEST
         return json_error(status, status.phrase.lower())
-    return cross_site_refusal(allowed_hosts, board_path(request_path, sign_in.base_path), headers)
+    path = board_path(request_path, sign_in.base_path)
+    return cross_site_refusal(path, headers, secure=sign_in.secure)

@@ -17,6 +17,7 @@ from tadu.read_persons import read_persons
 from tadu.read_positive_int import read_positive_int
 from tadu.read_scan_roots import read_scan_roots
 from tadu.read_string_map import read_string_map
+from tadu.signed_in_login import SIGNED_IN_LOGIN
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -29,6 +30,7 @@ def load_fact_collection(manifest: Path) -> FactCollection:
 
     FactCollectionError with one problem per defect, each starting with its key;
     NewerFormatError when `tadu` is above 2.
+    For a signed-in person it has no evidence roots: a manifest names any directory of the server.
     """
     problems: list[str] = []
     raw = read_fact_manifest(manifest)
@@ -70,7 +72,7 @@ def load_fact_collection(manifest: Path) -> FactCollection:
         topics,
         {n: p for n, p in predicates.items() if p is not None},
         stale or _STALE_DAYS,
-        roots,
+        roots if SIGNED_IN_LOGIN.get() is None else {},
         scan,
         exclude,
         persons,

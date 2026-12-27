@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import stat
 from typing import TYPE_CHECKING
 
 from tadu.backlog_unchanged import backlog_unchanged
@@ -33,7 +34,8 @@ def write_completion(plan: CompletionPlan, removed: tuple[tuple[Path, str], ...]
         create_file_exclusively(path, text)
     for file, target, renamed_text in plan.renamed:
         if renamed_text is not None:
-            create_file_exclusively(target, renamed_text)
+            mode = stat.S_IMODE(file.path.stat().st_mode)
+            create_file_exclusively(target, renamed_text, mode=mode)
         # writes: the file under a lost id, once the file under its real ID is written
         file.path.unlink()
     for file, text in plan.rewritten:

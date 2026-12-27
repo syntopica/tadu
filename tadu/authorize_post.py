@@ -7,6 +7,7 @@ from http import HTTPStatus
 from typing import TYPE_CHECKING
 
 from tadu.board_body_limit import BOARD_BODY_LIMIT
+from tadu.board_origin import board_origin
 
 if TYPE_CHECKING:
     from email.message import Message
@@ -28,7 +29,7 @@ def authorize_post(headers: Message, state: BoardState) -> tuple[int, str] | Non
     """
     host, token = headers.get("Host"), headers.get("X-Tadu-Token")
     github = state.github
-    origin = f"{'https' if github is not None and github.secure else 'http'}://{host}"
+    origin = board_origin(headers, secure=github is not None and github.secure)
     length = headers.get("Content-Length", "")
     stated = length.isascii() and length.isdecimal()
     kind = headers.get("Content-Type", "").partition(";")[0].strip().lower()

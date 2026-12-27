@@ -33,22 +33,22 @@ def run_on_copy(
     written; the folder is always removed. Paths in what the change printed are replaced by
     the repository's key. ProposalError when the change left anything but backlog files.
     """
-    before = repository_paths(backlog_files(target.source), target.backlog)
+    before = repository_paths(backlog_files(target.source), target.entry.backlog)
     # writes: the copy is a scratch folder of this call, removed when it ends.
     with tempfile.TemporaryDirectory(prefix="tadu-proposal-") as folder:
         copy = Path(folder).resolve()
         copy_backlog(before, copy)
         host = OperationHost(Scope(workspace=str(state.workspace)), state.allow, state.main)
-        redirect = REDIRECTED_CHECKOUTS.set({target.key: copy})
+        redirect = REDIRECTED_CHECKOUTS.set({target.entry.key: copy})
         try:
             code, output, errors = run_operation(name, arguments, host)
         finally:
             REDIRECTED_CHECKOUTS.reset(redirect)
-        after = repository_paths(backlog_files(copy / target.backlog), target.backlog)
+        after = repository_paths(backlog_files(copy / target.entry.backlog), target.entry.backlog)
         if stray_files(copy, after):
             msg = "the change wrote more than the backlog, so it cannot be proposed"
             raise ProposalError(msg)
-    scrub = {str(copy): target.key, folder: target.key}
+    scrub = {str(copy): target.entry.key, folder: target.entry.key}
     for path, key in scrub.items():
         output, errors = output.replace(path, key), errors.replace(path, key)
     return (code, output, errors), file_changes(before, after)
