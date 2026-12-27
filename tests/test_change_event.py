@@ -22,6 +22,12 @@ def test_created_migrated_and_removed() -> None:
     assert event(" ", None) == "removed"
 
 
+def test_an_item_added_already_closed_is_finished_work() -> None:
+    assert event(None, "x") == "closed"
+    assert event(None, "-") == "cancelled"
+    assert event(None, "~") == "created"
+
+
 def test_state_changes() -> None:
     assert event("~", "x") == "closed"
     assert event(" ", "-") == "cancelled"

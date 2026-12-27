@@ -529,10 +529,10 @@ Each change is one item in one commit, grouped by kind, with how many and who ma
 
 | Kind | The commit |
 | ---- | ---------- |
-| `closed`, `cancelled` | moved the item to done, or to cancelled |
+| `closed`, `cancelled` | moved the item to done, or to cancelled, or added it in that state |
 | `reopened` | moved it from done or cancelled back to an open state |
 | `started`, `blocked` | moved it to in progress, or to blocked |
-| `created`, `migrated` | added it; `migrated` when `tadu migrate` made it a task file |
+| `created`, `migrated` | added it, still open; `migrated` when `tadu migrate` made it a task file |
 | `changed` | changed anything else: a field, its text, its file, or its state back to pending |
 | `removed` | deleted it from the backlog |
 

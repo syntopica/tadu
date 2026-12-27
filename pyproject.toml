@@ -1,7 +1,7 @@
 [project]
 name = "tadu"
 version = "1.0.0"
-description = "A task backlog that lives in your git repository, as files that people and coding agents read and change from the command line, an MCP server or a kanban board"
+description = "A git-backed task tracker for people and coding agents, with a command line, an MCP server and a local kanban board"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

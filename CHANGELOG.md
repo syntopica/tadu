@@ -169,6 +169,8 @@ how something is retired and how long `TODO.md` backlogs are supported.
   is not guaranteed, and it says so now.
 - `tadu changes` places a commit by the day its author wrote it, as `show --history` does. A commit
   whose committer date is days before its author date could be left out of the period.
+- `tadu changes` reports a task added and closed in the same commit as `closed`. It said `created`, so
+  finished work was missing from the list of finished work.
 - `show --history` follows a task into `.tadu/archive/` and back whatever its notes say, tells of a
   file brought back and not committed yet, and reads subjects with control characters and
   repositories that log in another encoding. Each of these lost or garbled events.

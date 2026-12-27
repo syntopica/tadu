@@ -1,15 +1,27 @@
 # tadu
 
-**A task backlog that lives in your git repository, for people and coding agents.**
+**Keep track of the work your coding agents find, finish and leave for later.**
 
 [![PyPI](https://img.shields.io/pypi/v/tadu)](https://pypi.org/project/tadu/)
 [![Python](https://img.shields.io/pypi/pyversions/tadu)](https://pypi.org/project/tadu/)
 [![Quality](https://github.com/syntopica/tadu/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/syntopica/tadu/actions/workflows/quality.yml)
 [![License: MIT](https://img.shields.io/pypi/l/tadu)](https://github.com/syntopica/tadu/blob/main/LICENSE)
 
-Each task is a small file next to the code. Agents take work from it with a command or an MCP tool,
-you follow it on a kanban board, and a task is closed only with proof that it is done. There is no
-server and no account: git keeps the tasks, their history and who changed them.
+Your agent is fixing one bug and notices another: a webhook that times out is never sent again. It
+mentions it in the chat and goes on. When the session ends, nobody has written it down. A week later
+you cannot tell what was finished, what was left half done, or which tests were run.
+
+tadu gives that work a place in your git repository, and tells your agents to use it. They record
+what they find and carry on, and the next session, another agent or you can pick it up:
+
+- `tadu next`: what an agent can do now, alone.
+- `tadu inbox`: what waits for you, such as a question the agent should not answer by itself.
+- `tadu changes`: what was closed, started or added in the last two weeks, and by whom, from the git
+  history of one repository or of all of them.
+
+Each task is a small file next to the code, so git keeps its history and you review it in a pull
+request. You and your agents share the same tasks through the command line, an MCP server and a
+kanban board. Nothing is hosted, and there is no account to create.
 
 ## Install
 
@@ -19,45 +31,64 @@ uv tool install tadu     # or: pipx install tadu
 
 It needs Python 3.12 or newer and git, and runs on Linux, macOS and Windows.
 
+## Quick start
+
+In a git repository, create the backlog and add a bug:
+
+```bash
+tadu init --write
+tadu add --title "Reject duplicate webhook deliveries" --type bug --kind task --priority high --write
+```
+
+`tadu init` also writes the instructions for agents, in `AGENTS.md` or in the `CLAUDE.md` you already
+have. From there the agent runs the commands. It takes the task, by the id that `tadu next` shows:
+
+```bash
+tadu claim t-67092962 --as agent:claude --write
+```
+
+It finds the second bug, records where it came from, and goes on with the first:
+
+```bash
+tadu add --title "Retry webhook deliveries that time out" --type bug --kind task \
+    --discovered-from t-67092962 --note "A timeout is logged and dropped" --write
+```
+
+It closes the first one, saying what changed and how it knows:
+
+```bash
+tadu close --id t-67092962 --result "A repeated delivery returns 200 and changes nothing" \
+    --evidence "pytest tests/test_webhooks.py passes" --write
+```
+
+Commit `.tadu/` with the code. In the next session, the second bug is waiting:
+
+```console
+$ tadu next
+shop:t-ac440554 [backlog/task] untriaged Retry webhook deliveries that time out
+
+$ tadu changes
+tadu changes: 2026-12-13 to 2026-12-27 · 2 changes
+
+Closed (1) · Ana 1
+  2026-12-27  Ana  shop:t-67092962  Reject duplicate webhook deliveries
+
+Created (1) · Ana 1
+  2026-12-27  Ana  shop:t-ac440554  Retry webhook deliveries that time out
+```
+
+Without `--write`, a command only shows what it would change. `tadu board` opens the same tasks as a
+kanban board on your computer:
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syntopica/tadu/main/docs/images/board-dark.png">
   <img alt="The tadu board: tasks of three repositories in the columns Backlog, Ready, In progress, Blocked and Done" src="https://raw.githubusercontent.com/syntopica/tadu/main/docs/images/board-light.png">
 </picture>
 
-## Quick start
-
-In a git repository:
-
-```console
-$ tadu init --write
-AGENTS.md: wrote the rule block that tells coding agents how to use tadu
-.tadu/tadu.json: created
-next: tadu add --title "What to do first" --write
-
-$ tadu add --title "Reject duplicate webhook deliveries" --type bug --kind task --priority high --write
-$ tadu add --title "Ask for a phone number at guest checkout?" --kind decision --write
-
-$ tadu next                 # what an agent can do now, alone
-shop:t-7db6908f [backlog/task] high Reject duplicate webhook deliveries
-
-$ tadu inbox                # what waits for a person
-Decide: choices a person must make
-shop:t-c4912b69 [backlog/decision] - Ask for a phone number at guest checkout?
-
-$ tadu close --match "duplicate webhook" --result "A repeated delivery returns 200 and changes nothing" \
-    --evidence "pytest tests/test_webhooks.py passes" --write
-tadu close: closed t-7db6908f as done -> .tadu/closed/t-7db6908f-238e-46cb-a857-ca15bc00453c.json
-
-$ tadu doctor .             # check the backlog; run it on every commit
-$ tadu board                # the page above, on your computer
-```
-
-Without `--write`, a command only shows what it would change. Commit `.tadu/` like any other file.
-
 ## Connect your agent
 
-`tadu init` writes the instructions most agents already read, in `AGENTS.md`. That is enough to
-start. You can also give the agent tools:
+The instructions `tadu init` writes are enough for the agents that read that file. The plugins and the
+MCP server also give them tools:
 
 | Agent | Set up |
 | ----- | ------ |
@@ -66,72 +97,44 @@ start. You can also give the agent tools:
 | Any MCP client | the command `tadu mcp`, which only reads, or `tadu mcp --allow write` |
 | Gemini CLI, Copilot, Cursor | `tadu sync --agent gemini --write` (or `copilot`, `cursor`) |
 
-Then ask for "the pending tasks", or say "work on the backlog alone". The agent takes tasks from
-`tadu next`. A question only you can answer becomes a decision in `tadu inbox`, and the agent goes on
-with something else. See [Working with agents](https://github.com/syntopica/tadu/blob/main/docs/agents.md).
+Then ask for "the pending tasks", or say "work on the backlog alone". A question only you can answer
+becomes a decision in `tadu inbox`, and the agent goes on with something else.
+[Working with agents](https://github.com/syntopica/tadu/blob/main/docs/agents.md) has the details.
 
-## Why tadu
+tadu does not watch the agent: a discovery is recorded when the agent follows its instructions.
 
-- **Plain files.** One JSON file per task, reviewed in pull requests like code. Agents on parallel
-  branches add and close tasks without merge conflicts.
-- **Closed means proven.** Closing asks for evidence, such as a test, a command or a pull request.
-  `tadu doctor` fails the commit when the proof is missing or a file is broken.
-- **Short answers for agents.** They query the backlog (`next`, `inbox`, `list`, `similar`)
-  instead of reading all of it into their context.
-- **History from git.** `tadu show ID --history` tells the story of a task, and `tadu changes` what
-  was closed, started or reopened in a sprint, and by whom.
-- **Many repositories, one view.** A workspace reads them together. The board shows them to you
-  or, with GitHub sign-in, to a team where each person sees the repositories they can read.
-- **Safe to automate.** Every write is a dry run first, is checked before it is saved, and can be
-  finished by running it again if it was stopped halfway.
+## What you get
 
-## A task
+- **A reason for every closed task.** `tadu close` asks for evidence, such as a test or a pull
+  request, or for the reason the task was dropped. It cannot tell whether the evidence is true, but
+  you can check it.
+- **Short answers for agents.** They ask for the next task instead of reading the whole backlog. In
+  [one test](https://github.com/syntopica/tadu/blob/main/bench/format-study/REPORT.md) with 600 open
+  and 6,000 closed made-up tasks, two agents answered the same nine questions, once each: the one
+  searching `TODO.md` and its log found 80% of the answers on average, and the one using tadu all.
+- **Fewer merge conflicts.** Each task has its own file, so branches that change different tasks edit
+  different files.
+- **A checker.** `tadu doctor` finds broken files and missing evidence. Run it in pre-commit or CI.
+- **Many repositories, one view.** A workspace reads them together. The board can also serve a team
+  with GitHub sign-in, where an edit is proposed as a pull request or an issue by default.
 
-```json
-{
-  "tadu": 2,
-  "id": "t-7db6908f-238e-46cb-a857-ca15bc00453c",
-  "title": "Reject duplicate webhook deliveries",
-  "state": "done",
-  "category": "general",
-  "type": "bug",
-  "priority": "high",
-  "kind": "task",
-  "created": "2026-12-27",
-  "closed": "2026-12-27",
-  "result": "A repeated delivery returns 200 and changes nothing",
-  "evidence": [
-    "pytest tests/test_webhooks.py passes"
-  ]
-}
-```
+## Why not something else?
 
-- **State**: `pending`, `in_progress`, `blocked`, `done` or `cancelled`.
-- **Kind** says who can act: `task` (work to do), `decision` (a choice a person must make), `waiting`
-  (someone else owes something) or `later` (not now).
-- **Dates**: `due` is the deadline, `check_on` the day to look again, `defer_until` the first day it
-  can start.
-- **Relations** such as `blocked_by` and `parent`, notes, acceptance criteria, labels, milestones
-  and more are in the [format](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v2.md).
+- **A `TODO.md`** works well for a short list. Separate files help when branches often edit nearby
+  lines, or when the list is too long for an agent to read whole. tadu can also
+  [keep a `TODO.md`](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v1.md) and turn it
+  into task files later.
+- **The agent's own task list** suits the steps of one job. Claude Code can also share a list between
+  sessions. tadu keeps the backlog in git, where a teammate or a different agent can use it.
+- **GitHub Issues** may be all you need if your team already follows its work there. tadu keeps the
+  tasks in the checkout, offline, and changes them in the same commit as the code.
+- **[Backlog.md](https://github.com/MrLesk/Backlog.md) and
+  [Beads](https://github.com/gastownhall/beads)** solve a similar problem. Backlog.md is stronger at
+  reviewing specifications and plans, and Beads at many agents sharing one queue. tadu is about
+  looking back: what was finished, the evidence for it, and what waits for you.
 
-tadu also works with a backlog in `TODO.md` and `TODO_LOG.md`, its first format: start one with
-`tadu init --format 1`, or turn it into task files with `tadu migrate`.
-
-## Commands
-
-| | |
-| - | - |
-| **Set up** | `init`, `sync` (the agent instructions), `migrate` |
-| **Read** | `next`, `inbox`, `urgent`, `ready`, `list`, `show`, `similar`, `changes`, `prime`, `feed` |
-| **Change** | `add`, `claim`, `set`, `mark`, `close`, `reopen`, `move` |
-| **Check and tidy** | `doctor`, `fmt`, `archive` |
-| **Show and connect** | `board`, `mcp`, `hook` |
-| **Other sources** | `adopt`, `settle`, `release`: link a task to the item it came from, such as an email |
-| **Records** | `fact`, `check`, `finding`, `assessment`: what is known, with its source |
-
-`tadu COMMAND --help` explains each one. Reading commands take `--json`, and most commands take
-several repositories or `--workspace DIR`. The
-[command reference](https://github.com/syntopica/tadu/blob/main/docs/commands.md) has every option.
+[tadu and other tools](https://github.com/syntopica/tadu/blob/main/docs/comparison.md) compares them,
+and says when to choose another one.
 
 ## Documentation
 
@@ -146,6 +149,7 @@ several repositories or `--workspace DIR`. The
 | [Command reference](https://github.com/syntopica/tadu/blob/main/docs/commands.md) | every command, option, exit status and environment variable |
 | [What stays stable](https://github.com/syntopica/tadu/blob/main/docs/stability.md) | what a 1.x release will not break, and how something is retired |
 | Formats | [task files](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v2.md), [`TODO.md`](https://github.com/syntopica/tadu/blob/main/spec/todo-format-v1.md), [facts](https://github.com/syntopica/tadu/blob/main/spec/facts-format.md), and [the measurements behind them](https://github.com/syntopica/tadu/blob/main/bench/format-study/REPORT.md) |
+| [tadu and other tools](https://github.com/syntopica/tadu/blob/main/docs/comparison.md) | what else there is, and where tadu is weaker |
 | [Changelog](https://github.com/syntopica/tadu/blob/main/CHANGELOG.md) | what changed in each release |
 
 ## Contributing
