@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-import os
 import shutil
 from typing import TYPE_CHECKING
 
 from tadu.canonical_task_text import canonical_task_text
+from tadu.flush_folder import flush_folder
 from tadu.leftover_patterns import MIGRATION_STAGING
 from tadu.task_location import task_location
 from tadu.todo_layout import TODO_CONFIG
@@ -30,5 +30,5 @@ def stage_task_backlog(root: Path, tasks: tuple[dict[str, object], ...], config:
         target.parent.mkdir(exist_ok=True)
         # writes: in the staging folder
         target.write_text(canonical_task_text(task), encoding="utf-8", newline="\n")
-    os.sync()  # one flush for all files, then .tadu/ appears whole or not at all
+    flush_folder(staging)  # then .tadu/ appears whole or not at all
     return staging

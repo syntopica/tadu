@@ -26,6 +26,11 @@ expect "Reject duplicate webhook deliveries" tadu next
 expect "¿Ask for a phone number?" tadu inbox
 expect "closed" tadu close --match "duplicate webhook" --evidence "tests pass" --write
 git add -A && git commit -qm "Close the webhook task"
+id=$(basename .tadu/closed/*.json .json)
+expect "webhook" tadu show "$id" --history
+expect "$id" tadu reopen "$id" --reason "It came back" --write
+expect "closed" tadu close --id "$id" --evidence "fixed again" --write
+git add -A && git commit -qm "Close it again"
 expect "Closed (1)" tadu changes
 expect '"done"' tadu list --history --json
 tadu doctor .
@@ -48,8 +53,18 @@ expect "wrote 1 open" tadu migrate --write
 expect "Write the guide" tadu list
 tadu sync --write >/dev/null
 tadu doctor .
+git add -A && git commit -qm "Use task files"
+expect "moved" tadu move "$(basename .tadu/open/*.json .json)" --to "$work/shop" --category general --write
+expect "Write the guide" tadu list "$work/shop"
 
 cd "$work/shop"
+expect "wrote" tadu fact init --write
+expect "" tadu fact list
+tadu doctor .
+call='{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"inbox","arguments":{}}}'
+expect "phone number" tadu mcp <<<"$call"
+expect "Write the guide" tadu prime
+
 PYTHONUNBUFFERED=1 tadu board --port 0 >"$work/board.log" 2>&1 &
 board=$!
 trap 'kill "$board" 2>/dev/null || true' EXIT

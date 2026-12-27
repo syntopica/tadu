@@ -174,3 +174,9 @@ jobs:
 
       - name: Use it like a new user
         run: .github/scripts/smoke.sh
+
+      - name: Run the tests on Windows, without blocking
+        if: always() && matrix.os == 'windows-latest'
+        continue-on-error: true
+        timeout-minutes: 8
+        run: uv run --locked --all-extras pytest -q -m "not crash and not node and not live and not browser" --tb=line
