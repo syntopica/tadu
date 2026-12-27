@@ -11,13 +11,13 @@ from tadu.workspace_help import WORKSPACE_HELP
 
 BOARD_OPERATION = Operation(
     "board",
-    "serve a kanban page for a workspace; read-only unless --allow says more",
+    "serve a kanban page of a repository or a workspace; read-only unless --allow says more",
     (
         Param(
             "workspace",
             "text",
-            f"{WORKSPACE_HELP} (required, here or in a config file)",
-            required=True,
+            f"{WORKSPACE_HELP}, or one repository's backlog (default: .)",
+            default=".",
             metavar="DIR",
         ),
         Param("host", "text", "address to bind (default: 127.0.0.1)", default="127.0.0.1"),

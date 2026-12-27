@@ -8,6 +8,7 @@ from tadu.check_top_level_keys import check_top_level_keys
 from tadu.github_person import github_person
 from tadu.local_config import LocalConfig
 from tadu.local_keys import LOCAL_KEYS
+from tadu.lone_backlog import lone_backlog
 from tadu.optional_text import optional_text
 from tadu.parse_paths import parse_paths
 from tadu.read_toml import read_toml
@@ -24,8 +25,13 @@ if TYPE_CHECKING:
 def load_local_config(directory: Path, workspace: Workspace) -> LocalConfig:
     """Parse the local file; a missing file gives an empty configuration.
 
+    A repository that stands for a workspace (lone_backlog) is its own checkout.
     While a signed-in person's call runs (see SIGNED_IN_LOGIN), `me` is that person.
     """
+    if lone_backlog(directory):
+        # keys: a lone backlog is a workspace of one repository
+        paths = {entry.key: directory.resolve() for entry in workspace.repositories}
+        return LocalConfig(paths, None, None)
     path = directory / LOCAL_FILE
     if not path.exists():
         return LocalConfig({}, None, None)

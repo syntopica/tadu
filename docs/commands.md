@@ -1099,19 +1099,21 @@ under each collection's lock, and refuses a file that changed while it ran.
 
 ## board
 
-Serve a kanban page for a workspace, read-only unless `--allow` says more. See
-[workspace-and-board.md](workspace-and-board.md).
+Serve a kanban page of one repository, or of every repository of a workspace, read-only unless
+`--allow` says more. See [workspace-and-board.md](workspace-and-board.md).
 
 ```bash
-tadu board --workspace .
+tadu board                      # the repository, or the workspace, in this directory
+tadu board --workspace ~/work   # the ones of another directory
 ```
 
 | Option | Meaning |
 | ------ | ------- |
+| `--workspace DIR` | the directory with a `tadu-workspace.toml`, or a repository with a backlog (default: the config file's workspace, else the current directory) |
 | `--host` | address to bind (default `127.0.0.1`) |
-| `--port` | port to bind; `0` for any free port (default: one derived from the workspace path) |
+| `--port` | port to bind; `0` for any free port (default: one derived from the directory's path) |
 | `--done-days` | closed items shown (default 14; the page can change it) |
-| `--auth {token,github}` | who may open the page: `token` (default), the one person who has the printed URL, or `github`, a team signing in with GitHub (see the [team board guide](team-board.md)) |
+| `--auth {token,github}` | who may open the page: `token` (default), the one person who has the printed URL, or `github`, a team signing in with GitHub, which needs a workspace (see the [team board guide](team-board.md)) |
 | `--public-url URL` | with `--auth github`: the https address people open; may include a subfolder |
 | `--sign-in-limit LIMIT` | with `--auth github`: sign-ins started or finished per address (default `10/minute`; such as `5/minute;50/hour`, or `off`); beyond it `429` with `Retry-After` |
 | `--idle-timeout TIME` | with `--auth github`: how long an unused session lasts (default 14 days; such as `8h`) |

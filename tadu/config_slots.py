@@ -13,9 +13,9 @@ def config_slots(
 ) -> dict[str, dict[str, ConfigSlot]]:
     """Each command's settable options by config key (`public_url` for `--public-url`).
 
-    Their actions default to SUPPRESS and are not required, so that after parsing, an
-    option is in the namespace only when the command line gave it; the declared default
-    and requiredness move to the slot, for a config file to stand in for them.
+    Their actions default to SUPPRESS, so that after parsing, an option is in the namespace
+    only when the command line gave it; the declared default moves to the slot, for a
+    config file to stand in for it.
     """
     slots: dict[str, dict[str, ConfigSlot]] = {}
     for command, keys in CONFIG_OPTIONS.items():
@@ -26,6 +26,6 @@ def config_slots(
         for key in keys:
             action = actions["--" + key.replace("_", "-")]
             # keys: one slot per settable option of the command, by its config key
-            slots[command][key] = ConfigSlot(action, action.default, action.required)
-            action.default, action.required = argparse.SUPPRESS, False
+            slots[command][key] = ConfigSlot(action, action.default)
+            action.default = argparse.SUPPRESS
     return slots

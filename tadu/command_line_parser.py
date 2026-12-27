@@ -19,13 +19,12 @@ def command_line_parser(
     description: str | None,
 ) -> tuple[
     argparse.ArgumentParser,
-    dict[str, argparse.ArgumentParser],
     dict[str, dict[str, ConfigSlot]],
 ]:
-    """`tadu`'s parser, each command's parser, and each command's settable options.
+    """`tadu`'s parser and each command's settable options.
 
     A server (MCP, the board) runs every call as a command line; those calls take turns
     (OPERATION_LOCK), and parsing leaves the parser as it was, so they share this one.
     """
     parser, commands = build_parser(description)
-    return parser, commands, config_slots(commands)
+    return parser, config_slots(commands)

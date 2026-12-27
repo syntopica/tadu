@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-862ff8b6-b153-400a-b785-149b976d427f",
   "title": "Complete the GitHub page of the repository",
-  "state": "pending",
+  "state": "done",
   "category": "release",
   "type": "chore",
   "priority": "high",
@@ -16,5 +16,10 @@
   "done_when": [
     "Description, topics and website set; Discussions on; wiki and projects off",
     "Private vulnerability reporting, Dependabot alerts and updates, secret scanning and push protection on"
+  ],
+  "closed": "2026-12-27",
+  "result": "The repository page says what tadu is, and takes vulnerability reports in private",
+  "evidence": [
+    "gh api repos/syntopica/tadu: description, homepage, 14 topics and Discussions set; wiki and projects off; private vulnerability reporting, Dependabot alerts and security updates, secret scanning and push protection on"
   ]
 }

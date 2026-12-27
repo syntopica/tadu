@@ -23,6 +23,8 @@
   task. It is also an MCP tool and, except with `--auth github`, a board action.
 - `add` and `set` take a category by its name in a task backlog too: `--category "Launch week"`
   writes the slug declared under that name, else `launch-week`, and says which.
+- `tadu board` in a repository shows its backlog, without a `tadu-workspace.toml`. `--workspace` takes
+  such a directory too, here and in every other command.
 - `doctor` reports a `tadu move` that stopped before closing the task (`W005`) when it is given both
   repositories, or their workspace.
 

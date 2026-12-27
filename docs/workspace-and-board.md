@@ -2,7 +2,7 @@
 
 A workspace reads several repositories as one backlog: every command, and `mcp`, takes
 `--workspace DIR`, and `tadu board` serves it as a kanban page, read-only unless started to allow
-changes.
+changes. One repository needs no workspace: `tadu board` inside it serves its own backlog.
 
 - [A workspace](#a-workspace)
 - [Saved views](#saved-views)
@@ -56,7 +56,7 @@ Then check it and open the board:
 
 ```bash
 tadu doctor --workspace .
-tadu board --workspace .
+tadu board
 ```
 
 `doctor --workspace` reports unknown assignees (`W001`), IDs shared between repositories
@@ -84,7 +84,7 @@ Filter flags given beside `--view` replace the view's criterion.
 ## The board
 
 ```bash
-tadu board --workspace .
+tadu board
 ```
 
 `board` prints a URL such as `http://127.0.0.1:41873/?token=...`; open it in a browser from 2024
@@ -98,7 +98,7 @@ Its options (`--host`, `--port`, `--done-days`, `--allow` and, for a team, `--au
 [command reference](commands.md#board), and each can be set in a [config file](#config-files); Done from the last, under Display, changes the Done
 window on the page, and `--allow` is explained in [Changing items on the board](#changing-items-on-the-board).
 
-Without `--port` the board listens on a port derived from the workspace path (40000 to 49999), so
+Without `--port` the board listens on a port derived from the path of the workspace or repository (40000 to 49999), so
 the URL, and the saved views the browser keeps for it, stay the same across restarts; when that
 port is busy it takes any free port and says so on standard error. Port 80 also accepts the bare
 host, since browsers omit it.
@@ -245,7 +245,7 @@ By default the board only reads, and says so in the sidebar. Started with `--all
 change items:
 
 ```bash
-tadu board --workspace . --allow write
+tadu board --allow write
 ```
 
 - The detail of an open item offers Start (`tadu claim` for `me`, else `mark --state

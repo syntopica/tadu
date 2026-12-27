@@ -28,7 +28,8 @@ def config_values(
     to them when the command line names some, or when it runs in a repository with a
     backlog, which is then its default path: a workspace from the file is dropped, so an
     agent at work in one repository never reads, or is handed, another's items. A view
-    from a file goes with it, since a view belongs to a workspace.
+    from a file goes with it, since a view belongs to a workspace. Without either, it is
+    the command's default: the current directory for `board`.
     """
     values: dict[str, tuple[object, Path]] = {}
     user = user_config_file(getattr(args, "config", None), environ)
@@ -40,7 +41,8 @@ def config_values(
     here = args.command not in NO_DEFAULT_PATH and holds_backlog(Path())
     if hasattr(args, "paths") and (args.paths or here):
         values.pop("workspace", None)
-    workspace = getattr(args, "workspace", values.get("workspace", (None,))[0])
+    default = slots["workspace"].default if "workspace" in slots else None
+    workspace = getattr(args, "workspace", values.get("workspace", (default,))[0])
     if workspace is None:
         values.pop("view", None)
     else:

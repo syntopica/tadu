@@ -71,6 +71,7 @@ data = [
   "tadu/close_operation.py",
   "tadu/closed_item_pattern.py",
   "tadu/columns.py",
+  "tadu/command_groups.py",
   "tadu/command_runners.py",
   "tadu/config_settings.py",
   "tadu/date_fields.py",

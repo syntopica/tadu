@@ -155,3 +155,11 @@ def test_inside_a_repository_its_backlog_beats_a_configured_workspace(
     assert parse("list", "--workspace", str(ws))["limit"] == 7
     assert parse("doctor")["workspace"] == str(ws)  # doctor has no default path
     assert parse("board")["workspace"] == str(ws)
+
+
+def test_board_reads_the_current_directory_and_its_local_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(workspace(tmp_path / "ws", "[board]\nport = 9000\n"))
+    args = parse("board")
+    assert (args["workspace"], args["port"]) == (".", 9000)

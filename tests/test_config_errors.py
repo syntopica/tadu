@@ -94,12 +94,3 @@ def test_config_and_no_config_together(capsys: pytest.CaptureFixture[str]) -> No
     assert "not allowed with argument" in capsys.readouterr().err
     assert main(["--config", "a.toml", "list", "--no-config"]) == 2
     assert capsys.readouterr().err == "tadu: give --config or --no-config, not both\n"
-
-
-def test_a_board_still_needs_a_workspace(capsys: pytest.CaptureFixture[str]) -> None:
-    with pytest.raises(SystemExit) as stop:
-        main(["board"])
-    assert stop.value.code == 2
-    err = capsys.readouterr().err
-    assert err.startswith("usage: tadu board")
-    assert err.endswith("tadu board: error: the following arguments are required: --workspace\n")

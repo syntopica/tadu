@@ -110,7 +110,6 @@ def test_admin_and_local_commands() -> None:
     assert (parse("mcp", "a").paths, parse("mcp").allow) == (["a"], "read")
     assert parse("hook", "claude").agent == "claude"
     for bad in (
-        ["board"],
         ["board", "--workspace", "w", "--done-days", "-1"],
         ["mcp", "--allow", "root"],
     ):

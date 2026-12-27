@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-7f7d9f83-cc77-4dd0-9b80-fa7798ce461a",
   "title": "Open the board of one repository without a workspace file",
-  "state": "in_progress",
+  "state": "done",
   "category": "board",
   "type": "feature",
   "priority": "high",
@@ -20,5 +20,10 @@
   "done_when": [
     "tadu board inside a repository serves that repository's backlog",
     "--workspace and --auth github work as before"
+  ],
+  "closed": "2026-12-27",
+  "result": "tadu board in a repository serves its backlog, and --workspace takes such a directory in every command",
+  "evidence": [
+    "tests/test_lone_backlog.py; a board started in a new repository listed its task and added another through a card call with --allow write"
   ]
 }

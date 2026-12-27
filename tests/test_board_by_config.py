@@ -118,11 +118,18 @@ def test_a_bad_board_table_is_refused_naming_the_file(
 
 
 @pytest.mark.usefixtures("refusing")
-def test_without_a_workspace_anywhere(user_file: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_without_a_workspace_anywhere(
+    user_file: Path,
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     user_file.write_text("version = 1\n[board]\nport = 8123\n")
-    with pytest.raises(SystemExit):
-        main(["board"])
-    assert capsys.readouterr().err.endswith("the following arguments are required: --workspace\n")
+    monkeypatch.chdir(tmp_path)
+    assert main(["board"]) == 2
+    assert capsys.readouterr().err == (
+        "tadu board: .: no tadu-workspace.toml and no backlog; `tadu init` starts one\n"
+    )
 
 
 def test_the_host_setting_binds_that_address(

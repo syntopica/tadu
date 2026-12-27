@@ -194,3 +194,13 @@ def test_bad_sign_in_options_are_usage_errors(tmp_path: Path, option: list[str])
     with pytest.raises(SystemExit) as stop:
         main(["board", "--workspace", str(board_workspace(tmp_path)), "--auth", "github", *option])
     assert stop.value.code == 2
+
+
+def test_one_repository_alone_cannot_serve_a_team(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (tmp_path / "TODO.md").write_text("# TODO\n")
+    assert main(team_argv(tmp_path)) == 2
+    assert capsys.readouterr().err == (
+        f"tadu board: --auth github needs a tadu-workspace.toml in {tmp_path}\n"
+    )

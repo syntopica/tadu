@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 from tadu.board_memory import board_memory
 from tadu.github_client import github_client
 from tadu.github_sign_in import GithubSignIn
+from tadu.lone_backlog import lone_backlog
 from tadu.sign_in_limiter import SignInLimiter
 from tadu.sign_in_settings import IDLE_TIMEOUT_SECONDS
+from tadu.workspace_file_names import WORKSPACE_FILE
 
 if TYPE_CHECKING:
     import argparse
@@ -22,8 +25,11 @@ def prepare_team_board(args: argparse.Namespace) -> Callable[[int], GithubSignIn
     The app's client comes from the environment, the ids and sessions from beside the
     workspace; the public URL defaults to http://HOST:PORT.
 
-    Raise ValueError when the client is missing or the ids cannot be read.
+    Raise ValueError when there is no workspace file, the client is missing or the ids cannot be read.
     """
+    if lone_backlog(Path(args.workspace)):
+        msg = f"--auth github needs a {WORKSPACE_FILE} in {args.workspace}"
+        raise ValueError(msg)
     client_id, secret = github_client(os.environ)
     pins, sessions = board_memory(args.workspace, args.idle_timeout or IDLE_TIMEOUT_SECONDS)
 

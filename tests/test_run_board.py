@@ -46,6 +46,16 @@ def test_other_host_warns(
     assert capsys.readouterr().err == ""
 
 
+def test_without_a_workspace_it_serves_the_repository_it_runs_in(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(ThreadingHTTPServer, "serve_forever", interrupt)
+    (tmp_path / "TODO.md").write_text("# TODO\n")
+    monkeypatch.chdir(tmp_path)
+    assert main(["board", "--port", "0"]) == 0
+    assert capsys.readouterr().out.startswith("http://127.0.0.1:")
+
+
 def test_bad_workspace_exits_two(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["board", "--workspace", str(tmp_path)]) == 2
     captured = capsys.readouterr()

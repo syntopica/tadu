@@ -18,16 +18,10 @@ def parse_command_line(
     """Parse as argparse does; options left out come from config files, then defaults.
 
     The command line wins over the workspace's local file, which wins over the user's
-    config file. argparse exits on a bad command line, and on an option still required
-    once the files are read; ConfigError or WorkspaceError for a file that cannot be used.
+    config file. argparse exits on a bad command line; ConfigError or WorkspaceError for a
+    file that cannot be used.
     """
-    parser, commands, slots = command_line_parser(description)
+    parser, slots = command_line_parser(description)
     args = parser.parse_args(argv)
-    command = slots.get(args.command, {})
-    apply_config(args, command, environ)
-    missing = [
-        s.flag for s in command.values() if s.required and getattr(args, s.action.dest) is None
-    ]
-    if missing:
-        commands[args.command].error(f"the following arguments are required: {', '.join(missing)}")
+    apply_config(args, slots.get(args.command, {}), environ)
     return args
