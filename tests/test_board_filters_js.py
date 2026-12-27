@@ -47,7 +47,7 @@ VISIBLE: list[tuple[dict[str, object], dict[str, object]]] = [
     (js_card(waiting_on_me=True), {"waitingOnMe": True}),
     (js_card("blocked", waiting_on_me=False), {"waitingOnMe": True, "me": "ana"}),
 ]
-PIXEL = {"companies": ["pp"], "company": "Pixel Potion", "project": "CRM", "relations": []}
+PAPER = {"companies": ["pp"], "company": "Paper Lantern", "project": "CRM", "relations": []}
 LOOSE = {"companies": [], "company": "", "project": "", "relations": []}
 CARDS = [
     js_card("backlog", key="a", title="Fix **login**", assignees=["ana"]),
@@ -55,7 +55,7 @@ CARDS = [
     js_card("blocked", key="c", assignees=["ana"]),
     js_card("done", key="d", day="2026-11-01"),
     js_card("cancelled", key="e"),
-    js_card("backlog", key="f", project="crm", place=PIXEL),
+    js_card("backlog", key="f", project="crm", place=PAPER),
     js_card("backlog", key="g", project=None, place=LOOSE),
 ]
 SCRIPT = """
@@ -89,7 +89,7 @@ out({
     placeCompany: pick("board", { places: [place("pp")] }),
     placeNone: pick("board", { places: [place("-", "-")] }),
     placesTwo: pick("board", { places: [place("", "", "api"), place("pp")] }),
-    searchPlace: pick("board", { text: "pixel" }),
+    searchPlace: pick("board", { text: "paper" }),
     search: pick("board", { text: "LOGIN fix" }),
     searchRepo: pick("board", { text: "api infra" }),
     searchNone: pick("board", { text: "nothing" }),

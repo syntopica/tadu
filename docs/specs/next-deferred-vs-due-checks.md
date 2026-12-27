@@ -4,7 +4,7 @@ Status (2026-12-24): implemented, documented in `docs/commands.md` (`next`), wit
 
 Backlog item: "Report deferred tasks separately from due checks in tadu next".
 
-Report that started it (CaseGPT, tadu 0.2.0): `tadu next` said 18 to check before an obsolete widget item was retired and 17 after, while `tadu inbox` listed one due check throughout.
+Report that started it (another repository, tadu 0.2.0): `tadu next` said 18 to check before an obsolete widget item was retired and 17 after, while `tadu inbox` listed one due check throughout.
 
 ## Summary
 
@@ -71,7 +71,7 @@ tadu inbox: nothing waits on a person
 tadu inbox: `tadu next` lists 4 task(s) an agent can do alone
 ```
 
-By the code: five cards reach `rest`, `held_by` is true (no assignees), `is_deferred` false, `card_section` gives `check`, `section_counts` prints `5 to check` (`tadu/run_next.py:42-43`). `inbox_cards` skips all five (`checked` and `overdue` are false, `tadu/inbox_cards.py:35-36`). The CaseGPT numbers follow: each later item adds one, retiring one removes one, and the inbox never moved.
+By the code: five cards reach `rest`, `held_by` is true (no assignees), `is_deferred` false, `card_section` gives `check`, `section_counts` prints `5 to check` (`tadu/run_next.py:42-43`). `inbox_cards` skips all five (`checked` and `overdue` are false, `tadu/inbox_cards.py:35-36`). The reported numbers follow: each later item adds one, retiring one removes one, and the inbox never moved.
 
 ### Case table
 
@@ -189,7 +189,7 @@ Let T be today, P the person (or none). Let H be the open cards held by P (`tadu
 
 ## Edge cases
 
-- `later` with no `check_on` and no `due`: `kept for later`; not in inbox. (The CaseGPT case.)
+- `later` with no `check_on` and no `due`: `kept for later`; not in inbox. (The reported case.)
 - `later` with a future `check_on` and no due: `kept for later`.
 - `later` with `check_on` today or past, or `due` today or past: `to check`, listed by inbox.
 - `later` with `due` <= T and `check_on` > T: `to check` and listed (inbox counts `overdue`, `tadu/inbox_cards.py:33,35`).

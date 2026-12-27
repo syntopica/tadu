@@ -98,8 +98,8 @@ def test_ticking_replaces_what_it_holds_and_unticking_splits_the_rest(
 
 def test_tree_nodes_and_rows(results: dict[str, object]) -> None:
     assert results["nodes"] == [
-        ["c:pp", "Pixel Potion", 4, [["c:pp/p:gtm", 2], ["c:pp/p:joy", 1]]],
-        ["c:br", "BusiRocket", 1, [["c:br/p:tele", 1]]],
+        ["c:pp", "Paper Lantern", 4, [["c:pp/p:gtm", 2], ["c:pp/p:joy", 1]]],
+        ["c:br", "Blue Kite", 1, [["c:br/p:tele", 1]]],
         ["c:-", "No company", 2, [["c:-/p:lone", 1], ["c:-/p:-", 1]]],
     ]
     assert results["bareNodes"] == [
@@ -107,17 +107,17 @@ def test_tree_nodes_and_rows(results: dict[str, object]) -> None:
         ["/r:duo", "repository", js_where("", "", "duo")],
     ]
     assert results["rows"] == [
-        ["Starred one", "Pixel Potion +", "BusiRocket +", "No company +"],
+        ["Starred one", "Paper Lantern +", "Blue Kite +", "No company +"],
         [
             "Starred one",
-            "Pixel Potion -",
-            "  VerticaGTM -",
+            "Paper Lantern -",
+            "  Verdant CRM -",
             "    gtm",
             "    gtm-web",
-            "  10xJoy +",
-            "BusiRocket +",
+            "  10 Songs +",
+            "Blue Kite +",
             "No company +",
         ],
-        ["Pixel Potion -", "  VerticaGTM -", "    gtm-web"],
+        ["Paper Lantern -", "  Verdant CRM -", "    gtm-web"],
         [],
     ]

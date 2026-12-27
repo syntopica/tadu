@@ -33,7 +33,7 @@ out({
   clientsScoped: shape(relationTree(counted("", p("br")), index, p("br"), "client", false)).map((g) => g[0]),
   clientsProject: shape(relationTree(counted("", p("pp", "joy")), index, p("pp", "joy"), "client", false)).map((g) => g[0]),
   search: shape(filterTree(companyTree(counted("", p()), index, p(), true), "web")).map((r) => [r[0], r[4].map((p) => [p[0], p[4].map((x) => x[0])])]),
-  searchWhole: filterTree(companyTree(counted("", p()), index, p(), true), "pixel")[0].children.length,
+  searchWhole: filterTree(companyTree(counted("", p()), index, p(), true), "paper")[0].children.length,
   searchBlank: filterTree([1, 2], " ").length,
   totals: treeTotals(counted("", p())),
   counted: [counted("", p()).length, counted("backlog", p()).length, counted("", p("pp")).length],
@@ -51,13 +51,13 @@ def results() -> dict[str, object]:
 def test_company_tree_counts_each_card_once(results: dict[str, object]) -> None:
     assert results["tree"] == [
         [
-            "Pixel Potion",
+            "Paper Lantern",
             5,
             js_where("pp"),
             "2 projects · 3 repositories",
             [
                 [
-                    "VerticaGTM",
+                    "Verdant CRM",
                     4,
                     js_where("pp", "gtm"),
                     "2 repositories",
@@ -67,7 +67,7 @@ def test_company_tree_counts_each_card_once(results: dict[str, object]) -> None:
                     ],
                 ],
                 [
-                    "10xJoy",
+                    "10 Songs",
                     1,
                     js_where("pp", "joy"),
                     "",
@@ -76,13 +76,13 @@ def test_company_tree_counts_each_card_once(results: dict[str, object]) -> None:
             ],
         ],
         [
-            "BusiRocket",
+            "Blue Kite",
             1,
             js_where("br"),
             "1 project · 1 repository",
             [
                 [
-                    "Teleporte",
+                    "Tandem",
                     1,
                     js_where("br", "tele"),
                     "",
@@ -125,16 +125,16 @@ def test_company_tree_counts_each_card_once(results: dict[str, object]) -> None:
 def test_scoped_and_filtered_trees(results: dict[str, object]) -> None:
     scoped = results["scoped"]
     assert isinstance(scoped, list)
-    assert [row[0] for row in scoped] == ["Pixel Potion"]
-    assert [p[0] for p in scoped[0][4]] == ["VerticaGTM"]
+    assert [row[0] for row in scoped] == ["Paper Lantern"]
+    assert [p[0] for p in scoped[0][4]] == ["Verdant CRM"]
     repo = results["repo"]
     assert isinstance(repo, list)
     assert repo[0][4][0][4] == [["gtm-web", 1, js_where("pp", "gtm", "gtm-web"), "", []]]
     blocked = results["blockedOnly"]
     assert isinstance(blocked, list)
     assert [(r[0], r[1], [p[0] for p in r[4]]) for r in blocked] == [
-        ("BusiRocket", 1, ["Teleporte"]),
-        ("Pixel Potion", 1, ["VerticaGTM"]),
+        ("Blue Kite", 1, ["Tandem"]),
+        ("Paper Lantern", 1, ["Verdant CRM"]),
     ]
     assert results["bare"] == [
         ["gtm", 3, js_where("", "", "gtm"), "", []],
@@ -143,10 +143,10 @@ def test_scoped_and_filtered_trees(results: dict[str, object]) -> None:
 
 def test_relations_are_not_ownership(results: dict[str, object]) -> None:
     assert results["clients"] == [
-        ["Automate Texas", 4, "Client of 1 project", ["VerticaGTM"]],
-        ["No client", 4, "4 projects", ["10xJoy", "Lone", "Teleporte", "No project"]],
+        ["Amber Works", 4, "Client of 1 project", ["Verdant CRM"]],
+        ["No client", 4, "4 projects", ["10 Songs", "Lone", "Tandem", "No project"]],
     ]
-    assert results["multi"] == [["BusiRocket", ["Teleporte"]], ["Pixel Potion", ["10xJoy"]]]
+    assert results["multi"] == [["Blue Kite", ["Tandem"]], ["Paper Lantern", ["10 Songs"]]]
     assert results["clientFilter"] == [
         {"rules": [js_rule("organization", "any", "client:at")]},
         None,
@@ -156,7 +156,7 @@ def test_relations_are_not_ownership(results: dict[str, object]) -> None:
 
 
 def test_search_totals_and_targets(results: dict[str, object]) -> None:
-    assert results["search"] == [["Pixel Potion", [["VerticaGTM", ["gtm-web"]]]]]
+    assert results["search"] == [["Paper Lantern", [["Verdant CRM", ["gtm-web"]]]]]
     assert results["searchWhole"] == 2
     assert results["searchBlank"] == 2
     assert results["totals"] == {

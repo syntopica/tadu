@@ -9,7 +9,7 @@ import { plural } from "./plural.js";
 import { stateRule } from "./state-rule.js";
 import { VIEW_TITLES } from "./view-titles.js";
 
-// Page title with the chosen places ("Board — Pixel Potion, Globex CRM")
+// Page title with the chosen places ("Board — Paper Lantern, Globex CRM")
 // and a subtitle of what they hold ("12 projects · 2,405 items"), the update time or error,
 // and the scan problems.
 export function renderHead(store, sets) {

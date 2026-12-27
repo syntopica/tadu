@@ -37,13 +37,13 @@ def test_the_picker_ticks_splits_and_keeps_only_one_place() -> None:
     shown = run("""
     document.dispatch("click", { target: trigger });
     const opened = [document.getElementById("picker").hidden, trigger.getAttribute("aria-expanded"), rows()];
-    click("Pixel Potion");
+    click("Paper Lantern");
     click("gtm-web");
     const split = [store.places, rows().slice(3, 8)];
-    click("BusiRocket", "only");
+    click("Blue Kite", "only");
     const only = [store.places, store.picker, store.recent];
     openPicker(trigger);
-    click("10xJoy");
+    click("10 Songs");
     document.dispatch("click", { target: document.body });
     const closed = [store.picker, store.recent.length, store.places];
     openPicker(trigger);
@@ -57,20 +57,20 @@ def test_the_picker_ticks_splits_and_keeps_only_one_place() -> None:
     assert (hidden, expanded) == (False, "true")
     assert opened[:6] == [
         ["# Starred", None],
-        ["BusiRocket", None],
+        ["Blue Kite", None],
         ["# Workspace", None],
-        ["Pixel PotionOnly4", "false"],
-        ["VerticaGTMOnly3", "false"],
+        ["Paper LanternOnly4", "false"],
+        ["Verdant CRMOnly3", "false"],
         ["gtmOnly2", "false"],
     ]
     places, split = shown["split"]
     assert places == [js_where("pp", "gtm", "gtm"), js_where("pp", "joy")]
     assert split == [
-        ["Pixel PotionOnly4", "mixed"],
-        ["VerticaGTMOnly3", "mixed"],
+        ["Paper LanternOnly4", "mixed"],
+        ["Verdant CRMOnly3", "mixed"],
         ["gtmOnly2", "true"],
         ["gtm-webOnly1", "false"],
-        ["10xJoyOnly1", "true"],
+        ["10 SongsOnly1", "true"],
     ]
     assert shown["only"] == [[js_where("br")], None, [[js_where("br")]]]
     assert shown["closed"] == [None, 2, [js_where("br"), js_where("pp", "joy")]]
@@ -85,7 +85,7 @@ def test_keys_move_fold_tick_and_search() -> None:
     key("ArrowDown");
     const active = store.picker.rows[store.picker.active].node.label;
     key("ArrowLeft");
-    const folded = rows().map((row) => row[0]).filter((text) => text.startsWith("Vertica")).length;
+    const folded = rows().map((row) => row[0]).filter((text) => text.startsWith("Verdant")).length;
     key("ArrowRight");
     key("ArrowRight");
     const inside = store.picker.rows[store.picker.active].node.label;
@@ -111,14 +111,14 @@ def test_keys_move_fold_tick_and_search() -> None:
     """)
     assert shown == {
         "switcher": True,
-        "active": "Pixel Potion",
+        "active": "Paper Lantern",
         "folded": 0,
-        "inside": "VerticaGTM",
-        "parent": "Pixel Potion",
+        "inside": "Verdant CRM",
+        "parent": "Paper Lantern",
         "ticked": [js_where("pp")],
         "searched": [
-            ["BusiRocketOnly1", "false"],
-            ["TeleporteOnly1", "false"],
+            ["Blue KiteOnly1", "false"],
+            ["TandemOnly1", "false"],
             ["teleOnly1", "false"],
         ],
         "chosen": [[js_where("br")], None],

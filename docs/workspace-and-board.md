@@ -142,7 +142,7 @@ top: any mix of companies, projects and repositories, or everything when none is
   Right and Left unfold and fold, Enter keeps the active row alone and closes, Shift+Enter ticks
   or unticks it and stays. Clear goes back to everything.
 - A project's company is the organization it lists under the role `company`. Other roles, such
-  as `client`, are relations: they show as badges ("Client: Automate Texas") and never as
+  as `client`, are relations: they show as badges ("Client: Amber Works") and never as
   ownership. A project with two companies sits under both, ticked under both.
 - Projects that name no company sit under No company, and repositories in no project under No
   project. A workspace without projects lists its repositories alone.

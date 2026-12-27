@@ -2,26 +2,26 @@ from board_js import js_card
 
 WORKSPACE = {
     "organizations": [
-        {"id": "pp", "name": "Pixel Potion"},
-        {"id": "br", "name": "BusiRocket"},
-        {"id": "at", "name": "Automate Texas"},
+        {"id": "pp", "name": "Paper Lantern"},
+        {"id": "br", "name": "Blue Kite"},
+        {"id": "at", "name": "Amber Works"},
     ],
     "projects": [
         {
             "key": "gtm",
-            "name": "VerticaGTM",
+            "name": "Verdant CRM",
             "repositories": ["gtm", "gtm-web"],
             "roles": [{"role": "company", "org": "pp"}, {"role": "client", "org": "at"}],
         },
         {
             "key": "joy",
-            "name": "10xJoy",
+            "name": "10 Songs",
             "repositories": ["joy"],
             "roles": [{"role": "company", "org": "pp"}],
         },
         {
             "key": "tele",
-            "name": "Teleporte",
+            "name": "Tandem",
             "repositories": ["tele"],
             "roles": [{"role": "company", "org": "br"}],
         },

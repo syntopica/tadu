@@ -6,7 +6,7 @@ import { PRIORITY_TITLES } from "./priority-titles.js";
 
 // How a filter value reads on a chip and in the Filter menu: a state,
 // priority or kind by its title, a due preset or "Before 2026-12-01", a
-// relation as "Client: Automate Texas" (display names from `names`), and
+// relation as "Client: Amber Works" (display names from `names`), and
 // me as "ana (me)".
 export function valueLabel(field, value, names, me) {
   const titles = { state: COLUMN_TITLES, priority: PRIORITY_TITLES, kind: KIND_FILTER_TITLES };

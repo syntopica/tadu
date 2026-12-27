@@ -89,11 +89,11 @@ def results() -> dict[str, object]:
 
 def test_index_owns_projects_by_company_role(results: dict[str, object]) -> None:
     assert results["companies"] == [
-        ["pp", "Pixel Potion", ["gtm", "joy"], 4],
-        ["br", "BusiRocket", ["tele"], 1],
+        ["pp", "Paper Lantern", ["gtm", "joy"], 4],
+        ["br", "Blue Kite", ["tele"], 1],
         ["-", "No company", ["lone", "-"], 2],
     ]
-    client = {"role": "client", "org": "at", "name": "Automate Texas"}
+    client = {"role": "client", "org": "at", "name": "Amber Works"}
     assert results["projects"] == [
         ["gtm", ["pp"], [client], ["gtm", "gtm-web"], 3],
         ["joy", ["pp"], [], ["joy"], 1],
@@ -108,15 +108,15 @@ def test_index_owns_projects_by_company_role(results: dict[str, object]) -> None
 def test_card_places_use_display_names(results: dict[str, object]) -> None:
     places = results["places"]
     assert isinstance(places, list)
-    relation = {"role": "client", "name": "Automate Texas"}
+    relation = {"role": "client", "name": "Amber Works"}
     assert places[0] == {
         "companies": ["pp"],
-        "company": "Pixel Potion",
-        "project": "VerticaGTM",
+        "company": "Paper Lantern",
+        "project": "Verdant CRM",
         "relations": [relation],
     }
     assert places[7] == {"companies": [], "company": "", "project": "", "relations": []}
-    assert results["labels"][0] == "Pixel Potion \u203a VerticaGTM"  # type: ignore[index]
+    assert results["labels"][0] == "Paper Lantern \u203a Verdant CRM"  # type: ignore[index]
     assert results["labels"][7] == ""  # type: ignore[index]
     assert results["labels"][8] == "Lone"  # type: ignore[index]
     assert results["unknown"] == {
@@ -125,8 +125,8 @@ def test_card_places_use_display_names(results: dict[str, object]) -> None:
         "project": "ghost",
         "relations": [],
     }
-    assert results["groups"] == [["BusiRocket", 1], ["Pixel Potion", 6], ["No company", 2]]
-    assert results["projectGroups"] == ["10xJoy", "Lone", "Teleporte", "VerticaGTM", "No project"]
+    assert results["groups"] == [["Blue Kite", 1], ["Paper Lantern", 6], ["No company", 2]]
+    assert results["projectGroups"] == ["10 Songs", "Lone", "Tandem", "Verdant CRM", "No project"]
 
 
 def test_clean_where_keeps_levels_consistent(results: dict[str, object]) -> None:
@@ -166,8 +166,8 @@ def test_clean_places_drops_unknown_repeated_and_covered_places(
 
 def test_labels_and_counts(results: dict[str, object]) -> None:
     assert results["parts"] == [
-        {"level": "company", "title": "Company", "label": "Pixel Potion"},
-        {"level": "project", "title": "Project", "label": "VerticaGTM"},
+        {"level": "company", "title": "Company", "label": "Paper Lantern"},
+        {"level": "project", "title": "Project", "label": "Verdant CRM"},
         {"level": "repository", "title": "Repository", "label": "gtm-web"},
     ]
     assert results["ghostParts"] == ["x", "y"]
@@ -184,7 +184,7 @@ def test_labels_and_counts(results: dict[str, object]) -> None:
 
 
 def test_places_name_and_count_what_they_hold(results: dict[str, object]) -> None:
-    assert results["placeLabels"] == ["All", "Pixel Potion", "Pixel Potion, Teleporte +2"]
+    assert results["placeLabels"] == ["All", "Paper Lantern", "Paper Lantern, Tandem +2"]
     assert results["placeCounts"] == [
         ["2 companies", "4 projects", "6 repositories"],
         ["2 projects"],

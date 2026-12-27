@@ -11,19 +11,23 @@ def test_names_membership_and_roles_in_file_order() -> None:
     workspace = Workspace(
         Path("/w"),
         (RepositoryEntry("web", None), RepositoryEntry("api", "https://x/api")),
-        (ProjectEntry("gtm", "VerticaGTM", ("web", "api"), (("company", "pp"), ("client", "at"))),),
-        (OrganizationEntry("pp", "Pixel Potion"), OrganizationEntry("at", "Automate Texas")),
+        (
+            ProjectEntry(
+                "gtm", "Verdant CRM", ("web", "api"), (("company", "pp"), ("client", "at"))
+            ),
+        ),
+        (OrganizationEntry("pp", "Paper Lantern"), OrganizationEntry("at", "Amber Works")),
         (),
     )
     assert workspace_structure(workspace) == {
         "organizations": [
-            {"id": "pp", "name": "Pixel Potion"},
-            {"id": "at", "name": "Automate Texas"},
+            {"id": "pp", "name": "Paper Lantern"},
+            {"id": "at", "name": "Amber Works"},
         ],
         "projects": [
             {
                 "key": "gtm",
-                "name": "VerticaGTM",
+                "name": "Verdant CRM",
                 "repositories": ["web", "api"],
                 "roles": [{"role": "company", "org": "pp"}, {"role": "client", "org": "at"}],
             }

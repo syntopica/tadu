@@ -45,7 +45,7 @@ def test_chips_read_each_rule_edit_and_remove_it() -> None:
     assert shown == {
         "none": [True, 0],
         "chips": [
-            "OrganizationisClient: Automate Texas",
+            "OrganizationisClient: Amber Works",
             "Assigneeis notana (me), bo +1",
             "Waiting on me",
             "Clear all",
@@ -80,25 +80,25 @@ def test_scope_bar_and_sidebar_shortcuts_follow_the_places() -> None:
     renderScopeBar(store);
     const two = bar();
     const nav = (id) => companyNav(store.index.companies.find((company) => company.id === id), store, () => {});
-    const pixel = nav("pp");
-    const busi = nav("br");
+    const paper = nav("pp");
+    const kite = nav("br");
     const classes = (group) => group.querySelectorAll("button.nav-item").map((item) => [item.textContent, item.className]);
-    const before = [classes(pixel), classes(busi)];
-    busi.querySelector("button.nav-item").click();
+    const before = [classes(paper), classes(kite)];
+    kite.querySelector("button.nav-item").click();
     const chosen = store.places;
-    pixel.querySelectorAll("button.nav-item")[1].click();
+    paper.querySelectorAll("button.nav-item")[1].click();
     out({ all, two, before, chosen, project: store.places });
     """)
     assert shown == {
         "all": ["All companies", "Scope: All companies", True, "false"],
-        "two": ["VerticaGTM, BusiRocket", "Scope: VerticaGTM, BusiRocket", False, "true"],
+        "two": ["Verdant CRM, Blue Kite", "Scope: Verdant CRM, Blue Kite", False, "true"],
         "before": [
             [
-                ["Pixel Potion", "nav-item within"],
-                ["VerticaGTM", "nav-item"],
-                ["10xJoy", "nav-item"],
+                ["Paper Lantern", "nav-item within"],
+                ["Verdant CRM", "nav-item"],
+                ["10 Songs", "nav-item"],
             ],
-            [["BusiRocket", "nav-item within"], ["Teleporte", "nav-item"]],
+            [["Blue Kite", "nav-item within"], ["Tandem", "nav-item"]],
         ],
         "chosen": [js_where("br")],
         "project": [js_where("pp", "gtm")],

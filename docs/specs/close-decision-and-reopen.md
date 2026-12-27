@@ -4,7 +4,7 @@ Status (2026-12-24): implemented as recommended, documented in `docs/commands.md
 
 Backlog item: "Let a decision be closed as decided, and let a wrongly closed item be reopened".
 
-Report that started it (mintedassets, 2026-12-07): `tadu close --id <decision> --resolution "Owner decided: ..."` stored `state=cancelled`, so a made decision reads as dropped. Closing again with `--evidence` fails with `is already cancelled`. `tadu set state=done` refuses with `use tadu close`. No reopen command exists and task files must not be edited by hand.
+Report that started it (another repository, 2026-12-07): `tadu close --id <decision> --resolution "Owner decided: ..."` stored `state=cancelled`, so a made decision reads as dropped. Closing again with `--evidence` fails with `is already cancelled`. `tadu set state=done` refuses with `use tadu close`. No reopen command exists and task files must not be edited by hand.
 
 ## Summary
 
@@ -314,7 +314,7 @@ Edits to existing tests: `tests/test_operations.py:13` operation list gains `reo
 ## Open questions for the owner
 
 1. Is `--reason` mandatory? Recommend yes. Closing demands proof; reopening is the rarer, riskier act, and the reason is what lets a stopped reopen be told from a stopped close. An agent that cannot say why should not reopen.
-2. Ship `--decided`, or document `--evidence` only? Recommend ship it. The evidence line it writes is generic, but the flag is visible in the tool schema where the mintedassets agent looked, and `--evidence` stays valid for decisions recorded elsewhere.
+2. Ship `--decided`, or document `--evidence` only? Recommend ship it. The evidence line it writes is generic, but the flag is visible in the tool schema where that agent looked, and `--evidence` stays valid for decisions recorded elsewhere.
 3. After a reopen, `pending` always, or `blocked` when `blocked_by` is still open? Recommend `pending` plus the printed line and doctor `J015`: the old state is not recorded, and tadu elsewhere reports instead of deciding.
 4. Reopened task claimed later: leave `J018` counting from the first `started`, or count from the latest reopen? Recommend leave it for now and record it as a finding: counting from a reopen needs a stored date, which this design avoids. If the noise matters, add a `reopened` date key later (option C).
 5. Refuse `--result` together with `--resolution`, `--duplicate-of` or `--superseded-by` in format 2? Today the result is dropped silently (`tadu/closed_task.py:36-37`) while format 1 keeps it. Recommend refuse, exit 2: silent loss of an answer is the same class of failure as this report.

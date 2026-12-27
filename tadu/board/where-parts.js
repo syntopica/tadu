@@ -1,5 +1,5 @@
 // The chosen levels of a scope, outermost first, each {level, title, label}
-// with display names: "Company: Pixel Potion", "Project: VerticaGTM".
+// with display names: "Company: Paper Lantern", "Project: Verdant CRM".
 export function whereParts(where, index) {
   const parts = [];
   if (where.company !== "") {

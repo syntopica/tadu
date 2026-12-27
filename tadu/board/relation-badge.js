@@ -2,7 +2,7 @@ import { el } from "./el.js";
 import { icon } from "./icon.js";
 import { relationLabel } from "./relation-label.js";
 
-// A badge naming a project's relation, "Client: Automate Texas"; a
+// A badge naming a project's relation, "Client: Amber Works"; a
 // relation, never ownership.
 export function relationBadge(relation) {
   const badge = el("span", "relation");
