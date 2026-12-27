@@ -54,6 +54,16 @@ how something is retired and how long `TODO.md` backlogs are supported.
 ### Fixed
 
 - `tadu migrate --write` works on Windows. It ended in a traceback.
+- `tadu migrate` and `--recover` refuse a backlog with one task ID in two files. They deleted the open
+  copy with its edits.
+- `tadu migrate` keeps a `history-index.jsonl` in `todo/` that differs from `TODO_HISTORY_INDEX.jsonl`,
+  and a `.todo.migrating/` folder that holds anything else. It replaced the first and deleted the second.
+- `tadu migrate` keeps two categories whose names make one slug apart, such as `C#` and `C++`. It
+  refuses when git has an unfinished merge of `TODO_LOG.md`, the history index or an archived year,
+  and when git ignores only `.tadu/closed/`.
+- `tadu migrate` on a backlog in `todo/` with a `TODO.md` beside it shows both steps in its dry run, and
+  moves nothing when the second would be refused. An archived year left by a stopped migration is
+  reported (`C004`) and brought in.
 - The board's "Open in editor" link has forward slashes on Windows, as a URL needs.
 - `doctor` and `fmt` accept task files with CRLF line endings, which Git for Windows writes. Each one had
   a `J004` warning.

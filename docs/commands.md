@@ -208,6 +208,7 @@ tadu migrate --write    # write .tadu/, then remove the converted files (git kee
   as it does that the log recorded no state or evidence). The plan lists these blocks.
 - The category of a task is the item's `**Category:**`, else its `##` section. An item whose own
   category differs from its section keeps the section's name in its notes, as `Section: Launch week`.
+  Two names that make one slug, such as `C#` and `C++`, stay two categories: `c` and `c-2`.
 - A `Depends on:` that says more than its task ids stays in the notes whole, besides giving
   `blocked_by`, and an entry without a closing day says in its notes that it is closed on the
   migration day.
@@ -216,7 +217,9 @@ tadu migrate --write    # write .tadu/, then remove the converted files (git kee
 - The files are written into a staging folder (`.todo.migrating/`) and renamed to `.tadu/` at once,
   so an interrupted run leaves no half-written `.tadu/`. It refuses a repository that has no
   `TODO.md`, with exit status `2`, and one whose `.tadu/` folder is not a task backlog
-  (`.tadu/ already exists; move it away first`). A backlog with an item a stopped close left both open and closed
+  (`.tadu/ already exists; move it away first`). A `.todo.migrating/` that holds anything a
+  migration does not write there is refused too, as is a repository where git has unmerged backlog
+  files or ignores only some of the paths the tasks go to. A backlog with an item a stopped close left both open and closed
   (`T005`) is refused until that close is finished, or the task would be migrated twice.
 
 A file edited while it is converted is kept and `migrate` exits `2`: run it again to bring the edit in.
@@ -234,6 +237,8 @@ there, and `doctor` reports it (`C008`); a new one goes to `.tadu/`. `tadu migra
   `show --history` and `changes` go on across the move;
 - a task that comes back to `todo/` later, as when a branch made before the move is merged, moves
   too when `migrate` runs again; one `.tadu/` already holds, equal, is removed;
+- when `TODO.md` or `TODO_LOG.md` is there too, what it holds is brought in as below. Both steps are
+  checked first, and a dry run shows both;
 - until then, tasks in both folders stop every command but `migrate`, because no answer from one of them would
   be complete;
 - it moves nothing and exits `2` when the same task differs between the two folders, when the two
@@ -250,7 +255,7 @@ formatter excludes name.
 ### Completing a migration
 
 A migration only ends once nothing of the Markdown files is missing from `.tadu/`, and then they are
-removed. Run on a task backlog with `TODO.md` or `TODO_LOG.md` still beside it (a migration that
+removed. Run on a task backlog with `TODO.md`, `TODO_LOG.md` or an archived year still beside it (a migration that
 stopped, by this tadu or an older one; files edited or added since; a file written by hand next to
 `.tadu/`), `tadu migrate` completes it:
 
@@ -262,7 +267,8 @@ stopped, by this tadu or an older one; files edited or added since; a file writt
 - text of `TODO.md` outside its items becomes pending tasks to triage, as in a first migration, and
   a task file a newer tadu wrote is left as it is, keeping the Markdown files; a completion that
   stops is finished by running it again;
-- a task file that cannot be read stops it before anything is written, as the item may be in it.
+- a task file that cannot be read stops it before anything is written, as the item may be in it. So
+  do two files that hold the same id: keep one of them first.
 
 ### Recovering what an older migrate lost
 

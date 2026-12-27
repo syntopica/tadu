@@ -14,9 +14,13 @@ if TYPE_CHECKING:
 
 
 def remove_unchanged(files: Iterable[tuple[Path, str]]) -> bool:
-    """Remove each (path, text read) that still matches; False after reporting one kept."""
+    """Remove each (path, text read) that still matches; False after reporting one kept.
+
+    Last to first: TODO.md, which comes first, is what every command recognises a migration to
+    finish by, so a run that stops never leaves an archived year on its own.
+    """
     changed = []
-    for path, text in files:
+    for path, text in reversed(tuple(files)):
         try:
             same = read_text_exact(path) == text
         except UnreadableFileError:

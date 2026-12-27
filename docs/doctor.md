@@ -65,7 +65,7 @@ ever half written, but a command that writes two files can stop between them:
 - a close, a reopen or a move of a task, in `open/` and `closed/` (`J007`);
 - a move of a task still open in one repository, with its copy in another (`W005`, when `doctor` is
   given both, or their workspace);
-- a migration that left `TODO.md` or `TODO_LOG.md` beside `.tadu/` (`C004`);
+- a migration that left `TODO.md`, `TODO_LOG.md` or an archived year beside `.tadu/` (`C004`);
 - a `tadu migrate --recover` that did not finish (`C005`);
 - an `archive` that left tasks due to move (`C006`);
 - a move out of `todo/` that left part of the backlog there (`C008`).
@@ -360,7 +360,7 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | C001 | error | `.tadu/tadu.json` is missing while `.tadu/` holds task files |
 | C002 | error | `.tadu/tadu.json` is not valid |
 | C003 | warning | `.tadu/archive/` holds tasks but `tadu.json` has no archive policy |
-| C004 | warning | a `TODO.md` or `TODO_LOG.md` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `.tadu/` and removes it |
+| C004 | warning | a `TODO.md`, a `TODO_LOG.md` or a year archived in `docs/todo-log/` next to a task backlog is ignored; `tadu migrate --write` brings what it holds into `.tadu/` and removes it |
 | C005 | warning | an earlier `tadu migrate --recover` did not finish, because it stopped or refused something; run it again |
 | C006 | warning | closed tasks are due to move under the archive policy; `tadu archive --write` moves them |
 | C007 | error | the backlog is written in a format newer than this tadu reads: upgrade tadu. With one root the command stops and exits `2` instead |

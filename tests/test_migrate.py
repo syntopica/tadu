@@ -177,7 +177,7 @@ def test_migrate_command(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> 
     assert "Same id again" not in out
     assert (root / "TODO.md").exists()
     (root / ".todo.migrating").mkdir()
-    (root / ".todo.migrating" / "stale.json").write_text("{}")
+    (root / ".todo.migrating" / "tadu.json").write_text("{}")
     assert main(["migrate", str(root), "--write"]) == 0
     assert not (root / ".todo.migrating").exists()
     assert not (root / "TODO.md").exists()

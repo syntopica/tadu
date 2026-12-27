@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from tadu.distinct_categories import distinct_categories
 from tadu.log_runs import log_runs
 from tadu.loose_text_task import loose_text_task
 from tadu.migration_entries import migration_entries
@@ -15,7 +16,8 @@ def converted_tasks(texts: dict[str, str]) -> list[tuple[dict[str, object], str 
     others get a new stable id. Then each block written outside the items is a task holding
     its text (loose_text_task): an old prose entry of a log a closed one, text of TODO.md
     (which tadu migrate refuses while the file is there) an open one. They come last, so the
-    items keep the ids their place gives them.
+    items keep the ids their place gives them. Categories whose names make one slug stay apart
+    (distinct_categories).
     """
     found: list[tuple[dict[str, object], str | None, bool]] = [
         (task, shown, False)
@@ -28,4 +30,4 @@ def converted_tasks(texts: dict[str, str]) -> list[tuple[dict[str, object], str 
         for name, text in texts.items()
         for run in log_runs(text.splitlines())
     ]
-    return found + loose
+    return distinct_categories(found) + loose

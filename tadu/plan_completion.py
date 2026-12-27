@@ -10,6 +10,7 @@ from tadu.completion_plan import CompletionPlan
 from tadu.format_1_header import format_1_header
 from tadu.header_config_change import header_config_change
 from tadu.load_task_files import load_task_files
+from tadu.repeated_ids_refusal import repeated_ids_refusal
 from tadu.task_command_error import TaskCommandError
 from tadu.task_location import task_location
 from tadu.task_str import task_str
@@ -26,13 +27,16 @@ def plan_completion(todo: Path, texts: dict[str, str], *, everything: bool) -> C
 
     `texts` are TODO.md and TODO_LOG.md; `everything` when they are still in the repository.
     A file a newer tadu wrote is never rewritten. TaskCommandError names the task files that
-    cannot be read: what they hold would be brought in again.
+    cannot be read, as what they hold would be brought in again, or two that share an id.
     """
     files, unreadable = load_task_files(todo)
     if unreadable:
         named = "; ".join(f"{path}: {reason}" for path, reason in unreadable)
         msg = f"{named}; fix it first, as it may hold a task being brought in"
         raise TaskCommandError(msg)
+    repeated = repeated_ids_refusal(files)
+    if repeated:
+        raise TaskCommandError(repeated)
     current, stale, refused = completed_tasks(files, texts, everything=everything)
     created: list[tuple[Path, str]] = []
     renamed: list[tuple[TaskFile, Path, str | None]] = [*stale]

@@ -39,5 +39,5 @@ def write_migration(
         return False
     # writes: the staged .tadu/ into place, whole; migration_refusal found none there
     staging.replace(root / TODO_DIR)
-    apply_backlog_move(root, plan_index_move(root))
+    apply_backlog_move(root, plan_index_move(root, root / TODO_DIR))
     return remove_unchanged(read)

@@ -22,11 +22,11 @@ def plan_backlog_move(root: Path) -> BacklogMove:
     """
     todo, legacy = root / TODO_DIR, root / LEGACY_TODO_DIR
     if todo_folder(root) == legacy:
-        return BacklogMove(renames=((legacy, todo),)) + plan_index_move(root)
+        return BacklogMove(renames=((legacy, todo),)) + plan_index_move(root, legacy)
     if not (todo / TODO_CONFIG).is_file():
         return BacklogMove()
     return (
         plan_late_tasks(legacy, todo)
         + plan_late_config(legacy / TODO_CONFIG, todo / TODO_CONFIG)
-        + plan_index_move(root)
+        + plan_index_move(root, todo)
     )
