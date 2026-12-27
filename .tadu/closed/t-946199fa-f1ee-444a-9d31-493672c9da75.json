@@ -8,7 +8,7 @@
   "priority": "normal",
   "created": "2026-11-17",
   "notes": [
-    "Both repositories gitignore TODO.md and TODO_LOG.md. tadu migrate converted them on 2026-11-17 and left todo/ and the AGENTS.md rule update uncommitted in ~/p/agents and ~/p/scribe. Owner decides: version todo/ or add it to .gitignore."
+    "Both repositories gitignore TODO.md and TODO_LOG.md. tadu migrate converted them on 2026-11-17 and left todo/ and the AGENTS.md rule update uncommitted in the agents and scribe checkouts. Owner decides: version todo/ or add it to .gitignore."
   ],
   "closed": "2026-11-17",
   "result": "Decide whether agents and scribe version todo/ or ignore it",

@@ -9,11 +9,11 @@
   "kind": "decision",
   "created": "2026-11-19",
   "notes": [
-    "Pick the account, then add it as a read-only collaborator on syntopica/tadu-board-scratch, sign in with it to the board, press Start, and check that an issue opens instead of a pull request. Verified already: the GitHub App tadu board scratch test (syntopica, installed only on that repo) opened a pull request for CristianDeluxe, who has push rights. Credentials: 1Password BusiRocket item 'tadu board GitHub App (scratch test)'. Rate limits remain unverified."
+    "Pick the account, then add it as a read-only collaborator on the scratch repository, sign in with it to the board, press Start, and check that an issue opens instead of a pull request. Verified already: a GitHub App installed only on that repository opened a pull request for an account with push rights. Rate limits remain unverified."
   ],
   "closed": "2026-11-22",
-  "result": "Oficina Vibra, a new GitHub account on oficina@tieneslavibra.com (Alba will also use it to commit to Vibra-Lab/tieneslavibra). Its password is generated in 1Password, vault Vibra, item 'GitHub Oficina Vibra'. The older 'GitHub Deluxe Producciones' item failed to sign in (incorrect username or password) and no GitHub mail reaches info@deluxeproducciones.es, so it was not used.",
+  "result": "A new GitHub account made for this test; an older one was not used because it could not sign in",
   "evidence": [
-    "1Password item 'GitHub Oficina Vibra' created 2026-11-22 in vault Vibra; Vexa reads oficina@tieneslavibra.com for the verification code"
+    "The owner chose the account on 2026-11-22; its details are kept outside this repository"
   ]
 }

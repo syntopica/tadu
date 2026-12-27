@@ -13,7 +13,7 @@
   "notes": [
     "Step 2 was built and tested only against the fake GitHub. Unverified: App user token limits, rate limits, branch protection on ref creation, the App's Contents, Pull requests and Issues write permissions.",
     "Real GitHub check done 2026-11-19 for the pull request path (PR 1 on syntopica/tadu-board-scratch). Left: the issue path for a user without push rights, and rate limits.",
-    "2026-11-22: the account chosen is Oficina Vibra; waiting on its signup, which GitHub's bot check blocks for an agent. After it: add it as a read-only collaborator on syntopica/tadu-board-scratch, run the board with --auth github and the App in 1Password BusiRocket 'tadu board GitHub App (scratch test)', sign in as Oficina Vibra in an isolated Orca profile, press Start, confirm an issue opens and the board shows its URL."
+    "2026-11-22: the second account is chosen; waiting on its signup, which GitHub's bot check blocks for an agent. After it: add it as a read-only collaborator on syntopica/tadu-board-scratch, run the board with --auth github and the scratch GitHub App, sign in as that account in an isolated browser profile, press Start, confirm an issue opens and the board shows its URL."
   ],
   "done_when": [
     "One proposal and one issue were opened on a scratch repository by a signed-in test user, and the board showed the URL"
@@ -21,6 +21,6 @@
   "closed": "2026-11-22",
   "result": "Check shared board proposals against the real GitHub API",
   "evidence": [
-    "2026-11-22: oficina-vibra (read collaborator on syntopica/tadu-board-scratch) signed in to tadu board --auth github --allow write, pressed Start; the board opened issue 2 authored by oficina-vibra with the claim diff and showed 'proposed: https://github.com/syntopica/tadu-board-scratch/issues/2 (an issue, as you may not push...)'. The pull request path was verified 2026-11-19 (PR 1). Found and documented: a private GitHub App 404s on sign-in for non-members; the scratch App was made public. Rate limits were not exercised."
+    "2026-11-22: the second account (read collaborator on syntopica/tadu-board-scratch) signed in to tadu board --auth github --allow write, pressed Start; the board opened issue 2 authored by it with the claim diff and showed 'proposed: https://github.com/syntopica/tadu-board-scratch/issues/2 (an issue, as you may not push...)'. The pull request path was verified 2026-11-19 (PR 1). Found and documented: a private GitHub App 404s on sign-in for non-members; the scratch App was made public. Rate limits were not exercised."
   ]
 }
