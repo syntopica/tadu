@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (2026-12-27)
+
+The first stable release: no 1.x release will break the commands, their exit statuses, the `--json`
+output, the task and facts formats or the MCP tools. [What stays
+stable](https://github.com/syntopica/tadu/blob/main/docs/stability.md) says exactly what that covers,
+how something is retired and how long `TODO.md` backlogs are supported.
 
 ### Compatibility
 
@@ -18,8 +23,6 @@
 
 ### Added
 
-- [What stays stable](docs/stability.md) says what a 1.x release will not break, how something is
-  retired and how long `TODO.md` backlogs are supported.
 - `tadu move ID... --to REPOSITORY` moves open tasks to the backlog of another repository. Each gets
   a new id there, and the one here is closed as cancelled with where it went in the new field
   `moved_to`. Relations between the moved tasks are kept; one to a task that stays is refused, or

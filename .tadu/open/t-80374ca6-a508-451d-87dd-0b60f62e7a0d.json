@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-80374ca6-a508-451d-87dd-0b60f62e7a0d",
   "title": "Prepare the 1.0.0 release",
-  "state": "pending",
+  "state": "in_progress",
   "category": "release",
   "type": "chore",
   "priority": "high",
@@ -10,6 +10,10 @@
   "milestone": "v1-0",
   "created": "2026-12-27",
   "created_by": "agent:maintainer",
+  "started": "2026-12-27",
+  "assignees": [
+    "agent:maintainer"
+  ],
   "notes": [
     "Version in pyproject.toml, uv.lock, the plugin manifests and the README's download link; changelog; notes; uv build and a review of the files; every test group."
   ],
