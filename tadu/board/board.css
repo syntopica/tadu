@@ -804,12 +804,6 @@ body.detail-open .main {
   white-space: nowrap;
 }
 
-.divider {
-  width: 1px;
-  height: 28px;
-  background: var(--border);
-}
-
 .tool-button {
   height: 42px;
 }
@@ -894,13 +888,6 @@ body.detail-open .main {
   box-shadow: 0 12px 32px rgb(0 0 0 / 22%);
 }
 
-.popover-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px 12px;
-}
-
-.popover-grid label,
 .display-grid label {
   display: flex;
   flex-direction: column;
@@ -910,8 +897,6 @@ body.detail-open .main {
   font-weight: 600;
 }
 
-.popover-grid select,
-.popover-grid input,
 .display-grid select,
 .menu-day input {
   height: 34px;
@@ -1551,7 +1536,6 @@ svg.menu-count {
 
 .label,
 .tag,
-.role,
 .muted-pill {
   display: inline-flex;
   align-items: center;
@@ -1585,8 +1569,7 @@ svg.menu-count {
   color: inherit;
 }
 
-.tag.org,
-.role {
+.tag.org {
   border-color: transparent;
   background: var(--accent-soft);
   color: var(--accent-ink);
@@ -2541,7 +2524,6 @@ svg.menu-count {
     font-size: 14px;
   }
 
-  .toolbar .divider,
   .display-summary {
     display: none;
   }
@@ -2986,8 +2968,7 @@ svg.menu-count {
   }
 
 
-  .panel-sort,
-  .prow .role {
+  .panel-sort {
     display: none;
   }
 
