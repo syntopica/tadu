@@ -2,17 +2,26 @@
   "tadu": 2,
   "id": "t-aa5e4118-c877-48bb-9cae-511fa8ae52fb",
   "title": "tadu migrate gives the first task of a section the fields written in the section's prose",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-27",
   "created_by": "agent:maintainer",
+  "started": "2026-12-27",
+  "assignees": [
+    "agent:maintainer"
+  ],
   "notes": [
     "Reproduced on 1.0.0. '## Shipping', then 'Priority: high', then an item with 'Priority: low': tadu list says low before the migration and the task file says high after it. with_section_prose.py puts the prose ahead of the item's own fields."
   ],
   "done_when": [
     "The task keeps its own fields, the prose stays in its notes as text, and a test covers it"
+  ],
+  "closed": "2026-12-27",
+  "result": "Section prose opens the notes of the first task as text and is never parsed.",
+  "evidence": [
+    "tests/test_migrate_sections.py failed before commit 88950ea and passes with it; the whole suite passed"
   ]
 }

@@ -2,18 +2,27 @@
   "tadu": 2,
   "id": "t-530a4918-934c-486c-af08-f1d5e3176ce0",
   "title": "tadu migrate loses a four-digit section heading of TODO.md",
-  "state": "pending",
+  "state": "done",
   "category": "bugs",
   "type": "bug",
   "priority": "high",
   "kind": "task",
   "created": "2026-12-27",
   "created_by": "agent:maintainer",
+  "started": "2026-12-27",
+  "assignees": [
+    "agent:maintainer"
+  ],
   "notes": [
     "Reproduced on 1.0.0; the code is the same in 0.3.0. A section '## 2024' of TODO.md is read as a log year: its tasks go to General, the heading appears nowhere in .tadu/, the plan does not say so and doctor exits 0. TODO.md is then removed. docs/commands.md promises that a migration never drops text.",
     "v1_layout.py reads TODO.md and TODO_LOG.md alike."
   ],
   "done_when": [
     "A year heading of TODO.md becomes the category of its tasks, one of TODO_LOG.md still does not, and a test covers both"
+  ],
+  "closed": "2026-12-27",
+  "result": "A ## year of TODO.md is the category of its tasks; only the log's years are dates.",
+  "evidence": [
+    "tests/test_migrate_sections.py failed before commit 88950ea and passes with it; the whole suite passed"
   ]
 }

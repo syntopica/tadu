@@ -2,17 +2,26 @@
   "tadu": 2,
   "id": "t-fee72c95-1a08-4e3e-9592-1c7dfbdd093c",
   "title": "Correct two sentences of the README about tadu board and tadu init",
-  "state": "pending",
+  "state": "done",
   "category": "documentation",
   "type": "docs",
   "priority": "low",
   "kind": "task",
   "created": "2026-12-27",
   "created_by": "agent:maintainer",
+  "started": "2026-12-27",
+  "assignees": [
+    "agent:maintainer"
+  ],
   "notes": [
     "tadu board prints an address and waits; the README says it opens the board. tadu init writes to AGENTS.override.md when there is one; the README names only AGENTS.md and CLAUDE.md."
   ],
   "done_when": [
     "Both sentences say what the commands do"
+  ],
+  "closed": "2026-12-27",
+  "result": "The README names the three instruction files in order and says that tadu board prints its address.",
+  "evidence": [
+    "Commit 18f697f, checked against tadu/instruction_file.py and tadu board --help"
   ]
 }
