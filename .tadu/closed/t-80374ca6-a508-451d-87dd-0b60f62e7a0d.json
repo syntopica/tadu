@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-80374ca6-a508-451d-87dd-0b60f62e7a0d",
   "title": "Prepare the 1.0.0 release",
-  "state": "in_progress",
+  "state": "done",
   "category": "release",
   "type": "chore",
   "priority": "high",
@@ -20,5 +20,10 @@
   "done_when": [
     "Every test group passes on the release commit, crash, node, browser and live included",
     "The owner has been asked before the tag is pushed"
+  ],
+  "closed": "2026-12-27",
+  "result": "Prepare the 1.0.0 release",
+  "evidence": [
+    "v1.0.0 on f3e316e; publish run 52172393848 passed; PyPI serves 1.0.0 and the GitHub release exists; .github/scripts/smoke.sh passes with tadu 1.0.0 installed from PyPI"
   ]
 }
