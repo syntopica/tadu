@@ -44,8 +44,9 @@ tadu init --write
 tadu add --title "Reject duplicate webhook deliveries" --type bug --kind task --priority high --write
 ```
 
-`tadu init` also writes the instructions for agents, in `AGENTS.md` or in the `CLAUDE.md` you already
-have. From there the agent runs the commands. It takes the task, by the id that `tadu next` shows:
+`tadu init` also writes the instructions for agents, in the first of `AGENTS.override.md`, `AGENTS.md`
+and `CLAUDE.md` that you have, or in a new `AGENTS.md`. From there the agent runs the commands. It
+takes the task, by the id that `tadu next` shows:
 
 ```bash
 tadu claim t-67092962 --as agent:claude --write
@@ -81,8 +82,8 @@ Created (1) · Ana 1
   2026-12-27  Ana  shop:t-ac440554  Retry webhook deliveries that time out
 ```
 
-Without `--write`, a command only shows what it would change. `tadu board` opens the same tasks as a
-kanban board on your computer:
+Without `--write`, a command only shows what it would change. `tadu board` serves the same tasks as a
+kanban board on your computer, at the address it prints:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/syntopica/tadu/main/docs/images/board-dark.png">
