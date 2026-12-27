@@ -9,10 +9,10 @@ from typing import TYPE_CHECKING
 from tadu.board_answer import BoardAnswer
 from tadu.board_data_path import BOARD_CHECK_PATH, BOARD_DATA_PATH
 from tadu.board_route import board_route
-from tadu.cookie_name import cookie_name
 from tadu.finish_sign_in import finish_sign_in
 from tadu.session_check import session_check
-from tadu.sign_in_settings import CALLBACK_PATH, SESSION_COOKIE, SIGN_IN_PATH
+from tadu.session_cookie import session_cookie
+from tadu.sign_in_settings import CALLBACK_PATH, SIGN_IN_PATH
 from tadu.signed_in_cards import signed_in_cards
 from tadu.start_sign_in import start_sign_in
 
@@ -35,7 +35,7 @@ def team_route(
         return start_sign_in(sign_in)
     if route == CALLBACK_PATH:
         return finish_sign_in(sign_in, query, cookies)
-    cookie = cookies.get(cookie_name(sign_in, SESSION_COOKIE))
+    cookie = session_cookie(sign_in, cookies)
     if route in {BOARD_CHECK_PATH, BOARD_DATA_PATH}:
         checking = route == BOARD_CHECK_PATH
         return (

@@ -165,6 +165,8 @@ data = [
   "tadu/workspace_keys.py",
   "tadu/year_heading_pattern.py",
   "tadu/bucket_words.py",
+  "tadu/closed_task_states.py",
+  "tadu/refused_source_codes.py",
 ]
 registry = []
 entrypoint = ["tadu/cli.py"]

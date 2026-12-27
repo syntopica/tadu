@@ -13,6 +13,7 @@ from tadu.cookie_name import cookie_name
 from tadu.end_session import end_session
 from tadu.exchange_github_code import exchange_github_code
 from tadu.github_user_login import github_user_login
+from tadu.session_cookie import session_cookie
 from tadu.set_cookie import set_cookie
 from tadu.sign_in_settings import SESSION_COOKIE, STATE_COOKIE
 from tadu.text_response import text_response
@@ -47,7 +48,7 @@ def finish_sign_in(sign_in: GithubSignIn, query: str, cookies: dict[str, str]) -
         message = "Sign-in failed: GitHub did not confirm who you are. Try again."
         return BoardAnswer(text_response(HTTPStatus.BAD_GATEWAY, message), (spent,))
     now = time.time()
-    end_session(sign_in, cookies.get(cookie_name(sign_in, SESSION_COOKIE)), now)
+    end_session(sign_in, session_cookie(sign_in, cookies), now)
     cookie = sign_in.sessions.create(login, grant, now)
     return BoardAnswer(
         (HTTPStatus.FOUND, b"", "text/plain; charset=utf-8"),

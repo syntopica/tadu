@@ -11,7 +11,6 @@ from tadu.board_operation_path import BOARD_OPERATION_PATH
 from tadu.board_path import board_path
 from tadu.board_post_paths import POST_PATHS
 from tadu.client_address import client_address
-from tadu.cookie_name import cookie_name
 from tadu.hide_server_paths import hide_server_paths
 from tadu.host_refusal import host_refusal
 from tadu.into_subfolder import into_subfolder
@@ -20,7 +19,8 @@ from tadu.rate_limited import rate_limited
 from tadu.request_cookies import request_cookies
 from tadu.send_board_response import send_board_response
 from tadu.session_check import session_check
-from tadu.sign_in_settings import SESSION_COOKIE, SIGN_OUT_PATH
+from tadu.session_cookie import session_cookie
+from tadu.sign_in_settings import SIGN_OUT_PATH
 from tadu.sign_out import sign_out
 from tadu.signed_in_call import signed_in_call
 from tadu.team_route import team_route
@@ -85,11 +85,8 @@ class TeamBoardHandler(BoardHandler):
         if route is not None and route.startswith(BOARD_OPERATION_PATH):
             self.answer(lambda cookies: self.call(route, cookies))
             return
-        self.answer(
-            lambda cookies: session_check(
-                self.sign_in, cookies.get(cookie_name(self.sign_in, SESSION_COOKIE)), active=True
-            )
-        )
+        sign_in = self.sign_in
+        self.answer(lambda sent: session_check(sign_in, session_cookie(sign_in, sent), active=True))
 
     def call(self, route: str, cookies: dict[str, str]) -> BoardAnswer:
         """Refuse a call that is not the board's page's; else run it for the session's person."""
@@ -97,7 +94,7 @@ class TeamBoardHandler(BoardHandler):
         if refusal is not None:
             return BoardAnswer(json_error(*refusal))
         body = self.rfile.read(int(self.headers["Content-Length"]))
-        cookie = cookies.get(cookie_name(self.sign_in, SESSION_COOKIE))
+        cookie = session_cookie(self.sign_in, cookies)
         return signed_in_call(self.state, self.sign_in, cookie, (route, body))
 
     def answer(self, route: Callable[[dict[str, str]], BoardAnswer]) -> None:
