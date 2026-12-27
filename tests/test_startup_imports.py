@@ -7,6 +7,7 @@ sign-in libraries or importlib.metadata for every `tadu list` once cost ~170 ms 
 import json
 import subprocess
 import sys
+from importlib.metadata import version
 from pathlib import Path
 
 import pytest
@@ -58,4 +59,4 @@ def test_the_version_comes_from_the_installed_package(capsys: pytest.CaptureFixt
     with pytest.raises(SystemExit) as stop:
         main(["--version"])
     assert stop.value.code == 0
-    assert capsys.readouterr().out.startswith("tadu 0.")
+    assert capsys.readouterr().out == f"tadu {version('tadu')}\n"

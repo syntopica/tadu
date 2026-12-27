@@ -31,6 +31,8 @@ if TYPE_CHECKING:
 # shell's or CI runner's hundred variables only cost time: each program a test starts copies all.
 KEPT = re.compile(
     r"PATH|HOME|TMPDIR|LANG|USER|LOGNAME|SHELL|TERM|COLUMNS|CI|VIRTUAL_ENV|CHROME_PATH|\w+_PROXY"
+    # Without these Windows starts no socket, finds no program and has no folder for the user.
+    r"|SYSTEMROOT|SYSTEMDRIVE|WINDIR|COMSPEC|PATHEXT|TE?MP|USERPROFILE|(LOCAL)?APPDATA|PROGRAM\w*"
     r"|(TADU|PYTHON|PYTEST|COV|COVERAGE|HYPOTHESIS|CODEALITY|PLAYWRIGHT|CODEX|NODE|LC|LD|DYLD|SSL)"
     r"\w*",
     re.IGNORECASE,

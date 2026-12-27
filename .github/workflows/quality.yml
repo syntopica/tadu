@@ -179,4 +179,4 @@ jobs:
         if: always() && matrix.os == 'windows-latest'
         continue-on-error: true
         timeout-minutes: 8
-        run: uv run --locked --all-extras pytest -q -m "not crash and not node and not live and not browser" --tb=line
+        run: uv run --locked --all-extras pytest -q -m "not crash and not node and not live and not browser" --tb=short --maxfail=400
