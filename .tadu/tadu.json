@@ -9,9 +9,12 @@
     "cli": "CLI",
     "close": "Close",
     "compatibility": "Compatibility",
+    "doctor": "Doctor",
     "documentation": "Documentation",
+    "facts": "Facts",
     "format": "Format",
     "release": "Release",
+    "tests": "Tests",
     "tooling": "Tooling"
   }
 }
