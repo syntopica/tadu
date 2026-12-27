@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-09bde1be-26a1-4b87-86a9-3ebeaefc5932",
+  "title": "Keep every file a migration used to replace or delete",
+  "state": "done",
+  "category": "format",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "tadu migrate refuses instead of replacing or deleting a file it did not read"
+  ],
+  "closed": "2026-12-27",
+  "result": "Keep every file a migration used to replace or delete",
+  "evidence": [
+    "Commit c6d0fd8 and its tests"
+  ]
+}

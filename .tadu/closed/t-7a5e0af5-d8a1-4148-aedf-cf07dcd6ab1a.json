@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-7a5e0af5-d8a1-4148-aedf-cf07dcd6ab1a",
+  "title": "Keep a shared board and its proposals inside their checkouts",
+  "state": "done",
+  "category": "board",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "A board people sign in to reads nothing outside its checkouts and merges only its own commit"
+  ],
+  "closed": "2026-12-27",
+  "result": "Keep a shared board and its proposals inside their checkouts",
+  "evidence": [
+    "Commit 7e8e611 and its tests"
+  ]
+}

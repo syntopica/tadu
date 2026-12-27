@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-8670e5af-75fa-4dfb-a3e1-877e4dcdcbcf",
+  "title": "Report a task added and closed in one commit as closed in tadu changes",
+  "state": "done",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "tadu changes gives closed or cancelled for it, not created"
+  ],
+  "closed": "2026-12-27",
+  "result": "Report a task added and closed in one commit as closed in tadu changes",
+  "evidence": [
+    "Commit c8e0f0e, tests/test_change_event.py"
+  ]
+}

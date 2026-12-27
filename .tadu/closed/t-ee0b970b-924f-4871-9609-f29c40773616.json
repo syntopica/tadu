@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-ee0b970b-924f-4871-9609-f29c40773616",
+  "title": "Say in the README why a developer would use tadu",
+  "state": "done",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "The README opens with the problem it solves, and its example was run as written"
+  ],
+  "closed": "2026-12-27",
+  "result": "Say in the README why a developer would use tadu",
+  "evidence": [
+    "Commit c8e0f0e; the example was run in a new repository"
+  ]
+}

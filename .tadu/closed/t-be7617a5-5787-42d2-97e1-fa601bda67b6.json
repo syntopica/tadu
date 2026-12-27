@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-be7617a5-5787-42d2-97e1-fa601bda67b6",
+  "title": "Keep ids unique, refusals plain and documented promises exact",
+  "state": "done",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "Short ids are unique in open, closed and archived tasks, and the documentation promises only what the code does"
+  ],
+  "closed": "2026-12-27",
+  "result": "Keep ids unique, refusals plain and documented promises exact",
+  "evidence": [
+    "Commit f7ff358 and its tests"
+  ]
+}

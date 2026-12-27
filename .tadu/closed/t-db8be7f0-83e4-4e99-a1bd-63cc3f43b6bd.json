@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-db8be7f0-83e4-4e99-a1bd-63cc3f43b6bd",
+  "title": "Compare tadu with Backlog.md and Beads",
+  "state": "done",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "A page says which one to choose and where tadu is weaker, with the versions checked"
+  ],
+  "closed": "2026-12-27",
+  "result": "Compare tadu with Backlog.md and Beads",
+  "evidence": [
+    "docs/comparison.md, commit c8e0f0e"
+  ]
+}

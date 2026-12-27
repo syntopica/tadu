@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-5bd6b2a3-2fec-4a2a-83d8-14d153fbe35a",
+  "title": "Refuse a change that would lose or alter a stored value",
+  "state": "done",
+  "category": "cli",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "A value tadu cannot write back as it was is refused, and the file stays as it is"
+  ],
+  "closed": "2026-12-27",
+  "result": "Refuse a change that would lose or alter a stored value",
+  "evidence": [
+    "Commit b9e77ee and its tests"
+  ]
+}

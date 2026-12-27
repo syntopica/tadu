@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-3f7f63e4-f5d5-48fb-b1ca-4e9a4fe45695",
+  "title": "Read history, marked files and named settings as they are",
+  "state": "done",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "A named configuration file that is missing is refused, and a moved file is flushed to disk"
+  ],
+  "closed": "2026-12-27",
+  "result": "Read history, marked files and named settings as they are",
+  "evidence": [
+    "Commit de709bd and its tests; the flush was not tried with a real power failure, nor the Windows paths on Windows"
+  ]
+}

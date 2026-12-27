@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-44d86a0e-0dc2-4984-adc9-6955aa346a30",
+  "title": "Never replace another task or fact when saving, closing or moving",
+  "state": "done",
+  "category": "cli",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "No command writes over a task or a fact other than the one it names"
+  ],
+  "closed": "2026-12-27",
+  "result": "Never replace another task or fact when saving, closing or moving",
+  "evidence": [
+    "Commit 612a5a0 and its tests"
+  ]
+}

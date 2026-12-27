@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-60afa8c0-c045-457e-a37a-d4c0ccc79b35",
+  "title": "Write to no backlog file through a link and hold one lock at a time",
+  "state": "done",
+  "category": "cli",
+  "type": "bug",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "A linked .tadu/ or fact folder is refused, and no command waits for a second lock while it holds one"
+  ],
+  "closed": "2026-12-27",
+  "result": "Write to no backlog file through a link and hold one lock at a time",
+  "evidence": [
+    "Commit 58143b9 and its tests"
+  ]
+}

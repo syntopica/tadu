@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-a970fa9a-94f6-4eff-853d-e3b620cd1bbe",
+  "title": "Keep directions out of the work offered to agents",
+  "state": "done",
+  "category": "cli",
+  "type": "bug",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "done_when": [
+    "next and claim leave out a direction a person set"
+  ],
+  "closed": "2026-12-27",
+  "result": "Keep directions out of the work offered to agents",
+  "evidence": [
+    "Commit 50871f6 and its tests"
+  ]
+}
