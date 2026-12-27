@@ -1,6 +1,6 @@
 # Spec: `tadu list --parent ID`
 
-Status (2026-12-08): design draft, no code written. The citations in "Current behaviour" were checked by the author; the independent second pass that re-verifies every citation and attacks the design was cut short by a usage limit and has not been completed for this file. Re-check the `path:line` citations before implementing.
+Status (2026-12-24): implemented, documented in `docs/commands.md` (`list`); what follows is the design as it was written before the code.
 
 Backlog item: "Filter tadu list by parent with --parent ID". Done when: `tadu list --parent <id> --json` prints exactly the open and closed children of that task (with `--open`, only open ones), covered by a test. Consumer: syntopica/bot directed work discovery, section "Changes to Tadu" (`~/p/bot/docs/superpowers/specs/2026-12-01-directed-work-discovery-design.md:223-226`). Companion spec: [doctor-direction-auto-ready-labels.md](doctor-direction-auto-ready-labels.md). The existing plan is `docs/superpowers/plans/2026-12-01-direction-labels.md`, Task 1.
 

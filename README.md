@@ -200,16 +200,17 @@ Format 1 items may also carry `ID:`, `Priority:`, `Assignees:`, `Labels:`, `Queu
 | | `tadu set`, `tadu claim` | change a task's own keys (format 2); take an item |
 | | `tadu move` | move open tasks to another repository's backlog (format 2) |
 | **Sources** | `tadu adopt`, `tadu settle`, `tadu release` | link a task to the item it came from, such as an email; complete that item when its tasks are done; give the link up |
+| **Records** | `tadu fact`, `tadu check`, `tadu finding`, `tadu assessment` | verified facts, what was looked for, conclusions, and what models think of them: [Keep verified facts](#keep-verified-facts) |
 | **Maintain** | `tadu doctor` | check repositories against their format; never writes |
 | | `tadu archive`, `tadu fmt` | archive old closed tasks; rewrite task and fact files canonically |
 | **Integrate** | `tadu mcp` | serve the commands as MCP tools: reading ones, or all with `--allow write` |
-| | `tadu hook claude` | run `doctor` after a Claude Code agent edits the backlog |
+| | `tadu hook claude`, `tadu hook codex` | run `doctor` after an agent edits the backlog; the Codex one also gives a prompt about pending work its context |
 | | `tadu board` | a kanban page for a workspace: read-only, or `--allow write` to change items; `--auth github` serves a team |
 
 All commands share a few rules: anything that writes is a dry run until `--write`; every command
 takes repository paths (default `.`) or `--workspace DIR`, and `--repository KEY` for one of
 them; reading commands take `--json`; `--config FILE` and `--no-config` choose which [config file](#config-file) applies; exit status `2` means the command refused and wrote
-nothing. Each is also an MCP tool and a board call with the same arguments. The [command reference](https://github.com/syntopica/tadu/blob/main/docs/commands.md) has every
+nothing. Most are also MCP tools and board calls with the same arguments. The [command reference](https://github.com/syntopica/tadu/blob/main/docs/commands.md) has every
 option.
 
 ## Guides
@@ -457,7 +458,10 @@ tadu/           the package: one module per function, named after it (run_show.p
 tadu/board/     the board page: plain ES modules, HTML and CSS, no build step
 tests/          test_<module>.py for the package's modules, plus shared helpers (git_repo.py, sample_task.py, ...)
 spec/           the format specs and JSON schemas
-docs/           user documentation
+docs/           user documentation; docs/specs/ and docs/superpowers/ keep past designs
+skills/         the agent skills, shipped by the plugins in .claude-plugin/ and .codex-plugin/
+hooks/          the hooks the plugins install
+release/        the script that pins a release by hash
 bench/          the format study and benchmark scripts
 .tadu/          tadu's own backlog, in format 2
 ```

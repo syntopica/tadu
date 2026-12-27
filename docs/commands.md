@@ -67,7 +67,7 @@ it exits `2` and lists them. Through a workspace, a change also needs the reposi
 [`access`](workspace-and-board.md#who-may-change-what) to allow it.
 
 **Same everywhere.** Every command here but `adopt`, `settle` and `release`, which run programs and use the
-network, is also an [MCP tool](agents.md#mcp-server) and a call of the
+network, the record commands (`fact`, `check`, `finding`, `assessment`), and `board`, `mcp` and `hook`, is also an [MCP tool](agents.md#mcp-server) and a call of the
 [board](workspace-and-board.md#changing-items-on-the-board), with the same arguments under the same
 names (`--due-before` is `due_before`), checked the same way, since both run the command itself.
 

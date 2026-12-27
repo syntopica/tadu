@@ -2,7 +2,7 @@
 
 ## What the app is for
 
-tadu keeps one plain-text backlog (`TODO.md`, with closed work in `TODO_LOG.md`) inside each Git repository. `tadu board` is a local web page, read-only unless started with `--allow write`, that collects the items of every repository registered in a workspace and shows them as a kanban board, so that someone running many repositories (for themselves, or for an agency with several clients) can see in one place what is open, what is in progress, what is blocked, who holds it and what matters most. The files stay the only source of truth: a change made on the page is a tadu command (`mark`, `close`, `claim`, `add`) run on them, and otherwise you open a card's `path:line` in the editor.
+tadu keeps one backlog inside each Git repository, as task files under `.tadu/` or as `TODO.md` and `TODO_LOG.md`. `tadu board` is a local web page, read-only unless started with `--allow write`, that collects the items of every repository registered in a workspace and shows them as lists and a kanban board, so that someone running many repositories (for themselves, or for an agency with several clients) can see in one place what is open, what is in progress, what is blocked, who holds it and what matters most. The files stay the only source of truth: a change made on the page is a tadu command (`add`, `mark`, `claim`, `move`, `close`) run on them, and otherwise you open a card's `path:line` in the editor.
 
 ## Who uses it
 
@@ -18,7 +18,7 @@ Workspace data: repositories, projects that group repositories, organizations wi
 
 ## Screens
 
-- `/` (the only screen): header with item count and scan time, filters (repository, project, organization, role, assignee, priority, label, waiting on me, show cancelled), reload, a list of scan problems, and the board columns.
+- One page, `/`, with a sidebar of views: My work, All work, Next, Urgent, Ready to start, Blocked, Portfolio, Done, Changes, Doctor and Board (the kanban columns). Every view shares the filters, and an item opens in a detail panel.
 
 ## Scale
 

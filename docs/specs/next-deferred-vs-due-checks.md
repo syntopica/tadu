@@ -1,8 +1,8 @@
 # `tadu next`: report deferred items apart from due checks
 
-Status (2026-12-08): design draft, no code written. The citations in "Current behaviour" were checked by the author; the independent second pass that re-verifies every citation and attacks the design was cut short by a usage limit and has not been completed for this file. Re-check the `path:line` citations before implementing.
+Status (2026-12-24): implemented, documented in `docs/commands.md` (`next`), with more buckets than designed here; what follows is the design as it was written before the code.
 
-Status: proposal. Backlog item: "Report deferred tasks separately from due checks in tadu next".
+Backlog item: "Report deferred tasks separately from due checks in tadu next".
 
 Report that started it (CaseGPT, tadu 0.2.0): `tadu next` said 18 to check before an obsolete widget item was retired and 17 after, while `tadu inbox` listed one due check throughout.
 

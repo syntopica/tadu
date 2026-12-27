@@ -2,9 +2,7 @@
 
 Status (2026-12-24): implemented as recommended, documented in `docs/commands.md` (`close`, `reopen`); what follows is the design as it was written before the code.
 
-Status (2026-12-08): design draft, no code written. The citations in "Current behaviour" were checked by the author; the independent second pass that re-verifies every citation and attacks the design was cut short by a usage limit and has not been completed for this file. Re-check the `path:line` citations before implementing.
-
-Status: proposal. Backlog item: "Let a decision be closed as decided, and let a wrongly closed item be reopened".
+Backlog item: "Let a decision be closed as decided, and let a wrongly closed item be reopened".
 
 Report that started it (mintedassets, 2026-12-07): `tadu close --id <decision> --resolution "Owner decided: ..."` stored `state=cancelled`, so a made decision reads as dropped. Closing again with `--evidence` fails with `is already cancelled`. `tadu set state=done` refuses with `use tadu close`. No reopen command exists and task files must not be edited by hand.
 

@@ -1,6 +1,6 @@
 # tadu board: a portfolio board over repository backlogs
 
-Status: draft for owner review, 2026-11-04. Nothing is built yet.
+Status: written 2026-11-04, before any code. The board is built and has grown past this design; `docs/workspace-and-board.md` describes it as it is.
 
 ## Intent
 
