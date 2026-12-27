@@ -31,7 +31,7 @@ def run_show(args: argparse.Namespace, today: date) -> int:
     matches, a prefix matches several tasks, or the history cannot be read; 2 for a refusal.
     """
     try:
-        history = args.history or history_filter_from_args(args) != HistoryFilter()
+        history = history_filter_from_args(args) != HistoryFilter() or args.history
         cards, problems, local = load_shown_cards(args, today, history=history)
     except (WorkspaceError, ValueError) as error:
         print(f"tadu show: {error}", file=sys.stderr)

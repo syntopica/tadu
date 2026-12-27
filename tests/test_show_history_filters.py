@@ -62,7 +62,8 @@ def test_a_first_day_after_the_last_is_refused(
 ) -> None:
     root = shop(tmp_path)
     days = ["--since", "2026-11-03", "--until", "2026-11-02"]
-    assert main(["show", ID, str(root), *days]) == 2
-    captured = capsys.readouterr()
-    assert captured.out == ""
-    assert captured.err == "tadu show: since 2026-11-03 is after until 2026-11-02\n"
+    for asked in ([], ["--history"]):
+        assert main(["show", ID, str(root), *asked, *days]) == 2
+        captured = capsys.readouterr()
+        assert captured.out == ""
+        assert captured.err == "tadu show: since 2026-11-03 is after until 2026-11-02\n"
