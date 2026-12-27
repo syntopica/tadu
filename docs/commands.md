@@ -81,7 +81,8 @@ or tasks of `.tadu/closed/` and `.tadu/archive/`. Cancelled items are hidden unl
 its shortest unique id prefix (`t-8c41d2e7`), and any command takes such a prefix of at least 10
 characters; an ambiguous prefix is refused with the candidates listed. A control character in stored text is
 printed as `\u001b`, in lines and in JSON alike, so a record cannot send a sequence to the terminal. A character the output's encoding cannot
-hold, such as `日` in a Windows code page, is printed the same way, as `\u65e5`.
+hold, such as `日` in Latin-1, is printed the same way, as `\u65e5`. On Windows, output sent to a file or a program is
+UTF-8, unless `PYTHONIOENCODING` names another encoding.
 
 **Environment.**
 

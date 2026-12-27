@@ -46,7 +46,7 @@ def task_file_findings(file: TaskFile) -> tuple[Finding, ...]:
     findings += [Finding("J003", "error", path, 0, problem) for problem in problems]
     if problems:
         return tuple(findings)
-    if file.text != canonical_task_text(file.task):
+    if file.text.replace("\r\n", "\n") != canonical_task_text(file.task):
         findings.append(Finding("J004", "warning", path, 0, "not in canonical form; run tadu fmt"))
     task_id = task_str(file.task, "id")
     if file.path.stem != task_id:

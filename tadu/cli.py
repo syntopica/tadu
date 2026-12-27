@@ -11,6 +11,7 @@ from tadu.newer_format_error import NewerFormatError
 from tadu.read_arguments import read_arguments
 from tadu.two_backlogs_error import TwoBacklogsError
 from tadu.unreadable_file_error import UnreadableFileError
+from tadu.utf8_output import utf8_output
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -20,6 +21,8 @@ def main(argv: list[str] | None = None) -> int:
     stops the command, exit 2, as does a backlog written in a newer format or one that cannot be read (the hook
     still exits 0, so it never blocks a tool call).
     """
+    if argv is None:
+        utf8_output()
     try:
         words = sys.argv[1:] if argv is None else argv
         args = read_arguments(words or ["--help"], main_help())

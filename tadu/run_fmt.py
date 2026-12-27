@@ -39,7 +39,11 @@ def run_fmt(args: argparse.Namespace) -> int:
             return 2
         todo = None
     files = load_task_files(todo)[0] if todo is not None else []
-    changed = [f for f in files if f.writable and f.text != canonical_task_text(f.task)]
+    changed = [
+        f
+        for f in files
+        if f.writable and f.text.replace("\r\n", "\n") != canonical_task_text(f.task)
+    ]
     for file in changed:
         print(file.path.relative_to(root).as_posix())
         if args.write:

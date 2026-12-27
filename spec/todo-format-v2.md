@@ -133,7 +133,7 @@ task has `duplicate_of` or `moved_to`. Every other combination is valid and kept
 
 **Form.** The same task always gives the same bytes: canonical key order, unknown keys after the
 known ones and `x-` keys last, both sorted by name, two-space indent, one array element per line,
-UTF-8, final newline. JSON nested deeper than 200 levels is not read, whatever key holds it.
+UTF-8, final newline; a checkout may turn the LF line endings into CRLF. JSON nested deeper than 200 levels is not read, whatever key holds it.
 Nor is a file that gives a key twice, as a merge that keeps both sides of a conflict can: a rewrite
 would drop one of the two values. Nor one with half of a surrogate pair (an escape such as `\ud800`
 alone), which UTF-8 cannot hold.

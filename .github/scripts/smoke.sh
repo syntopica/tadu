@@ -30,6 +30,15 @@ expect "Closed (1)" tadu changes
 expect '"done"' tadu list --history --json
 tadu doctor .
 
+# As Git for Windows checks files out.
+git clone -q -c core.autocrlf=true "$work/shop" "$work/clone"
+cd "$work/clone"
+expect "would rewrite 0 files" tadu fmt
+expect "closed" tadu close --match "phone number" --decided "Only for deliveries" --write
+tadu doctor .
+git add -A && git commit -qm "Decide about the phone number"
+expect "1 file changed" git show --stat --format= HEAD
+
 git init -q "$work/old"
 cd "$work/old"
 expect "TODO.md: created" tadu init --format 1 --write

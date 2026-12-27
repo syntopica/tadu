@@ -13,6 +13,8 @@
 - `mark --state open` is refused: the name is `pending`.
 - `tadu init` starts a task backlog (`.tadu/`, format 2). `--format 1` starts a `TODO.md`, and a
   repository that has one stays on it.
+- On Windows, output sent to a file or a program is UTF-8 instead of the system's code page, which made
+  `--json` with an accented letter invalid. `PYTHONIOENCODING` still chooses another encoding.
 
 ### Added
 
@@ -48,6 +50,8 @@
 
 ### Fixed
 
+- `doctor` and `fmt` accept task files with CRLF line endings, which Git for Windows writes. Each one had
+  a `J004` warning.
 - Outside a terminal (`tadu mcp`, hooks, pipes) git never asks for a password when a partial clone
   lacks an object: the command reports the failure instead of waiting for an answer. An HTTP
   server that sends nothing for a minute ends the fetch too.

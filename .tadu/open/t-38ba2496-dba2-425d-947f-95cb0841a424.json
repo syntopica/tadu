@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-38ba2496-dba2-425d-947f-95cb0841a424",
   "title": "Run the tests on macOS and Windows in CI",
-  "state": "pending",
+  "state": "in_progress",
   "category": "ci-portability",
   "type": "test",
   "priority": "high",
@@ -10,6 +10,10 @@
   "milestone": "v1-0",
   "created": "2026-12-27",
   "created_by": "agent:maintainer",
+  "started": "2026-12-27",
+  "assignees": [
+    "agent:maintainer"
+  ],
   "notes": [
     "CI runs on Linux only, while the code and the docs speak of macOS and Windows behaviour."
   ],

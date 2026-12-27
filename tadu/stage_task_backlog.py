@@ -23,12 +23,12 @@ def stage_task_backlog(root: Path, tasks: tuple[dict[str, object], ...], config:
     # writes: the staging folder, which nothing reads until it is renamed to .tadu/
     staging.mkdir()
     # writes: in the staging folder
-    (staging / TODO_CONFIG).write_text(config, encoding="utf-8")
+    (staging / TODO_CONFIG).write_text(config, encoding="utf-8", newline="\n")
     for task in tasks:
         target = task_location(staging, task)
         # writes: in the staging folder
         target.parent.mkdir(exist_ok=True)
         # writes: in the staging folder
-        target.write_text(canonical_task_text(task), encoding="utf-8")
+        target.write_text(canonical_task_text(task), encoding="utf-8", newline="\n")
     os.sync()  # one flush for all files, then .tadu/ appears whole or not at all
     return staging
