@@ -35,7 +35,7 @@ def test_task_item_fields(tmp_path: Path) -> None:
     assert item.path == f".tadu/open/{task['id']}.json"
     assert (item.line, item.state, item.title) == (1, "!", "Task 1")
     assert item.end_line == len(json.dumps(task, indent=2).splitlines())
-    assert item.fields.priority is None
+    assert item.fields.priority == "untriaged"
     assert item.fields.due == date(2026, 11, 20)
     assert (item.fields.estimate, item.fields.queue, item.fields.labels) == (30, "ready", ("mcp",))
     assert item.extras.category == "core"

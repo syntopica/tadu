@@ -48,7 +48,7 @@ def test_fields_come_from_the_tool_schemas() -> None:
     ]);
     """)
     assert shown == [
-        ["select", ["urgent", "high", "normal", "low"], False, "high", "", False, 0],
+        ["select", ["urgent", "high", "untriaged", "normal", "low"], False, "high", "", False, 0],
         ["number", [], False, "", "", False, 0],
         ["list", [], False, "", "", False, 0],
         ["line", [], False, "", "One line", True, 0],

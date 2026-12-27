@@ -184,8 +184,9 @@ one file and cannot drift out of sync.
 | `duplicate_of` | the same work (cancelled) | duplicates |
 
 `tadu ready` lists what can start now, whoever acts on it: `pending` and `in_progress` tasks that no
-open `blocked_by` task and no future `defer_until` holds back. It leaves out tasks of kind `waiting`
-(someone else acts) and `later` (not now), and the children, at any depth, of a `parent` with a
+open `blocked_by` task and no future `defer_until` holds back. A `blocked_by` task that is missing or
+in an unknown state counts as open. It leaves out open [directions](#label-conventions), tasks of kind
+`waiting` (someone else acts) and `later` (not now), and the children, at any depth, of a `parent` with a
 future `defer_until` or of kind `later` (`--with-deferred-children` lists them). `tadu next` lists
 what an agent can take alone: the same tasks without those of kind `decision` and those assigned only
 to others. In a `TODO.md` backlog both follow the same rules with `Not before:` and `Kind:`.
@@ -200,7 +201,8 @@ carry them (J024 to J026).
 
 - `direction`: a goal a person declares, such as "Every command has a test". Its title states the
   goal and its `done_when` says when it is reached. An agent never writes this label. A direction is
-  open while its state is and its `kind` is not `later`; it is not work to start, its children are.
+  open while its state is and its `kind` is not `later`; it is not work to start, its children are: `ready`
+  and `next` leave it out, and `claim` refuses it to an `agent:`.
 - `auto-ready`: a task an agent moved to `queue` `ready` without asking a person. Its `parent` is an
   open direction, and a line of its `done_when` holds the command that checks it between backticks.
 
@@ -222,8 +224,9 @@ from the board is written at once, unless the call asks for a `preview`.
 Every write goes through the same validation, so none can produce a file doctor would reject, with
 one exception: `tadu migrate` keeps every item, also one that makes an invalid task, and lists what
 to fix. A change is refused when it adds a relation to the task itself or a `blocked_by` that closes
-a cycle. A change that is allowed but that doctor will report, such as an undeclared category, a claim
-of a `later` task or an agent's own `direction`, is written, and the command names the finding.
+a cycle, or makes an open `direction` whose `created_by` is an agent. A change that is allowed but that
+doctor will report, such as an undeclared category or a claim of a `later` task, is written, and the
+command names the finding.
 
 | command | what it does |
 |---|---|

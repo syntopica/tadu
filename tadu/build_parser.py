@@ -28,6 +28,7 @@ def build_parser(
         usage="tadu COMMAND [options]",
         description=description,
         formatter_class=argparse.RawDescriptionHelpFormatter,
+        allow_abbrev=False,
     )
     parser.add_argument("--version", action=VersionAction)
     add_config_arguments(parser)

@@ -38,6 +38,21 @@ def test_a_checkout_git_refuses_is_an_error(
     assert "dubious ownership" in out
 
 
+def test_a_repository_with_two_backlogs_has_its_own_code(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    both, other = tmp_path / "both", tmp_path / "other"
+    task_backlog(both, [sample_task(1)])
+    (both / "todo/open").mkdir(parents=True)
+    (both / "todo/tadu.json").write_text(json.dumps(NEWER | {"tadu": 2}))
+    (both / "todo/open" / f"{sample_id(2)}.json").write_text(json.dumps(sample_task(2)))
+    task_backlog(other, [])
+    status, out = doctor(capsys, both, other)
+    assert status == 1
+    assert "error C009" in out
+    assert "C007" not in out
+
+
 def test_a_damaged_index_is_an_error(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     root = task_backlog(fact_repo(tmp_path), [])
     (root / ".git/index").write_bytes(b"not an index")

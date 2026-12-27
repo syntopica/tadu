@@ -8,10 +8,10 @@ from tadu.backlog_item import BacklogItem
 from tadu.field_problem import FieldProblem
 from tadu.item_fields import ItemFields
 from tadu.kinds import KINDS
-from tadu.priorities import PRIORITIES
 from tadu.relative_posix import relative_posix
 from tadu.task_date import task_date
 from tadu.task_extras import TaskExtras
+from tadu.task_priorities import TASK_PRIORITIES
 from tadu.task_problems import task_problems
 from tadu.task_relations import task_relations
 from tadu.task_states import TASK_STATE_MARKERS
@@ -27,15 +27,15 @@ if TYPE_CHECKING:
 def task_item(file: TaskFile, root: Path) -> BacklogItem:
     """The item for one task; `root` is the repository checkout the path is shown relative to.
 
-    An untriaged priority is shown as no priority, as in tadu v1; the text is the file itself.
-    `defer_until` is the item's not-before day, so next, inbox and urgent leave it out until then.
+    The text is the file itself, and `defer_until` the item's not-before day, so next, inbox and
+    urgent leave it out until then.
     """
     task = file.task
     estimate = task.get("estimate")
     priority, kind = task_str(task, "priority"), task_str(task, "kind")
     fields = ItemFields(
         id=task_str(task, "id"),
-        priority=priority if priority in PRIORITIES else None,
+        priority=priority if priority in TASK_PRIORITIES else None,
         assignees=task_strings(task, "assignees"),
         due=task_date(task, "due"),
         labels=task_strings(task, "labels"),

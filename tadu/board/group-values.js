@@ -21,13 +21,15 @@ export function groupValues(card, group) {
     case "repository":
       return [{ key: card.repository, label: card.repository, order: card.repository }];
     case "priority":
-      return [
-        {
-          key: card.priority ?? "",
-          label: PRIORITY_TITLES[card.priority] ?? "No priority",
-          order: String(priorityRank(card.priority)),
-        },
-      ];
+      return card.priority in PRIORITY_TITLES
+        ? [
+            {
+              key: card.priority,
+              label: PRIORITY_TITLES[card.priority],
+              order: String(priorityRank(card.priority)),
+            },
+          ]
+        : [{ key: "", label: "No priority", order: LAST_ORDER }];
     case "kind":
       return card.kind === null
         ? [{ key: "", label: "Unclassified", order: LAST_ORDER }]

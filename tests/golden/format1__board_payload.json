@@ -540,6 +540,7 @@
           "enum": [
             "urgent",
             "high",
+            "untriaged",
             "normal",
             "low"
           ],
@@ -571,6 +572,7 @@
           "enum": [
             "urgent",
             "high",
+            "untriaged",
             "normal",
             "low"
           ],
@@ -675,10 +677,11 @@
           "type": "boolean"
         },
         "priority": {
-          "description": "set the priority",
+          "description": "set the priority; untriaged is for tasks (format 2)",
           "enum": [
             "urgent",
             "high",
+            "untriaged",
             "normal",
             "low"
           ],

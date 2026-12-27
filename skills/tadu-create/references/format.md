@@ -549,7 +549,7 @@ with exactly these keys:
 | `column` | one of the columns above |
 | `title`, `text` | the first paragraph without its marker, and the full item text |
 | `day` | the date before the title, or `null` |
-| `priority`, `due`, `check_on`, `defer_until`, `estimate` | the field value, or `null`; `defer_until` is `Not before:` |
+| `priority`, `due`, `check_on`, `defer_until`, `estimate` | the field value, or `null`; `defer_until` is `Not before:`; format 2 also has the priority `untriaged` |
 | `queue` | `backlog` or `ready`, `backlog` when absent |
 | `kind` | `task`, `decision`, `waiting` or `later`, `null` when absent (unclassified) |
 | `assignees`, `labels` | lists |

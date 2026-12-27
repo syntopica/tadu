@@ -189,8 +189,8 @@ def test_kinds_and_check_on_days_work_in_the_migrated_backlog(
     capsys.readouterr()
     assert main(["list", str(tmp_path), "--kind", "decision"]) == 0
     titles = [line.split("] ", 1)[1] for line in capsys.readouterr().out.splitlines()]
-    assert titles == ["- Decide the retry policy", "- Maybe rewrite the CLI"]
+    assert titles == ["untriaged Decide the retry policy", "- Maybe rewrite the CLI"]
     assert main(["inbox", str(tmp_path)]) == 0
     out = capsys.readouterr().out
     assert "Decide: choices a person must make" in out
-    assert "[backlog/decision] - Decide the retry policy" in out
+    assert "[backlog/decision] untriaged Decide the retry policy" in out

@@ -10,8 +10,8 @@ from tadu.optional_choice import optional_choice
 from tadu.optional_date import optional_date
 from tadu.optional_flag import optional_flag
 from tadu.optional_text import optional_text
-from tadu.priorities import PRIORITIES
 from tadu.required_text import required_text
+from tadu.task_priorities import TASK_PRIORITIES
 from tadu.view_entry import ViewEntry
 from tadu.view_keys import VIEW_KEYS
 
@@ -27,7 +27,7 @@ def parse_view(row: dict[str, object]) -> ViewEntry:
             role=optional_text(row, "view", "role"),
             assignee=optional_text(row, "view", "assignee"),
             column=optional_choice(row, "view", "column", COLUMNS),
-            priority=optional_choice(row, "view", "priority", PRIORITIES),
+            priority=optional_choice(row, "view", "priority", TASK_PRIORITIES),
             kind=optional_choice(row, "view", "kind", KIND_FILTERS),
             label=optional_text(row, "view", "label"),
             due_before=optional_date(row, "view", "due_before"),

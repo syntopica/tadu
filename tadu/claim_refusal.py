@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.is_open_direction import is_open_direction
 from tadu.named_tasks import named_tasks
 from tadu.task_str import task_str
 from tadu.task_strings import task_strings
@@ -21,8 +22,8 @@ def claim_refusal(
     """Why args.who may not take the task now, or None.
 
     Blocked (by state or by an open blocked_by task), deferred, or in progress by someone else;
-    --force allows only the last one. A TODO.md item is asked about as
-    the task it reads as (see markdown_claim).
+    --force allows only the last one. An agent never takes a direction. A TODO.md item is asked
+    about as the task it reads as (see markdown_claim).
     """
     state = task_str(task, "state")
     waiting = waiting_on(todo, task)
@@ -30,6 +31,10 @@ def claim_refusal(
     deferred = task_str(task, "defer_until")
     others = [person for person in task_strings(task, "assignees") if person != args.who]
     reasons = (
+        (
+            args.who.startswith("agent:") and is_open_direction(task),
+            "it is a direction, a goal a person set; claim one of the tasks under it",
+        ),
         (
             bool(waiting) and not blocker,
             f"it waits on {named_tasks(todo, waiting)}, not closed yet",

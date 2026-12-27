@@ -18,13 +18,13 @@ def summary_bucket(card: Card, person: str | None, today: date, held: str | None
     """The key of one count in `BUCKET_WORDS`; `held` is the card's reason in `hold_reasons`.
 
     `chase` and `check` are what `inbox` lists: a waiting or later item whose day has not come is
-    counted apart.
+    counted apart. What there is to do and nothing holds, `next` lists, except a direction.
     """
     if not held_by(card, person):
         return "others"
     section = card_section(card)
     if held is not None and (held == "date" or section == "do"):
         return held
-    if check_is_due(card, today):
+    if section != "do" and check_is_due(card, today):
         return "blocked_due" if section == "blocked" else section
-    return {"chase": "idle", "check": "kept"}.get(section, section)
+    return {"chase": "idle", "check": "kept", "do": "direction"}.get(section, section)

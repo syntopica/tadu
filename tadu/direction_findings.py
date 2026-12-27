@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.agent_direction_problem import agent_direction_problem
 from tadu.finding import Finding
 from tadu.task_states import OPEN_TASK_STATES
 from tadu.task_str import task_str
@@ -25,10 +26,8 @@ def direction_findings(file: TaskFile) -> tuple[Finding, ...]:
     ):
         return ()
     findings = []
-    author = task_str(task, "created_by") or ""
-    if author.startswith("agent:"):
-        message = f"direction made by {author}: only a person declares a direction"
-        findings.append(Finding("J024", "error", path, 0, message))
+    if (problem := agent_direction_problem(task)) is not None:
+        findings.append(Finding("J024", "error", path, 0, problem))
     if not task_strings(task, "done_when"):
         findings.append(Finding("J025", "warning", path, 0, "direction has no done_when"))
     return tuple(findings)

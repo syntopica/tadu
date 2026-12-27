@@ -365,6 +365,7 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | C006 | warning | closed tasks are due to move under the archive policy; `tadu archive --write` moves them |
 | C007 | error | the backlog is written in a format newer than this tadu reads: upgrade tadu. With one root the command stops and exits `2` instead |
 | C008 | warning | the backlog, or part of it, is still where tadu 0.2 kept it (`todo/`, or `TODO_HISTORY_INDEX.jsonl` beside `.tadu/`); `tadu migrate --write` moves it to `.tadu/` |
+| C009 | error | a repository has tasks in both `.tadu/` and `todo/`; the message says what to do. With one root the command stops and exits `2` instead |
 
 ### Task files (J)
 
@@ -393,7 +394,7 @@ Only for a task backlog (format 2). See [Enforce it](#enforce-it) for both setti
 | J021 | warning | `duplicate_of` points to a task that is itself a duplicate |
 | J022 | warning | the notes hold an `ID:` line of another id: the task's ID, which an older tadu's migrate lost; `tadu migrate --recover` gives it back |
 | J023 | warning | keys of an open task contradict each other or its state: `defer_until` or `check_on` after `due`, in progress while `defer_until` is ahead or `kind` is later, `queue` ready on a waiting or later task (format 1's `F004`) |
-| J024 | error | an open task labelled `direction` has a `created_by` that starts with `agent:`; only a person declares a direction |
+| J024 | error | an open task labelled `direction` has a `created_by` that starts with `agent:`; only a person declares a direction, so a command that would make one is refused |
 | J025 | warning | an open task labelled `direction` has no `done_when` |
 | J026 | warning | an open task labelled `auto-ready` has a `parent` that is not an open direction, no `parent`, or no backticked command in `done_when` |
 | J027 | error | a symbolic link is, or is inside, the backlog folder; no command changes the backlog until what it points to replaces it |

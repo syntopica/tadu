@@ -34,7 +34,8 @@ except `migrate`, which keeps every item and lists the tasks to fix. In a task b
 that adds, changes or closes a task also says on standard error, dry run included, what
 [`doctor`](doctor.md) will report because of that change and did not report before, such as
 `tadu add: note: tadu doctor will report J008: category 'nope' is not declared in tadu.json`. The
-change is still made, and the exit status does not change. Like the
+change is still made, and the exit status does not change. An agent's own `direction` (`J024`) is
+refused instead. Like the
 commands of a `TODO.md` backlog, those of a task backlog hold an exclusive lock on the repository
 directory (POSIX) while they read and write, so two of them never interleave. They refuse a backlog
 folder that is a symbolic link or has one inside, since what it points to may belong to another
@@ -90,7 +91,7 @@ UTF-8, unless `PYTHONIOENCODING` names another encoding.
 
 | Variable | Effect |
 | -------- | ------ |
-| `TADU_ACTOR` | who `add` records as `created_by` when `--created-by` is not given; who acts, as the config files' `me` does |
+| `TADU_ACTOR` | who `add` records as `created_by` when `--created-by` is not given. It chooses nobody's work: `next`, `inbox` and `ready` act for `--person` or the config files' `me` |
 | `TADU_CONFIG` | the user's [config file](workspace-and-board.md#config-files), instead of `config.toml` in tadu's config directory |
 | `TADU_CACHE_DIR` | where the item cache lives (default: the system's cache directory for tadu: `$XDG_CACHE_HOME/tadu` or `~/.cache/tadu` on Linux, `~/Library/Caches/tadu` on macOS, `%LOCALAPPDATA%\tadu\Cache` on Windows) |
 | `TADU_NO_CACHE` | set to turn the item cache off |
@@ -326,7 +327,8 @@ shop:TODO.md:26 [blocked] high **Shipping:** Switch to live carrier rates.
 shop:TODO.md:38 [backlog/waiting] - **Shipping:** Carrier sends the production API key.
 ```
 
-Each line is `repository:path:line [column] priority title`: `-` for no priority,
+Each line is `repository:path:line [column] priority title`: `-` for no
+priority (a task without a decided one shows `untriaged`),
 `due YYYY-MM-DD` after the priority when the item has a due date, and the item's kind in the
 brackets when it has one (`[backlog/decision]`). A task of a task backlog prints as
 `repository:t-8c41d2e7 [column] priority title`. The title is the item's first paragraph, so a
@@ -666,7 +668,7 @@ a new `ID:` unless `--no-id`, then the fields given, then one paragraph per `--n
 | `--kind` | `Kind:` — `task`, `decision`, `waiting` or `later` |
 | `--priority` | `Priority:` — `urgent`, `high`, `normal` or `low` |
 | `--assignee` | `Assignees:` — person ids; repeat or comma-separate (also spelled `--assignees`) |
-| `--due`, `--check-on`, `--defer-until` | `Due:`, `Check on:`, `Not before:` — `YYYY-MM-DD` (`--defer-until` is also spelled `--not-before`) |
+| `--due`, `--check-on`, `--defer-until` | `Due:`, `Check on:`, `Not before:` — `YYYY-MM-DD` (`--defer-until` is also spelled `--not-before`; two different days are refused) |
 | `--label` | `Labels:` — slugs; repeat or comma-separate (also spelled `--labels`) |
 | `--queue` | `Queue:` — `backlog` or `ready` |
 | `--estimate` | `Estimate:` — minutes |
@@ -715,7 +717,7 @@ tadu mark --id t-8c41d2e7 --kind decision --priority high --write
 - `--state` is `blocked` (`[!]`), `pending` (`[ ]`) or `in_progress` (`[~]`); it is optional when a
   field is given. `--note` adds a paragraph at the end
   of the item, and blocking needs one, since a blocked item names its blocker.
-- `--kind`, `--priority`, `--assignees`, `--due`, `--check-on`, `--defer-until`, `--labels`,
+- `--priority untriaged` is for tasks; `TODO.md` refuses it. `--kind`, `--priority`, `--assignees`, `--due`, `--check-on`, `--defer-until`, `--labels`,
   `--queue` and `--estimate` set fields, checked as `add` checks them. An existing field line is
   replaced in place; a missing one is added as the item's last paragraph. A field cannot be
   cleared this way.

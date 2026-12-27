@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 from tadu.card_section import card_section
 from tadu.held_by import held_by
 from tadu.hold_reasons import hold_reasons
+from tadu.is_direction_card import is_direction_card
 from tadu.open_cards import open_cards
 
 if TYPE_CHECKING:
@@ -26,5 +27,8 @@ def next_cards(cards: tuple[Card, ...], person: str | None, today: date) -> list
     return [
         card
         for card in open_cards(cards)
-        if card_section(card) == "do" and held_by(card, person) and id(card) not in held
+        if card_section(card) == "do"
+        and held_by(card, person)
+        and id(card) not in held
+        and not is_direction_card(card)
     ]

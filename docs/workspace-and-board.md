@@ -594,8 +594,8 @@ tadu board --workspace /srv/team-workspace --port 9000     # one of them overrid
   Item selectors and contents (`--match`, `--id`, `--title`, `--evidence`, the `list` filters and
   the like) and `--write` stay on the command line, so a file can never make a command pick
   another item or write without being asked; a filter set you want by default is a saved
-  `[[view]]`, named by `[list] view`. Who acts is not a setting either: `me` in the local file and
-  `$TADU_ACTOR` say it. The GitHub client secret is read from the environment only.
+  `[[view]]`, named by `[list] view`. Who acts is not a setting either: `me` in the local file says
+  it, and `$TADU_ACTOR` only who `add` records as the author. The GitHub client secret is read from the environment only.
 - **The board's GitHub settings follow its `auth`.** `public_url`, `sign_in_limit`, `proxy_hops`
   and `idle_timeout` need `auth = "github"`; a file that sets them without it stops the board,
   naming the file. `--auth token` on the command line overrides a file's team board as a whole and

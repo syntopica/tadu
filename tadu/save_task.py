@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from tadu.agent_direction_problem import agent_direction_problem
 from tadu.canonical_task_text import canonical_task_text
 from tadu.new_relation_problems import new_relation_problems
 from tadu.task_command_error import TaskCommandError
@@ -41,6 +42,9 @@ def save_task(  # noqa: PLR0913 - `copy` names the one other file a rerun may re
     problems = task_problems(cleaned)
     if old is not None and not problems:
         problems = new_relation_problems(todo, cleaned, old)
+    direction = agent_direction_problem(cleaned)
+    if direction is not None and (old is None or agent_direction_problem(old.task) is None):
+        problems = (*problems, direction)
     if problems:
         msg = "refused, the task would be invalid: " + "; ".join(problems)
         raise TaskCommandError(msg)

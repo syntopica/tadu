@@ -134,6 +134,17 @@ how something is retired and how long `TODO.md` backlogs are supported.
 - Only its owner can read the item cache.
 - tadu reads the real history of a repository that uses `git replace`, `migrate --recover` included, and
   the `GIT_*` variables of a hook no longer lead it to another repository.
+- An option is taken only by its whole name. `--prio high` worked while no other option began the same
+  way, so a new option could break a script.
+- `list --json` and the other JSON outputs give the priority `untriaged` of a task. They gave `null`.
+  `list --priority`, `--min-priority`, `mark --priority` and a saved view take it too.
+- `tadu next` and `tadu ready` leave out an open `direction`, and `claim` refuses it to an agent. A
+  command that would make an agent's own `direction` (`J024`) refuses it; it wrote the task and then said
+  that doctor would report it.
+- A `blocked_by` task in a state tadu does not know holds back the task that waits on it.
+- `--not-before` and `--defer-until` given together with different days are refused. The last one won.
+- `tadu doctor` over several repositories reports one with tasks in both `.tadu/` and `todo/` as `C009`.
+  It used `C007`, which means a newer format.
 
 ## 0.3.0 (2026-12-26)
 

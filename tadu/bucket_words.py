@@ -6,6 +6,7 @@ BUCKET_WORDS = {
     "decide": "to decide",
     "chase": "to chase",
     "check": "to check",
+    "direction": "directions a person set",
     "blocked": "blocked",
     "blocked_due": "blocked with a check due",
     "blocker": "waiting on another task",

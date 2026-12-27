@@ -4,7 +4,7 @@
 export const FILTER_VALUES = {
   state: (card) => [card.column],
   assignee: (card) => card.assignees,
-  priority: (card) => (card.priority === null ? [] : [card.priority]),
+  priority: (card) => (card.priority === null || card.priority === "untriaged" ? [] : [card.priority]),
   label: (card) => card.labels,
   kind: (card) => [card.kind ?? "unclassified"],
   category: (card) => (card.category ? [card.category] : []),

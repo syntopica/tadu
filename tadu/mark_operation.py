@@ -6,9 +6,9 @@ from tadu.kinds import KINDS
 from tadu.mark_states import MARK_STATES
 from tadu.operation import Operation
 from tadu.param import Param
-from tadu.priorities import PRIORITIES
 from tadu.queues import QUEUES
 from tadu.shared_params import ITEM_ID, ITEM_MATCH
+from tadu.task_priorities import TASK_PRIORITIES
 
 MARK_OPERATION = Operation(
     "mark",
@@ -19,7 +19,12 @@ MARK_OPERATION = Operation(
         ITEM_MATCH,
         Param("state", "choice", "new state", tuple(MARK_STATES)),
         Param("kind", "choice", "set the kind (TODO.md: Kind:)", KINDS),
-        Param("priority", "choice", "set the priority", PRIORITIES),
+        Param(
+            "priority",
+            "choice",
+            "set the priority; untriaged is for tasks (format 2)",
+            TASK_PRIORITIES,
+        ),
         Param(
             "assignees",
             "list",

@@ -18,6 +18,7 @@ class IntermixedParser(argparse.ArgumentParser):
     and then refuses ROOT. Only for subcommands: intermixed parsing refuses subparsers.
     Words after `--` stay positionals even when they start with `-`, which intermixed parsing
     alone would read as unknown options: they are held aside while it parses.
+    An option is taken only by its whole name: a shortened one could name another option later.
     """
 
     mixing = False
@@ -27,6 +28,7 @@ class IntermixedParser(argparse.ArgumentParser):
         self, args: Sequence[str] | None = None, namespace: argparse.Namespace | None = None
     ) -> tuple[argparse.Namespace, list[str]]:
         """Intermixed, except for the plain parses that intermixed parsing itself makes."""
+        self.allow_abbrev = False
         if self.mixing or args is None:
             return super().parse_known_args(args, namespace)
         words = list(args)

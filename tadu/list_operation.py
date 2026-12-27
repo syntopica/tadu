@@ -6,8 +6,8 @@ from tadu.columns import COLUMNS
 from tadu.kind_filters import KIND_FILTERS
 from tadu.operation import Operation
 from tadu.param import Param
-from tadu.priorities import PRIORITIES
 from tadu.shared_params import DONE_DAYS, JSON_ITEMS, PAGE
+from tadu.task_priorities import TASK_PRIORITIES
 
 LIST_OPERATION = Operation(
     "list",
@@ -22,7 +22,7 @@ LIST_OPERATION = Operation(
         Param("role", "text", "organization role"),
         Param("assignee", "text", "person id"),
         Param("column", "choice", "board column", COLUMNS),
-        Param("priority", "choice", "item priority", PRIORITIES),
+        Param("priority", "choice", "item priority", TASK_PRIORITIES),
         Param("kind", "choice", "item kind; unclassified for items without one", KIND_FILTERS),
         Param("label", "text", "item label"),
         Param("due_before", "day", "items due before this day"),
@@ -41,7 +41,7 @@ LIST_OPERATION = Operation(
         Param("text", "text", "case-insensitive regular expression over title and text"),
         Param("due_within", "count", "due within N days, overdue included", metavar="DAYS"),
         Param("overdue", "flag", "due before today"),
-        Param("min_priority", "choice", "this priority or more urgent", PRIORITIES),
+        Param("min_priority", "choice", "this priority or more urgent", TASK_PRIORITIES),
         Param("history", "flag", "closed items of all time, not --done-days", exclusive="closed"),
         Param(
             "open",

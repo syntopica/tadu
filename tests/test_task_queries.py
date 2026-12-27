@@ -67,7 +67,7 @@ def test_sort_and_pages(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> N
     assert [line.split()[2] for line in out(capsys, "list", root, "--sort", "priority")][:3] == [
         "urgent",
         "high",
-        "-",
+        "untriaged",
     ]
     assert out(capsys, "list", root, "--sort", "due")[0].endswith("Task 2")
     assert out(capsys, "list", root, "--history", "--column", "done", "--sort", "closed")[

@@ -23,7 +23,7 @@ CARDS = [
     ),
     js_card("done", key="e", repository="a-repo", day="2026-11-02", title="eps"),
     js_card("done", key="f", day="2026-11-05", line=3, title="zeta"),
-    js_card("done", key="g", day=None, line=2, title="eta"),
+    js_card("done", key="g", day=None, line=2, title="eta", priority="untriaged"),
 ]
 SCRIPT = """
 const { cardComparator } = await load("card-comparator.js");
@@ -62,12 +62,12 @@ def results() -> dict[str, object]:
 
 def test_sorts(results: dict[str, object]) -> None:
     assert results["sorts"] == [
-        ["c", "d", "b", "e", "a", "g", "f"],
-        ["d", "b", "c", "e", "a", "g", "f"],
+        ["c", "g", "d", "b", "e", "a", "f"],
+        ["d", "b", "c", "g", "e", "a", "f"],
         ["b", "a", "d", "e", "g", "c", "f"],
         ["e", "a", "b", "c", "d", "g", "f"],
         ["f", "e", "a", "b", "c", "d", "g"],
-        ["c", "d", "b", "e", "a", "g", "f"],
+        ["c", "g", "d", "b", "e", "a", "f"],
     ]
 
 

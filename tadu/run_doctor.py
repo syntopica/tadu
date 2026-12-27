@@ -34,7 +34,8 @@ def run_doctor(
         except (NewerFormatError, TwoBacklogsError) as error:
             if len(paths) == 1:
                 raise
-            findings.append(Finding("C007", "error", raw, 0, str(error)))
+            code = "C007" if isinstance(error, NewerFormatError) else "C009"
+            findings.append(Finding(code, "error", raw, 0, str(error)))
     findings += stopped_move_findings(paths)
     findings += roots_fact_findings(paths, today or local_today())
     if workspace is not None and today is not None:
