@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-7311604f-cdd6-4ade-b05f-7b16bd48fe5f",
+  "title": "Make the test suite pass on Windows",
+  "state": "pending",
+  "category": "ci-portability",
+  "type": "test",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-27",
+  "notes": [
+    "CI runs the installed commands on Windows, and the whole suite on Linux and macOS. A trial run of the suite on windows-latest on 2026-12-27 gave 516 failed and 4006 passed.",
+    "The failures read come from the tests: they set XDG_CONFIG_HOME, which Windows ignores; write files without an encoding and with the system's line endings; put backslash paths in TOML strings; compare paths and golden files with forward slashes; and run .sh files. The git pushes refused in tests/source_checkouts.py were not explained."
+  ],
+  "done_when": [
+    "The default test suite passes on windows-latest in CI, in a job that can fail the run"
+  ]
+}

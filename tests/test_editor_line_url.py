@@ -1,4 +1,4 @@
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from tadu.editor_line_url import editor_line_url
 
@@ -6,6 +6,11 @@ from tadu.editor_line_url import editor_line_url
 def test_fills_template() -> None:
     got = editor_line_url("ed://{path}:{line}", Path("/w/TODO.md"), 4)
     assert got == "ed:///w/TODO.md:4"
+
+
+def test_a_windows_path_has_the_slashes_of_a_url() -> None:
+    got = editor_line_url("ed://file/{path}:{line}", PureWindowsPath(r"C:\w\TODO.md"), 4)
+    assert got == "ed://file/C:/w/TODO.md:4"
 
 
 def test_none_and_bad_templates() -> None:

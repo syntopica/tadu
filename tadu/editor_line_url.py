@@ -5,14 +5,14 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from pathlib import Path
+    from pathlib import PurePath
 
 
-def editor_line_url(template: str | None, absolute: Path, line: int) -> str | None:
+def editor_line_url(template: str | None, absolute: PurePath, line: int) -> str | None:
     """The template filled with path and line; None without or with a bad template."""
     if template is None:
         return None
     try:
-        return template.format(path=str(absolute), line=line)
+        return template.format(path=absolute.as_posix(), line=line)
     except (KeyError, IndexError, ValueError):
         return None

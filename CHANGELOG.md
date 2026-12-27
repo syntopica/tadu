@@ -54,6 +54,7 @@ how something is retired and how long `TODO.md` backlogs are supported.
 ### Fixed
 
 - `tadu migrate --write` works on Windows. It ended in a traceback.
+- The board's "Open in editor" link has forward slashes on Windows, as a URL needs.
 - `doctor` and `fmt` accept task files with CRLF line endings, which Git for Windows writes. Each one had
   a `J004` warning.
 - Outside a terminal (`tadu mcp`, hooks, pipes) git never asks for a password when a partial clone

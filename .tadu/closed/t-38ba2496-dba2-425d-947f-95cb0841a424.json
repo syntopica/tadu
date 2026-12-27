@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-38ba2496-dba2-425d-947f-95cb0841a424",
   "title": "Run the tests on macOS and Windows in CI",
-  "state": "in_progress",
+  "state": "done",
   "category": "ci-portability",
   "type": "test",
   "priority": "high",
@@ -19,5 +19,10 @@
   ],
   "done_when": [
     "CI runs the suite on macOS and at least the commands on Windows, or the documentation says what is not supported"
+  ],
+  "closed": "2026-12-27",
+  "result": "Two jobs in quality.yml: the suite on macOS, and the installed package used by .github/scripts/smoke.sh on macOS and Windows. The suite itself on Windows is a separate task that can wait.",
+  "evidence": [
+    "CI runs 52118238350 and 52118926315: the whole suite on macOS and the installed commands on macOS and Windows, all green"
   ]
 }
