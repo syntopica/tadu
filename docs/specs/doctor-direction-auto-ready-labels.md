@@ -2,7 +2,7 @@
 
 Status (2026-12-24): implemented, documented in `docs/doctor.md` (J024, J025, J026); what follows is the design as it was written before the code.
 
-Backlog item: "Doctor checks for the direction and auto-ready label conventions". Done when: `tadu doctor` reports an error for a direction whose `created_by` starts with `agent:`, a warning for a direction without `done_when`, and a warning for an open `auto-ready` task whose parent is not an open direction or whose `done_when` has no backticked command; the spec documents both labels; tests cover each case. Consumer: syntopica/bot directed work discovery (`~/p/bot/docs/superpowers/specs/2026-12-01-directed-work-discovery-design.md:66-133`, `:223-231`). Companion spec: [list-parent-filter.md](list-parent-filter.md). The existing plan is Task 2 of `2026-12-01-direction-labels.md`, removed once built; it is in the history of the repository up to f9855c0.
+Backlog item: "Doctor checks for the direction and auto-ready label conventions". Done when: `tadu doctor` reports an error for a direction whose `created_by` starts with `agent:`, a warning for a direction without `done_when`, and a warning for an open `auto-ready` task whose parent is not an open direction or whose `done_when` has no backticked command; the spec documents both labels; tests cover each case. Consumer: syntopica/bot directed work discovery. Companion spec: [list-parent-filter.md](list-parent-filter.md). The existing plan is Task 2 of `2026-12-01-direction-labels.md`, removed once built; it is in the history of the repository up to f9855c0.
 
 ## Summary
 
@@ -31,7 +31,7 @@ The checks run in the set-level pass (`tadu/task_set_findings.py`) because J026 
 ### Where the existing plan is wrong or incomplete
 
 - It adds the three codes to `spec/todo-format-v2.md` only. `tests/test_documented_codes.py:16-20` requires the rows in `docs/doctor.md` and changes the expected total from 62 to 65; without both edits the gate fails. `docs/doctor.md:295` is where the rows go.
-- `is_open_direction` ignores `kind`. Bot's definition says "A direction with `kind: later` is paused and counts as not open" (`~/p/bot/.../directed-work-discovery-design.md:79-80`). A child of a paused direction should not be called auto-ready under an open direction. This spec treats `kind: later` as not open for J026 only.
+- `is_open_direction` ignores `kind`. Bot's definition says "A direction with `kind: later` is paused and counts as not open". A child of a paused direction should not be called auto-ready under an open direction. This spec treats `kind: later` as not open for J026 only.
 - `has_acceptance_command` matches "some line matches `` `[^`]+` ``". That regex accepts a whitespace-only span (`` ` ` ``), contradicting the plan's own constraint "a backticked, non-empty span". This spec requires a non-blank span.
 - J026 on an auto-ready task whose parent is missing would repeat J012. The plan reports both. This spec reports J012 only for the parent part.
 - The plan names no test for the exit code (J024 gives exit 1, J025 and J026 exit 0), for `created_by` absent or `agent:`, for a `kind: later` direction, or for the missing-parent case. The J003 interplay (an invalid task is skipped) is not mentioned.
@@ -110,7 +110,7 @@ Rules in code terms: J024 when the task is an open direction and `created_by` (v
 
 ## Edge cases
 
-- Closed direction (done or cancelled): no J024, no J025 (open-only, and uncorrectable). An open `auto-ready` child of it gets J026 (its parent is not an open direction). This is deliberate: closing a direction ends everything under it (`~/p/bot/...design.md:81-82`).
+- Closed direction (done or cancelled): no J024, no J025 (open-only, and uncorrectable). An open `auto-ready` child of it gets J026 (its parent is not an open direction). This is deliberate: closing a direction ends everything under it.
 - Direction without `created_by`: a person's direction, no J024 (bot's design: empty counts as the owner, `:75-78`). `created_by: ana` or any slug not starting with `agent:`: same.
 - `created_by` exactly `agent:`: invalid actor (`tadu/actor_pattern.py:7` needs a slug after the prefix), so the task is J003 and is in `by_id` but not in `valid` (`tadu/task_backlog_findings.py:44-45`); no J024. The J003 error already makes doctor exit 1.
 - `created_by` `Agent:bot` or `agent:Bot`: J003 for the same reason. The prefix test is case-sensitive and exact because the pattern admits only lowercase.
@@ -127,7 +127,7 @@ Rules in code terms: J024 when the task is an open direction and `created_by` (v
 - Empty backticks (`` `` ``), a lone backtick, an unterminated span (`` `pytest ``), and whitespace-only (`` ` ` ``): not a command.
 - Double backticks: ``` ``pytest`` ``` counts, because the inner `` `pytest` `` is a span the pattern finds. The same pattern also accepts ``` ``a `b` c`` ``` through its inner span. Accepted: the pattern is a lint, not a Markdown parser.
 - Fenced block: ```` ```bash ```` then `pytest` then ```` ``` ```` as three lines has no backticked span on any line, so it does not count. A line inside a fence that itself holds a span (for example a quoted `` `make test` `` in prose lines) counts; the check does not track fences, a limit worth a code comment (`shortcut: no fence tracking, upgrade if a consumer needs a command inside a fence`).
-- Several lines: one command line is enough; bot runs every backticked line (`~/p/bot/...design.md:131-133`), but doctor only checks that one exists.
+- Several lines: one command line is enough; bot runs every backticked line, but doctor only checks that one exists.
 - Label case: only the exact slug `direction` or `auto-ready`. `Direction` and `auto_ready` fail the label pattern (J003); `directions` is a different label and is ignored.
 - Format 1 backlog: no J checks, no label checks; `docs/doctor.md:37-38`. After `tadu migrate` the conventions apply.
 - Task from a newer format (J002, `writable` false): not in `valid`, so it gets no J024 to J026, as it gets no other per-task finding from `task_set_findings`. It is still read as a parent.
@@ -169,4 +169,4 @@ Unit tests, one file per unit, same style as the neighbours: `tests/test_has_acc
 2. Should J024 apply to closed directions too, for audit? Recommendation: no. Closed tasks cannot be edited, so the error could never be cleared and doctor would stay red forever.
 3. Should doctor also require `queue` `ready`, `kind` `task` or `created_by` `agent:...` on an `auto-ready` task? Recommendation: no. Those are bot's promotion rules; the label is a record that survives a later change, and doctor must stay a statement of the format.
 4. Should a fenced command count as an acceptance command? Recommendation: no for now (one inline span per line, as bot's design words it: "a line with a backticked shell command"); revisit only if bot starts writing fenced `done_when`.
-5. Which release carries both features? Recommendation: one minor release after both specs ship, as the plan says (`v0.3.0`), so bot pins one minimum version (`~/p/bot/...design.md:270-271`).
+5. Which release carries both features? Recommendation: one minor release after both specs ship, as the plan says (`v0.3.0`), so bot pins one minimum version.

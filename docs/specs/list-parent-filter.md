@@ -2,7 +2,7 @@
 
 Status (2026-12-24): implemented, documented in `docs/commands.md` (`list`); what follows is the design as it was written before the code.
 
-Backlog item: "Filter tadu list by parent with --parent ID". Done when: `tadu list --parent <id> --json` prints exactly the open and closed children of that task (with `--open`, only open ones), covered by a test. Consumer: syntopica/bot directed work discovery, section "Changes to Tadu" (`~/p/bot/docs/superpowers/specs/2026-12-01-directed-work-discovery-design.md:223-226`). Companion spec: [doctor-direction-auto-ready-labels.md](doctor-direction-auto-ready-labels.md). The existing plan is Task 1 of `2026-12-01-direction-labels.md`, removed once built; it is in the history of the repository up to f9855c0.
+Backlog item: "Filter tadu list by parent with --parent ID". Done when: `tadu list --parent <id> --json` prints exactly the open and closed children of that task (with `--open`, only open ones), covered by a test. Consumer: syntopica/bot directed work discovery, section "Changes to Tadu". Companion spec: [doctor-direction-auto-ready-labels.md](doctor-direction-auto-ready-labels.md). The existing plan is Task 1 of `2026-12-01-direction-labels.md`, removed once built; it is in the history of the repository up to f9855c0.
 
 ## Summary
 
