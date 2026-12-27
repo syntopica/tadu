@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-977b478a-b641-4803-851d-7b56c10de26e",
+  "title": "Record a short terminal demo for the README",
+  "state": "pending",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "The compared projects show a recording. The board's image covers 1.0."
+  ],
+  "done_when": [
+    "The README shows a recording that a script in the repository can make again"
+  ]
+}

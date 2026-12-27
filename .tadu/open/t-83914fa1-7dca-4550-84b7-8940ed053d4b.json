@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-83914fa1-7dca-4550-84b7-8940ed053d4b",
+  "title": "Say what to do next after tadu init instead of printing the rule block twice",
+  "state": "pending",
+  "category": "cli",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "init prints the whole diff of the rule block in the dry run and again with --write, and ends without a next step."
+  ],
+  "done_when": [
+    "init --write prints one line per file and the next command to run"
+  ]
+}

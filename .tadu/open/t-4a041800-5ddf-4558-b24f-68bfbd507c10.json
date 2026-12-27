@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-4a041800-5ddf-4558-b24f-68bfbd507c10",
+  "title": "Add contributing, security and issue templates to the repository",
+  "state": "pending",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "GitHub's community profile is at 50%."
+  ],
+  "done_when": [
+    "CONTRIBUTING.md holds the development section of the README",
+    "SECURITY.md says which versions get fixes and how to report in private",
+    "There are issue forms and a pull request template"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-101f8177-dbbc-4e94-9250-5e5ab29ba775",
+  "title": "Give every --json object state names and one key for the first possible day",
+  "state": "pending",
+  "category": "compatibility",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "list, show, next, inbox, urgent, similar and feed print `state` as the format 1 marker character (' ', '~', 'x'), while `changes` and task files use names. The first possible day comes twice, as `not_before` and `defer_until`.",
+    "Breaking, so it goes before 1.0: `state` is pending, in_progress, blocked, done or cancelled, and only `defer_until` stays, for both formats."
+  ],
+  "done_when": [
+    "No JSON output, board payload or MCP answer has a marker character or `not_before`",
+    "The JSON keys have one documented place and a test compares it with the output"
+  ]
+}

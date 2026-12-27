@@ -16,5 +16,10 @@
     "release": "Release",
     "tests": "Tests",
     "tooling": "Tooling"
+  },
+  "milestones": {
+    "v1-0": {
+      "name": "1.0.0"
+    }
   }
 }

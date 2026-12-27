@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-8f6de04f-7791-465c-87e3-9814e2af2e61",
+  "title": "Make the format 2 spec readable without the format 1 spec",
+  "state": "pending",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "Workspaces, config files and the JSON output are specified inside spec/todo-format-v1.md, which a user of task files has no other reason to open."
+  ],
+  "done_when": [
+    "Workspaces, config files and JSON output are in a spec of their own that both formats link"
+  ]
+}

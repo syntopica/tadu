@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-b49b5fdc-6e8b-4c45-a4b8-5a0fd7dd8c43",
+  "title": "Decide whether to yank the 0.x releases from PyPI after 1.0.0",
+  "state": "pending",
+  "category": "release",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "Yanking hides a version from new installs that do not pin it and leaves pinned ones working; it can be undone. Options: (a) yank 0.1.0 to 0.3.0 once 1.0.0 is out; (b) leave them.",
+    "Recommendation: (a). The older ones use a layout and JSON that 1.0 changes."
+  ]
+}

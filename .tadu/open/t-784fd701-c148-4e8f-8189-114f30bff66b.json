@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-784fd701-c148-4e8f-8189-114f30bff66b",
+  "title": "Rewrite the README for someone who has never seen tadu",
+  "state": "pending",
+  "category": "documentation",
+  "type": "docs",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "501 lines. A dense paragraph about one agent comes before the first example, there is no image although there is a board, badges are static, the examples use format 1, and 70 lines are about developing tadu. Compared projects show a one-sentence proposal, live badges, an install line and an image in the first 25 lines, and link to CONTRIBUTING."
+  ],
+  "done_when": [
+    "The first screen has the proposal, live badges, install, an example with a task backlog and the board's image",
+    "Every link works on GitHub and on PyPI",
+    "Every command in it was run"
+  ]
+}

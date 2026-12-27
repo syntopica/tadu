@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-369b6e9c-2550-4109-b660-3cd974d322e8",
+  "title": "Decide whether tadu gets a documentation website",
+  "state": "pending",
+  "category": "documentation",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "All eight compared projects have a website. Options: (a) none for 1.0, GitHub renders docs/ and the homepage field points at it; (b) GitHub Pages built from docs/, one more build to keep; (c) an own domain, which costs money.",
+    "Recommendation: (a) now, and (b) when readers ask for search."
+  ]
+}

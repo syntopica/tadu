@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-b5fb4260-0101-452e-8ce6-b806064653bd",
+  "title": "Offer one spelling of defer_until and pending in add, mark and the MCP tools",
+  "state": "pending",
+  "category": "cli",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "add takes both defer_until and not_before, mark only not_before, set only defer_until. mark also accepts `open` as an older name of pending. After 1.0 each spelling has to be kept."
+  ],
+  "done_when": [
+    "The MCP schemas of add and mark have defer_until and no not_before",
+    "--not-before still works on the command line as another spelling of --defer-until",
+    "mark accepts pending and not open"
+  ]
+}

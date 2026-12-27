@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-ed8973b3-195b-4032-823b-105c26aabf50",
+  "title": "Publish the changelog section as the notes of a GitHub release",
+  "state": "pending",
+  "category": "release",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "publish.yml uses --generate-notes, which lists commits. The changelog's versions have no dates."
+  ],
+  "done_when": [
+    "The GitHub release shows the changelog section of its version",
+    "Version headings carry dates",
+    "A tag without a changelog section stops the release before PyPI"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "tadu": 2,
+  "id": "t-ff6b589a-1a29-4dba-a8fe-904a62f5682a",
+  "title": "Write what 1.0 promises to keep stable and how something is retired",
+  "state": "pending",
+  "category": "compatibility",
+  "type": "docs",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "Nothing says which surfaces a script or an agent may rely on. The specs have a Versions section each; commands, exit statuses, --json, MCP tools and config files have none.",
+    "Stable: commands and options, exit statuses, JSON output keys, task format 2, facts format 1, workspace and config files, MCP tool names and arguments, finding codes. Not stable: human text, the board's page and HTTP calls, Python modules.",
+    "Format 1 stays readable and writable during all of 1.x, with fixes and no new features."
+  ],
+  "done_when": [
+    "docs/stability.md lists the stable and unstable surfaces, the deprecation steps and the support of format 1",
+    "README links it"
+  ]
+}

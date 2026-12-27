@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-fe3049c0-9a66-4833-ab89-0a744383bae9",
+  "title": "Complete the package's PyPI page",
+  "state": "pending",
+  "category": "release",
+  "type": "chore",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "No classifiers or keywords, two links, and a description that speaks of TODO.md and TODO_LOG.md. The sdist carries test files without the helpers they import."
+  ],
+  "done_when": [
+    "Description, keywords, classifiers and links for documentation, changelog and issues",
+    "The sdist holds what is needed to build, and no broken tests"
+  ]
+}

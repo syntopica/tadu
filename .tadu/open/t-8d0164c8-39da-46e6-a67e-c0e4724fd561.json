@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-8d0164c8-39da-46e6-a67e-c0e4724fd561",
+  "title": "Remove finished internal designs from the public documentation",
+  "state": "pending",
+  "category": "documentation",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "docs/specs/, docs/superpowers/specs/ and docs/ui-brief.md describe work already done and are in git history. bench/format-study/results/live/ag.py is an internal emulator script. What a user needs is in docs/ and spec/."
+  ],
+  "done_when": [
+    "The designs are gone and no tracked file points at them",
+    "Anything only they explained is in docs/ or spec/"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "tadu": 2,
+  "id": "t-6836572d-e705-4def-b10b-cb093e3ca6b2",
+  "title": "Decide whether to adopt a code of conduct",
+  "state": "pending",
+  "category": "documentation",
+  "type": "chore",
+  "priority": "normal",
+  "kind": "decision",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "Three of the eight compared projects have one. It needs a contact address that a person reads. Options: (a) Contributor Covenant with an address the owner chooses; (b) wait until there are outside contributors.",
+    "Recommendation: (a) with an address made for the project; it is the last item of GitHub's community profile."
+  ]
+}

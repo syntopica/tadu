@@ -1,0 +1,21 @@
+{
+  "tadu": 2,
+  "id": "t-d49b73df-d78a-4da5-8f0f-ed70cbe26cf9",
+  "title": "Create a task backlog by default with tadu init",
+  "state": "pending",
+  "category": "format",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "init without options still writes TODO.md, the format that gets no new features, and writes the longer rule block that covers both. A new user should get .tadu/; `--format 1` stays."
+  ],
+  "done_when": [
+    "tadu init --write creates .tadu/tadu.json",
+    "tadu init in a repository that already has a TODO.md keeps working on that backlog",
+    "docs, tests and crash scenarios follow"
+  ]
+}

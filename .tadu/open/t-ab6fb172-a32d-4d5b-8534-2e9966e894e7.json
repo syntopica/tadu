@@ -1,0 +1,19 @@
+{
+  "tadu": 2,
+  "id": "t-ab6fb172-a32d-4d5b-8534-2e9966e894e7",
+  "title": "Accept a category's display name in tadu add",
+  "state": "pending",
+  "category": "cli",
+  "type": "feature",
+  "priority": "normal",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "`tadu add --category Checkout`, the README's first example, is refused in a task backlog: 'must be a slug'."
+  ],
+  "done_when": [
+    "add and set turn a declared display name, or a name with capitals or spaces, into its slug and say which slug was used"
+  ]
+}

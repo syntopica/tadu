@@ -1,0 +1,20 @@
+{
+  "tadu": 2,
+  "id": "t-862ff8b6-b153-400a-b785-149b976d427f",
+  "title": "Complete the GitHub page of the repository",
+  "state": "pending",
+  "category": "release",
+  "type": "chore",
+  "priority": "high",
+  "kind": "task",
+  "milestone": "v1-0",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "No topics and no website, an outdated description, an empty wiki and projects on, private vulnerability reporting, Dependabot alerts and secret scanning off."
+  ],
+  "done_when": [
+    "Description, topics and website set; Discussions on; wiki and projects off",
+    "Private vulnerability reporting, Dependabot alerts and updates, secret scanning and push protection on"
+  ]
+}

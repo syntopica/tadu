@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-e19cd817-b923-4bb7-9e74-94fb2cbee81f",
+  "title": "Shorten the command reference or split it by task",
+  "state": "pending",
+  "category": "documentation",
+  "type": "chore",
+  "priority": "low",
+  "kind": "task",
+  "created": "2026-12-27",
+  "created_by": "agent:maintainer",
+  "notes": [
+    "docs/commands.md has over 1300 lines in one page."
+  ],
+  "done_when": [
+    "A reader finds any command from an index of one screen"
+  ]
+}
