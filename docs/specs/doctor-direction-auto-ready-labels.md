@@ -2,7 +2,7 @@
 
 Status (2026-12-24): implemented, documented in `docs/doctor.md` (J024, J025, J026); what follows is the design as it was written before the code.
 
-Backlog item: "Doctor checks for the direction and auto-ready label conventions". Done when: `tadu doctor` reports an error for a direction whose `created_by` starts with `agent:`, a warning for a direction without `done_when`, and a warning for an open `auto-ready` task whose parent is not an open direction or whose `done_when` has no backticked command; the spec documents both labels; tests cover each case. Consumer: syntopica/bot directed work discovery (`~/p/bot/docs/superpowers/specs/2026-12-01-directed-work-discovery-design.md:66-133`, `:223-231`). Companion spec: [list-parent-filter.md](list-parent-filter.md). The existing plan is `docs/superpowers/plans/2026-12-01-direction-labels.md`, Task 2.
+Backlog item: "Doctor checks for the direction and auto-ready label conventions". Done when: `tadu doctor` reports an error for a direction whose `created_by` starts with `agent:`, a warning for a direction without `done_when`, and a warning for an open `auto-ready` task whose parent is not an open direction or whose `done_when` has no backticked command; the spec documents both labels; tests cover each case. Consumer: syntopica/bot directed work discovery (`~/p/bot/docs/superpowers/specs/2026-12-01-directed-work-discovery-design.md:66-133`, `:223-231`). Companion spec: [list-parent-filter.md](list-parent-filter.md). The existing plan is Task 2 of `2026-12-01-direction-labels.md`, removed once built; it is in the history of the repository up to f9855c0.
 
 ## Summary
 
