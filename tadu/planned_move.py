@@ -13,10 +13,12 @@ if TYPE_CHECKING:
 class PlannedMove:
     """The open file that leaves, its closed record, and the task the other backlog gets.
 
-    `copy` is that task's file when a move that stopped halfway already wrote it.
+    `copy` is that task's file, and `recorded` the closed record's, when a move that stopped
+    halfway already wrote it.
     """
 
     opened: TaskFile
     record: dict[str, object]
     task: dict[str, object]
     copy: TaskFile | None
+    recorded: TaskFile | None = None

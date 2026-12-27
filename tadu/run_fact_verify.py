@@ -26,10 +26,10 @@ if TYPE_CHECKING:
 def run_fact_verify(args: argparse.Namespace, collection: FactCollection) -> int:
     """Verify a claimed fact: re-run its checks, seal it and move it to `closed/`."""
     by = fact_person_by(args.by)
-    fact, previous, before = fact_target(collection, args.fact_id)
+    fact, previous, before = fact_target(collection, args.fact_id, split=True)
     done = finished_fact_close(collection, str(fact["id"]), "verified")
     if done is not None:
-        path = save_fact(collection, done[0], previous=done[1], write=args.write)
+        path = save_fact(collection, done[0], previous=done[1], write=args.write, before=before)
         print_fact_saved("verify", path, write=args.write)
         return 0
     if fact.get("state") != "claimed":

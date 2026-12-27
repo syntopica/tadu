@@ -7,8 +7,8 @@ from typing import TYPE_CHECKING
 
 from tadu.several_match import several_match
 from tadu.task_command_error import TaskCommandError
+from tadu.task_folder_files import task_folder_files
 from tadu.task_key_problem import task_key_problem
-from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR, TASK_SUFFIX
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -25,11 +25,7 @@ def task_paths(todo: Path, key: str) -> list[Path]:
     if problem:
         msg = f"{key}: {problem}"
         raise TaskCommandError(msg)
-    found = [
-        path
-        for folder in (OPEN_DIR, CLOSED_DIR, ARCHIVE_DIR)
-        for path in sorted((todo / folder).rglob(f"{escape(key)}*{TASK_SUFFIX}"))
-    ]
+    found = task_folder_files(todo, f"{escape(key)}*")
     # path-name: the file stem is the task id, unique within one backlog
     found = [path for path in found if path.stem == key] or found
     if not found:

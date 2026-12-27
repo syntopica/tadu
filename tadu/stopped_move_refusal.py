@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 from tadu.parse_json import parse_json
 from tadu.short_task_id import short_task_id
 from tadu.stopped_move_path import stopped_move_path
-from tadu.todo_layout import TASK_SUFFIX
+from tadu.task_folder_files import task_folder_files
 from tadu.tool_call import TOOL_CALL
 
 if TYPE_CHECKING:
@@ -29,7 +29,7 @@ def stopped_move_refusal(group: MoveGroup, task_id: str) -> str | None:
     to = saved.get("to") if isinstance(saved, dict) else None
     if not isinstance(to, str) or Path(to) == group.target.resolve():
         return None
-    copy = next(Path(to).rglob(f"{group.new_ids[task_id]}{TASK_SUFFIX}"), None)
+    copy = next(iter(task_folder_files(Path(to), group.new_ids[task_id])), None)
     if copy is None:
         return None
     where = str(Path(to).parent)

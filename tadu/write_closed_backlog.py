@@ -6,6 +6,7 @@ import sys
 from typing import TYPE_CHECKING
 
 from tadu.backlog_unchanged import backlog_unchanged
+from tadu.holds_text import holds_text
 from tadu.write_file_atomically import write_file_atomically
 
 if TYPE_CHECKING:
@@ -23,10 +24,14 @@ def write_closed_backlog(
     except OSError as error:
         print(f"{log[0]}: not written ({error}); nothing changed", file=sys.stderr)
         return False
-    try:
-        write_file_atomically(todo[0], todo[2])
-    except OSError as error:
-        message = f"logged but not removed ({error}); delete the item at line {line} by hand"
-        print(f"{todo[0]}: {message}", file=sys.stderr)
-        return False
-    return True
+    reason = "it changed meanwhile"
+    if holds_text(todo[0], todo[1]):
+        try:
+            write_file_atomically(todo[0], todo[2])
+        except OSError as error:
+            reason = str(error)
+        else:
+            return True
+    message = f"logged but not removed ({reason}); delete the item at line {line} by hand"
+    print(f"{todo[0]}: {message}", file=sys.stderr)
+    return False

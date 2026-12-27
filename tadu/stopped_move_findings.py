@@ -7,6 +7,7 @@ from pathlib import Path
 from tadu.finding import Finding
 from tadu.short_task_id import short_task_id
 from tadu.stable_task_id import stable_task_id
+from tadu.task_folder_files import task_folder_files
 from tadu.todo_folder import todo_folder
 from tadu.todo_layout import CLOSED_DIR, OPEN_DIR, TASK_SUFFIX
 
@@ -26,7 +27,7 @@ def stopped_move_findings(paths: tuple[str, ...]) -> list[Finding]:
         # path-name: a task file is named after its id
         path.stem: (path, raw)
         for todo, raw in todos.items()
-        for path in todo.rglob(f"t-*{TASK_SUFFIX}")
+        for path in task_folder_files(todo, "t-*")
     }
     findings: list[Finding] = []
     for todo, raw in todos.items():

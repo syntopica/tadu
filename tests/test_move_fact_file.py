@@ -1,0 +1,39 @@
+from pathlib import Path
+
+import pytest
+
+import tadu.move_fact_file
+from tadu.create_file_exclusively import create_file_exclusively
+from tadu.fact_write_error import FactWriteError
+from tadu.move_fact_file import move_fact_file
+
+
+def test_the_old_file_goes_once_the_new_one_exists(tmp_path: Path) -> None:
+    old, new = tmp_path / "old.json", tmp_path / "new.json"
+    old.write_text("claimed")
+    move_fact_file(old, "claimed", new, "verified")
+    assert (old.exists(), new.read_text()) == (False, "verified")
+
+
+def test_an_edit_made_before_writes_nothing(tmp_path: Path) -> None:
+    old, new = tmp_path / "old.json", tmp_path / "new.json"
+    old.write_text("edited")
+    with pytest.raises(FactWriteError, match="nothing written, run again"):
+        move_fact_file(old, "claimed", new, "verified")
+    assert (old.read_text(), new.exists()) == ("edited", False)
+
+
+def test_an_edit_made_during_the_write_is_kept(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    old, new = tmp_path / "old.json", tmp_path / "new.json"
+    old.write_text("claimed")
+
+    def edited_meanwhile(target: Path, text: str) -> None:
+        create_file_exclusively(target, text)
+        old.write_text("edited")
+
+    monkeypatch.setattr(tadu.move_fact_file, "create_file_exclusively", edited_meanwhile)
+    with pytest.raises(FactWriteError, match="both are kept, merge them by hand"):
+        move_fact_file(old, "claimed", new, "verified")
+    assert (old.read_text(), new.read_text()) == ("edited", "verified")

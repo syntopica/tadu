@@ -22,10 +22,10 @@ def run_fact_close(args: argparse.Namespace, collection: FactCollection) -> int:
     """Close a claimed fact as refuted (it needs sources) or dropped, without a seal."""
     name = args.fact_command
     state = _STATES[name]
-    fact, previous, before = fact_target(collection, args.fact_id)
+    fact, previous, before = fact_target(collection, args.fact_id, split=True)
     done = finished_fact_close(collection, str(fact["id"]), state)
     if done is not None:
-        path = save_fact(collection, done[0], previous=done[1], write=args.write)
+        path = save_fact(collection, done[0], previous=done[1], write=args.write, before=before)
         print_fact_saved(name, path, write=args.write)
         return 0
     if fact.get("state") != "claimed":

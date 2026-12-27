@@ -7,10 +7,9 @@ from pathlib import PurePosixPath
 from typing import TYPE_CHECKING
 
 from tadu.layout_free_version import layout_free_version
-from tadu.task_todo_folder import task_todo_folder
 from tadu.task_version_item import task_version_item
 from tadu.task_versions import task_versions
-from tadu.todo_layout import TASK_SUFFIX, TODO_DIRS
+from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR, TASK_SUFFIX, TODO_DIRS
 
 if TYPE_CHECKING:
     from tadu.backlog_item import BacklogItem
@@ -28,7 +27,11 @@ def task_commit_pairs(
     left it unlike every parent; a task that every parent had and the merge dropped was removed.
     """
     prefix, root, blobs = source.prefix, source.root, source.blobs
-    folders = [(PurePosixPath(source.backlog) / name).as_posix() for name in TODO_DIRS]
+    folders = [
+        PurePosixPath(source.backlog) / todo / folder
+        for todo in TODO_DIRS
+        for folder in (OPEN_DIR, CLOSED_DIR, ARCHIVE_DIR)
+    ]
     by_task: dict[str, list[GitFileChange]] = {}
     for change in commit.files:
         path = PurePosixPath(change.path.removeprefix(prefix))
@@ -36,7 +39,7 @@ def task_commit_pairs(
         if (
             path.suffix == TASK_SUFFIX
             and path.name.startswith("t-")
-            and task_todo_folder(path.as_posix()) in folders
+            and any(path.is_relative_to(folder) for folder in folders)
         ):
             # keys: one list per task id, to pair a move's delete and add
             by_task.setdefault(path.stem, []).append(change)

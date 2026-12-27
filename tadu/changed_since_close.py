@@ -8,8 +8,10 @@ from tadu.task_field_kinds import TASK_CLOSING_KEYS
 CLOSING_KEYS = frozenset({"state", "evidence", *TASK_CLOSING_KEYS})
 
 
-def changed_since_close(opened: dict[str, object], record: dict[str, object]) -> list[str]:
-    """The keys the open copy and the closed one differ in, beside those a close writes."""
-    return sorted(
-        key for key in {*opened, *record} - CLOSING_KEYS if opened.get(key) != record.get(key)
-    )
+def changed_since_close(
+    opened: dict[str, object],
+    record: dict[str, object],
+    written: frozenset[str] = CLOSING_KEYS,
+) -> list[str]:
+    """The keys the open copy and the closed one differ in, beside those the command wrote."""
+    return sorted(key for key in {*opened, *record} - written if opened.get(key) != record.get(key))

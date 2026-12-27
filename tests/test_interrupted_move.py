@@ -109,3 +109,14 @@ def test_an_open_copy_left_by_a_stopped_close_is_not_a_move(
     (api / ".tadu" / "closed" / f"{ID}.json").write_text(done)
     assert main([*again, "--write"]) == 2
     assert "run tadu close --id t-00000001 again" in capsys.readouterr().err
+
+
+def test_evidence_added_to_the_open_copy_since_is_not_lost(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    api, _, again = stopped(tmp_path, closed=True)
+    change(api / ".tadu" / "open" / f"{ID}.json", evidence=["Checked by hand."])
+    before = backlog_tasks(api)
+    assert main([*again, "--write"]) == 2
+    assert "differs from it in evidence" in capsys.readouterr().err
+    assert backlog_tasks(api) == before

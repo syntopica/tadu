@@ -66,3 +66,12 @@ def test_a_commit_that_left_the_task_as_it_was(tmp_path: Path) -> None:
     git(root, "update-index", "--chmod=+x", f".tadu/open/{ONE['id']}.json")
     git(root, "commit", "-qm", "Make it executable")
     assert titles(root) == [[], [(None, " ")]]
+
+
+def test_a_task_moved_out_of_the_task_folders_is_deleted(tmp_path: Path) -> None:
+    root = git_repo(tmp_path / "shop")
+    commit_task(root, ("open",), ONE, "Add")
+    (root / ".tadu" / "backup").mkdir()
+    git(root, "mv", f".tadu/open/{ONE['id']}.json", ".tadu/backup/")
+    git(root, "commit", "-qm", "Set it aside")
+    assert titles(root) == [[(" ", None)], [(None, " ")]]

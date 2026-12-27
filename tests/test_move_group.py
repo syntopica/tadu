@@ -94,12 +94,12 @@ def test_a_group_stopped_at_any_write_is_finished_by_a_retry(
     api, shop = two_backlogs(tmp_path, family())
     writes: list[object] = []
 
-    def stopping(*args: object, write: bool) -> str:
+    def stopping(*args: object, write: bool, copy: object = None) -> str:
         if write:
             if len(writes) == stop:
                 raise KeyboardInterrupt
             writes.append(args)
-        return save_task(*args, write=write)  # type: ignore[arg-type]
+        return save_task(*args, write=write, copy=copy)  # type: ignore[arg-type]
 
     with monkeypatch.context() as patch:
         patch.setattr(tadu.save_moves, "save_task", stopping)

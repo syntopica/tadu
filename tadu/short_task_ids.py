@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.short_keys import short_keys
-from tadu.todo_layout import ARCHIVE_DIR, CLOSED_DIR, OPEN_DIR, TASK_SUFFIX
+from tadu.task_folder_files import task_folder_files
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -19,7 +19,6 @@ def short_task_ids(todo: Path) -> dict[str, str]:
     return short_keys(
         tuple(
             path.stem  # path-name: the file stem is the task id, unique within one backlog
-            for folder in (OPEN_DIR, CLOSED_DIR, ARCHIVE_DIR)
-            for path in (todo / folder).rglob(f"*{TASK_SUFFIX}")
+            for path in task_folder_files(todo, "*")
         )
     )

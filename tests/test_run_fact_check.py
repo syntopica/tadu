@@ -53,4 +53,4 @@ def test_an_unreadable_fact_file_is_exit_one(
 
     monkeypatch.setattr(Path, "open", unreadable)
     assert main(["fact", "check", path.stem, "--dir", str(directory)]) == 1
-    assert "could not be read" in capsys.readouterr().err
+    assert "changed while tadu read it; run again" in capsys.readouterr().err

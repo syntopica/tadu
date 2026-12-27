@@ -56,3 +56,18 @@ def test_failed_log_write_changes_nothing(
     assert not write_closed_backlog((todo, "t\n", "T\n"), (log, "l\n", "L\n"), 3)
     assert (todo.read_text(), log.read_text()) == ("t\n", "l\n")
     assert "nothing changed" in capsys.readouterr().err
+
+
+def test_an_item_edited_while_the_log_was_written_is_kept(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    todo, log = files(tmp_path)
+
+    def edited_meanwhile(target: Path, text: str) -> None:
+        target.write_text(text)
+        todo.write_text("edited\n")
+
+    monkeypatch.setattr("tadu.write_closed_backlog.write_file_atomically", edited_meanwhile)
+    assert not write_closed_backlog((todo, "t\n", "T\n"), (log, "l\n", "L\n"), 3)
+    assert (todo.read_text(), log.read_text()) == ("edited\n", "L\n")
+    assert "it changed meanwhile); delete the item at line 3 by hand" in capsys.readouterr().err

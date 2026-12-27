@@ -160,7 +160,7 @@ def test_a_closed_copy_changed_meanwhile_stops_the_finish(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     root = stopped(tmp_path, sample_task(1, "done"), sample_task(1))
-    monkeypatch.setattr("tadu.run_task_close.backlog_unchanged", lambda *_: False)
+    monkeypatch.setattr("tadu.write_task_file.backlog_unchanged", lambda *_: False)
     assert close(root, "--evidence", "CI green") == 2
     capsys.readouterr()
     assert (root / ".tadu" / "open" / f"{ID}.json").exists()

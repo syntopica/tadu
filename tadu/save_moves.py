@@ -5,9 +5,12 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 from tadu.forget_move_start import forget_move_start
+from tadu.leftover_patterns import REPOSITORY_TEMPORARY
 from tadu.publish_link_move import publish_link_move
+from tadu.remove_stale_temporaries import remove_stale_temporaries
 from tadu.save_move_start import save_move_start
 from tadu.save_task import save_task
+from tadu.todo_layout import OPEN_DIR
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -32,7 +35,7 @@ def save_moves(
             move.copy.path
             if move.copy
             else root / save_task(group.target, move.task, None, write=False),
-            save_task(source, move.record, move.opened, write=False),
+            save_task(source, move.record, move.opened, write=False, copy=move.recorded),
         )
         for move in moves
     ]
@@ -41,9 +44,11 @@ def save_moves(
         for move in moves:
             if move.copy is None:
                 save_task(group.target, move.task, None, write=True)
+        # finishing a stopped move may write nothing there, so what that one left goes here
+        remove_stale_temporaries(group.target / OPEN_DIR, REPOSITORY_TEMPORARY)
         if links is not None:
             publish_link_move(links)
         for move in moves:
-            save_task(source, move.record, move.opened, write=True)
+            save_task(source, move.record, move.opened, write=True, copy=move.recorded)
         forget_move_start(group)
     return saved

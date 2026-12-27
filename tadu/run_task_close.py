@@ -5,7 +5,6 @@ from __future__ import annotations
 import sys
 from typing import TYPE_CHECKING
 
-from tadu.backlog_unchanged import backlog_unchanged
 from tadu.closed_copy import closed_copy
 from tadu.closed_task import closed_task
 from tadu.finished_task import finished_task
@@ -37,10 +36,8 @@ def run_task_close(args: argparse.Namespace, day: date) -> int:
         else:
             task = finished_task((old, recorded), args, day, todo)
         report = waiting_report(todo, task)
-        if args.write and recorded and not backlog_unchanged((recorded.path, recorded.text)):
-            return 2
         name = short_task_id(todo, str(task["id"]))
-        where = save_task(todo, task, old, write=args.write)
+        where = save_task(todo, task, old, write=args.write, copy=recorded)
     except TaskCommandError as error:
         print(f"tadu close: {error}", file=sys.stderr)
         return 2

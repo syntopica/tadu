@@ -90,6 +90,16 @@ how something is retired and how long `TODO.md` backlogs are supported.
 - `doctor` keeps the `V007` findings it already has when git then fails on another deleted fact
   collection.
 - The Claude Code plugin declares the version of tadu. It still said 0.1.0.
+- No command that saves, closes, reopens or moves a task replaces another file at its destination: it
+  refuses, in the dry run too. Before, the file there was lost. An edit made while the command writes is
+  kept and reported instead of deleted, for tasks, facts and `TODO.md`.
+- A close, reopen, move or fact transition that stopped halfway is finished only when nothing else
+  changed in the copy left behind. An edit to it, or evidence added since, was dropped.
+- `--match` on a task left in both `open/` and `closed/` follows the rules of `--id`. It skipped them and
+  could replace the closed file.
+- `tadu move` counts only the files of `open/`, `closed/` and `archive/` as tasks. A backup copy elsewhere
+  under `.tadu/` stopped it, or was taken for the task.
+- The `fact` commands refuse a fact in a file with the name of another, which they used to write over.
 - `set` refuses a JSON array for a list field. It stored the array as one entry and dropped the
   entries the field held.
 

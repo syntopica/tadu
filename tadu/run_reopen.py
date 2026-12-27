@@ -46,7 +46,7 @@ def run_reopen(args: argparse.Namespace, today: date) -> int:
             held_strings(closed.task, key)  # refuses a value the notes could not keep whole
         task = opened.task if opened else reopened_task(closed.task, reason, today.isoformat())
         name = short_task_id(todo, str(task["id"]))
-        where = save_task(todo, task, closed, write=args.write)
+        where = save_task(todo, task, closed, write=args.write, copy=opened)
         report = reopen_report(todo, task)
     except TaskCommandError as error:
         print(f"tadu reopen: {error}", file=sys.stderr)

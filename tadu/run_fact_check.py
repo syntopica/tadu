@@ -16,7 +16,7 @@ if TYPE_CHECKING:
 
 def run_fact_check(args: argparse.Namespace, collection: FactCollection) -> int:
     """Print each source's hash and quote check; nothing is written."""
-    fact, _, _ = fact_target(collection, args.fact_id)
+    fact, _, _ = fact_target(collection, args.fact_id, split=True)
     sources = fact.get("sources")
     listed = sources if isinstance(sources, list) else []
     checked = [(i, s) for i, s in enumerate(listed) if isinstance(s, dict)]

@@ -102,7 +102,7 @@ def tasks_split(repo: Path) -> None:
     tadu(
         repo,
         ["close", "--id", task_id(repo, "Fix the header logo"), *EVIDENCE],
-        stop=(4, "SIGKILL"),
+        stop=(5, "SIGKILL"),
     )
 
 
