@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-977b478a-b641-4803-851d-7b56c10de26e",
   "title": "Record a short terminal demo for the README",
-  "state": "pending",
+  "state": "done",
   "category": "documentation",
   "type": "docs",
   "priority": "low",
@@ -14,5 +14,10 @@
   ],
   "done_when": [
     "The README shows a recording that a script in the repository can make again"
+  ],
+  "closed": "2026-12-28",
+  "result": "Record a short terminal demo for the README",
+  "evidence": [
+    "8ac9b7b shows a terminal demo in the README that docs/demo/record_demo records again; Quality run 52253737191 passed"
   ]
 }

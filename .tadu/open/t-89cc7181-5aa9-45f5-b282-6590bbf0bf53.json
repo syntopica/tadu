@@ -1,0 +1,18 @@
+{
+  "tadu": 2,
+  "id": "t-89cc7181-5aa9-45f5-b282-6590bbf0bf53",
+  "title": "Publish the server to the MCP Registry from the release workflow",
+  "state": "pending",
+  "category": "general",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "server.json is on main. The registry accepts only a PyPI version whose README carries the mcp-name marker, and 1.0.1 does not, so the first possible publication is the next release.",
+    "The job needs id-token: write, mcp-publisher login github-oidc and mcp-publisher publish, after the PyPI upload (mcp-publisher 1.8.28 on 2026-12-28)."
+  ],
+  "done_when": [
+    "A release publishes its version to registry.modelcontextprotocol.io without a manual step"
+  ]
+}

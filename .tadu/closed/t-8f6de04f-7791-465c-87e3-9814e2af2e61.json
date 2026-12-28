@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-8f6de04f-7791-465c-87e3-9814e2af2e61",
   "title": "Make the format 2 spec readable without the format 1 spec",
-  "state": "pending",
+  "state": "done",
   "category": "documentation",
   "type": "docs",
   "priority": "normal",
@@ -14,5 +14,10 @@
   ],
   "done_when": [
     "Workspaces, config files and JSON output are in a spec of their own that both formats link"
+  ],
+  "closed": "2026-12-28",
+  "result": "Make the format 2 spec readable without the format 1 spec",
+  "evidence": [
+    "0d369b2 moved workspaces, config files and JSON output to a spec of their own that both formats link; Quality run 52253737191 passed"
   ]
 }

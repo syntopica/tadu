@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-e19cd817-b923-4bb7-9e74-94fb2cbee81f",
   "title": "Shorten the command reference or split it by task",
-  "state": "pending",
+  "state": "done",
   "category": "documentation",
   "type": "chore",
   "priority": "low",
@@ -14,5 +14,10 @@
   ],
   "done_when": [
     "A reader finds any command from an index of one screen"
+  ],
+  "closed": "2026-12-28",
+  "result": "Shorten the command reference or split it by task",
+  "evidence": [
+    "a6afdb4 keeps every command in the one-screen index of docs/commands.md with a test; Quality run 52253737191 passed"
   ]
 }
