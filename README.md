@@ -1,5 +1,7 @@
 <p align="center"><img src="https://raw.githubusercontent.com/syntopica/tadu/main/docs/images/hero.png" width="100%" alt="A robot picks up findings that were getting lost in chat windows and turns them into task cards on a board"></p>
 
+<!-- mcp-name: io.github.syntopica/tadu -->
+
 # tadu
 
 **Keep track of the work your coding agents find, finish and leave for later.**
@@ -100,6 +102,7 @@ MCP server also give them tools:
 | Claude Code | `/plugin marketplace add syntopica/tadu`, then `/plugin install tadu@tadu`; or only the tools: `claude mcp add tadu -- tadu mcp --allow write` |
 | Codex | `codex plugin marketplace add syntopica/tadu`, then `codex plugin add tadu@tadu` |
 | Any MCP client | the command `tadu mcp`, which only reads, or `tadu mcp --allow write` |
+| Only the review skill, no hooks | `npx skills add syntopica/tadu --skill tadu-review`, with the `tadu` command installed; it reads the backlog and changes nothing |
 | Gemini CLI, Copilot, Cursor | `tadu sync --agent gemini --write` (or `copilot`, `cursor`) |
 
 Then ask for "the pending tasks", or say "work on the backlog alone". A question only you can answer
