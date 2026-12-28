@@ -115,6 +115,9 @@ TADU_TEST_CODEX=1 uv run pytest -n 0 -q tests/test_codex_native.py
 
 ## Release
 
+Before tagging, write the new version in `pyproject.toml` and in both places of `server.json`; a test
+fails while they differ.
+
 A release is an annotated tag `vX.Y.Z` on `main`. Pushing it runs
 [publish.yml](.github/workflows/publish.yml): a first job checks that the tag is annotated, on `main`
 and that the Quality workflow passed on its commit, checks the version and the changelog, runs the gate
