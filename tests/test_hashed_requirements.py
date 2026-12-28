@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from bash_path import BASH
 
 SCRIPT = Path(__file__).parents[1] / "release" / "hashed_requirements.sh"
 
@@ -19,7 +20,7 @@ def run(root: Path) -> subprocess.CompletedProcess[str]:
         tool.chmod(0o755)
     env = {**os.environ, "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}"}
     return subprocess.run(  # noqa: S603
-        [SCRIPT], cwd=root, env=env, capture_output=True, text=True, check=False
+        [BASH, str(SCRIPT)], cwd=root, env=env, capture_output=True, text=True, check=False
     )
 
 

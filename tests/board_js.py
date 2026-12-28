@@ -8,8 +8,8 @@ import pytest
 from tadu.operation_tools import operation_tools
 
 BOARD = (Path(__file__).parent.parent / "tadu" / "board").as_uri() + "/"
-PRELUDE = """
-const BOARD = process.argv[1];
+PRELUDE = f"""
+const BOARD = {json.dumps(BOARD)};
 const load = async (name) => import(BOARD + name);
 const out = (value) => process.stdout.write(JSON.stringify(value));
 """
@@ -21,10 +21,12 @@ def board_js(script: str) -> object:
     if node is None:
         pytest.skip("node is not installed")
     done = subprocess.run(  # noqa: S603
-        [node, "--input-type=module", "-e", PRELUDE + script, BOARD],
+        [node, "--input-type=module"],
+        # Not an argument: Windows takes no command line longer than 32,767 characters.
+        input=PRELUDE + script,
         capture_output=True,
         check=False,
-        text=True,
+        encoding="utf-8",
     )
     if done.returncode != 0:
         pytest.fail(done.stderr)

@@ -2,6 +2,7 @@ import functools
 import itertools
 import os
 import re
+import sys
 from collections.abc import Callable, Generator, Iterator
 from contextlib import AbstractContextManager
 from http.server import ThreadingHTTPServer
@@ -13,6 +14,7 @@ from board_clock import BoardClock
 from board_run import RunningBoard, refuse_to_serve, running_board
 from board_server import BoardServer
 from browser import chromium
+from config_home_variable import CONFIG_HOME
 from coverage_paused import coverage_paused
 from fact_history_repo import HistoryRepo, fact_history_repo
 from fake_github import FakeGithub, fake_github
@@ -40,6 +42,10 @@ KEPT = re.compile(
 # Dropped at import, before any fixture starts a program.
 for name in [name for name in os.environ if not KEPT.fullmatch(name)]:
     del os.environ[name]
+
+if sys.platform == "win32":
+    # Python on Windows writes each line end as CRLF unless told otherwise, as tadu always tells it.
+    Path.write_text = functools.partialmethod(Path.write_text, newline="\n")
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -99,7 +105,7 @@ def config_home(monkeypatch: pytest.MonkeyPatch, private_folder: Callable[[], Pa
     Its `tadu/config.toml` is the default config file, there only when a test writes it.
     """
     directory = private_folder()
-    monkeypatch.setenv("XDG_CONFIG_HOME", str(directory))
+    monkeypatch.setenv(CONFIG_HOME, str(directory))
     monkeypatch.delenv("TADU_CONFIG", raising=False)
     return directory
 

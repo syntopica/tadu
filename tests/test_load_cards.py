@@ -27,7 +27,7 @@ def test_workspace(tmp_path: Path) -> None:
     repo.mkdir()
     (repo / "TODO.md").write_text("- [ ] A.\n")
     (tmp_path / "tadu-workspace.toml").write_text('version = 1\n[[repository]]\nkey = "shop"\n')
-    (tmp_path / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nshop = "{repo}"\n')
+    (tmp_path / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\nshop = '{repo}'\n")
     cards, problems, local = load_cards(Scope(workspace=str(tmp_path)), 14, TODAY)
     assert (len(cards), problems) == (1, ())
     assert local is not None
@@ -54,7 +54,7 @@ def test_one_repository_of_roots_or_of_a_workspace(tmp_path: Path) -> None:
         'version = 1\n[[repository]]\nkey = "shop"\n[[repository]]\nkey = "web"\n'
     )
     (tmp_path / "tadu-workspace.local.toml").write_text(
-        f'version = 1\n[paths]\nshop = "{tmp_path / "shop"}"\nweb = "{tmp_path / "web"}"\n'
+        f"version = 1\n[paths]\nshop = '{tmp_path / 'shop'}'\nweb = '{tmp_path / 'web'}'\n"
     )
     workspace = Scope(workspace=str(tmp_path), repository="shop")
     assert [card.repository for card in load_cards(workspace, 14, TODAY)[0]] == ["shop"]

@@ -16,6 +16,6 @@ def board_workspace(root: Path) -> Path:
         '[[person]]\nid = "ana"\nname = "Ana"\n'
     )
     (root / "tadu-workspace.local.toml").write_text(
-        f'version = 1\nme = "ana"\n[paths]\nshop = "{repo}"\n'
+        f"version = 1\nme = 'ana'\n[paths]\nshop = '{repo}'\n"
     )
     return root

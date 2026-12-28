@@ -24,7 +24,7 @@ def workspace(root: Path) -> Path:
         'version = 1\n[[repository]]\nkey = "shop"\n[[repository]]\nkey = "web"\n'
     )
     (root / "tadu-workspace.local.toml").write_text(
-        f'version = 1\n[paths]\nshop = "{root / "shop"}"\nweb = "{root / "web"}"\n'
+        f"version = 1\n[paths]\nshop = '{root / 'shop'}'\nweb = '{root / 'web'}'\n"
     )
     return root
 

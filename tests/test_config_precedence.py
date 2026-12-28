@@ -5,6 +5,7 @@ user's config file, then the option's own default; the command line always wins.
 from pathlib import Path
 
 import pytest
+from home_variable import HOME
 
 from tadu.parse_command_line import parse_command_line
 
@@ -97,7 +98,7 @@ def test_a_workspace_is_relative_to_its_file(
     assert parse("--config", str(config), "board")["workspace"] == str(
         tmp_path / "etc" / ".." / "srv" / "ws"
     )
-    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv(HOME, str(tmp_path))
     config.write_text("version = 1\n[board]\nworkspace = '~/ws'\n")
     assert parse("board", "--config", str(config))["workspace"] == str(tmp_path / "ws")
 

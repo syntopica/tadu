@@ -31,7 +31,8 @@ def run_fact_init(args: argparse.Namespace) -> int:
     placed = (*held, directory.resolve() / FACT_MANIFEST)
     for path, problem in collection_placement_problems(top, placed):
         if (path, problem) not in known:
-            msg = f"{directory}: no collection can be there: {path.relative_to(top)} would be {problem}"
+            where = path.relative_to(top).as_posix()
+            msg = f"{directory}: no collection can be there: {where} would be {problem}"
             raise FactUsageError(msg)
     empty = {
         "tadu": 2,

@@ -45,7 +45,7 @@ def test_done_days_window(tmp_path: Path, capsys: pytest.CaptureFixture[str]) ->
 def test_workspace_scope(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     shop = repo(tmp_path, "shop", entry("2020-01-02", "Did."))
     (tmp_path / "tadu-workspace.toml").write_text('version = 1\n[[repository]]\nkey = "shop"\n')
-    (tmp_path / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nshop = "{shop}"\n')
+    (tmp_path / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\nshop = '{shop}'\n")
     rows = feed(capsys, "--workspace", str(tmp_path), *ALL)
     assert [r["repository"] for r in rows] == ["shop"]
 

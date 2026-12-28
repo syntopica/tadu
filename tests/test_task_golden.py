@@ -67,5 +67,5 @@ def test_board_payload_is_frozen(
     repo = repo_copy(kind)
     workspace = repo.parent
     (workspace / "tadu-workspace.toml").write_text('version = 1\n[[repository]]\nkey = "repo"\n')
-    (workspace / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nrepo = "{repo}"\n')
+    (workspace / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\nrepo = '{repo}'\n")
     golden_check(f"{kind}__board_payload.json", golden_board_text(workspace), update=update_golden)

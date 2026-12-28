@@ -23,6 +23,6 @@ def a11y_workspace(root: Path) -> Path:
         'version = 1\n[[repository]]\nkey = "shop"\n[[repository]]\nkey = "tasks"\n'
         '[[repository]]\nkey = "ro"\naccess = "read"\n[[person]]\nid = "ana"\nname = "Ana"\n'
     )
-    paths = "".join(f'{key} = "{root / key}"\n' for key in ("shop", "tasks", "ro"))
+    paths = "".join(f"{key} = '{root / key}'\n" for key in ("shop", "tasks", "ro"))
     (root / "tadu-workspace.local.toml").write_text(f'version = 1\nme = "ana"\n[paths]\n{paths}')
     return root

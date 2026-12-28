@@ -72,7 +72,7 @@ def test_shallow_clone_is_noted(tmp_path: Path, capsys: pytest.CaptureFixture[st
 def test_workspace(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     root = shop(tmp_path)
     (tmp_path / "tadu-workspace.toml").write_text('version = 1\n[[repository]]\nkey = "web"\n')
-    (tmp_path / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nweb = "{root}"\n')
+    (tmp_path / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\nweb = '{root}'\n")
     assert main(["show", ID, "--workspace", str(tmp_path), "--history"]) == 0
     assert "  Bob  Close it\n" in capsys.readouterr().out
 

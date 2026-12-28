@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 
 from build_pushed_repo import build_pushed_repo
+from config_home_variable import CONFIG_HOME
 from copy_repo import copy_repo
 from fake_provider import fake_provider
 from ready_template import ready_template
@@ -31,7 +32,7 @@ def source_workspace(
     provider.mkdir()
     command = json.dumps(fake_provider(provider, items))
     allowed = json.dumps([str(root)] if auto else [])
-    config = Path(os.environ["XDG_CONFIG_HOME"]) / "tadu" / "config.toml"
+    config = Path(os.environ[CONFIG_HOME]) / "tadu" / "config.toml"
     config.parent.mkdir(parents=True, exist_ok=True)
     config.write_text(f"version = 1\n[providers.mail]\ncommand = {command}\nauto = {allowed}\n")
     return SourceWorkspace(root, repositories, provider)

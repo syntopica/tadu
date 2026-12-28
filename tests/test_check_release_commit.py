@@ -5,6 +5,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from bash_path import BASH
 from git_repo import QUIET, commit, git, git_repo
 
 SCRIPT = Path(__file__).parents[1] / "release" / "check_release_commit.sh"
@@ -27,7 +28,12 @@ def check(checkout: Path, conclusion: str = "success") -> tuple[int, str]:
     (tools / "gh").chmod(0o755)
     env = {**os.environ, **QUIET, "PATH": f"{tools}{os.pathsep}{os.environ['PATH']}"}
     done = subprocess.run(  # noqa: S603
-        [SCRIPT, "v1.0.0"], cwd=checkout, env=env, capture_output=True, text=True, check=False
+        [BASH, str(SCRIPT), "v1.0.0"],
+        cwd=checkout,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
     )
     return done.returncode, done.stderr
 

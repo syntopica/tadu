@@ -4,13 +4,15 @@ import subprocess
 import tomllib
 from pathlib import Path
 
+from bash_path import BASH
+
 ROOT = Path(__file__).parents[1]
 
 
 def section(version: str, root: Path = ROOT) -> subprocess.CompletedProcess[str]:
     script = ROOT / "release" / "changelog_section.sh"
     return subprocess.run(  # noqa: S603
-        [script, version], cwd=root, capture_output=True, text=True, check=False
+        [BASH, str(script), version], cwd=root, capture_output=True, text=True, check=False
     )
 
 

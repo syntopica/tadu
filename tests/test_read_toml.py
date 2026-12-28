@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -14,14 +15,14 @@ def test_reads_version_one(tmp_path: Path) -> None:
 
 def test_missing_file(tmp_path: Path) -> None:
     path = tmp_path / "a.toml"
-    with pytest.raises(WorkspaceError, match=f"^{path}: "):
+    with pytest.raises(WorkspaceError, match=f"^{re.escape(str(path))}: "):
         read_toml(path)
 
 
 def test_invalid_toml(tmp_path: Path) -> None:
     path = tmp_path / "a.toml"
     path.write_text("version = [")
-    with pytest.raises(WorkspaceError, match=f"^{path}: "):
+    with pytest.raises(WorkspaceError, match=f"^{re.escape(str(path))}: "):
         read_toml(path)
 
 

@@ -20,7 +20,7 @@ def team_workspace(root: Path) -> Path:
         (root / key).mkdir()
         (root / key / "TODO.md").write_text(f"- [ ] {key} item.\n\n  Assignees: ana\n")
         table += f'[[repository]]\nkey = "{key}"\n' + (f'remote = "{remote}"\n' if remote else "")
-        paths += f'{key} = "{root / key}"\n'
+        paths += f"{key} = '{root / key}'\n"
     (root / "tadu-workspace.toml").write_text(
         "version = 1\n"
         + table

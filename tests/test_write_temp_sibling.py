@@ -3,6 +3,7 @@ import stat
 from pathlib import Path
 
 import pytest
+from stored_mode import stored_mode
 
 from tadu.write_temp_sibling import write_temp_sibling
 
@@ -12,7 +13,7 @@ def test_a_hidden_temporary_file_beside_the_target(tmp_path: Path) -> None:
     assert temporary.parent == tmp_path
     assert temporary.name.startswith(".a.md.")
     assert temporary.read_bytes() == b"text\r\n"
-    assert stat.S_IMODE(temporary.stat().st_mode) == 0o640
+    assert stat.S_IMODE(temporary.stat().st_mode) == stored_mode(0o640)
 
 
 def test_a_failed_write_leaves_nothing_behind(
@@ -37,4 +38,4 @@ def test_a_private_umask_holds_only_without_a_mode(
         temporary = write_temp_sibling(tmp_path / "a.md", "text", mode)
     finally:
         os.umask(before)
-    assert stat.S_IMODE(temporary.stat().st_mode) == expected
+    assert stat.S_IMODE(temporary.stat().st_mode) == stored_mode(expected)

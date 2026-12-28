@@ -32,7 +32,7 @@ def test_workspace_with_a_project_and_a_missing_checkout(tmp_path: Path) -> None
         '[[project]]\nkey = "store"\nrepositories = ["shop"]\n'
     )
     (tmp_path / "tadu-workspace.local.toml").write_text(
-        f'version = 1\n[paths]\nshop = "{tmp_path}"\n'
+        f"version = 1\n[paths]\nshop = '{tmp_path}'\n"
     )
     found, problems = change_repositories(Scope(workspace=str(tmp_path)))
     assert found == (ChangeRepository("shop", "store", tmp_path, "app"),)

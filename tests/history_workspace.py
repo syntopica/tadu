@@ -20,6 +20,6 @@ def history_workspace(root: Path) -> Path:
         '[[repository]]\nkey = "gone"\n'
     )
     (root / "tadu-workspace.local.toml").write_text(
-        f'version = 1\n[paths]\nshop = "{shop}"\nplain = "{root / "plain"}"\n'
+        f"version = 1\n[paths]\nshop = '{shop}'\nplain = '{root / 'plain'}'\n"
     )
     return root

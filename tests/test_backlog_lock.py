@@ -5,6 +5,7 @@ import time
 from pathlib import Path
 
 import pytest
+from cache_home_variable import CACHE_HOME
 from lock_worker import add_under_lock
 
 from tadu.backlog_lock import backlog_lock
@@ -14,7 +15,7 @@ from tadu.backlog_lock import backlog_lock
 def test_writers_in_other_processes_take_turns(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, *, without_flock: bool
 ) -> None:
-    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    monkeypatch.setenv(CACHE_HOME, str(tmp_path / "cache"))
     (tmp_path / "counter").write_text("0")
     spawn = multiprocessing.get_context("spawn")
     workers = [
@@ -35,7 +36,7 @@ def test_without_flock_the_lock_file_lives_in_the_users_cache(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setitem(sys.modules, "fcntl", None)
-    monkeypatch.setenv("XDG_CACHE_HOME", str(tmp_path / "cache"))
+    monkeypatch.setenv(CACHE_HOME, str(tmp_path / "cache"))
     order: list[str] = []
 
     def second() -> None:
@@ -50,7 +51,7 @@ def test_without_flock_the_lock_file_lives_in_the_users_cache(
         order.append("first")
     thread.join()
     assert order == ["first", "second"]
-    assert [p.suffix for p in (tmp_path / "cache" / "tadu" / "locks").iterdir()] == [".lock"]
+    assert [p.suffix for p in next((tmp_path / "cache").rglob("locks")).iterdir()] == [".lock"]
     assert list((tmp_path / "repo").iterdir()) == []
 
 

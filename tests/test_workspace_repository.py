@@ -14,7 +14,7 @@ def test_a_key_checked_out_or_not_or_a_checkout_by_its_path(tmp_path: Path) -> N
         'version = 1\n[[repository]]\nkey = "shop"\n[[repository]]\nkey = "gone"\n'
     )
     (tmp_path / "tadu-workspace.local.toml").write_text(
-        f'version = 1\n[paths]\nshop = "{tmp_path / "shop"}"\n'
+        f"version = 1\n[paths]\nshop = '{tmp_path / 'shop'}'\n"
     )
     loaded = load_workspace(tmp_path)
     scope = Scope(workspace=str(tmp_path))

@@ -4,6 +4,7 @@ import time
 from pathlib import Path
 
 import pytest
+from stored_mode import stored_mode
 
 from tadu.session_store import SessionStore
 from tadu.sign_in_settings import IDLE_TIMEOUT_SECONDS
@@ -36,7 +37,7 @@ def test_the_file_holds_no_token_no_cookie_and_only_its_owner_reads_it(tmp_path:
     assert str(GRANT.refresh_token) not in text
     assert cookie not in text
     assert "Ana-Dev" in text
-    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    assert stat.S_IMODE(path.stat().st_mode) == stored_mode(0o600)
     assert json.loads(text)["version"] == 2
 
 

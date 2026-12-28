@@ -65,7 +65,7 @@ def test_workspace_without_projects(tmp_path: Path) -> None:
     (tmp_path / "tadu-workspace.toml").write_text(
         'version = 1\n[[repository]]\nkey = "solo"\naccess = "read"\n'
     )
-    (tmp_path / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nsolo = "{repo}"\n')
+    (tmp_path / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\nsolo = '{repo}'\n")
     payload = board_payload(state(tmp_path), 14, TODAY)
     assert payload["me"] is None
     assert [c["project"] for c in payload["cards"]] == [None]  # type: ignore[attr-defined]
@@ -96,7 +96,7 @@ def test_waiting_on_me_is_the_inbox_of_me(tmp_path: Path) -> None:
 def test_nobody_waits_without_me(tmp_path: Path) -> None:
     workspace = board_workspace(tmp_path)
     local = tmp_path / "tadu-workspace.local.toml"
-    local.write_text(local.read_text().replace('me = "ana"\n', ""))
+    local.write_text(local.read_text().replace("me = 'ana'\n", ""))
     (tmp_path / "shop" / "TODO.md").write_text("- [ ] Pick.\n\n  Kind: decision\n")
     cards = board_payload(state(workspace), 14, TODAY)["cards"]
     assert isinstance(cards, list)
@@ -116,6 +116,6 @@ def test_a_repository_without_a_checkout_is_not_writable(tmp_path: Path) -> None
     (tmp_path / "tadu-workspace.toml").write_text(
         'version = 1\n[[repository]]\nkey = "here"\n[[repository]]\nkey = "away"\n'
     )
-    (tmp_path / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nhere = "{repo}"\n')
+    (tmp_path / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\nhere = '{repo}'\n")
     payload = board_payload(board_state(tmp_path, "write"), 14, TODAY)
     assert payload["writable"] == ["here"]

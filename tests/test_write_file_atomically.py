@@ -3,6 +3,7 @@ import stat
 from pathlib import Path
 
 import pytest
+from stored_mode import stored_mode
 
 from tadu.write_file_atomically import write_file_atomically
 
@@ -13,7 +14,7 @@ def test_replaces_the_content_and_keeps_the_mode(tmp_path: Path) -> None:
     path.chmod(0o640)
     write_file_atomically(path, "new\r\n")
     assert path.read_bytes() == b"new\r\n"
-    assert stat.S_IMODE(path.stat().st_mode) == 0o640
+    assert stat.S_IMODE(path.stat().st_mode) == stored_mode(0o640)
     assert [entry.name for entry in tmp_path.iterdir()] == ["a.md"]
 
 

@@ -44,10 +44,15 @@ def tip(tmp_path_factory: pytest.TempPathFactory) -> RemoteTip:
         "notes.md": "x",
         "old/c.json": "{}",
     }
-    files["z\x01.json"] = "{}"  # shown without the control character
     named = {f"team/source-links/{name}": text for name, text in files.items()}
-    sha = commit(root, named | {"flat/source-links": "x"}, "Links")
-    return RemoteTip(root, "main", sha, "team/")
+    commit(root, named | {"flat/source-links": "x"}, "Links")
+    # Shown without the control character. Only in the index: Windows allows no such file.
+    blob = git(root, "hash-object", "-w", "flat/source-links").strip()
+    entry = f"100644,{blob},team/source-links/z\x01.json"
+    anywhere = ("-c", "core.protectNTFS=false")
+    git(root, *anywhere, "update-index", "--add", "--cacheinfo", entry)
+    git(root, *anywhere, "commit", "-q", "-m", "Control character")
+    return RemoteTip(root, "main", git(root, "rev-parse", "HEAD").strip(), "team/")
 
 
 def test_one_invalid_link_hides_no_valid_one(tip: RemoteTip) -> None:

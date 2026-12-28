@@ -2,6 +2,7 @@ from dataclasses import replace
 from pathlib import Path
 
 import pytest
+from home_variable import HOME
 from sample_workspace import sample_workspace
 
 from tadu.parse_paths import parse_paths
@@ -26,7 +27,7 @@ def test_relative_value_is_normalised(tmp_path: Path) -> None:
 
 
 def test_tilde_expands_to_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("HOME", str(tmp_path))
+    monkeypatch.setenv(HOME, str(tmp_path))
     paths = parse_paths({"shop": "~/x"}, Path("/elsewhere"), workspace(tmp_path))
     assert paths == {"shop": (tmp_path / "x").resolve()}
 

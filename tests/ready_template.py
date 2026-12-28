@@ -7,6 +7,8 @@ from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from config_home_variable import CONFIG_HOME
+from home_variable import HOME
 
 # Read at import, before any test can change PATH.
 PATH = os.environ.get("PATH", os.defpath)
@@ -23,7 +25,7 @@ def ready_template(build: Callable[[Path, *tuple[str, ...]], None], *args: str) 
         for name in [name for name in os.environ if name.startswith("GIT_")]:
             patch.delenv(name)
         patch.setenv("PATH", PATH)
-        patch.setenv("HOME", str(folder))
-        patch.setenv("XDG_CONFIG_HOME", str(folder))
+        patch.setenv(HOME, str(folder))
+        patch.setenv(CONFIG_HOME, str(folder))
         build(folder, *args)
     return folder

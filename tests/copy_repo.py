@@ -1,5 +1,6 @@
 """Copy a ready repository."""
 
+import re
 import shutil
 from pathlib import Path
 
@@ -12,7 +13,9 @@ def copy_repo(template: Path, directory: Path) -> tuple[Path, Path]:
     shutil.copytree(template / "remote.git", bare)
     shutil.copytree(template / "clone", clone)
     config = clone / ".git" / "config"
-    config.write_text(config.read_text().replace(str(template / "remote.git"), str(bare)))
+    # The whole line: on Windows git writes the path with each backslash doubled.
+    url = f"url = {bare.as_posix()}"
+    config.write_text(re.sub(r"url = .*", lambda _: url, config.read_text()))
     # The index holds the template's file identities; without this the next `status` rewrites it.
     git(clone, "update-index", "-q", "--refresh")
     return bare, clone

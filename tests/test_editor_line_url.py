@@ -1,10 +1,10 @@
-from pathlib import Path, PureWindowsPath
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 from tadu.editor_line_url import editor_line_url
 
 
 def test_fills_template() -> None:
-    got = editor_line_url("ed://{path}:{line}", Path("/w/TODO.md"), 4)
+    got = editor_line_url("ed://{path}:{line}", PurePosixPath("/w/TODO.md"), 4)
     assert got == "ed:///w/TODO.md:4"
 
 

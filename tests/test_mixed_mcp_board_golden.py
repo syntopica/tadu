@@ -41,7 +41,7 @@ def test_the_board_payload_of_a_mixed_repository_is_the_format2_golden(tmp_path:
     workspace = tmp_path / "ws"
     repo = mixed_repo(workspace / "repo")
     (workspace / "tadu-workspace.toml").write_text('version = 1\n[[repository]]\nkey = "repo"\n')
-    (workspace / "tadu-workspace.local.toml").write_text(f'version = 1\n[paths]\nrepo = "{repo}"\n')
+    (workspace / "tadu-workspace.local.toml").write_text(f"version = 1\n[paths]\nrepo = '{repo}'\n")
     assert golden_board_text(workspace) == (GOLDEN / "format2__board_payload.json").read_text(
         encoding="utf-8"
     )
