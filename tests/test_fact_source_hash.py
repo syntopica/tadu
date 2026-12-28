@@ -2,6 +2,7 @@ import hashlib
 from pathlib import Path
 
 import pytest
+from needs_permission_bits import needs_permission_bits
 from sample_fact_tree import tree
 
 from tadu.fact_source_hash import fact_source_hash
@@ -22,6 +23,7 @@ def test_missing_and_escaping_paths(tmp_path: Path) -> None:
         fact_source_hash(collection, {"kind": "document", "path": "../x"})
 
 
+@needs_permission_bits
 def test_unreadable_file(tmp_path: Path) -> None:
     (tmp_path / "p.txt").write_bytes(b"abc")
     (tmp_path / "p.txt").chmod(0)

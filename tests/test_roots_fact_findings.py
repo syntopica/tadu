@@ -5,6 +5,7 @@ from pathlib import Path
 import pytest
 from git_repo import commit, git_repo
 from sample_fact_repo import MANIFEST
+from with_slashes import with_slashes
 
 from tadu.roots_fact_findings import roots_fact_findings
 
@@ -24,7 +25,7 @@ def test_once_per_checkout_with_root_relative_paths(
 ) -> None:
     monkeypatch.chdir(repo)
     found = roots_fact_findings((".", "sub"), TODAY)
-    assert [(f.code, f.path) for f in found] == [("K001", "facts/tadu-facts.json")]
+    assert [(f.code, with_slashes(f.path)) for f in found] == [("K001", "facts/tadu-facts.json")]
 
 
 def test_a_root_outside_git_or_missing_has_none(tmp_path: Path) -> None:

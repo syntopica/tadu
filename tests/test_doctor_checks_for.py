@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 from sample_task import sample_id, sample_task
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -20,7 +21,7 @@ def test_task_files_without_a_config_are_checked_and_the_config_is_missed(
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(sample_task(1, state, priority="soon")))
     assert main(["doctor", str(tmp_path)]) == 1
-    out = capsys.readouterr().out
+    out = with_slashes(capsys.readouterr().out)
     assert ".tadu/tadu.json:0: error C001 missing; restore it from git" in out
     assert "J003" in out
     assert "T001" not in out

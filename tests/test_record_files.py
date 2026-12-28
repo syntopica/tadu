@@ -22,7 +22,9 @@ def repo(tmp_path: Path) -> Path:
 
 
 def found(repo: Path) -> list[Finding]:
-    return [f for f in checkout_fact_findings(repo, TODAY) if "/findings/" in f.path]
+    return [
+        f for f in checkout_fact_findings(repo, TODAY) if Path(f.path).parent.name == "findings"
+    ]
 
 
 def change(path: Path, **keys: object) -> None:

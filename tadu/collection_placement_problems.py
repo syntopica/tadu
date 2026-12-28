@@ -2,12 +2,9 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from pathlib import Path
 
 from tadu.todo_layout import TODO_CONFIG, TODO_DIRS
-
-if TYPE_CHECKING:
-    from pathlib import Path
 
 _BACKLOG_FILE = "TODO.md"
 
@@ -30,6 +27,6 @@ def collection_placement_problems(
         backlogs = [found for name in names for found in folder.rglob(name)]
         problems.extend(
             (manifest, f"contains a task backlog at {b.relative_to(top).as_posix()}")
-            for b in sorted(backlogs)
+            for b in sorted(backlogs, key=Path.as_posix)
         )
     return tuple(problems)

@@ -20,7 +20,7 @@ def parse_repository(row: dict[str, object]) -> RepositoryEntry:
     key = required_text(row, "repository", "key")
     backlog = optional_text(row, "repository", "backlog") or "."
     path = PurePath(backlog)
-    if path.is_absolute() or ".." in path.parts:
+    if path.anchor or ".." in path.parts:
         msg = f"repository {key}: backlog must be a relative path inside the repository"
         raise WorkspaceError(msg)
     github_id = row.get("github_id")

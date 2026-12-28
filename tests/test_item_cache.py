@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from needs_permission_bits import needs_permission_bits
 from sample_task import sample_task
 from task_backlog import task_backlog
 
@@ -78,6 +79,7 @@ def test_recent_files_are_read_but_not_cached(tmp_path: Path, private_item_cache
     assert list(private_item_cache.iterdir()) == []
 
 
+@needs_permission_bits
 @pytest.mark.usefixtures("trusting")
 def test_only_its_owner_reads_the_cache(tmp_path: Path, private_item_cache: Path) -> None:
     private_item_cache.rmdir()

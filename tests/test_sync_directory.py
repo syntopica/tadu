@@ -18,6 +18,7 @@ def flushed(monkeypatch: pytest.MonkeyPatch) -> list[bool]:
     return kinds
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="Windows flushes no directory")
 def test_a_new_name_is_flushed_after_the_file(tmp_path: Path, flushed: list[bool]) -> None:
     write_file_atomically(tmp_path / "a", "a")
     create_file_exclusively(tmp_path / "b", "b")

@@ -4,9 +4,11 @@ from pathlib import Path
 
 import pytest
 from git_repo import commit, git_repo
+from needs_permission_bits import needs_permission_bits
 from sample_fact_tree import A, B, C, D, fact, tree
 
 from tadu.build_fact_index import build_fact_index
+from tadu.checkout_document_path import checkout_document_path
 from tadu.fact_collection import FactCollection
 from tadu.fact_document_findings import fact_document_findings
 from tadu.fact_index import FactIndex
@@ -68,7 +70,9 @@ def repo(tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, tuple[FactColl
         "docs",
     )
     (root / "docs/bad.md").write_bytes(b"\xff\xfe")
-    (root / "docs/link.md").symlink_to("/etc/hosts")
+    outside = root.parent / "outside.md"
+    outside.write_text("other trip\n")
+    (root / "docs/link.md").symlink_to(outside)
     return root, collections(root.parent / f"{root.name}-facts")
 
 
@@ -104,6 +108,12 @@ def test_citations_and_tripwires(repo: tuple[Path, tuple[FactCollection, ...]]) 
     assert SPEC in trip[0]
     assert "notice is pending" in trip[1]
     assert "stale trip" in messages[("cites.md", 8)]
+
+
+def test_a_link_out_of_the_checkout_is_no_document(
+    repo: tuple[Path, tuple[FactCollection, ...]],
+) -> None:
+    assert checkout_document_path(repo[0], Path("docs/link.md")) is None
 
 
 def docs_index(folder: Path) -> FactIndex:
@@ -143,6 +153,7 @@ def test_without_scan_globs_nothing_is_read(tmp_path: Path) -> None:
     assert fact_document_findings(root, index, TODAY) == ()
 
 
+@needs_permission_bits
 def test_a_symlink_loop_and_an_unreadable_file_are_d006(tmp_path: Path) -> None:
     root = git_repo(tmp_path / "r")
     commit(root, {"docs/ok.md": "x", "docs/closed.md": "x"}, "one")

@@ -9,7 +9,7 @@ def test_a_copy_shares_nothing_with_the_next(tmp_path: Path) -> None:
     commit(clone, {"later.md": "later\n"}, "Later")
     git(clone, "push", "-q", "origin", "main")
     other_bare, other = remote_repo(tmp_path / "two")
-    assert git(other, "remote", "get-url", "origin").strip() == str(other_bare)
+    assert git(other, "remote", "get-url", "origin").strip() == other_bare.as_posix()
     assert git(other, "ls-remote", "origin", "main") != git(clone, "ls-remote", "origin", "main")
     assert git(other_bare, "ls-tree", "--name-only", "main") == "README.md\n"
     assert git(bare, "rev-list", "--count", "main") == "2\n"

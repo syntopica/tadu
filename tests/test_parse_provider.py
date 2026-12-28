@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+from absolute_program import absolute_program
 
 from tadu.config_error import ConfigError
 from tadu.parse_provider import parse_provider
@@ -10,8 +11,9 @@ FILE = Path("config.toml")
 
 
 def test_a_provider_without_auto() -> None:
-    provider = parse_provider("mail", {"command": ["/bin/x", "y"]}, FILE)
-    assert provider == Provider("mail", ("/bin/x", "y"), ())
+    program = absolute_program("x")
+    provider = parse_provider("mail", {"command": [program, "y"]}, FILE)
+    assert provider == Provider("mail", (program, "y"), ())
 
 
 @pytest.mark.parametrize(

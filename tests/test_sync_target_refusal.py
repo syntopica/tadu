@@ -32,7 +32,7 @@ def test_neither_sync_nor_init_puts_the_block_in_a_task(
     root = task_backlog(tmp_path, [sample_task(1)])
     config = root / ".tadu" / "tadu.json"
     before = config.read_bytes()
-    (root / "AGENTS.md").symlink_to(".tadu/tadu.json")
+    (root / "AGENTS.md").symlink_to(Path(".tadu/tadu.json"))
     for command in ("sync", "init"):
         assert main([command, str(root), "--write"]) == 2
         assert "part of the backlog" in capsys.readouterr().err

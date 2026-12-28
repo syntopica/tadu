@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 from git_repo import git_repo
+from with_slashes import with_slashes
 from write_files import write_files
 
 from tadu.find_fact_manifests import find_fact_manifests
@@ -28,5 +29,5 @@ def test_a_bad_manifest_is_skipped_with_one_warning_returned(
     assert [c.directory.name for c in found] == ["a", "d"]
     assert capsys.readouterr().err == ""
     assert len(err) == 2
-    assert "b/tadu-facts.json" in err[0]
+    assert "b/tadu-facts.json" in with_slashes(err[0])
     assert "upgrade tadu" in err[1]

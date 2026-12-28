@@ -1,4 +1,5 @@
 import json
+import sys
 from pathlib import Path
 
 import pytest
@@ -7,6 +8,11 @@ from team_workspace import team_workspace
 from tadu.hide_server_paths import hide_server_paths
 
 JSON = "application/json; charset=utf-8"
+
+
+QUOTED = pytest.param(
+    'say "hi"', marks=pytest.mark.skipif(sys.platform == "win32", reason="no name on Windows")
+)
 
 
 def seen(text: str, workspace: Path) -> str:
@@ -30,7 +36,7 @@ def test_a_path_that_only_starts_the_same_is_another_one(tmp_path: Path) -> None
         assert seen(other, root) == other
 
 
-@pytest.mark.parametrize("name", ['say "hi"', "tienda ñ"])
+@pytest.mark.parametrize("name", [QUOTED, "tienda ñ"])
 def test_a_path_inside_printed_json_is_found(tmp_path: Path, name: str) -> None:
     (tmp_path / name).mkdir()
     root = team_workspace(tmp_path / name)

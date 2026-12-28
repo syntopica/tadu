@@ -46,7 +46,7 @@ def test_write_adds_an_id_and_runs_doctor(
         "  Asked support.\n"
     )
     assert "\n\n  Kind: task\n" in text
-    assert capsys.readouterr().out.splitlines()[-1].startswith(f"{root}/TODO.md:8: added t-")
+    assert capsys.readouterr().out.splitlines()[-1].startswith(f"{root / 'TODO.md'}:8: added t-")
     assert main(["doctor", str(root)]) == 0
 
 

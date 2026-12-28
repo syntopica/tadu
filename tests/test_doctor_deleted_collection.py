@@ -7,6 +7,7 @@ from git_repo import commit, git_repo
 from sample_fact_repo import MANIFEST
 from sample_fact_tree import A, B
 from sealed_fact import sealed_fact
+from with_slashes import with_slashes
 
 from tadu.canonical_fact_text import canonical_fact_text
 from tadu.cli import main
@@ -53,5 +54,5 @@ def test_moving_a_collection_while_editing_a_verified_fact_is_v007(
     assert main(["doctor", str(tmp_path)]) == 1
     lines = [line for line in capsys.readouterr().out.splitlines() if "V007" in line]
     assert len(lines) == 1
-    assert f"facts2/closed/{A}.json" in lines[0]
+    assert f"facts2/closed/{A}.json" in with_slashes(lines[0])
     assert "working tree" in lines[0]

@@ -9,6 +9,7 @@ from assessment_repo import ONE, add, filled, form, group, object_to, opine, opi
 from record_repo import add_check, add_finding, record_repo, run
 from sample_fact_repo import CLAIMED
 from sample_fact_tree import A, B
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -48,7 +49,9 @@ def test_nothing_else_moves(repo: Path) -> None:
 def test_another_file_of_that_folder_is_still_a_document(repo: Path) -> None:
     (repo / "facts" / "assessments").mkdir()
     (repo / "facts" / "assessments" / "old.json").write_text(f'{{"said": "[[fact:{B}]]"}}')
-    assert "cited by: facts/assessments/old.json:1" in said(repo, "fact", "show", B)[1]
+    assert "cited by: facts/assessments/old.json:1" in with_slashes(
+        said(repo, "fact", "show", B)[1]
+    )
     assert said(repo, "assessment", "list")[2] == ""
 
 

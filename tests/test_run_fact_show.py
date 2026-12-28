@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 from sample_fact_repo import CLAIMED, sample_fact_repo
 from sample_fact_tree import A, B, D
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -15,7 +16,7 @@ def repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
 def show(repo: Path, text: str, capsys: pytest.CaptureFixture[str]) -> list[str]:
     capsys.readouterr()
     assert main(["fact", "show", text, "--dir", str(repo)]) == 0
-    return capsys.readouterr().out.splitlines()
+    return with_slashes(capsys.readouterr().out).splitlines()
 
 
 def test_a_superseded_fact_names_its_successor_and_its_citing_documents(

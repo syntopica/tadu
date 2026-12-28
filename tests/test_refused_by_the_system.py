@@ -4,10 +4,13 @@ from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+from needs_permission_bits import needs_permission_bits
 from task_backlog import task_backlog
 
 from tadu.cli import main
 from tadu.signed_in_login import SIGNED_IN_LOGIN
+
+pytestmark = needs_permission_bits
 
 CREATE = ["--title", "Ship", "--category", "general", "--type", "task", "--write"]
 

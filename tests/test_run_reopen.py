@@ -7,6 +7,7 @@ import pytest
 from local_today import local_today
 from sample_task import sample_id, sample_task
 from task_backlog import task_backlog
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -121,7 +122,7 @@ def test_a_file_that_is_not_json_is_named_instead_of_a_traceback(
         "close": ["close", str(root), "--id", ID, "--evidence", "e"],
     }
     assert main(given[command]) == 2
-    assert f"open/{ID}.json: not JSON" in capsys.readouterr().err
+    assert f"open/{ID}.json: not JSON" in with_slashes(capsys.readouterr().err)
 
 
 def test_the_log_of_a_todo_file_only_grows(

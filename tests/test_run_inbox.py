@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
+from absolute_program import absolute_program
 from attention_repo import attention_repo
 
 from tadu.cli import main
@@ -49,7 +50,10 @@ def test_the_settle_line_leaves_output_and_status_alone(
     assert main(argv) == 0
     without = capsys.readouterr()
     for table, said in (
-        ('[providers.mail]\ncommand = ["/bin/false"]\n', "settle has never run on this machine"),
+        (
+            f'[providers.mail]\ncommand = ["{absolute_program("false")}"]\n',
+            "settle has never run on this machine",
+        ),
         ("providers = 3\n", "providers must be tables"),
     ):
         user_file.write_text(f"version = 1\n{table}")

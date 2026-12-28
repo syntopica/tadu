@@ -7,9 +7,11 @@ from pathlib import Path
 
 import pytest
 from git_repo import commit, git_repo
+from needs_permission_bits import needs_permission_bits
 from sample_fact_repo import MANIFEST
 from sample_task import sample_id, sample_task
 from task_backlog import task_backlog
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -83,7 +85,8 @@ def test_task_files_no_command_reads_are_named(
     (root / ".tadu/opne/deep").mkdir(parents=True)
     shutil.copy(file, root / ".tadu/opne/deep")
     file.rename(root / ".tadu" / file.name)
-    status, out = doctor(capsys, root)
+    status, printed = doctor(capsys, root)
+    out = with_slashes(printed)
     assert status == 1
     assert (
         f".tadu/{file.name}:0: error J006 a task file in .tadu/, where no command reads it" in out
@@ -104,6 +107,7 @@ def test_a_newer_repository_does_not_hide_the_others(
     assert "error J001" in out
 
 
+@needs_permission_bits
 @pytest.mark.parametrize("folder", ["open", "closed", "archive"])
 def test_a_task_folder_that_cannot_be_listed_is_an_error(
     tmp_path: Path, capsys: pytest.CaptureFixture[str], folder: str

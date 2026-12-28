@@ -22,7 +22,7 @@ def repo(tmp_path: Path) -> Path:
 
 def codes(repo: Path) -> list[str]:
     found = checkout_fact_findings(repo, date(2026, 5, 2))
-    return [f.code for f in found if "/checks/" in f.path or "/findings/" in f.path]
+    return [f.code for f in found if Path(f.path).parent.name in {"checks", "findings"}]
 
 
 def test_looked_for_and_not_there_is_a_result(

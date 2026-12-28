@@ -35,6 +35,7 @@ def test_a_title_is_shown_escaped(
     assert not [c for c in out + err if ord(c) < 32 and c not in "\n\t"]
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="no such name on Windows")
 def test_a_message_printed_before_the_command_runs_is_escaped(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

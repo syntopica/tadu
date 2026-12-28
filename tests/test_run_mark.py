@@ -33,7 +33,7 @@ def test_block_then_reopen(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -
     assert "- [ ] Fix payments." in (root / "TODO.md").read_text()
     capsys.readouterr()
     assert mark(root, "--state", "pending") == 0
-    assert capsys.readouterr().out == f"{root}/TODO.md:6: nothing to change\n"
+    assert capsys.readouterr().out == f"{root / 'TODO.md'}:6: nothing to change\n"
 
 
 @pytest.mark.parametrize(

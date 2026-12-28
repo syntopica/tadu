@@ -3,6 +3,7 @@
 from pathlib import Path
 
 import pytest
+from needs_permission_bits import needs_permission_bits
 
 import tadu.write_task_file
 from tadu.create_file_exclusively import create_file_exclusively
@@ -53,6 +54,7 @@ def test_an_edit_made_during_the_write_is_kept(
     assert (old.path.read_text(), target.read_text()) == ("edited", "c")
 
 
+@needs_permission_bits
 def test_a_task_that_changes_folder_keeps_its_mode(tmp_path: Path) -> None:
     old, target = held(tmp_path / "open" / "t.json", "a"), tmp_path / "closed" / "t.json"
     old.path.chmod(0o600)

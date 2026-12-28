@@ -53,7 +53,7 @@ def test_a_changed_default_branch_is_followed(tmp_path: Path) -> None:
 def test_the_branch_of_the_workspace_wins(tmp_path: Path) -> None:
     bare, clone = remote_repo(tmp_path)
     sha = pushed_elsewhere(bare, tmp_path, "release")
-    tip = fetch_remote_tip(clone, str(bare), "release")
+    tip = fetch_remote_tip(clone, bare.as_posix(), "release")
     assert (tip.branch, tip.commit) == ("release", sha)
     with pytest.raises(HistoryError, match="could not fetch gone from origin"):
         fetch_remote_tip(clone, branch="gone")

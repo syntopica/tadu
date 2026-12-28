@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+from needs_permission_bits import needs_permission_bits
 
 import tadu.move_fact_file
 from tadu.create_file_exclusively import create_file_exclusively
@@ -39,6 +40,7 @@ def test_an_edit_made_during_the_write_is_kept(
     assert (old.read_text(), new.read_text()) == ("edited", "verified")
 
 
+@needs_permission_bits
 def test_the_moved_file_keeps_its_mode(tmp_path: Path) -> None:
     old, new = tmp_path / "old.json", tmp_path / "new.json"
     old.write_text("claimed")

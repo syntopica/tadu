@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import pytest
+from with_slashes import with_slashes
 
 from tadu.cli import main
 from tadu.init_format import init_format
@@ -29,13 +30,13 @@ def test_a_write_names_each_file_and_the_next_command(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     assert main(["init", "--write"]) == 0
-    assert capsys.readouterr().out.splitlines() == [
+    assert with_slashes(capsys.readouterr().out).splitlines() == [
         "AGENTS.md: wrote the rule block that tells coding agents how to use tadu",
         ".tadu/tadu.json: created",
         'next: tadu add --title "What to do first" --write',
     ]
     assert main(["init", "--write"]) == 0
-    assert capsys.readouterr().out.splitlines()[:2] == [
+    assert with_slashes(capsys.readouterr().out).splitlines()[:2] == [
         "AGENTS.md: up to date",
         ".tadu/tadu.json: exists, left unchanged",
     ]

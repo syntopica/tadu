@@ -126,7 +126,7 @@ def test_a_renamed_repository_keeps_showing_and_the_operator_is_told(
         "tadu board: warning: acme/vault is now acme/vault-v2 on GitHub; "
         "update the remote of its workspace repository\n"
     )
-    assert capfd.readouterr().err.count(warning) == 1
+    assert capfd.readouterr().err.replace("\r\n", "\n").count(warning) == 1
 
 
 def test_a_transferred_repository_is_followed_too(
@@ -160,7 +160,7 @@ def test_a_new_repository_under_an_old_name_shows_to_nobody(
         "tadu board: warning: repository vault: acme/vault on GitHub is repository id 999, "
         f"not {original} (the id first seen); it is hidden from everyone. If acme/vault is the "
         "right repository, set github_id = 999 on it in tadu-workspace.toml\n"
-    ) in capfd.readouterr().err
+    ) in capfd.readouterr().err.replace("\r\n", "\n")
 
 
 def test_a_login_given_up_and_taken_by_someone_else_inherits_nothing(

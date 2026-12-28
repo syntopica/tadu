@@ -32,9 +32,11 @@ def test_task_commands_that_write(tmp_path: Path) -> None:
     root = task_backlog(tmp_path / "shop", [])
     other = task_backlog(tmp_path / "other", [])
     assert hook_backlog_root(bash("tadu add --title x --write", root)) == root
-    assert hook_backlog_root(bash(f"tadu add {other} --title x --write", root)) == other
+    assert hook_backlog_root(bash(f"tadu add {other.as_posix()} --title x --write", root)) == other
     assert (
-        hook_backlog_root(bash(f"tadu set t-12345678 priority=high --root {other} --write", root))
+        hook_backlog_root(
+            bash(f"tadu set t-12345678 priority=high --root {other.as_posix()} --write", root)
+        )
         == other
     )
     assert hook_backlog_root(bash("tadu claim t-12345678 --as ana --write", root / ".tadu")) == root

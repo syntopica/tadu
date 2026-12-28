@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import pytest
+from absolute_program import absolute_program
 from adopt_argv import adopt_argv
 from git_repo import commit, git
 from provider_requests import provider_requests
@@ -48,7 +49,7 @@ def test_a_workspace_that_cannot_be_fetched_or_names_a_provider(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     work = settle_workspace(tmp_path)
-    table = f'{WORKSPACE}[providers.mail]\ncommand = ["/bin/false"]\n'
+    table = f'{WORKSPACE}[providers.mail]\ncommand = ["{absolute_program("false")}"]\n'
     commit(work.root, {"tadu-workspace.toml": table}, "Provider")
     git(work.root, "push", "-q", "origin", "main")
     assert main(settle_argv(work, "--write")) == 2

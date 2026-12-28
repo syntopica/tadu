@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from sample_fact_repo import CLAIMED, MANIFEST, sample_fact_repo
 from sample_fact_tree import B, C, D
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -32,7 +33,7 @@ def test_default_shows_current_retracted_and_claimed(
     assert " stale housing/d/" in lines[1]
     assert lines[2].endswith("[attested]")
     assert "skipped" in captured.err
-    assert "other/tadu-facts.json" in captured.err
+    assert "other/tadu-facts.json" in with_slashes(captured.err)
     assert captured.err.count("\n") == 1
 
 

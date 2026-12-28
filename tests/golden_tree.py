@@ -8,4 +8,4 @@ def golden_tree(repo: Path) -> dict[str, str]:
         for path in repo.rglob("*")
         if path.is_file() and ".git" not in path.relative_to(repo).parts
     )
-    return {str(path.relative_to(repo)): path.read_bytes().decode() for path in files}
+    return {path.relative_to(repo).as_posix(): path.read_bytes().decode() for path in files}

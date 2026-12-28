@@ -24,7 +24,8 @@ def test_a_folder_that_is_not_there_is_a_history_error(tmp_path: Path) -> None:
     gone = tmp_path / "gone"
     with pytest.raises(HistoryError) as caught:
         git_process(gone, ("--version",))
-    assert str(caught.value) == f"cannot run git in {gone}: No such file or directory"
+    assert isinstance(caught.value.__cause__, OSError)
+    assert str(caught.value) == f"cannot run git in {gone}: {caught.value.__cause__.strerror}"
 
 
 def test_an_added_environment_never_changes_the_locale(tmp_path: Path) -> None:

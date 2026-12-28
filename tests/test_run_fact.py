@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 from fact_add_argv import fact_add_argv
 from fact_dir import fact_dir
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -47,4 +48,4 @@ def test_the_default_directory_is_facts(
     monkeypatch.chdir(fact_repo)
     assert main(["fact", "init", "--write"]) == 0
     assert (fact_repo / "facts" / "tadu-facts.json").is_file()
-    assert "facts/tadu-facts.json" in capsys.readouterr().out
+    assert "facts/tadu-facts.json" in with_slashes(capsys.readouterr().out)

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import pytest
 from task_backlog import task_backlog
+from with_slashes import with_slashes
 
 from tadu.cli import main
 
@@ -24,7 +25,7 @@ def test_commands_stop_and_name_the_upgrade(
         assert main(argv) == 2
         err = capsys.readouterr().err
         assert err.startswith("tadu: ")
-        assert ".tadu/tadu.json: written in tadu format 3, and tadu " in err
+        assert ".tadu/tadu.json: written in tadu format 3, and tadu " in with_slashes(err)
         assert err.endswith(" reads format 2 and older: upgrade tadu\n")
     assert sorted(p.name for p in (root / ".tadu").iterdir()) == ["tadu.json"]
 

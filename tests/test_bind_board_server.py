@@ -1,3 +1,4 @@
+import errno
 import socket
 
 import pytest
@@ -28,5 +29,6 @@ def test_busy_port_falls_back_to_any_free_port(capsys: pytest.CaptureFixture[str
 
 def test_busy_port_without_fallback_raises() -> None:
     holder, port = busy_port()
-    with holder, pytest.raises(OSError, match="in use"):
+    with holder, pytest.raises(OSError) as caught:  # noqa: PT011 - the text is the system's
         bind_board_server("127.0.0.1", port, fallback=False)
+    assert caught.value.errno == errno.EADDRINUSE

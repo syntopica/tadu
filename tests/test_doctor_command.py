@@ -3,6 +3,7 @@ from datetime import date
 from pathlib import Path
 
 import pytest
+from with_slashes import with_slashes
 
 from tadu.doctor_command import doctor_command
 
@@ -47,7 +48,7 @@ def test_every_repository_of_a_workspace_or_one(
 ) -> None:
     root = workspace(tmp_path)
     assert doctor_command(_args([], str(root)), TODAY) == 1
-    assert "web/TODO.md" in capsys.readouterr().out
+    assert "web/TODO.md" in with_slashes(capsys.readouterr().out)
     assert doctor_command(_args([], str(root), "shop"), TODAY) == 0
     assert doctor_command(_args([], str(root), "web"), TODAY) == 1
     assert doctor_command(_args([str(root / "web"), str(root / "shop")], None, "shop"), TODAY) == 0

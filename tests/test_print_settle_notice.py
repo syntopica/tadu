@@ -2,11 +2,12 @@ import argparse
 from pathlib import Path
 
 import pytest
+from absolute_program import absolute_program
 
 from tadu.print_settle_notice import print_settle_notice
 
 NEVER = "tadu inbox: settle has never run on this machine\n"
-PROVIDER = 'version = 1\n[providers.mail]\ncommand = ["/bin/false"]\n'
+PROVIDER = f'version = 1\n[providers.mail]\ncommand = ["{absolute_program("false")}"]\n'
 
 
 def test_only_with_a_workspace_and_a_provider(

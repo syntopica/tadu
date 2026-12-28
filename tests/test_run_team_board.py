@@ -120,7 +120,7 @@ def test_unreadable_github_ids_refuse_to_start(
     assert serving == []
     captured = capsys.readouterr()
     assert captured.out == ""
-    assert captured.err.startswith(f"tadu board: {workspace}/tadu-workspace.github-ids.json: ")
+    assert captured.err.startswith(f"tadu board: {workspace / 'tadu-workspace.github-ids.json'}: ")
     assert main(argv[:-2]) == 0
 
 
@@ -143,7 +143,7 @@ def test_unreadable_sessions_only_warn(
     assert main(argv) == 0
     assert len(serving) == 1
     assert (
-        f"tadu board: warning: {workspace}/tadu-workspace.sessions.json: "
+        f"tadu board: warning: {workspace / 'tadu-workspace.sessions.json'}: "
         'expected {"version": 2, "sessions": {...}}; everyone signs in again\n'
     ) in capsys.readouterr().err
 

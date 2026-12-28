@@ -45,13 +45,13 @@ def test_without_flock_the_lock_file_lives_in_the_users_cache(
 
     (tmp_path / "repo").mkdir()
     with backlog_lock(tmp_path / "repo"):
+        assert [p.suffix for p in next((tmp_path / "cache").rglob("locks")).iterdir()] == [".lock"]
         thread = threading.Thread(target=second)
         thread.start()
         time.sleep(0.05)
         order.append("first")
     thread.join()
     assert order == ["first", "second"]
-    assert [p.suffix for p in next((tmp_path / "cache").rglob("locks")).iterdir()] == [".lock"]
     assert list((tmp_path / "repo").iterdir()) == []
 
 

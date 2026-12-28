@@ -1,19 +1,22 @@
 from pathlib import Path
 
 import pytest
+from absolute_program import absolute_program
 
 from tadu.cli import main
 from tadu.config_error import ConfigError
 from tadu.load_providers import load_providers
 from tadu.provider import Provider
 
+MAILAPP, WORK = absolute_program("mailapp"), Path("/home/ana/work").absolute()
+
 
 def test_a_provider_of_the_user(user_file: Path) -> None:
     user_file.write_text(
-        'version = 1\n[providers.mail]\ncommand = ["/bin/mailapp", "x"]\n'
-        'auto = ["/home/ana/work"]\n'
+        f'version = 1\n[providers.mail]\ncommand = ["{MAILAPP}", "x"]\n'
+        f'auto = ["{WORK.as_posix()}"]\n'
     )
-    mail = Provider("mail", ("/bin/mailapp", "x"), (Path("/home/ana/work"),))
+    mail = Provider("mail", (MAILAPP, "x"), (WORK,))
     assert load_providers(no_config=False) == {"mail": mail}
     assert load_providers(no_config=True) == {}
 

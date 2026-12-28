@@ -9,6 +9,7 @@ from assessment_repo import ONE, TODAY, object_to, opine, opinions, said, settle
 from record_repo import add_check, record_repo, records, run
 from sample_fact_repo import CLAIMED
 from sample_fact_tree import B
+from with_slashes import with_slashes
 
 from tadu.checkout_fact_findings import checkout_fact_findings
 from tadu.cli import main
@@ -25,7 +26,7 @@ def repo(tmp_path: Path) -> Path:
 
 def codes(repo: Path) -> list[str]:
     found = checkout_fact_findings(repo, TODAY)
-    return [f.code for f in found if "/assessments/" in f.path]
+    return [f.code for f in found if "/assessments/" in with_slashes(f.path)]
 
 
 def shuffle(path: Path) -> None:
