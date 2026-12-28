@@ -121,6 +121,6 @@ fails while they differ.
 A release is an annotated tag `vX.Y.Z` on `main`. Pushing it runs
 [publish.yml](.github/workflows/publish.yml): a first job checks that the tag is annotated, on `main`
 and that the Quality workflow passed on its commit, checks the version and the changelog, runs the gate
-and builds the files. A second one publishes those files to PyPI, and a third creates the GitHub
-release with that version's section of the changelog. When a job after the build fails, "Re-run failed
-jobs" repeats it with the same files.
+and builds the files. A second one publishes those files to PyPI. Then one creates the GitHub
+release with that version's section of the changelog, and another publishes `server.json` to the MCP
+Registry. When a job after the build fails, "Re-run failed jobs" repeats it with the same files.

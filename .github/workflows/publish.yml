@@ -54,6 +54,9 @@ jobs:
           release/hashed_requirements.sh > release-files/tadu-requirements.txt
           release/hashed_requirements.sh github > release-files/tadu-github-requirements.txt
 
+      - name: Take the manifest the MCP Registry reads
+        run: cp server.json release-files/
+
       - name: Keep the distributions
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -63,7 +66,7 @@ jobs:
             dist/*.tar.gz
           if-no-files-found: error
 
-      - name: Keep the notes and the hashed requirements
+      - name: Keep the notes, the hashed requirements and the manifest
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: release-files
@@ -109,3 +112,36 @@ jobs:
           gh release create "$GITHUB_REF_NAME" release-files/*.txt
           --repo "$GITHUB_REPOSITORY" --verify-tag --title "tadu ${GITHUB_REF_NAME#v}"
           --notes-file release-files/notes.md
+
+  # Its own job, like the GitHub release: the registry reads the package from PyPI, and a failure
+  # here is repeated alone.
+  mcp-registry:
+    needs: pypi
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      # The registry knows the organization by the token of this run; there is no secret.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-files
+          path: release-files
+
+      # A new version needs the digest of its asset, which its release page shows.
+      - name: Install the publisher
+        env:
+          VERSION: v1.8.45
+          SHA256: bc5788bfe84a5766eaed844a17116c12dc4ea1e90d840fa2fa723f7561d05a83
+        run: |
+          curl --fail --location --silent --show-error --output publisher.tar.gz \
+            "https://github.com/modelcontextprotocol/registry/releases/download/$VERSION/mcp-publisher_linux_amd64.tar.gz"
+          echo "$SHA256  publisher.tar.gz" | sha256sum --check
+          tar --extract --file publisher.tar.gz mcp-publisher
+
+      - name: Log in to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      # It waits for PyPI to show the new version, and accepts one already published.
+      - name: Publish the server
+        run: ./mcp-publisher publish --skip-existing release-files/server.json

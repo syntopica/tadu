@@ -5,7 +5,7 @@
 ### Added
 
 - `server.json`, the manifest the [MCP Registry](https://registry.modelcontextprotocol.io) reads, checked
-  against the package version and the README before every release.
+  against the package version and the README before every release. A release publishes it there.
 
 ### Changed
 
