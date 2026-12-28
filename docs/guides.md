@@ -113,6 +113,7 @@ A repository keeps its backlog in one of two formats:
 | Start one | `tadu init --format 1 --write` | `tadu init --write` |
 | Best for | a small backlog people also edit by hand | everything else; branches that change different tasks merge without conflicts |
 | Spec | [todo-format-v1.md](../spec/todo-format-v1.md) | [todo-format-v2.md](../spec/todo-format-v2.md) |
+| Workspaces, config files, JSON output | [shared-format.md](../spec/shared-format.md) | the same |
 
 The reading commands, `doctor`, `add` and `close` work with both; `tadu migrate` converts format 1
 to format 2. An optional

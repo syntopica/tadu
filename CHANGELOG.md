@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- `server.json`, the manifest the [MCP Registry](https://registry.modelcontextprotocol.io) reads, checked
+  against the package version and the README before every release.
+
+### Changed
+
+- Workspaces, config files and the `--json` output have
+  [a spec of their own](https://github.com/syntopica/tadu/blob/main/spec/shared-format.md), which the
+  specs of both formats link. They were part of the format 1 spec.
+
 ## 1.0.1 (2026-12-27)
 
 ### Fixed

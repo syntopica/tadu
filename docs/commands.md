@@ -1,7 +1,8 @@
 # Command reference
 
 Every `tadu` command, its options and its exit status. For what the files look like, see the
-format specs ([format 1](../spec/todo-format-v1.md), [format 2](../spec/todo-format-v2.md)); for
+format specs ([format 1](../spec/todo-format-v1.md), [format 2](../spec/todo-format-v2.md),
+[both](../spec/shared-format.md)); for
 the checks `doctor` runs, see [doctor.md](doctor.md).
 
 - [Conventions](#conventions)
@@ -87,7 +88,7 @@ names (`--due-before` is `due_before`), checked the same way, since both run the
 or tasks of `.tadu/closed/` and `.tadu/archive/`. Cancelled items are hidden unless asked for.
 
 **Output of the reading commands.** Lines for people, `--json` for one JSON object per item (the keys are in the
-[format 1 spec](../spec/todo-format-v1.md#tadu-list---json)). `prime` prints text only and `feed` JSON only. `list --compact` omits the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
+[shared spec](../spec/shared-format.md#tadu-list---json)). `prime` prints text only and `feed` JSON only. `list --compact` omits the raw `text` document from JSON, preserving every other key. Use this for inventory queries and `show` for details; full JSON remains unchanged. A task of a task backlog prints by
 its shortest unique id prefix (`t-8c41d2e7`), unique among all the tasks read from, closed and archived
 ones too, and any command takes such a prefix of at least 10 characters; an ambiguous prefix is refused
 with the candidates listed. A control character in stored text is

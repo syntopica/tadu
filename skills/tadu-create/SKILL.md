@@ -103,6 +103,8 @@ argument-hint: [repository-or-scope]
      later changes, and `tadu close --id ID --evidence "<proof>"` for verified
      work (`--resolution` for dropped work, `--duplicate-of ID`). Load
      `references/format-v2.md` for the task fields and states.
+     Workspaces, config files and `--json` keys are in
+     `references/shared-format.md` for both formats.
      Reconcile a documented existing convention deliberately and say what was
      normalized rather than mixing conventions.
 6. Add the rule block to the canonical instruction source identified in step 1.

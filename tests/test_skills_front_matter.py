@@ -35,22 +35,19 @@ def test_front_matter_names_the_directory(skill_dir: Path) -> None:
 @pytest.mark.parametrize(
     "skill_dir", [p for p in SKILL_DIRS if p.name != "tadu-review"], ids=lambda path: path.name
 )
-def test_format_reference_matches_the_spec(skill_dir: Path) -> None:
-    copy = (skill_dir / "references" / "format.md").read_text(encoding="utf-8")
-    spec = (REPO_ROOT / "spec" / "todo-format-v1.md").read_text(encoding="utf-8")
-    first_line, _, rest = copy.partition("\n")
-    assert first_line == "Copied from spec/todo-format-v1.md; the spec is authoritative."
-    assert rest == spec
-
-
 @pytest.mark.parametrize(
-    "skill_dir", [p for p in SKILL_DIRS if p.name != "tadu-review"], ids=lambda path: path.name
+    ("copy_name", "spec_name"),
+    [
+        ("format.md", "todo-format-v1.md"),
+        ("format-v2.md", "todo-format-v2.md"),
+        ("shared-format.md", "shared-format.md"),
+    ],
 )
-def test_format_v2_reference_matches_the_spec(skill_dir: Path) -> None:
-    copy = (skill_dir / "references" / "format-v2.md").read_text(encoding="utf-8")
-    spec = (REPO_ROOT / "spec" / "todo-format-v2.md").read_text(encoding="utf-8")
+def test_format_references_match_the_specs(skill_dir: Path, copy_name: str, spec_name: str) -> None:
+    copy = (skill_dir / "references" / copy_name).read_text(encoding="utf-8")
+    spec = (REPO_ROOT / "spec" / spec_name).read_text(encoding="utf-8")
     first_line, _, rest = copy.partition("\n")
-    assert first_line == "Copied from spec/todo-format-v2.md; the spec is authoritative."
+    assert first_line == f"Copied from spec/{spec_name}; the spec is authoritative."
     assert rest == spec
 
 

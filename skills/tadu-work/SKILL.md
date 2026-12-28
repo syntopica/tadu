@@ -250,4 +250,5 @@ Flaky checks get exactly one retry, so noise does not read as divergence.
   IDs stay in commands and tool calls.
 - Load `references/format.md` (format 1) or `references/format-v2.md` (format 2)
   for the state legend, the log entry or task shape, and the optional item
-  fields.
+  fields, and `references/shared-format.md` for workspaces, config files and the
+  keys of `--json`.

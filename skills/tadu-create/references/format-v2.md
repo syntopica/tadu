@@ -8,7 +8,8 @@ work on parallel branches. The measurements behind it are in
 
 A repository uses format 2 when it has `.tadu/tadu.json`; otherwise it uses format 1
 ([`todo-format-v1.md`](todo-format-v1.md)). Every tadu command accepts both. `tadu migrate`
-converts format 1 to format 2. The machine-readable schemas are
+converts format 1 to format 2. Workspaces, config files and the JSON output are the same for both:
+see [`shared-format.md`](shared-format.md). The machine-readable schemas are
 [`task.v2.schema.json`](task.v2.schema.json) and [`config.v2.schema.json`](config.v2.schema.json).
 
 ## Layout

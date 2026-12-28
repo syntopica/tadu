@@ -43,7 +43,7 @@ shop = "../shop"
 
 - Paths in `[paths]` are resolved: `~` expands and `..` is normalised.
 - Projects, organizations with roles such as client and agency, repository remotes and an editor
-  link template are optional. The [format 1 spec](../spec/todo-format-v1.md#workspaces) has the
+  link template are optional. The [shared spec](../spec/shared-format.md#workspaces) has the
   full shape of both files.
 - `me` names the person `next` and `inbox` act for, and the board's My work.
 - For a [team board](#a-board-for-a-team-sign-in-with-github), a `[[person]]` takes the GitHub

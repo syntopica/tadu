@@ -39,7 +39,7 @@ def test_absent_dates_are_null() -> None:
 
 
 def test_the_format_documents_exactly_these_keys() -> None:
-    spec = (REPO_ROOT / "spec" / "todo-format-v1.md").read_text(encoding="utf-8")
+    spec = (REPO_ROOT / "spec" / "shared-format.md").read_text(encoding="utf-8")
     table = spec.split("## `tadu list --json`")[1].split("\nFilters:")[0]
     rows = [line.split("|")[1] for line in table.splitlines() if line.startswith("| `")]
     assert sorted(re.findall("`([a-z_]+)`", " ".join(rows))) == sorted(KEYS)
