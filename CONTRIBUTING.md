@@ -52,7 +52,7 @@ tadu/           the package: one module per function, named after it (run_show.p
 tadu/board/     the board page: plain ES modules, HTML and CSS, no build step
 tests/          test_<module>.py for the package's modules, plus shared helpers (git_repo.py, sample_task.py, ...)
 spec/           the format specs and JSON schemas
-docs/           user documentation
+docs/           user documentation; `uv run docs/demo/record_demo.py` records the README's terminal demo again
 skills/         the agent skills, shipped by the plugins in .claude-plugin/ and .codex-plugin/
 hooks/          the hooks the plugins install
 release/        the scripts of a release

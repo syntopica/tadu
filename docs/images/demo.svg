@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 894 475" xml:space="preserve" role="img" aria-label="A terminal: an agent takes a task with tadu, records a second bug it finds, closes the first with evidence, and the next session finds the second bug waiting">
+<style>text{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}
+@media (prefers-reduced-motion:no-preference){@keyframes l0{0%,7.32%{opacity:0}7.33%,100%{opacity:1}}#l0{animation:l0 16.4s infinite}@keyframes l1{0%,12.80%{opacity:0}12.81%,100%{opacity:1}}#l1{animation:l1 16.4s infinite}@keyframes l2{0%,13.41%{opacity:0}13.42%,100%{opacity:1}}#l2{animation:l2 16.4s infinite}@keyframes l3{0%,18.90%{opacity:0}18.91%,100%{opacity:1}}#l3{animation:l3 16.4s infinite}@keyframes l4{0%,19.51%{opacity:0}19.52%,100%{opacity:1}}#l4{animation:l4 16.4s infinite}@keyframes l5{0%,19.51%{opacity:0}19.52%,100%{opacity:1}}#l5{animation:l5 16.4s infinite}@keyframes l6{0%,26.83%{opacity:0}26.84%,100%{opacity:1}}#l6{animation:l6 16.4s infinite}@keyframes l7{0%,32.32%{opacity:0}32.33%,100%{opacity:1}}#l7{animation:l7 16.4s infinite}@keyframes l8{0%,34.15%{opacity:0}34.16%,100%{opacity:1}}#l8{animation:l8 16.4s infinite}@keyframes l9{0%,34.76%{opacity:0}34.77%,100%{opacity:1}}#l9{animation:l9 16.4s infinite}@keyframes l10{0%,34.76%{opacity:0}34.77%,100%{opacity:1}}#l10{animation:l10 16.4s infinite}@keyframes l11{0%,42.07%{opacity:0}42.08%,100%{opacity:1}}#l11{animation:l11 16.4s infinite}@keyframes l12{0%,47.56%{opacity:0}47.57%,100%{opacity:1}}#l12{animation:l12 16.4s infinite}@keyframes l13{0%,49.39%{opacity:0}49.40%,100%{opacity:1}}#l13{animation:l13 16.4s infinite}@keyframes l14{0%,50.00%{opacity:0}50.01%,100%{opacity:1}}#l14{animation:l14 16.4s infinite}@keyframes l15{0%,50.00%{opacity:0}50.01%,100%{opacity:1}}#l15{animation:l15 16.4s infinite}@keyframes l16{0%,57.32%{opacity:0}57.33%,100%{opacity:1}}#l16{animation:l16 16.4s infinite}@keyframes l17{0%,62.80%{opacity:0}62.81%,100%{opacity:1}}#l17{animation:l17 16.4s infinite}@keyframes l18{0%,63.41%{opacity:0}63.42%,100%{opacity:1}}#l18{animation:l18 16.4s infinite}}</style>
+<rect width="894" height="475" rx="10" fill="#0d1117"/>
+<circle cx="20" cy="18" r="6" fill="#ff5f57"/><circle cx="40" cy="18" r="6" fill="#febc2e"/><circle cx="60" cy="18" r="6" fill="#28c840"/>
+<text id="l0" x="20" y="70" fill="#8b949e"># An agent asks what it can do, and takes it</text>
+<text id="l1" x="20" y="91" fill="#f0f6fc">$ tadu next</text>
+<text id="l2" x="20" y="112" fill="#7ee787">shop:t-11b7125b [backlog/task] high Reject duplicate webhook deliveries</text>
+<text id="l3" x="20" y="133" fill="#f0f6fc">$ tadu claim t-11b7125b --as agent:claude --write</text>
+<text id="l4" x="20" y="154" fill="#7ee787">tadu claim: claimed .tadu/open/t-11b7125b-c77c-4191-ad11-365dcaee04ad.json for agent:claude</text>
+<text id="l5" x="20" y="175" fill="#8b949e"></text>
+<text id="l6" x="20" y="196" fill="#8b949e"># It finds a second bug: recorded, not lost in the chat</text>
+<text id="l7" x="20" y="217" fill="#f0f6fc">$ tadu add --title &quot;Retry webhook deliveries that time out&quot; --type bug --kind task \</text>
+<text id="l8" x="20" y="238" fill="#f0f6fc">    --category webhooks --priority normal --discovered-from t-11b7125b --write</text>
+<text id="l9" x="20" y="259" fill="#7ee787">tadu add: wrote .tadu/open/t-8b699e35-c4a6-410e-b8bb-1929ec8e7a74.json</text>
+<text id="l10" x="20" y="280" fill="#8b949e"></text>
+<text id="l11" x="20" y="301" fill="#8b949e"># It closes the first one, and says how it knows</text>
+<text id="l12" x="20" y="322" fill="#f0f6fc">$ tadu close --id t-11b7125b --result &quot;A repeated delivery changes nothing&quot; \</text>
+<text id="l13" x="20" y="343" fill="#f0f6fc">    --evidence &quot;pytest tests/test_webhooks.py passes&quot; --write</text>
+<text id="l14" x="20" y="364" fill="#7ee787">tadu close: closed t-11b7125b as done -&gt; .tadu/closed/t-11b7125b-c77c-4191-ad11-365dcaee04ad.json</text>
+<text id="l15" x="20" y="385" fill="#8b949e"></text>
+<text id="l16" x="20" y="406" fill="#8b949e"># The next session starts from here</text>
+<text id="l17" x="20" y="427" fill="#f0f6fc">$ tadu next</text>
+<text id="l18" x="20" y="448" fill="#7ee787">shop:t-8b699e35 [backlog/task] normal Retry webhook deliveries that time out</text>
+</svg>

@@ -173,6 +173,8 @@ ignore = [
 "tadu/migrate_command.py" = ["T201"]
 "tadu/run_task_init.py" = ["T201"]
 "**/conftest.py" = ["D"]
+# A script run by hand, on its own fixed commands.
+"docs/demo/*.py" = ["INP001", "S603"]
 
 [lint.mccabe]
 max-complexity = 8

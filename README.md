@@ -84,6 +84,8 @@ Created (1) · Ana 1
   2026-12-27  Ana  shop:t-ac440554  Retry webhook deliveries that time out
 ```
 
+<p align="center"><img src="https://raw.githubusercontent.com/syntopica/tadu/main/docs/images/demo.svg" width="100%" alt="A terminal: an agent takes a task with tadu, records a second bug it finds, closes the first with evidence, and the next session finds the second bug waiting"></p>
+
 Without `--write`, a command only shows what it would change. `tadu board` serves the same tasks as a
 kanban board on your computer, at the address it prints:
 
