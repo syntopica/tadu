@@ -154,3 +154,32 @@ jobs:
 
       - name: Use it like a new user
         run: .github/scripts/smoke.sh
+
+  # The suite on Windows. It reports and does not block until every test passes there.
+  windows:
+    name: Run the tests on Windows
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+
+      # UTF-8 mode is for the tests' own files; ruff's PLW1514 keeps the package from needing it.
+      - name: Run the tests
+        continue-on-error: true
+        env:
+          PYTHONUTF8: '1'
+        run: >-
+          uv run --locked --all-extras pytest -q --no-cov --tb=short --maxfail=600
+          -m "not crash and not node and not live and not browser"
