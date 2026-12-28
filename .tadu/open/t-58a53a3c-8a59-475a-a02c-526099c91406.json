@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-58a53a3c-8a59-475a-a02c-526099c91406",
+  "title": "Add the Glama listing backlink to the README once the listing exists",
+  "state": "pending",
+  "category": "general",
+  "type": "docs",
+  "priority": "normal",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "Needed before proposing tadu to the punkpeye MCP server list.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "tadu": 2,
+  "id": "t-ebced1d8-c04a-4e16-8193-53c4ecffb896",
+  "title": "Add the MCP Registry manifest and a release check for its metadata",
+  "state": "pending",
+  "category": "general",
+  "type": "feature",
+  "priority": "high",
+  "kind": "task",
+  "created": "2026-12-28",
+  "notes": [
+    "The README carries the `mcp-name` marker since this change; the registry also needs `server.json` with the package version, and a check that the marker, manifest and package agree before a release.",
+    "Found while rewriting the documentation on 2026-12-28. Reproduce it before fixing."
+  ]
+}
