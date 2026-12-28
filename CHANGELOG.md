@@ -17,6 +17,8 @@
 
 - On Windows, a `backlog` of a workspace repository that starts at the root of the drive, such as
   `/abs`, is refused as it is on other systems. It was taken for a path inside the repository.
+- On Windows, a task file that another command moves while the tasks are being listed is left out, as
+  on other systems. It was still taken for a file in its old place.
 
 ## 1.0.1 (2026-12-27)
 

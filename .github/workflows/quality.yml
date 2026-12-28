@@ -155,7 +155,7 @@ jobs:
       - name: Use it like a new user
         run: .github/scripts/smoke.sh
 
-  # The suite on Windows. It reports and does not block until every test passes there.
+  # The suite on Windows, without the tests that are run apart on Linux.
   windows:
     name: Run the tests on Windows
     needs: changes
@@ -177,7 +177,6 @@ jobs:
 
       # UTF-8 mode is for the tests' own files; ruff's PLW1514 keeps the package from needing it.
       - name: Run the tests
-        continue-on-error: true
         env:
           PYTHONUTF8: '1'
         run: >-

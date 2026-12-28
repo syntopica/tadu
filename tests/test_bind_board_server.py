@@ -31,4 +31,5 @@ def test_busy_port_without_fallback_raises() -> None:
     holder, port = busy_port()
     with holder, pytest.raises(OSError) as caught:  # noqa: PT011 - the text is the system's
         bind_board_server("127.0.0.1", port, fallback=False)
-    assert caught.value.errno == errno.EADDRINUSE
+    # Windows refuses a port that another socket holds for itself with EACCES
+    assert caught.value.errno in (errno.EADDRINUSE, errno.EACCES)

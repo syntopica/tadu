@@ -61,10 +61,11 @@ def test_shell_reads_and_dry_runs_are_ignored(tmp_path: Path) -> None:
 
 def test_writes_into_another_repository(tmp_path: Path) -> None:
     here, there = repo(tmp_path / "a"), repo(tmp_path / "b")
-    for command in (f"printf x > {there}/TODO.md", f"tadu close {there} --match a --write"):
+    root = there.as_posix()  # an unquoted backslash is an escape to the shell, on Windows too
+    for command in (f"printf x > {root}/TODO.md", f"tadu close {root} --match a --write"):
         payload = {"tool_name": "Bash", "tool_input": {"command": command}, "cwd": str(here)}
         assert hook_backlog_root(payload) == there
-    copy = {"tool_name": "Bash", "tool_input": {"command": f"cp {there}/TODO.md TODO.md"}}
+    copy = {"tool_name": "Bash", "tool_input": {"command": f"cp {root}/TODO.md TODO.md"}}
     assert hook_backlog_root({**copy, "cwd": str(here)}) == here
 
 

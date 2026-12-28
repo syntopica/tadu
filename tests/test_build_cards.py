@@ -19,7 +19,7 @@ def test_with_context() -> None:
     assert card.column == "ready"
     assert card.project == "storefront"
     assert card.organizations == (("client", "acme"), ("agency", "studio"))
-    assert card.editor_url == f"ed://{Path('/w/TODO.md')}:2"
+    assert card.editor_url == "ed:///w/TODO.md:2"
     assert card.remote_url == "https://github.com/acme/shop/blob/HEAD/TODO.md#L2"
 
 
