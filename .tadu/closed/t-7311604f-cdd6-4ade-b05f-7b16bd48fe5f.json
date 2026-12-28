@@ -2,7 +2,7 @@
   "tadu": 2,
   "id": "t-7311604f-cdd6-4ade-b05f-7b16bd48fe5f",
   "title": "Make the test suite pass on Windows",
-  "state": "pending",
+  "state": "done",
   "category": "ci-portability",
   "type": "test",
   "priority": "normal",
@@ -14,5 +14,10 @@
   ],
   "done_when": [
     "The default test suite passes on windows-latest in CI, in a job that can fail the run"
+  ],
+  "closed": "2026-12-28",
+  "result": "Make the test suite pass on Windows",
+  "evidence": [
+    "CI run 52260036432 on 3ac1945: 4780 passed, 19 skipped on windows-latest, in a job without continue-on-error"
   ]
 }
