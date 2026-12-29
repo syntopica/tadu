@@ -6,7 +6,7 @@ import re
 
 from tadu.fact_usage_error import FactUsageError
 
-_CHANGE = re.compile(r"([a-z_]+)(\+=|-=|=)(.*)", re.DOTALL)
+_CHANGE = re.compile(r"(x-[a-z0-9_-]*[a-z0-9_]|[a-z_]+)(\+=|-=|=)(.*)", re.DOTALL)
 
 
 def parse_record_change(word: str) -> tuple[str, str, str]:

@@ -1260,6 +1260,7 @@ be unique prefixes.
 - `finding set ID key=value ...` changes keys; `key=` removes an optional one. A list takes one text
   or a JSON array, `key+=value` adds to it and `key-=value` removes an item given whole or by a
   unique beginning. `id`, `created*`, `reviewed*` and `seen` cannot be set.
+  An `x-` key holds one text: `x-clause=7`.
 - `finding review ID --by WHO` prints one line per fact and check: unchanged, edited, past its date,
   or superseded with the old and the new value. With `--write` it puts each successor in place of the
   fact it supersedes and records the review. It refuses (exit 1) when a fact was retracted, refuted

@@ -29,7 +29,7 @@ def change_record(
     changed = dict(record)
     for word in words:
         key, sign, text = parse_record_change(word)
-        if key not in kind.keys or key in kind.managed:
+        if (key not in kind.keys and not key.startswith("x-")) or key in kind.managed:
             msg = f"{key}: cannot be set"
             raise FactWriteError((msg,))
         if key not in kind.lists and sign != "=":

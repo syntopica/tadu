@@ -48,6 +48,8 @@ def test_ids_added_are_stamped_and_ids_removed_lose_their_stamp(repo: Path) -> N
         ("facts+=f-00000000", (2, "f-00000000")),
         ("checks+=c-00000000", (2, "no check c-00000000")),
         ("corrects=n-00000000", (2, "no finding n-00000000")),
+        ("x-clause+=8", (1, "x-clause: holds one value")),
+        ("clause=8", (1, "clause: cannot be set")),
         ("nonsense", (2, "is not key=value")),
     ],
 )
@@ -61,6 +63,16 @@ def test_a_refused_change(
     assert run(repo, "finding", "set", path.stem, word, "--write") == refusal[0]
     assert refusal[1] in capsys.readouterr().err
     assert path.read_text() == before
+
+
+def test_an_extension_key_is_set_and_removed(repo: Path) -> None:
+    finding = add_finding(repo, "four", "--fact", B)
+    words = ("x-clause=Page 3, a = b", "x-law=")
+    assert run(repo, "finding", "set", finding, *words, "--write") == 0
+    now = stored(repo, "four")
+    assert (now["x-clause"], "x-law" in now) == ("Page 3, a = b", False)
+    assert run(repo, "finding", "set", finding, "x-clause=", "--write") == 0
+    assert "x-clause" not in stored(repo, "four")
 
 
 def test_a_dry_run_writes_nothing(repo: Path) -> None:
